@@ -1,8 +1,10 @@
-# Pulsa · versión para GitHub Pages
+# Pulsa · versión web
+
+Estos son los archivos ya compilados. El código está en https://github.com/jmgo93/pulsa
 
 La tele lleva la partida y los móviles se conectan a ella por internet. No hay servidor propio.
 
-## Publicar
+## Publicar tu propia copia
 1. Crea en GitHub un repositorio **público**, por ejemplo `pulsa`.
 2. **Add file > Upload files** y arrastra **todos los archivos de esta carpeta**, sin meterlos en otra.
 3. **Settings > Pages > Deploy from a branch**, rama `main`, carpeta `/ (root)`, **Save**.
@@ -20,7 +22,8 @@ Si salta igualmente, desactívalo en los ajustes de la tele o conecta un ordenad
 ## Cambiar cosas
 | Archivo | Para qué |
 |---|---|
-| `mis-preguntas.json` | Tus preguntas: `[{"texto":"…","opciones":["la buena","mal","mal","mal"]}]` |
+| `editor.html` | Escribir preguntas propias. Se quedan guardadas **en ese navegador**: ábrelo en el mismo aparato que hace de tele, o descarga el JSON |
+| `mis-preguntas.json` | Preguntas para todo el que abra tu copia. Pega aquí el JSON que descarga el editor |
 | `config.js` | Intermediarios. Aquí irá tu servidor propio (MQTT por `wss://`) |
 
 ## Límites

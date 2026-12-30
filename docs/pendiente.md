@@ -1,9 +1,21 @@
 # Pendiente
 
-**Sin probar:** teles y móviles físicos; navegadores antiguos de tele (el código se compila para Chrome 66, pero no se ha ejecutado en uno); Safari; `INICIAR.bat`, el cortafuegos y el bloqueo de suspensión en Windows y Mac; sesiones de varias horas.
+## Sin probar
+- **Teles y móviles físicos.** Todo se ha probado en navegadores de ordenador que imitan pantallas y toques. La pantalla de la tele se ha ejecutado además en Chromium 66, de 2018, con los cinco juegos.
+- **Safari**, en iPhone y en Mac.
+- **`iniciar.command` e `iniciar.sh`** en Mac y Linux, y el cortafuegos de Windows en un equipo limpio.
+- **Sesiones de varias horas**, y si el salvapantallas de cada marca de tele respeta el vídeo.
 
-**Versión de GitHub Pages sin probar:** publicada de verdad y con los intermediarios públicos; se ha probado con intermediarios locales que pierden mensajes, los retrasan y se caen.
+## Por revisar
+- **Voces:** ninguna persona ha escuchado las 593 frases nuevas. Un reconocedor las entiende igual que las originales. Donde más puede fallar es en nombres extranjeros sueltos. Una frase concreta se repite con `python herramientas/genera_voz.py <modelo> --otra "texto exacto"`.
+- **Contenido:** las preguntas están repasadas, pero sin fuente enlazada una a una.
+- **Licencia de la voz:** el modelo se afinó a partir de la voz inglesa «lessac». Hay que comprobarlo antes de vender el juego.
+- **Licencia del código:** no hay ninguna puesta. Sin ella, otras personas pueden verlo, pero no reutilizarlo.
 
-**Contenido:** las 60 preguntas son de conocimiento general, repasadas pero sin fuente enlazada una a una.
-
-**Sin hacer:** equipos, La escalera, Lluvia rápida y demás modos, medios en preguntas, editor, órdenes escritas, calibración de retraso de la tele, temporadas y juego por internet.
+## Sin hacer
+- Audio y vídeo en las preguntas.
+- Más juegos: La trola, La bomba, dibujo y demás.
+- Calibrar el retraso de imagen de la tele.
+- Historial de veladas y temporadas.
+- Varias salas a la vez en un mismo servidor, y servidor propio para la versión web.
+- Dictar las órdenes con la voz.

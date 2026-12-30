@@ -1,6 +1,6 @@
 # Pulsa · cómo jugar
 
-> Este es el juego con servidor en casa. Para publicarlo en GitHub Pages usa la carpeta `sitio`, que trae su propio `README.md`.
+> Este es el juego con servidor en casa, que funciona sin internet. También se puede jugar en la web, sin instalar nada: https://jmgo93.github.io/pulsa/
 
 ## Primera vez
 1. Descomprime el ZIP entero en una carpeta (no lo abras desde dentro del ZIP).
@@ -23,7 +23,21 @@ Se abre la pantalla del juego en el navegador. No cierres la ventana negra mient
 Después pulsa **Encender el plató** (OK en el mando de la tele, Intro o clic). Ese toque activa el sonido y la protección contra el apagado.
 
 ## Jugar
-Cada persona escanea el QR, elige nombre y personaje, y entra. **Quien entra primero lleva el mando:** elige partida y voz, y pulsa **Empezar**. En **Más** están el volumen, repetir, anular y ceder el mando.
+Cada persona escanea el QR, elige nombre y personaje, y entra. **Quien entra primero lleva el mando:** elige partida, equipos y voz, y pulsa **Empezar**. En **Más** están el volumen, repetir, anular y ceder el mando.
+
+| Juego | Cómo se gana |
+|---|---|
+| **Todos a la vez** | Cuatro respuestas. Cuanto antes se acierta, más puntos; los aciertos seguidos suman racha |
+| **Pulsador** | Contesta quien pulsa primero, aunque la voz no haya acabado. Si falla, los demás pueden pulsar |
+| **Aproxímate** | La respuesta es un número. Puntúan quienes más se acercan, y clavarlo da 500 más |
+| **Lluvia rápida** | Preguntas encadenadas. 200 puntos por acierto |
+| **La escalera** | Cada acierto sube un escalón, 1.000 puntos. Si fallas, caes al último seguro (el 5 o el 10). Puedes plantarte, y tienes tres comodines. Quien cae o se planta sigue jugando desde la grada |
+
+Las veladas duran unos 5, 15, 30 o 60 minutos. **A medida** deja elegir cuántas preguntas hay de cada juego. Si dos empatan en cabeza, lo decide una pregunta de oro.
+
+**Por equipos**, el marcador suma la media de cada equipo, así que da igual si uno tiene más gente. En el pulsador contesta uno por todos.
+
+**Para presentar sin jugar**, marca **Solo presento** en la sala. Verás las soluciones y podrás dar o quitar puntos. En **Más** se pueden escribir órdenes: «más despacio», «con suspense las dos siguientes», «quita diez segundos», «dale 200 a los verdes», «anula la pregunta».
 
 ## Que no se apague
 El juego ya bloquea la suspensión del ordenador y mantiene vídeo en marcha en la pantalla. Lo que **ninguna página web puede cambiar** es la configuración de la tele. Revisa una vez:
@@ -44,13 +58,21 @@ Los nombres cambian según la marca. Si algo se apaga, la partida se guarda: vue
 | La dirección no es la buena | En la tele, pulsa **¿No conecta? Probar otra dirección** |
 | No hay sonido | Pulsa OK o haz clic en la pantalla. Mira también el volumen en **Más** |
 | La tele no abre la página | Su navegador es demasiado antiguo: usa el cable HDMI |
-| Quiero empezar de cero | Cierra el juego y borra la carpeta `datos` |
+| Quiero empezar de cero | Cierra el juego y borra `datos/partida.json`. Tus preguntas están en la misma carpeta: no la borres entera |
 
-## Añadir preguntas
-Crea otro archivo `.json` en `paquetes`. La **primera opción es la correcta**; el juego las baraja.
+## Tus propias preguntas
+En el ordenador del juego, abre **Escribir mis propias preguntas** en la primera pantalla, o `http://localhost:8080/editor`. Puedes:
+
+- escribir preguntas de cuatro respuestas o de número;
+- poner una foto, y hacer que empiece borrosa y se vaya aclarando;
+- importar una hoja de cálculo: descarga la **plantilla CSV**, rellénala y súbela.
+
+Se guardan en `datos/mis-preguntas.json`. En la sala, dentro de **Preguntas**, se elige si salen solo las tuyas o mezcladas. Desde los móviles no se puede abrir el editor, porque enseña las soluciones.
+
+También vale crear un archivo `.json` en `paquetes`. La **primera opción es la correcta**; el juego las baraja.
 
 ```json
 [{ "texto": "¿Cómo se llama nuestro perro?", "opciones": ["Trufa", "Lolo", "Kira", "Toby"], "tema": "Familia", "explicacion": "Llegó en 2019." }]
 ```
 
-Estas preguntas las lee la voz del navegador, si tiene una en español. Si no, salen solo en texto. Las 60 incluidas llevan voz grabada.
+Estas preguntas las lee la voz del navegador, si tiene una en español. Si no, salen solo en texto. Las 199 incluidas llevan voz grabada.

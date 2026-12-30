@@ -1,0 +1,65 @@
+name: Pulsa
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run tipos
+      - run: npm run compila -- --estricto
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with: { path: sitio }
+  navegador:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { prueba: [partida, sala, pages] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run compila
+      - run: npm run ${{ matrix.prueba }}
+        timeout-minutes: 8
+        env: { DIARIO: '1', SIN_FOTOS: '1' }
+  publica:
+    needs: prueba
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.sitio.outputs.page_url }}' }
+    concurrency: { group: pages, cancel-in-progress: false }
+    steps:
+      - id: sitio
+        uses: actions/deploy-pages@v5
+  version:
+    needs: prueba
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run compila
+      - name: ZIP listo para jugar
+        run: |
+          mkdir -p salida/Pulsa/docs
+          cp -r INICIAR.bat iniciar.command iniciar.sh LEEME.md package.json programa publico paquetes voz salida/Pulsa/
+          cp -r docs/licencias salida/Pulsa/docs/
+          cd salida && zip -qr Pulsa.zip Pulsa
+      - run: gh release create "$GITHUB_REF_NAME" salida/Pulsa.zip --title "Pulsa ${GITHUB_REF_NAME#v}" --notes "Descarga **Pulsa.zip**, descomprímelo y sigue LEEME.md. Para jugar en la web no hace falta descargar nada."
+        env: { GH_TOKEN: '${{ github.token }}' }
