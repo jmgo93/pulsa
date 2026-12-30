@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { restaura } from '../dominio/motor.ts';
 import type { Pregunta, Ritmo, Sala } from '../dominio/tipos.ts';
@@ -43,7 +43,16 @@ export const creaPropias = (carpeta: string): Propias => {
   let crudo: unknown = [];
   let buenas: readonly Pregunta[] = [];
   if (existsSync(ruta)) {
-    try { crudo = json(ruta); buenas = leePreguntas(crudo, 'mis-preguntas', true).buenas; } catch { console.warn('  Aviso · mis-preguntas.json no se puede leer'); }
+    try {
+      const x = json(ruta);
+      if (!Array.isArray(x)) throw new Error('no es una lista');
+      crudo = x; buenas = leePreguntas(x, 'mis-preguntas', true).buenas;
+    } catch {
+      /* Puede ser una coma de más al retocarlo a mano: se aparta una copia antes de que el editor escriba encima. */
+      const copia = join(carpeta, `mis-preguntas-sin-leer-${Date.now()}.json`);
+      copyFileSync(ruta, copia);
+      console.warn(`  Aviso · mis-preguntas.json no se puede leer. Hay una copia en ${copia}`);
+    }
   }
   return {
     texto: () => JSON.stringify(crudo),

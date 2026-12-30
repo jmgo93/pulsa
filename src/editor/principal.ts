@@ -50,6 +50,9 @@ const baja = (nombre: string, texto: string, tipo: string): void => {
 export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
   const app = document.getElementById('app') as HTMLElement;
   let lista: readonly Pregunta[] = [];
+  /** Las del archivo que no valen. Se vuelven a escribir tal cual: borrarlas sería perder trabajo de alguien. */
+  let malas: readonly unknown[] = [];
+  let legible = true;
   /** Posición de la que se está cambiando; -1 es una nueva. */
   let editando = -1;
   let tipo: 'opciones' | 'numero' = 'opciones';
@@ -58,7 +61,8 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
   const aviso = h('p.aviso', { role: 'status' });
   const di = (t: string, mal = false): void => { aviso.textContent = t; aviso.className = `aviso${mal ? ' mal' : ''}`; };
   const guarda = async (nueva: readonly Pregunta[], hecho: string): Promise<boolean> => {
-    try { await archivo.guarda(nueva.map(enLimpio)); lista = nueva; di(hecho); return true; } catch (e) { di(`No se ha podido guardar. ${e instanceof Error && /quota/i.test(e.name + e.message) ? 'Este navegador no tiene más sitio: usa menos imágenes o descarga una copia.' : 'Comprueba que el juego sigue abierto.'}`, true); return false; }
+    if (!legible) { di('Recarga la página antes de guardar: no se han podido leer las que ya tenías, y se perderían.', true); return false; }
+    try { await archivo.guarda([...nueva.map(enLimpio), ...malas]); lista = nueva; di(hecho); return true; } catch (e) { di(`No se ha podido guardar. ${e instanceof Error && /quota/i.test(e.name + e.message) ? 'Este navegador no tiene más sitio: usa menos imágenes o descarga una copia.' : 'Comprueba que el juego sigue abierto.'}`, true); return false; }
   };
 
   const campo = (id: string, rotulo: string, at: Record<string, string | number | boolean> = {}): HTMLInputElement => h('input', { id, 'aria-label': rotulo, placeholder: rotulo, autocomplete: 'off', type: 'text', ...at, input: () => previa() }) as HTMLInputElement;
@@ -152,9 +156,11 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
   };
 
   try {
-    const r = leePreguntas(await archivo.lee(), 'editor', true);
+    const crudo = await archivo.lee();
+    const r = leePreguntas(crudo, 'editor', true);
     lista = r.buenas;
+    malas = Array.isArray(crudo) ? crudo.filter((p: unknown) => typeof leePregunta(p, ORIGEN) === 'string') : [];
     if (r.errores.length) di(`Hay ${r.errores.length} preguntas que no se pueden usar: ${r.errores.slice(0, 4).join(' · ')}`, true);
-  } catch { di('No se han podido leer tus preguntas.', true); }
+  } catch { legible = false; di('No se han podido leer tus preguntas. Recarga la página.', true); }
   carga(null, -1);
 };

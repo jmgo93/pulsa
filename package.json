@@ -15,7 +15,8 @@
     "partida": "node herramientas/ejecuta.mjs pruebas/partida.ts",
     "sala": "node herramientas/ejecuta.mjs pruebas/sala.ts",
     "pages": "node herramientas/ejecuta.mjs pruebas/pages.ts",
-    "antigua": "node herramientas/ejecuta.mjs pruebas/tele-antigua.ts"
+    "antigua": "node herramientas/ejecuta.mjs pruebas/tele-antigua.ts",
+    "publicada": "node herramientas/ejecuta.mjs pruebas/publicada.ts"
   },
   "dependencies": {
     "qrcode-generator": "^2.0.4",

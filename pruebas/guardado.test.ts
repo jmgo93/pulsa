@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { closeSync, mkdtempSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, mkdtempSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -23,7 +23,10 @@ test('preguntas propias: se guardan, avisan de las malas y sobreviven a un archi
   assert.equal(p.buenas().length, 1); assert.equal(p.buenas()[0]?.propia, true); assert.equal(creaPropias(d).buenas().length, 1);
   assert.equal(p.guarda({ no: 'es una lista' }).length, 1); assert.equal(p.buenas().length, 1, 'lo que no es una lista no borra nada');
   writeFileSync(join(d, 'mis-preguntas.json'), '[{'); assert.equal(creaPropias(d).buenas().length, 0);
+  assert.equal(readdirSync(d).filter((f) => f.startsWith('mis-preguntas-sin-leer')).length, 1, 'deja una copia aparte');
   assert.equal(readFileSync(join(d, 'mis-preguntas.json'), 'utf8'), '[{', 'ni toca el archivo');
+  const otra = mkdtempSync(join(tmpdir(), 'pulsa-')); writeFileSync(join(otra, 'mis-preguntas.json'), '{"texto":"suelta"}');
+  assert.equal(creaPropias(otra).texto(), '[]'); assert.equal(readdirSync(otra).length, 2, 'lo que no es una lista también se aparta');
 });
 
 test('un paquete de la casa en la carpeta cuenta como propio', () => {

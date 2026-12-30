@@ -48,6 +48,7 @@ npm test             # reglas, contenido, mesa y 40 móviles a la vez
 npm run partida      # una velada entera en un navegador, con cortes
 npm run sala         # equipos, editor, imágenes y presentador
 npm run pages        # la versión web, con intermediarios que fallan
+npm run publicada    # la web ya publicada, con los intermediarios de verdad
 ```
 
 TypeScript estricto, sin `any` y sin framework. El motor (`src/dominio`) es puro: no conoce red, pantalla ni reloj. Cada juego es un archivo en [`src/modos`](src/modos) y nunca decide puntos, que salen todos de [`puntos.ts`](src/dominio/puntos.ts). Lo que ve cada dispositivo sale solo de [`vistas.ts`](src/dominio/vistas.ts), y hay pruebas que comprueban que la solución no se escapa antes de tiempo.

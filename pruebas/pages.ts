@@ -86,7 +86,9 @@ const cuenta = await recorre({
 await espera(2500); await foto(tele, 'g2-podio');
 assert.equal(cuenta.get('todos'), 3); assert.equal(cuenta.get('escalera'), 1); assert.equal(cortes.length, 3);
 g = await estado(tele); assert.ok(g.video && g.cerrojo && g.suena);
-await tele.evaluate(() => (document.getElementById('fondo') as HTMLVideoElement).pause()); await espera(1500); assert.ok((await estado(tele)).video, 'el vídeo vuelve solo');
+await tele.evaluate(() => (document.getElementById('fondo') as HTMLVideoElement).pause());
+/* El vigilante mira cada 4 s: si mira justo durante la pausa, lo da por parado hasta el repaso siguiente. */
+await tele.waitForFunction(() => { const v = document.getElementById('fondo') as HTMLVideoElement; return !v.paused && (window as unknown as { pulsaEstado: () => { video: boolean } }).pulsaEstado().video; }, null, { timeout: 9000 });
 assert.ok(await sinTele, 'con un código que no existe, lo dice');
 assert.equal(claros, 0); assert.ok([...canales].every((t) => !t.includes(codigo)));
 console.log({ cortes, perdidos: `${perdidos} de ${todos}`, puntos: await tele.$$eval('.cajon', (xs) => xs.map((x) => x.textContent)) }); assert.deepEqual(errores, []);
