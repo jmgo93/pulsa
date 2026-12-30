@@ -11,7 +11,7 @@ const paquete = (tipo: number, cuerpo: readonly number[], carga?: Uint8Array): U
   return r;
 };
 
-export type Rele = { readonly publica: (tema: string, carga: Uint8Array) => void; readonly vivos: () => number };
+export type Rele = { readonly publica: (tema: string, carga: Uint8Array) => void; readonly vivos: () => number; readonly cierra: () => void };
 
 /**
  * Se conecta a todos los intermediarios a la vez y publica por todos los que respondan:
@@ -19,7 +19,9 @@ export type Rele = { readonly publica: (tema: string, carga: Uint8Array) => void
  */
 export const creaRele = (urls: readonly string[], tema: string, recibe: (carga: Uint8Array) => void): Rele => {
   const abiertos: (WebSocket | null)[] = urls.map(() => null);
+  let cerrado = false;
   const conecta = (url: string, i: number, espera: number): void => {
+    if (cerrado) return;
     let ws: WebSocket;
     try { ws = new WebSocket(url, 'mqtt'); } catch { return void setTimeout(() => conecta(url, i, Math.min(30_000, espera * 2)), espera); }
     ws.binaryType = 'arraybuffer';
@@ -45,6 +47,7 @@ export const creaRele = (urls: readonly string[], tema: string, recibe: (carga: 
           if (b[q + 1] !== 0) { ws.close(); return; }
           ws.send(paquete(0x82, [0, 1, ...cadena(tema), 0]));
         } else if (tipo === 9) {
+          if (cerrado) { ws.close(); return; }
           bien = true;
           abiertos[i] = ws;
           latido = window.setInterval(() => { if (Date.now() - ultimo > 45_000) ws.close(); else ws.send(new Uint8Array([0xc0, 0])); }, 15_000);
@@ -65,6 +68,7 @@ export const creaRele = (urls: readonly string[], tema: string, recibe: (carga: 
   };
   urls.forEach((u, i) => conecta(u, i, 1500));
   return {
+    cierra: () => { cerrado = true; abiertos.forEach((w) => { if (w) w.close(); }); },
     vivos: () => abiertos.filter((w) => w !== null).length,
     publica: (t, carga) => { const p = paquete(0x30, cadena(t), carga); abiertos.forEach((w) => { if (w && w.readyState === 1 && w.bufferedAmount < 1_000_000) w.send(p); }); },
   };

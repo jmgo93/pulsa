@@ -10,9 +10,9 @@ import { banco, conGente, juega } from './comun.ts';
 
 const espera = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 let n = 0;
-type Mando = { v: Vista | null; textos: string[]; manda: (tipo: string, datos?: unknown, id?: string) => void; corta: () => void };
+type Mando = { v: Vista | null; textos: string[]; manda: (tipo: string, datos?: unknown, id?: string) => void; crudo: (x: object) => void; corta: () => void };
 const enchufa = (m: Mesa, hola: object): Mando => {
-  let abierto = true; const c: Mando = { v: null, textos: [], manda: () => undefined, corta: () => undefined };
+  let abierto = true; const c: Mando = { v: null, textos: [], manda: () => undefined, crudo: (y) => x.mensaje(JSON.stringify(y)), corta: () => undefined };
   const x: Extremo = m.conecta({ abierto: () => abierto, envia: (t) => { c.textos.push(t); const y = JSON.parse(t) as { vista?: Vista }; if (y.vista) c.v = y.vista; }, sonda: (s) => setTimeout(() => x.eco(s), 1), cierra: () => { abierto = false; x.fin(); } });
   c.manda = (tipo, datos, id = `o${n++}`) => x.mensaje(JSON.stringify({ id, tipo, datos })); c.corta = () => { abierto = false; x.fin(); };
   c.manda('hola', hola); return c;
@@ -85,4 +85,27 @@ test('las preguntas cargadas sobreviven a un reinicio, tienen tope y se pueden q
   const muchas = leePreguntas(Array.from({ length: 230 }, (_, i) => carga(i)), 'sala', true).buenas; const s = motorCarga(conGente(['a', 'b']), muchas, banco); assert.equal(s.cargadas.length, MAX_CARGADAS);
   const { mesa, ultima } = abre({ ...s, ajustes: { ...s.ajustes, fuente: 'propias' } }); enchufa(mesa, { papel: 'pantalla' }); const a = enchufa(mesa, { papel: 'movil', testigo: 'TESTIGO-a' }); await espera(60);
   assert.equal(a.v?.banco?.cargadas, MAX_CARGADAS); a.manda('descargar'); await espera(40); assert.equal(ultima()?.cargadas.length, 0); assert.equal(ultima()?.ajustes.fuente, 'todas'); mesa.cierra();
+});
+
+test('si el móvil que lleva la partida se duerme, se para todo y sigue al volver', async () => {
+  const { mesa } = abre(aMedias()); const tele = enchufa(mesa, { papel: 'pantalla' });
+  const a = enchufa(mesa, { papel: 'movil', testigo: 'TESTIGO-a' }); const b = enchufa(mesa, { papel: 'movil', testigo: 'TESTIGO-b' }); await espera(100); assert.equal(a.v?.pausa, null);
+  const contestada = Date.now(); await espera(20); mesa.duerme(); assert.equal(tele.v?.pausa?.motivo, 'dormido', 'se avisa en el acto');
+  /* Contestó antes de que se durmiera, y la respuesta llega después. */
+  b.manda('accion', { opcion: 9, numero: b.v?.numero }); b.crudo({ id: 'tarde', tipo: 'accion', datos: { opcion: 1, numero: b.v?.numero }, horaCliente: contestada }); await espera(60);
+  assert.ok(b.v?.juego?.tipo === 'todos' && b.v.juego.mia === 1); assert.equal(b.v.pausa?.motivo, 'dormido', 'pero sigue en pausa');
+  await espera(300); mesa.despierta(); await espera(40); assert.equal(tele.v?.pausa, null); mesa.cierra();
+});
+
+test('la tele que solo enseña pide las voces y las fotos por su nombre', async () => {
+  const foto = `data:image/svg+xml,${'x'.repeat(30_000)}`; const s = aMedias(); const id = s.rondas[0]?.preguntas[0]?.id ?? '';
+  const conFoto: Sala = { ...s, clips: { azar: 'normal|Hola' }, rondas: s.rondas.map((r) => ({ ...r, preguntas: r.preguntas.map((p) => (p.id === id ? { ...p, imagen: 'nombre' } : p)) })) };
+  const almacen: Almacen = { lee: () => ({ sala: conFoto, hora: Date.now() }), guarda: () => undefined };
+  const mesa = creaMesa({ fonoteca: () => null, banco: () => banco.map((p) => (p.id === id ? { ...p, imagen: foto } : p)), almacen, urls: () => [], donde: (x) => (x === 'normal|Hola' ? { ritmo: 'normal', desde: 5, hasta: 9 } : null) });
+  const tele = enchufa(mesa, { papel: 'pantalla' }); const a = enchufa(mesa, { papel: 'movil', testigo: 'TESTIGO-a' }); await espera(40);
+  const de = (c: Mando, tipo: string): Record<string, unknown>[] => c.textos.map((t) => JSON.parse(t) as Record<string, unknown>).filter((x) => x.tipo === tipo);
+  tele.manda('voces', { ids: ['azar', 'otra', 7] }); assert.deepEqual(de(tele, 'voces')[0]?.donde, { azar: { ritmo: 'normal', desde: 5, hasta: 9 }, otra: null });
+  tele.manda('imagen', { id: 'nombre' }); const partes = de(tele, 'imagen'); assert.equal(partes.length, 3); assert.equal(partes.map((x) => x.datos).join(''), foto);
+  tele.manda('imagen', { id: 'inventada' }); assert.equal(de(tele, 'imagen')[3]?.datos, '');
+  a.manda('voces', { ids: ['azar'] }); a.manda('imagen', { id: 'nombre' }); assert.equal(de(a, 'voces').length + de(a, 'imagen').length, 0, 'un móvil no puede pedirlas'); mesa.cierra();
 });

@@ -20,6 +20,7 @@ await Promise.all([
   js('src/web/local.ts', 'publico/movil.js', MOVIL), css('src/web/estilo.css', 'publico/movil.css', MOVIL),
   js('src/editor/local.ts', 'publico/editor.js', MOVIL), css('src/editor/estilo.css', 'publico/editor.css', MOVIL),
   js('src/pages/pantalla.ts', 'sitio/pantalla.js', TELE), js('src/pages/movil.ts', 'sitio/movil.js', MOVIL), js('src/pages/editor.ts', 'sitio/editor.js', MOVIL),
+  js('src/pages/lleva.ts', 'sitio/lleva.js', MOVIL), css('src/pages/lleva.css', 'sitio/lleva.css', MOVIL), js('src/pages/tele.ts', 'sitio/tele.js', TELE),
   js('src/pages/inicio.ts', 'sitio/inicio.js', TELE), css('src/pages/inicio.css', 'sitio/inicio.css', TELE),
   build({ ...base, external: [], minify: false, entryPoints: ['src/servidor/principal.ts'], outfile: 'programa/servidor.mjs', format: 'esm', platform: 'node', target: 'node20', banner: { js: "import{createRequire}from'node:module';const require=createRequire(import.meta.url);" } }),
 ]);

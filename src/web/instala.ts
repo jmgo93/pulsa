@@ -1,5 +1,6 @@
 /** Guía para poner Pulsa en la pantalla de inicio. Cada navegador lo esconde en un sitio: aquí se reconoce cuál es y se explica el suyo. */
-import { h, pon } from './dom.ts';
+import { h } from './dom.ts';
+import { creaHoja } from './hoja.ts';
 import { botonCopiar } from './piezas.ts';
 
 export type Caso = 'puesta' | 'safari-nuevo' | 'safari' | 'iphone-otro' | 'incrustado-iphone' | 'incrustado-android' | 'android' | 'samsung' | 'firefox-android' | 'mac' | 'ordenador' | 'firefox';
@@ -22,7 +23,7 @@ export const casoDe = ({ ua, dedos, suelta }: Aparato): Caso => {
   return /Firefox/.test(ua) ? 'firefox' : /Macintosh/.test(ua) && !/Chrome|Chromium|Edg/.test(ua) ? 'mac' : 'ordenador';
 };
 
-type Icono = 'compartir' | 'mas' | 'tres' | 'puntos' | 'casa' | 'abrir' | 'instalar';
+export type Icono = 'compartir' | 'mas' | 'tres' | 'puntos' | 'casa' | 'abrir' | 'instalar';
 const DIBUJOS: Readonly<Record<Icono, string>> = {
   compartir: '<path d="M34 40H22v48h56V40H66M50 62V12M34 28l16-16 16 16"/>',
   mas: '<rect x="14" y="14" width="72" height="72" rx="16"/><path d="M50 32v36M32 50h36"/>',
@@ -32,7 +33,7 @@ const DIBUJOS: Readonly<Record<Icono, string>> = {
   abrir: '<path d="M54 16h30v30M84 16 46 54M70 58v26H16V30h26"/>',
   instalar: '<path d="M50 14v44M32 42l18 18 18-18M16 84h68"/>',
 };
-const dibuja = (i: Icono): HTMLElement => {
+export const dibuja = (i: Icono): HTMLElement => {
   const e = h('span.icono', { 'aria-hidden': 'true' });
   e.innerHTML = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${DIBUJOS[i]}</svg>`;
   return e;
@@ -78,10 +79,7 @@ export type Instalador = {
 };
 /** `codigo` y `sal`: si está en una sala, el iPhone abre la app como si fuera otro móvil, y su nombre quedaría cogido. */
 export const creaInstalador = (o: { readonly codigo: string | null; readonly sal: (() => void) | null; readonly cambia: () => void }): Instalador => {
-  const hoja = h('div.hoja-guia', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Instalar Pulsa', click: (e) => { if (e.target === hoja) cierra(); } });
-  const cierra = (): void => { hoja.remove(); document.removeEventListener('keydown', tecla); };
-  const tecla = (e: KeyboardEvent): void => { if (e.key === 'Escape') cierra(); };
-  const cuerpo = (titulo: string, ...dentro: readonly (HTMLElement | null)[]): void => pon(hoja, h('div.panel-guia', {}, h('div.tira', {}, h('h2', {}, titulo), h('button.lado', { type: 'button', click: cierra }, 'Cerrar')), ...dentro));
+  const { nodo: hoja, abre: muestra, cierra, cuerpo } = creaHoja('Instalar Pulsa');
   const lista = (): void => cuerpo('Ya está instalada', h('p', {}, 'Busca el icono de Pulsa entre tus aplicaciones. La próxima vez, ábrela desde ahí.'));
 
   const abre = (): void => {
@@ -92,8 +90,7 @@ export const creaInstalador = (o: { readonly codigo: string | null; readonly sal
       cuerpo('Instala Pulsa', h('p', {}, 'Tu móvil o tu ordenador te va a pedir permiso. Acepta y tendrás el icono con el resto de tus aplicaciones.'),
         h('button.principal', { type: 'button', click: () => { aviso = null; void a.prompt().then(() => a.userChoice).then((r) => { if (r.outcome !== 'accepted') { cierra(); avisa(); } }, () => { avisa(); pinta(c); }); } }, 'Instalar'));
     } else pinta(c);
-    document.body.appendChild(hoja);
-    document.addEventListener('keydown', tecla);
+    muestra();
   };
   const pinta = (c: Exclude<Caso, 'puesta'>): void => {
     const g = GUIAS[c];

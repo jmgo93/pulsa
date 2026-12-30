@@ -23,8 +23,11 @@ export type OpcionesMovil = {
   readonly propias: { readonly lee: () => readonly Pregunta[]; readonly crear: string } | null;
   /** Avisa al entrar en la sala y al salir de ella. */
   readonly alEntrar: (dentro: boolean) => void;
+  /** Solo si la partida la lleva este mismo móvil: cómo poner la tele, para la sala y para el panel «Más». */
+  readonly lleva?: { readonly tarjeta: (x: Vista) => HTMLElement; readonly boton: (cierra: () => void) => HTMLElement };
 };
-export const arrancaMovil = (o: OpcionesMovil): void => {
+export type Movil = { /** Vuelve a pintar aunque no haya cambiado nada. */ readonly repinta: () => void; readonly vista: () => Vista | null };
+export const arrancaMovil = (o: OpcionesMovil): Movil => {
 const M = T.movil;
 const E = T.escalera;
 const app = document.getElementById('app') as HTMLElement;
@@ -164,6 +167,8 @@ const pinta = (): void => {
   if (!j) return;
   if (tocado && (tocado.pregunta !== x.numero || (x.fase !== 'leer' && x.fase !== 'abrir' && x.fase !== 'cerrar'))) tocado = null;
   if (duda && (duda.pregunta !== x.numero || x.fase !== 'abrir')) duda = null;
+  /* Lo que llega con la partida en pausa no cuenta. Al seguir manda lo que diga la tele: si no lo tiene, se puede volver a contestar. */
+  if (x.pausa) { tocado = null; cifra = { ...cifra, enviada: false }; }
   if (cifra.pregunta !== x.numero || x.fase === 'preparar') cifra = { pregunta: x.numero, texto: '', enviada: false };
   const k = JSON.stringify([x.fase, x.numero, x.pausa?.motivo, x.juego, x.ajustes, x.solucion, x.jugadores, x.haySonido, x.hayPantalla, x.aviso, x.banco, x.pregunta?.opciones, tocado, duda, cifra.enviada, x.hasta, Date.now() < pulsoEn]);
   if (k === clave) return;
@@ -193,14 +198,15 @@ const contador = (x: Vista, m: ModoId): HTMLElement => {
 };
 
 const pSala = (x: Vista, j: VistaJugador): HTMLElement => {
-  if (!j.anfitrion) return h('section.centro.larga', {}, personaje(j), h('h1', {}, M.dentro), h('p', {}, M.saluda), eligeEquipo(x, j), instalador?.tarjeta() ?? null);
+  if (!j.anfitrion) return h('section.centro.larga', {}, personaje(j), h('h1', {}, M.dentro), h('p', {}, M.saluda), eligeEquipo(x, j), o.lleva?.tarjeta(x) ?? null, instalador?.tarjeta() ?? null);
   const S = T.sala;
   const a = x.ajustes;
-  const falta = !x.hayPantalla ? M.faltaTele : !x.haySonido ? M.faltaSonido : (x.aviso ?? '');
+  const falta = !x.hayPantalla ? (o.lleva ? '' : M.faltaTele) : !x.haySonido ? M.faltaSonido : (x.aviso ?? '');
   const ausentes = x.jugadores.some((p) => !p.conectado);
   const quita = (t: string): void => { const ya = (v ?? x).ajustes.temasFuera; ajusta({ temasFuera: ya.indexOf(t) >= 0 ? ya.filter((y) => y !== t) : [...ya, t] }); };
   return h('section.mando', {},
     h('div.cabeza.chica', {}, personaje(j), h('h1', {}, M.mandas)),
+    o.lleva?.tarjeta(x) ?? null,
     falta ? h('p.falta', { role: 'status' }, falta) : null,
     grupo(S.partida, chips<VeladaId>(T.velada, (k) => k === a.velada, (velada) => ajusta({ velada })), a.velada === 'propia' ? h('div.medida', {}, ...MODOS.map((m) => contador(x, m))) : null),
     grupo(S.unJuego, chips<VeladaId>(T.juego, (k) => k === a.velada, (velada) => ajusta({ velada }))),
@@ -322,7 +328,7 @@ const pCifras = (x: Vista): HTMLElement => {
   const g = x.juego;
   const unidad = x.pregunta?.unidad ?? '';
   const mia = g?.tipo === 'cifras' ? g.mia : null;
-  if (mia !== null || cifra.enviada) return centro(M.enviado, T.cifra(mia ?? Number(cifra.texto), unidad));
+  if (mia !== null || cifra.enviada) return centro(M.enviado, T.cifra(mia ?? Number(cifra.texto), unidad), '.secreta');
   if (x.fase !== 'abrir') return centro(x.fase === 'cerrar' ? M.tarde : M.escucha);
   const visor = h('output.visor', { 'aria-live': 'polite' });
   const enviar = h('button.principal', { type: 'button', click: () => { if (cifra.texto === '') return; cifra = { ...cifra, enviada: true }; actua(x, { valor: Number(cifra.texto) }); pinta(); } }, M.enviar) as HTMLButtonElement;
@@ -472,7 +478,7 @@ const abreCarga = (): void => {
   hojaAbierta = false;
   hoja.className = 'abierta';
   pon(hoja, h('div.panel', {}, h('div.tira', {}, h('h2', {}, S.cargar), boton('Cerrar', '.lado', cierraHoja)),
-    o.propias ? h('div.fila', {}, usa, h('a.lado', { href: o.propias.crear }, S.crear)) : null, resultado, cargador.nodo));
+    o.propias ? h('div.fila', {}, usa, h('a.lado', { href: o.propias.crear, target: o.lleva ? '_blank' : false }, S.crear)) : null, resultado, cargador.nodo));
   hoja.scrollTop = 0;
 };
 
@@ -497,6 +503,7 @@ const pintaHoja = (x: Vista): void => {
     interruptor('Leer la explicación', x.ajustes.leeExplicacion, (leeExplicacion) => ajusta({ leeExplicacion })),
     interruptor('Pasar de pregunta automáticamente', x.ajustes.automatico, (automatico) => ajusta({ automatico })),
     x.jugadores.length > 1 ? h('fieldset', {}, h('legend', {}, 'Jugadores'), ...x.jugadores.filter((p) => p.id !== j.id).map((p) => h('div.persona', {}, figura(p.figura, p.color), h('span', {}, `${p.nombre}${p.conectado ? '' : ' (sin conexión)'}`), boton('Dar mando', '.lado', orden('ceder', { quien: p.id })), boton('Sacar', '.lado', () => { if (window.confirm(`¿Sacar a ${p.nombre}?`)) conexion.manda('expulsar', { quien: p.id }); })))) : null,
+    o.lleva?.boton(cierraHoja) ?? null,
     instalador && !instalador.instalada() ? boton('Instalar la app', '.lado', () => { cierraHoja(); instalador.abre(); }) : null,
     boton('Salir de la sala', '.lado', () => { if (window.confirm('¿Salir? Perderás tus puntos.')) { conexion.manda('salir'); cierraHoja(); } })));
   hoja.scrollTop = y;
@@ -507,4 +514,5 @@ document.addEventListener('pointerdown', () => despierta.arranca(), { passive: t
 document.addEventListener('contextmenu', (e) => { if (!(e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement)) e.preventDefault(); });
 
 pon(app, centro(M.conectando));
+return { repinta: () => { clave = ''; pinta(); }, vista: () => v };
 };

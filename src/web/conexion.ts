@@ -1,5 +1,8 @@
+import type { Ritmo } from '../dominio/tipos.ts';
 import type { Vista } from '../dominio/vistas.ts';
 
+/** Trozo de `voz-<ritmo>.bin` que ocupa una grabación. */
+export type Sitio = { readonly ritmo: Ritmo; readonly desde: number; readonly hasta: number };
 export type Mensaje =
   | { tipo: 'vista'; vista: Vista }
   | { tipo: 'reloj'; id: string; servidor: number }
@@ -8,6 +11,8 @@ export type Mensaje =
   | { tipo: 'fuera' }
   | { tipo: 'cargadas'; tanda: number; nuevas: number }
   | { tipo: 'gesto'; quien: string }
+  | { tipo: 'voces'; donde: Readonly<Record<string, Sitio | null>> }
+  | { tipo: 'imagen'; id: string; parte: number; partes: number; datos: string }
   | { tipo: 'error'; texto: string };
 
 /** Lo mínimo de un WebSocket: lo cumplen el de verdad, el intermediario y el de la propia página. */
@@ -17,7 +22,8 @@ export type Tubo = {
   close: () => void;
   onopen: (() => void) | null;
   onmessage: ((e: { data: string }) => void) | null;
-  onclose: ((e: { code: number }) => void) | null;
+  /** `dato`: con el código 4411, la sala a la que se ha ido esa tele. */
+  onclose: ((e: { code: number; dato?: string }) => void) | null;
 };
 export const tuboLocal = (): Tubo => new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`) as unknown as Tubo;
 

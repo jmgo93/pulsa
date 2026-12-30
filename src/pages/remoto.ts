@@ -7,11 +7,21 @@ import { creaCifra } from './cifra.ts';
 import type { Cifra } from './cifra.ts';
 import { creaRele } from './mqtt.ts';
 import type { Rele } from './mqtt.ts';
+import { CODIGO } from './reciente.ts';
 
 const RAIZ = 'pulsa/v1';
 const SILENCIO_MS = 12_000;
+/** La tele espera a que un móvil lleve la partida, o ya tiene sala: en ese caso, el dato es su código. */
+export const SIN_NADIE = 4410;
+export const EN_SALA = 4411;
 /** Las direcciones están en `config.js`, para poder cambiarlas sin compilar. */
 export const reles = (): readonly string[] => (window as Window & { PULSA_RELES?: string[] }).PULSA_RELES ?? [];
+/** Aviso para la tele cuando no hay camino hasta los móviles. Al empezar se le da un margen para conectar. */
+export const avisoDeRed = (): { readonly aviso: () => string | null; readonly vigila: (r: { readonly vivos: () => number }) => void } => {
+  let vivos = (): number => 0;
+  const nacida = Date.now();
+  return { vigila: (r) => { vivos = r.vivos; }, aviso: () => (vivos() > 0 || Date.now() - nacida < 9000 ? null : reles().length ? 'Sin conexión con los móviles. Reintentando…' : 'Falta config.js') };
+};
 const publicador = (cifra: Cifra, rele: () => Rele | null) => (tema: string, t: Trama): void => { void cifra.cierra(t).then((b) => rele()?.publica(`${RAIZ}/${cifra.sala}/${tema}`, b)); };
 
 /** La tele: recibe a los móviles y se los entrega a la mesa, que corre en esta misma página. */
@@ -50,13 +60,20 @@ export const anfitriona = async (mesa: Mesa): Promise<Rele> => {
     else if (t.t === 'x') fuera(t.c, 4000);
     else x.canal.recibe(t);
   };
-  setInterval(() => Object.keys(clientes).forEach((c) => { const x = clientes[c]; if (x) { if (Date.now() - x.ultimo > SILENCIO_MS) fuera(c, 4000); else x.canal.repasa(); } }), 300);
+  let antes = Date.now();
+  setInterval(() => {
+    /* Si esta página ha estado congelada, el silencio era suyo: se da otra oportunidad a todos. */
+    const parada = Date.now() - antes > 3000;
+    antes = Date.now();
+    if (parada) Object.keys(clientes).forEach((c) => { const x = clientes[c]; if (x) x.ultimo = antes; });
+    Object.keys(clientes).forEach((c) => { const x = clientes[c]; if (x) { if (Date.now() - x.ultimo > SILENCIO_MS) fuera(c, 4000); else x.canal.repasa(); } });
+  }, 300);
   rele = creaRele(reles(), `${RAIZ}/${cifra.sala}/t`, (b) => { cifra.abre(b).then((x) => { const t = leeTrama(x); if (t) recibe(t); }, () => undefined); });
   return rele;
 };
 
-/** El móvil: cada llamada abre una conexión nueva sobre el mismo intermediario. */
-export const invitado = (codigo: string): { readonly tubo: () => Tubo; readonly vivos: () => number } => {
+/** El móvil: cada llamada abre una conexión nueva sobre el mismo intermediario. `desvia` devuelve `true` si se va a otra página. */
+export const invitado = (codigo: string, desvia: (codigo: number, dato: string) => boolean = () => false): { readonly tubo: () => Tubo; readonly vivos: () => number } => {
   const yo = aleatorio(10).replace(/\./g, '_');
   let cuenta = 0;
   let rele: Rele | null = null;
@@ -73,12 +90,12 @@ export const invitado = (codigo: string): { readonly tubo: () => Tubo; readonly 
     const canal = creaCanal(manda, (d) => x.onmessage?.({ data: d }));
     const inicio = Date.now();
     let turno: ReturnType<typeof setInterval> | null = null;
-    const acaba = (codigoFin: number): void => {
+    const acaba = (codigoFin: number, dato = ''): void => {
       if (x.readyState === 3) return;
       x.readyState = 3;
       if (turno) clearInterval(turno);
       window.removeEventListener('pagehide', adios);
-      if (codigoFin) x.onclose?.({ code: codigoFin });
+      if (codigoFin && !desvia(codigoFin, dato)) x.onclose?.({ code: codigoFin, dato });
     };
     const adios = (): void => { manda('x', 0, ''); };
     const x: Tubo = { readyState: 0, send: canal.manda, close: () => { adios(); acaba(0); }, onopen: null, onmessage: null, onclose: null };
@@ -86,7 +103,7 @@ export const invitado = (codigo: string): { readonly tubo: () => Tubo; readonly 
       if (t.c !== c || x.readyState === 3) return;
       if (t.t === 'A') { if (x.readyState === 0) { x.readyState = 1; x.onopen?.(); } }
       else if (t.t === 'p') { if (!vistas[t.d]) { vistas[t.d] = true; manda('q', 0, t.d); } }
-      else if (t.t === 'x') acaba(t.n || 4000);
+      else if (t.t === 'x') acaba(t.n || 4000, t.d);
       else canal.recibe(t);
     };
     window.addEventListener('pagehide', adios);
@@ -102,6 +119,42 @@ export const invitado = (codigo: string): { readonly tubo: () => Tubo; readonly 
     return x;
   };
   return { tubo, vivos: () => rele?.vivos() ?? 0 };
+};
+
+const casilla = (c: string): string => `m/${c.split('.')[0] ?? ''}`;
+/**
+ * Una tele sin partida: enseña un código y espera. A los móviles que llegan les dice que falta quien la lleve;
+ * el primero que la llama a su sala se la queda, y a los demás los manda a esa misma sala.
+ */
+export const enEspera = async (codigo: string, alLlamar: (sala: string) => void): Promise<Rele> => {
+  const cifra = await creaCifra(codigo);
+  let rele: Rele | null = null;
+  let sala = '';
+  const publica = publicador(cifra, () => rele);
+  rele = creaRele(reles(), `${RAIZ}/${cifra.sala}/t`, (b) => {
+    cifra.abre(b).then((x) => {
+      const t = leeTrama(x);
+      if (!t || (t.t !== 'a' && t.t !== 'l')) return;
+      if (t.t === 'l' && !sala && CODIGO.test(t.d)) { sala = t.d; alLlamar(sala); }
+      publica(casilla(t.c), { c: t.c, t: 'x', n: sala ? EN_SALA : SIN_NADIE, d: sala });
+    }, () => undefined);
+  });
+  return rele;
+};
+
+const LLAMADA_MS = 12_000;
+/** El móvil que lleva la partida llama a una tele que espera. Devuelve la sala en la que está esa tele, o nada si no contesta. */
+export const llama = async (codigo: string, sala: string): Promise<string | null> => {
+  const cifra = await creaCifra(codigo);
+  const c = `${aleatorio(10)}.1`;
+  return new Promise((si) => {
+    let rele: Rele | null = null;
+    const publica = publicador(cifra, () => rele);
+    const acaba = (r: string | null): void => { clearInterval(turno); clearTimeout(plazo); rele?.cierra(); si(r); };
+    rele = creaRele(reles(), `${RAIZ}/${cifra.sala}/${casilla(c)}`, (b) => { cifra.abre(b).then((x) => { const t = leeTrama(x); if (t && t.c === c && t.t === 'x' && t.n === EN_SALA) acaba(t.d); }, () => undefined); });
+    const turno = setInterval(() => publica('t', { c, t: 'l', n: 0, d: sala }), 500);
+    const plazo = setTimeout(() => acaba(null), LLAMADA_MS);
+  });
 };
 
 /** La tele también es cliente de su propia mesa, sin salir de la página. */

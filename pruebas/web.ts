@@ -13,7 +13,8 @@ export const sirve = (puerto: number, reles: readonly string[]): string => {
   createServer((q, r) => {
     const ruta = decodeURIComponent((q.url ?? '').split('?')[0] ?? '').replace(/^\/pulsa\/$/, '/pulsa/index.html');
     if (ruta === '/pulsa/config.js') return void r.writeHead(200, { 'content-type': 'text/javascript' }).end(`window.PULSA_RELES=${JSON.stringify(reles)}`);
-    const a = join(SITIO, ruta.replace('/pulsa/', ''));
+    let a = join(SITIO, ruta.replace('/pulsa/', ''));
+    if (!extname(a)) a += '.html';
     if (!ruta.startsWith('/pulsa/') || !existsSync(a)) return void r.writeHead(404).end();
     r.writeHead(200, { 'content-type': TIPOS[extname(a)] ?? 'application/octet-stream' }).end(readFileSync(a));
   }).listen(puerto);

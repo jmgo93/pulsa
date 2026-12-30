@@ -1,4 +1,3 @@
-import qrcode from 'qrcode-generator';
 import type { Vista, VistaJugador } from '../dominio/vistas.ts';
 import { conecta } from '../web/conexion.ts';
 import type { Mensaje, Tubo } from '../web/conexion.ts';
@@ -6,6 +5,7 @@ import { vigia } from '../web/despierto.ts';
 import { COLORES, LETRAS, figura, forma, h, pon } from '../web/dom.ts';
 import { PREMIOS, seguro } from '../modos/escalera.ts';
 import { T } from '../web/textos.ts';
+import { qr } from './qr.ts';
 import { creaSonido } from './sonido.ts';
 import type { Musica, TraeVoz } from './sonido.ts';
 
@@ -17,13 +17,22 @@ export type OpcionesPantalla = {
   readonly aviso: () => string | null;
   readonly voz: TraeVoz;
   /** Dirección con la que pedir la imagen de la pregunta. */
-  readonly imagen: (id: string) => string;
+  readonly imagen: (id: string) => string | Promise<string>;
   /** Página del editor, si este equipo puede abrirla. */
   readonly editor: string | null;
   readonly quienPuede: string;
+  /** Solo si la partida la lleva otro aparato. */
+  readonly ajena?: {
+    /** Qué enseñar mientras no hay partida. */
+    readonly espera: () => HTMLElement;
+    readonly recibe: (m: Mensaje) => void;
+    readonly perdida: string;
+    readonly perdidaSub: string;
+  };
 };
+export type Pantalla = { readonly manda: (tipo: string, datos?: unknown) => void; /** Vuelve a pintar la espera. */ readonly redibuja: () => void; };
 
-export const arrancaPantalla = (o: OpcionesPantalla): void => {
+export const arrancaPantalla = (o: OpcionesPantalla): Pantalla => {
 const cuerpo = document.getElementById('plato') as HTMLElement;
 const capa = document.getElementById('capa') as HTMLElement;
 const guirnalda = document.getElementById('guirnalda') as HTMLElement;
@@ -64,6 +73,7 @@ const conexion = conecta({
   recibe: (m: Mensaje) => {
     if (m.tipo === 'vista') { const antes = v; v = m.vista; pinta(antes, m.vista); }
     else if (m.tipo === 'gesto') saluda(m.quien);
+    o.ajena?.recibe(m);
   },
   estado: (u) => {
     unida = u;
@@ -74,21 +84,26 @@ const conexion = conecta({
 });
 const avisaSonido = (): void => conexion.manda('sonido', { si: encendido && sonido.suena() });
 
-const enciende = (): void => {
-  sonido.enciende();
-  if (!encendido) {
-    encendido = true;
-    const d = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
-    try {
-      if (d.requestFullscreen) { const p = d.requestFullscreen() as Promise<void> | undefined; if (p) p.catch(() => undefined); }
-      else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen();
-    } catch { /* la tele no lo permite: se juega igual */ }
-    escena = '';
-    clave = '';
-    if (v) pinta(null, v);
-    setTimeout(() => { sonido.efecto('acierto'); avisaSonido(); pintaCapa(); }, 350);
-  }
+let agrandada = false;
+const agranda = (): void => {
+  if (agrandada || window.parent !== window) return;
+  agrandada = true;
+  const d = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
+  try {
+    if (d.requestFullscreen) { const p = d.requestFullscreen() as Promise<void> | undefined; if (p) p.catch(() => undefined); }
+    else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen();
+  } catch { /* la tele no lo permite: se juega igual */ }
 };
+const alumbra = (): void => {
+  if (encendido) return;
+  encendido = true;
+  escena = '';
+  clave = '';
+  if (v) pinta(null, v); else redibuja();
+  setTimeout(() => { sonido.efecto('acierto'); avisaSonido(); pintaCapa(); }, 350);
+};
+const enciende = (): void => { sonido.enciende(); agranda(); alumbra(); };
+const redibuja = (): void => { if (!v) { escena = ''; pon(cuerpo, o.ajena ? o.ajena.espera() : pApagado()); const b = cuerpo.querySelector('button'); if (b) b.focus(); } };
 document.addEventListener('click', enciende);
 document.addEventListener('keydown', (e) => { if (e.key !== 'F5' && e.key !== 'F12') enciende(); });
 
@@ -106,18 +121,6 @@ const saluda = (id: string): void => {
 const quien = (x: Vista, id: string | null): VistaJugador | undefined => x.jugadores.filter((j) => j.id === id)[0];
 const ficha = (j: VistaJugador, clase = ''): HTMLElement => h(`div.ficha${clase}${j.conectado ? '' : '.ausente'}`, { 'data-id': j.id }, figura(j.figura, j.color), h('b', {}, j.nombre));
 const juegan = (x: Vista): readonly VistaJugador[] => x.jugadores.filter((j) => !j.presenta);
-
-const qr = (texto: string): HTMLElement => {
-  const q = qrcode(0, 'M');
-  q.addData(texto);
-  q.make();
-  const n = q.getModuleCount();
-  let d = '';
-  for (let f = 0; f < n; f++) for (let c = 0; c < n; c++) if (q.isDark(f, c)) d += `M${c + 4} ${f + 4}h1v1h-1z`;
-  const e = h('div.qr', { role: 'img', 'aria-label': texto });
-  e.innerHTML = `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n + 8}v${n + 8}H0z"/><path fill="#10282b" d="${d}"/></svg>`;
-  return e;
-};
 
 const pApagado = (): HTMLElement => h('section.apagado', {}, h('h1.marca', {}, T.marca), h('button.boton', { type: 'button', autofocus: true }, X.encender), h('p', {}, X.encenderAyuda), o.editor ? h('a.enlace', { href: o.editor, click: (e) => e.stopPropagation(), keydown: (e) => e.stopPropagation() }, X.editor) : null, h('p.guardia', { id: 'guardia' }));
 
@@ -163,7 +166,9 @@ const traeFoto = (id: string, lista: () => void): void => {
   const fin = (): void => { if (!hecho) { hecho = true; lista(); } };
   img.onload = fin;
   img.onerror = fin;
-  img.src = o.imagen(id);
+  const url = o.imagen(id);
+  if (typeof url === 'string') img.src = url;
+  else url.then((u) => { img.src = u; }, fin);
 };
 const PASOS = 14;
 /** Dibuja la imagen en un lienzo. `claro`, de 0 a 1: con menos, los cuadros son más grandes. */
@@ -287,8 +292,8 @@ const pPodio = (x: Vista): HTMLElement => {
 const enPregunta = (x: Vista): boolean => ['leer', 'abrir', 'cerrar', 'revelar'].indexOf(x.fase) >= 0;
 
 const claveEscena = (x: Vista): string => {
-  if (!encendido) return x.fase === 'sala' ? 'apagado' : claveViva(x);
-  return claveViva(x);
+  /* Si la lleva un móvil, el código para entrar sale sin esperar a que alguien coja el mando de la tele. */
+  return !encendido && !o.ajena && x.fase === 'sala' ? 'apagado' : claveViva(x);
 };
 const claveViva = (x: Vista): string => {
   if (x.fase === 'sala') return `sala|${x.jugadores.map((j) => `${j.id}${j.conectado}${j.anfitrion}${j.equipo}${j.presenta}`).join()}|${x.ajustes.equipos}|${x.direcciones.join()}|${x.direccion}|${x.codigo}`;
@@ -405,9 +410,9 @@ const pinta = (antes: Vista | null, x: Vista): void => {
 };
 
 const pintaCapa = (): void => {
-  if (!unida && v) return void (capa.className = 'visible', pon(capa, h('h1', {}, X.reconecta), h('p', {}, X.reconectaSub)));
+  if (!unida && v) return void (capa.className = 'visible', pon(capa, h('h1', {}, o.ajena?.perdida ?? X.reconecta), h('p', {}, o.ajena?.perdidaSub ?? X.reconectaSub)));
   if (v?.pausa && v.fase !== 'sala') return void (capa.className = 'visible', pon(capa, h('h1', {}, X.pausa[v.pausa.motivo]), h('p', {}, X.pausaSub[v.pausa.motivo])));
-  if (v && v.fase !== 'sala' && !encendido) return void (capa.className = 'aviso', pon(capa, h('p', {}, X.sonido)));
+  if (v && (v.fase !== 'sala' || o.ajena) && !encendido) return void (capa.className = v.fase === 'sala' ? 'aviso alado' : 'aviso', pon(capa, h('p', {}, o.ajena ? X.sonidoAjena : X.sonido)));
   capa.className = '';
   pon(capa);
 };
@@ -460,7 +465,10 @@ const guardia = (): void => {
 };
 setInterval(guardia, 1000);
 
-pon(cuerpo, pApagado());
+redibuja();
 despierta.arranca();
 guardia();
+/* Si se llega pulsando un enlace, muchos navegadores ya dejan sonar: entonces no hace falta otro toque. */
+if (o.ajena) { sonido.enciende(); setTimeout(() => { if (sonido.suena()) alumbra(); }, 700); }
+return { manda: (tipo, datos) => conexion.manda(tipo, datos), redibuja };
 };

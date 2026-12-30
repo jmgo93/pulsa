@@ -1,12 +1,12 @@
 import { esObjeto } from '../dominio/validar.ts';
 
 /**
- * a: abrir · A: abierto · d: datos numerados · k: recibido hasta n · p/q: sonda y eco · x: cerrar.
+ * a: abrir · A: abierto · d: datos numerados · k: recibido hasta n · p/q: sonda y eco · x: cerrar · l: llamar a una tele que espera.
  * Los datos llegan siempre completos, en orden y una sola vez, aunque el intermediario pierda, repita o desordene.
  */
-export type Trama = { readonly c: string; readonly t: 'a' | 'A' | 'd' | 'k' | 'p' | 'q' | 'x'; readonly n: number; readonly d: string };
+export type Trama = { readonly c: string; readonly t: 'a' | 'A' | 'd' | 'k' | 'p' | 'q' | 'x' | 'l'; readonly n: number; readonly d: string };
 export const leeTrama = (x: unknown): Trama | null =>
-  esObjeto(x) && typeof x.c === 'string' && x.c.length <= 24 && typeof x.t === 'string' && /^[aAdkpqx]$/.test(x.t) && typeof x.n === 'number' && typeof x.d === 'string'
+  esObjeto(x) && typeof x.c === 'string' && x.c.length <= 24 && typeof x.t === 'string' && /^[aAdkpqxl]$/.test(x.t) && typeof x.n === 'number' && typeof x.d === 'string'
     ? { c: x.c, t: x.t as Trama['t'], n: x.n, d: x.d } : null;
 
 const REENVIO_MS = 900;

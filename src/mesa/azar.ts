@@ -7,3 +7,6 @@ export const entero = (max: number): number => {
 };
 const ALFABETO = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 export const aleatorio = (n: number): string => Array.from(globalThis.crypto.getRandomValues(new Uint8Array(n)), (b) => ALFABETO[b & 63]).join('');
+/** Sin las letras que se confunden al leerlas en la tele. */
+const LETRAS = 'ACDEFGHJKMNPRTUVWXY';
+export const codigoNuevo = (n: number): string => Array.from({ length: n }, () => LETRAS[entero(LETRAS.length)]).join('');

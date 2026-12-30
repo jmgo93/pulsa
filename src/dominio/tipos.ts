@@ -199,7 +199,8 @@ export type Pieza = { readonly papel: 'pregunta' | 'opcion' | 'solucion' | 'expl
 export type LecturaViva = { readonly clave: Id; readonly inicio: number; readonly fin: number; readonly piezas: readonly Pieza[]; readonly ritmo: Ritmo };
 
 export type Racha = { readonly actual: number; readonly mejor: number; readonly aciertos: number; readonly pulsos: number };
-export type MotivoPausa = 'manual' | 'sin-jugadores' | 'sin-pantalla';
+/** `dormido`: el móvil que lleva la partida se ha bloqueado o está en otra aplicación. */
+export type MotivoPausa = 'manual' | 'sin-jugadores' | 'sin-pantalla' | 'dormido';
 /** `oro`: desempate final. Solo juegan esas personas. */
 export type Ronda = { readonly modo: ModoId; readonly preguntas: readonly PreguntaViva[]; readonly oro?: readonly Id[] };
 

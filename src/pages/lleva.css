@@ -1,0 +1,27 @@
+@import "../web/estilo.css";
+.donde-tele{flex:none;margin-bottom:14px;width:100%}
+.modos{display:flex;flex-direction:column}.mando .modos .lado,.modos .lado{margin:10px 0 0;text-align:left}
+.donde-tele .invitar{display:flex;align-items:center;text-align:left;margin:14px 0 0;width:100%}.invitar .icono{width:26px;height:26px;padding:0;background:none;color:inherit;margin-right:10px}
+.panel-guia form{margin-top:12px}.panel-guia li>div{flex:1;min-width:0}.panel-guia .qr{width:min(64vw,260px);height:min(64vw,260px);margin:0 auto 10px}.panel-guia .qr+.codigo-guia{text-align:center}
+.panel-guia .principal+.lado{display:block;width:100%;margin-top:14px}
+.aparte{margin-top:16px}
+iframe{position:fixed;z-index:1;border:0;background:var(--noche);left:0;top:0}
+/* Con la imagen de la tele puesta, el mando se encoge a un lado: es la pantalla que se ve en la tele de verdad. */
+@media (orientation:landscape){
+.espejo{--lado:max(184px,calc(100vw - 177.78vh));--z:.64}
+.espejo iframe{width:calc(100vw - var(--lado));height:100%}
+.espejo #app{zoom:var(--z);left:auto;right:0;width:calc(var(--lado)/var(--z));height:100%}
+/* Aquí todo se ve desde el sofá: ni qué se ha elegido, ni la cifra, ni la solución de quien presenta. */
+.espejo .mandoOpciones{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.espejo .op span:not(.forma){display:none}.espejo .elegida .op,.espejo .op:active{opacity:.45;transform:none;box-shadow:none;outline:0}
+.espejo .op .forma{width:44px;height:44px}
+.espejo .contesta .guia,.espejo .solucion,.espejo .guion .nota{display:none}
+.espejo .visor:not(.vacio),.espejo .secreta p{-webkit-text-security:disc}
+.espejo .pulsador{width:200px;height:200px;font-size:28px}
+.espejo .acciones,.espejo .comodines{grid-template-columns:1fr}
+.espejo .fino .lado{padding:10px}
+}
+@media (orientation:portrait){
+.espejo iframe{width:100%;height:56.25vw;top:env(safe-area-inset-top)}
+.espejo #app{top:calc(56.25vw + env(safe-area-inset-top));height:calc(100% - 56.25vw - env(safe-area-inset-top));padding-top:0}
+}

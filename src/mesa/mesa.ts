@@ -1,9 +1,9 @@
 import * as M from '../dominio/motor.ts';
 import { acota, mediana, ventana } from '../dominio/reloj.ts';
-import type { Entorno, Fonoteca, Id, Mundo, Papel, Pregunta, Sala } from '../dominio/tipos.ts';
+import type { Entorno, Fonoteca, Id, Mundo, Papel, Pregunta, Ritmo, Sala } from '../dominio/tipos.ts';
 import { esEstilo, esObjeto, leeOrden, leePreguntas, limpiaNombre, mezclaAjustes } from '../dominio/validar.ts';
 import { vista } from '../dominio/vistas.ts';
-import { aleatorio, entero } from './azar.ts';
+import { aleatorio, codigoNuevo, entero } from './azar.ts';
 
 /** Un dispositivo conectado, venga por WebSocket, por intermediario o de la propia página. */
 export type Enchufe = {
@@ -22,8 +22,6 @@ export const RED_INTERNET: Red = { letras: 6, topeIdaVuelta: 500, ventanaMax: 50
 
 type Conexion = { readonly ws: Enchufe; papel: 'pantalla' | 'movil' | null; jugador: Id | null; rtts: number[]; ultima: string; fallos: number; cupo: number; sonido: boolean; gesto: number };
 
-const LETRAS = 'ACDEFGHJKMNPRTUVWXY';
-const codigoNuevo = (n: number): string => Array.from({ length: n }, () => LETRAS[entero(LETRAS.length)]).join('');
 const id = (): Id => aleatorio(12);
 const mundo = (): Mundo => ({ ahora: Date.now(), azar: (n) => entero(Math.max(1, n)), id });
 const SIN_PANTALLA_MS = 4000;
@@ -39,6 +37,8 @@ const LATIDO_MS = 5000;
 const CUPO = 40;
 const GESTO_MS = 700;
 const MAX_PUNTOS = 5000;
+/** Los intermediarios no admiten mensajes muy grandes: las fotos van por trozos. */
+const TROZO = 12_000;
 /** Pasado este tiempo, una partida guardada es de otro día: se conservan los ajustes y lo ya preguntado, no la gente. */
 const CADUCA_MS = 4 * 3600_000;
 
@@ -48,11 +48,16 @@ export type Mesa = {
   /** Imagen de la pregunta en curso, por su nombre al azar. */
   readonly imagen: (id: string) => string | null;
   readonly codigo: () => string;
+  /** El aparato que lleva la partida deja de atender (pantalla bloqueada, otra aplicación) y vuelve. */
+  readonly duerme: () => void;
+  readonly despierta: () => void;
   readonly guardaYa: () => void;
   readonly cierra: () => void;
 };
 
-export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () => readonly Pregunta[]; readonly almacen: Almacen; readonly urls: () => readonly string[]; readonly red?: Red }): Mesa => {
+export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () => readonly Pregunta[]; readonly almacen: Almacen; readonly urls: () => readonly string[]; readonly red?: Red;
+  /** Dónde está cada grabación, para la tele que se las baja por su cuenta. */
+  readonly donde?: (archivo: string) => { readonly ritmo: Ritmo; readonly desde: number; readonly hasta: number } | null }): Mesa => {
   const red = o.red ?? RED_LOCAL;
   const codigo = (): string => codigoNuevo(red.letras);
   const conexiones = new Set<Conexion>();
@@ -152,7 +157,13 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
     const otro = typeof dato.quien === 'string' ? dato.quien : '';
     /* Una respuesta que llega tarde es de la pregunta anterior: no puede contar para esta. */
     if (tipo === 'accion' && typeof dato.numero === 'number' && dato.numero !== M.numeroPregunta(sala) + 1) return;
-    if (tipo === 'accion') return cambia(M.actua(M.avanza(sala, ent), quien, d, acota(horaCliente, t, mediana(c.rtts), red.topeIdaVuelta), ent));
+    if (tipo === 'accion') {
+      const en = acota(horaCliente, t, mediana(c.rtts), red.topeIdaVuelta);
+      const p = sala.pausa;
+      /* Se contestó antes de la pausa y ha llegado después: cuenta, como si el reloj siguiera parado en ese instante. */
+      if (p && en < p.en) return cambia({ ...M.actua({ ...sala, pausa: null }, quien, d, en, { ...ent, mundo: { ...ent.mundo, ahora: p.en } }), pausa: p });
+      return cambia(M.actua(M.avanza(sala, ent), quien, d, en, ent));
+    }
     if (tipo === 'salir') return expulsa(quien);
     if (tipo === 'equipo') return cambia(M.cambiaEquipo(sala, quien, Number(dato.equipo)));
     if (tipo === 'gesto') {
@@ -241,6 +252,24 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
     adopta(c, nuevo.id);
   };
 
+  const clip = (x: string): string | null => (Object.prototype.hasOwnProperty.call(sala.clips, x) ? (sala.clips[x] ?? null) : null);
+  const imagen = (x: string): string | null => {
+    const p = M.preguntaActual(sala);
+    return p !== null && p.imagen === x && sala.fase !== 'presentacion' ? (banco().find((q) => q.id === p.id)?.imagen ?? null) : null;
+  };
+  /** Lo que pide una tele que solo muestra. Los nombres son al azar, así que preguntar por ellos no adelanta nada. */
+  const surte = (c: Conexion, tipo: string, d: Record<string, unknown>): void => {
+    if (tipo === 'voces' && Array.isArray(d.ids)) {
+      const donde: Record<string, unknown> = {};
+      d.ids.slice(0, 60).forEach((x: unknown) => { if (typeof x === 'string') { const a = clip(x); donde[x] = a === null ? null : (o.donde?.(a) ?? null); } });
+      return manda(c, { tipo: 'voces', donde });
+    }
+    if (tipo !== 'imagen' || typeof d.id !== 'string') return;
+    const foto = imagen(d.id) ?? '';
+    const partes = Math.max(1, Math.ceil(foto.length / TROZO));
+    for (let i = 0; i < partes; i++) manda(c, { tipo: 'imagen', id: d.id, parte: i, partes, datos: foto.slice(i * TROZO, (i + 1) * TROZO) });
+  };
+
   const recibe = (c: Conexion, crudo: string): void => {
     if (c.cupo-- <= 0) return;
     let x: unknown;
@@ -259,7 +288,7 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
       if (orden.tipo === 'lista' && typeof d.numero === 'number') return cambia(M.pantallaLista(sala, d.numero - 1, entorno()));
       if (orden.tipo === 'sonido') { c.sonido = d.si === true; return cambia(sala); }
       if (orden.tipo === 'direccion') { direccion = (direccion + 1) % Math.max(1, o.urls().length); return cambia(sala); }
-      return;
+      return surte(c, orden.tipo, d);
     }
     if (c.jugador && !repetida(c.jugador, orden.id)) ordena(c, c.jugador, orden.tipo, orden.datos, orden.horaCliente);
   };
@@ -300,12 +329,12 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
 
   return {
     conecta,
-    clip: (x) => (Object.prototype.hasOwnProperty.call(sala.clips, x) ? (sala.clips[x] ?? null) : null),
-    imagen: (x) => {
-      const p = M.preguntaActual(sala);
-      return p !== null && p.imagen === x && sala.fase !== 'presentacion' ? (banco().find((q) => q.id === p.id)?.imagen ?? null) : null;
-    },
+    clip,
+    imagen,
     codigo: () => sala.codigo,
+    /* Se avisa en el acto: el móvil puede congelar la página un instante después. */
+    duerme: () => { cambia(M.pausa(sala, 'dormido', Date.now())); if (envio) clearTimeout(envio); reparte(); },
+    despierta: () => { if (sala.pausa?.motivo === 'dormido') cambia(vigila(M.sigue(sala, Date.now()))); },
     guardaYa: () => o.almacen.guarda(sala, Date.now()),
     cierra: () => { clearInterval(latido); clearInterval(cupos); if (reloj) clearTimeout(reloj); if (envio) clearTimeout(envio); if (sinPantalla) clearTimeout(sinPantalla); if (relevo) clearTimeout(relevo); clearTimeout(regreso); ausencias.forEach((a) => clearTimeout(a)); },
   };
