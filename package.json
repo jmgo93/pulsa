@@ -1,6 +1,6 @@
 {
   "name": "pulsa",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Concurso para la tele con los móviles como mandos",
   "type": "module",
@@ -11,7 +11,7 @@
     "start": "node programa/servidor.mjs",
     "compila": "node herramientas/compila.mjs",
     "tipos": "tsc -p .",
-    "test": "node herramientas/ejecuta.mjs pruebas/motor.test.ts pruebas/modos.test.ts pruebas/contenido.test.ts pruebas/guardado.test.ts pruebas/mesa.test.ts pruebas/carga.ts",
+    "test": "node herramientas/ejecuta.mjs pruebas/motor.test.ts pruebas/modos.test.ts pruebas/contenido.test.ts pruebas/guardado.test.ts pruebas/mesa.test.ts pruebas/red.test.ts pruebas/carga.ts",
     "partida": "node herramientas/ejecuta.mjs pruebas/partida.ts",
     "sala": "node herramientas/ejecuta.mjs pruebas/sala.ts",
     "pages": "node herramientas/ejecuta.mjs pruebas/pages.ts",

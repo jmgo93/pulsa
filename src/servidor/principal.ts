@@ -10,7 +10,7 @@ import { creaMesa } from '../mesa/mesa.ts';
 import { busca, fonotecaDe } from '../mesa/voces.ts';
 import { almacen, cargaPaquetes, cargaVoz, creaPropias } from './archivos.ts';
 import { mantenDespierto } from './despierto.ts';
-import { direcciones } from './red.ts';
+import { direcciones, direccionesClaras } from './red.ts';
 
 const RAIZ = process.env.PULSA_RAIZ ?? join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLICO = join(RAIZ, 'publico');
@@ -130,7 +130,7 @@ servidor.on('error', (e: NodeJS.ErrnoException) => {
     });
 });
 servidor.on('listening', () => {
-  const ips = direcciones();
+  const ips = direccionesClaras();
   console.log(`\n  PULSA está en marcha · ${banco.length} preguntas\n\n  Pantalla en este equipo:  http://localhost:${puerto}/pantalla\n  Tus propias preguntas:    http://localhost:${puerto}/editor`);
   ips.forEach((ip) => console.log(`  Pantalla en la tele:      http://${ip}:${puerto}/pantalla`));
   console.log(ips.length ? '\n  No cierres esta ventana mientras juegas.' : '\n  AVISO · No encuentro la red de casa. Conecta este equipo a la wifi.');
