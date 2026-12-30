@@ -1,13 +1,20 @@
 {
   "name": "pulsa",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Concurso para la tele con los móviles como mandos",
+  "type": "module",
+  "engines": {
+    "node": ">=20.10"
+  },
   "scripts": {
-    "test": "node --test pruebas/motor.test.ts && node pruebas/carga.ts",
+    "start": "node programa/servidor.mjs",
     "compila": "node herramientas/compila.mjs",
     "tipos": "tsc -p .",
-    "partida": "node pruebas/partida.ts",
-    "start": "node programa/servidor.mjs",
-    "pages": "node pruebas/pages.ts"
+    "test": "node herramientas/ejecuta.mjs pruebas/motor.test.ts pruebas/modos.test.ts pruebas/contenido.test.ts pruebas/guardado.test.ts pruebas/mesa.test.ts pruebas/carga.ts",
+    "partida": "node herramientas/ejecuta.mjs pruebas/partida.ts",
+    "sala": "node herramientas/ejecuta.mjs pruebas/sala.ts",
+    "pages": "node herramientas/ejecuta.mjs pruebas/pages.ts"
   },
   "dependencies": {
     "qrcode-generator": "^2.0.4",
@@ -22,6 +29,5 @@
     "esbuild": "^0.28.2",
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2"
-  },
-  "type": "module"
+  }
 }

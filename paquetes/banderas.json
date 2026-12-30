@@ -1,0 +1,310 @@
+[
+ {
+  "tema": "Banderas",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Francia",
+   "Italia",
+   "Países Bajos",
+   "Bélgica"
+  ],
+  "explicacion": "Azul, blanco y rojo, en vertical.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%230055a4' d='M0 0h10v20h-10z'/%3E%3Cpath fill='%23fff' d='M10 0h10v20h-10z'/%3E%3Cpath fill='%23ef4135' d='M20 0h10v20h-10z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Italia",
+   "Francia",
+   "Hungría",
+   "Bulgaria"
+  ],
+  "explicacion": "Verde, blanco y rojo, en vertical.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23008c45' d='M0 0h10v20h-10z'/%3E%3Cpath fill='%23f4f5f0' d='M10 0h10v20h-10z'/%3E%3Cpath fill='%23cd212a' d='M20 0h10v20h-10z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Alemania",
+   "Bélgica",
+   "Austria",
+   "Suiza"
+  ],
+  "explicacion": "Negro, rojo y oro, en horizontal. La de Bélgica lleva los mismos colores en vertical.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23000' d='M0 0h30v6.667h-30z'/%3E%3Cpath fill='%23d00' d='M0 6.667h30v6.667h-30z'/%3E%3Cpath fill='%23ffce00' d='M0 13.333h30v6.667h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Japón",
+   "China",
+   "Corea del Sur",
+   "Vietnam"
+  ],
+  "explicacion": "El círculo rojo representa el Sol.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23fff' d='M0 0h30v20h-30z'/%3E%3Ccircle cx='15' cy='10' r='6' fill='%23bc002d'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Suiza",
+   "Dinamarca",
+   "Austria",
+   "Georgia"
+  ],
+  "explicacion": "Es una de las pocas banderas cuadradas del mundo.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='960' viewBox='0 0 32 32'%3E%3Cpath fill='%23da291c' d='M0 0h32v32h-32z'/%3E%3Cpath fill='%23fff' d='M13 6h6v20h-6z'/%3E%3Cpath fill='%23fff' d='M6 13h20v6h-20z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Suecia",
+   "Finlandia",
+   "Noruega",
+   "Ucrania"
+  ],
+  "explicacion": "Los países nórdicos comparten el dibujo de la cruz.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='300' viewBox='0 0 16 10'%3E%3Cpath fill='%23006aa7' d='M0 0h16v10h-16z'/%3E%3Cpath fill='%23fecc02' d='M5 0h2v10h-2z'/%3E%3Cpath fill='%23fecc02' d='M0 4h16v2h-16z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Ucrania",
+   "Suecia",
+   "Rumanía",
+   "Colombia"
+  ],
+  "explicacion": "Se suele decir que es el cielo sobre un campo de trigo.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%230057b7' d='M0 0h30v10.0h-30z'/%3E%3Cpath fill='%23ffd700' d='M0 10.0h30v10.0h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Irlanda",
+   "Italia",
+   "India",
+   "Costa de Marfil"
+  ],
+  "explicacion": "La de Costa de Marfil tiene los mismos colores, pero al revés.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23169b62' d='M0 0h10v20h-10z'/%3E%3Cpath fill='%23fff' d='M10 0h10v20h-10z'/%3E%3Cpath fill='%23ff883e' d='M20 0h10v20h-10z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Bélgica",
+   "Alemania",
+   "Rumanía",
+   "España"
+  ],
+  "explicacion": "Negro, amarillo y rojo, en vertical.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23000' d='M0 0h10v20h-10z'/%3E%3Cpath fill='%23fdda24' d='M10 0h10v20h-10z'/%3E%3Cpath fill='%23ef3340' d='M20 0h10v20h-10z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Países Bajos",
+   "Francia",
+   "Rusia",
+   "Croacia"
+  ],
+  "explicacion": "Rojo, blanco y azul, en horizontal.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23ae1c28' d='M0 0h30v6.667h-30z'/%3E%3Cpath fill='%23fff' d='M0 6.667h30v6.667h-30z'/%3E%3Cpath fill='%2321468b' d='M0 13.333h30v6.667h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Dinamarca",
+   "Noruega",
+   "Suiza",
+   "Austria"
+  ],
+  "explicacion": "Es una de las banderas más antiguas que siguen en uso.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1110' height='840' viewBox='0 0 37 28'%3E%3Cpath fill='%23c8102e' d='M0 0h37v28h-37z'/%3E%3Cpath fill='%23fff' d='M12 0h4v28h-4z'/%3E%3Cpath fill='%23fff' d='M0 12h37v4h-37z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Finlandia",
+   "Suecia",
+   "Noruega",
+   "Grecia"
+  ],
+  "explicacion": "Se suele decir que es el azul de los lagos y el blanco de la nieve.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='330' viewBox='0 0 18 11'%3E%3Cpath fill='%23fff' d='M0 0h18v11h-18z'/%3E%3Cpath fill='%23002f6c' d='M5 0h3v11h-3z'/%3E%3Cpath fill='%23002f6c' d='M0 4h18v3h-18z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Colombia",
+   "Venezuela",
+   "Rumanía",
+   "España"
+  ],
+  "explicacion": "La franja amarilla ocupa la mitad.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23fcd116' d='M0 0h30v10.0h-30z'/%3E%3Cpath fill='%23003893' d='M0 10.0h30v5.0h-30z'/%3E%3Cpath fill='%23ce1126' d='M0 15.0h30v5.0h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Austria",
+   "Polonia",
+   "Letonia",
+   "Dinamarca"
+  ],
+  "explicacion": "Dos franjas rojas y una blanca, en horizontal.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23c8102e' d='M0 0h30v6.667h-30z'/%3E%3Cpath fill='%23fff' d='M0 6.667h30v6.667h-30z'/%3E%3Cpath fill='%23c8102e' d='M0 13.333h30v6.667h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Polonia",
+   "Mónaco",
+   "Austria",
+   "Dinamarca"
+  ],
+  "explicacion": "La de Mónaco lleva los mismos colores, con el rojo arriba.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23fff' d='M0 0h30v10.0h-30z'/%3E%3Cpath fill='%23dc143c' d='M0 10.0h30v10.0h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Perú",
+   "Canadá",
+   "Austria",
+   "Polonia"
+  ],
+  "explicacion": "Dos franjas rojas y una blanca, en vertical. La oficial lleva además un escudo.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23d91023' d='M0 0h10v20h-10z'/%3E%3Cpath fill='%23fff' d='M10 0h10v20h-10z'/%3E%3Cpath fill='%23d91023' d='M20 0h10v20h-10z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Noruega",
+   "Islandia",
+   "Dinamarca",
+   "Reino Unido"
+  ],
+  "explicacion": "La de Islandia usa los mismos colores, pero con el fondo azul.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='660' height='480' viewBox='0 0 22 16'%3E%3Cpath fill='%23ba0c2f' d='M0 0h22v16h-22z'/%3E%3Cpath fill='%23fff' d='M6 0h4v16h-4z'/%3E%3Cpath fill='%23fff' d='M0 6h22v4h-22z'/%3E%3Cpath fill='%2300205b' d='M7 0h2v16h-2z'/%3E%3Cpath fill='%2300205b' d='M0 7h22v2h-22z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Hungría",
+   "Italia",
+   "Bulgaria",
+   "Irán"
+  ],
+  "explicacion": "Rojo, blanco y verde, en horizontal.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23ce2939' d='M0 0h30v6.667h-30z'/%3E%3Cpath fill='%23fff' d='M0 6.667h30v6.667h-30z'/%3E%3Cpath fill='%23477050' d='M0 13.333h30v6.667h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 5,
+  "edadMinima": 10,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Islandia",
+   "Noruega",
+   "Finlandia",
+   "Reino Unido"
+  ],
+  "explicacion": "La de Noruega usa los mismos colores, pero con el fondo rojo.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='750' height='540' viewBox='0 0 25 18'%3E%3Cpath fill='%2302529c' d='M0 0h25v18h-25z'/%3E%3Cpath fill='%23fff' d='M7 0h4v18h-4z'/%3E%3Cpath fill='%23fff' d='M0 7h25v4h-25z'/%3E%3Cpath fill='%23dc1e35' d='M8 0h2v18h-2z'/%3E%3Cpath fill='%23dc1e35' d='M0 8h25v2h-25z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Nigeria",
+   "Argelia",
+   "Irlanda",
+   "Pakistán"
+  ],
+  "explicacion": "Dos franjas verdes y una blanca en medio.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23008751' d='M0 0h10v20h-10z'/%3E%3Cpath fill='%23fff' d='M10 0h10v20h-10z'/%3E%3Cpath fill='%23008751' d='M20 0h10v20h-10z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Tailandia",
+   "Costa Rica",
+   "Camboya",
+   "Laos"
+  ],
+  "explicacion": "La de Costa Rica se parece, pero lleva el azul por fuera y el rojo dentro.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%23a51931' d='M0 0h30v3.333h-30z'/%3E%3Cpath fill='%23f4f5f8' d='M0 3.333h30v3.333h-30z'/%3E%3Cpath fill='%232d2a4a' d='M0 6.667h30v6.667h-30z'/%3E%3Cpath fill='%23f4f5f8' d='M0 13.333h30v3.333h-30z'/%3E%3Cpath fill='%23a51931' d='M0 16.667h30v3.333h-30z'/%3E%3C/svg%3E"
+ },
+ {
+  "tema": "Banderas",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿De qué país es esta bandera?",
+  "opciones": [
+   "Estonia",
+   "Letonia",
+   "Lituania",
+   "Eslovenia"
+  ],
+  "explicacion": "Azul, negro y blanco, en horizontal.",
+  "imagen": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 30 20'%3E%3Cpath fill='%230072ce' d='M0 0h30v6.667h-30z'/%3E%3Cpath fill='%23000' d='M0 6.667h30v6.667h-30z'/%3E%3Cpath fill='%23fff' d='M0 13.333h30v6.667h-30z'/%3E%3C/svg%3E"
+ }
+]

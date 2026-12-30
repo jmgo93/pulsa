@@ -3,7 +3,8 @@ import type { Vista, VistaJugador } from '../dominio/vistas.ts';
 import { conecta } from '../web/conexion.ts';
 import type { Mensaje, Tubo } from '../web/conexion.ts';
 import { vigia } from '../web/despierto.ts';
-import { LETRAS, figura, forma, h, pon } from '../web/dom.ts';
+import { COLORES, LETRAS, figura, forma, h, pon } from '../web/dom.ts';
+import { PREMIOS, seguro } from '../modos/escalera.ts';
 import { T } from '../web/textos.ts';
 import { creaSonido } from './sonido.ts';
 import type { Musica, TraeVoz } from './sonido.ts';
@@ -15,6 +16,10 @@ export type OpcionesPantalla = {
   /** Problema de red que hay que enseñar, si lo hay. */
   readonly aviso: () => string | null;
   readonly voz: TraeVoz;
+  /** Dirección con la que pedir la imagen de la pregunta. */
+  readonly imagen: (id: string) => string;
+  /** Página del editor, si este equipo puede abrirla. */
+  readonly editor: string | null;
   readonly quienPuede: string;
 };
 
@@ -56,7 +61,10 @@ const luces = (cuantas: number, apuro: boolean): void => {
 const conexion = conecta({
   tubo: o.tubo,
   saluda: () => ({ papel: 'pantalla' }),
-  recibe: (m: Mensaje) => { if (m.tipo === 'vista') { const antes = v; v = m.vista; pinta(antes, m.vista); } },
+  recibe: (m: Mensaje) => {
+    if (m.tipo === 'vista') { const antes = v; v = m.vista; pinta(antes, m.vista); }
+    else if (m.tipo === 'gesto') saluda(m.quien);
+  },
   estado: (u) => {
     unida = u;
     if (u) { listaPara = -1; avisaSonido(); }
@@ -84,6 +92,17 @@ const enciende = (): void => {
 document.addEventListener('click', enciende);
 document.addEventListener('keydown', (e) => { if (e.key !== 'F5' && e.key !== 'F12') enciende(); });
 
+/** Alguien ha tocado su personaje en el móvil: salta en la tele, esté donde esté. */
+const saluda = (id: string): void => {
+  const fs = Array.prototype.filter.call(cuerpo.querySelectorAll('[data-id]'), (e: HTMLElement) => e.getAttribute('data-id') === id) as HTMLElement[];
+  const f = fs[0]?.querySelector('.figura');
+  if (!f) return;
+  f.classList.remove('salta');
+  void (f as HTMLElement).offsetWidth;
+  f.classList.add('salta');
+  if (encendido) sonido.saludo((v?.jugadores ?? []).map((j) => j.id).indexOf(id));
+};
+
 const quien = (x: Vista, id: string | null): VistaJugador | undefined => x.jugadores.filter((j) => j.id === id)[0];
 const ficha = (j: VistaJugador, clase = ''): HTMLElement => h(`div.ficha${clase}${j.conectado ? '' : '.ausente'}`, { 'data-id': j.id }, figura(j.figura, j.color), h('b', {}, j.nombre));
 const juegan = (x: Vista): readonly VistaJugador[] => x.jugadores.filter((j) => !j.presenta);
@@ -100,7 +119,13 @@ const qr = (texto: string): HTMLElement => {
   return e;
 };
 
-const pApagado = (): HTMLElement => h('section.apagado', {}, h('h1.marca', {}, T.marca), h('button.boton', { type: 'button', autofocus: true }, X.encender), h('p', {}, X.encenderAyuda), h('p.guardia', { id: 'guardia' }));
+const pApagado = (): HTMLElement => h('section.apagado', {}, h('h1.marca', {}, T.marca), h('button.boton', { type: 'button', autofocus: true }, X.encender), h('p', {}, X.encenderAyuda), o.editor ? h('a.enlace', { href: o.editor, click: (e) => e.stopPropagation(), keydown: (e) => e.stopPropagation() }, X.editor) : null, h('p.guardia', { id: 'guardia' }));
+
+const pEquipos = (x: Vista): HTMLElement =>
+  h(`div.bandos${x.ajustes.equipos > 3 ? '.seis' : ''}`, {}, ...Array.from({ length: x.ajustes.equipos }, (_y, e) => {
+    const gente = juegan(x).filter((j) => j.equipo === e);
+    return h('div.bando', { style: `border-color:${COLORES[e] ?? ''}` }, h('b.nombre', { style: `color:${COLORES[e] ?? ''}` }, T.equipos[e] ?? ''), h(`div.fichas${gente.length > 6 ? '.muchas' : '.varias'}`, {}, ...gente.map((j) => ficha(j))));
+  }));
 
 const pSala = (x: Vista): HTMLElement => {
   const url = x.direcciones[x.direccion] ?? x.direcciones[0];
@@ -115,7 +140,7 @@ const pSala = (x: Vista): HTMLElement => {
     ),
     h('div.gente', {},
       h('h1.marca', {}, T.marca),
-      n === 0 ? h('p.vacio', {}, X.vacio) : h(`div.fichas${n > 24 ? '.muchas' : n > 10 ? '.varias' : ''}`, {}, ...x.jugadores.map((j) => ficha(j))),
+      n === 0 ? h('p.vacio', {}, X.vacio) : x.ajustes.equipos ? pEquipos(x) : h(`div.fichas${n > 24 ? '.muchas' : n > 10 ? '.varias' : ''}`, {}, ...x.jugadores.map((j) => ficha(j))),
       h('p.pie', {}, manda ? X.empieza(manda.nombre) : o.quienPuede),
       h('p.guardia', { id: 'guardia' }),
       x.direcciones.length > 1 ? h('button.discreto', { type: 'button', click: () => conexion.manda('direccion') }, X.cambiar) : null,
@@ -123,42 +148,139 @@ const pSala = (x: Vista): HTMLElement => {
   );
 };
 
-const pPresenta = (x: Vista): HTMLElement => h('section.presenta', {}, h('h1', {}, x.modo?.nombre ?? ''), h('p', {}, x.modo?.explicacion ?? ''));
-const pPrepara = (x: Vista): HTMLElement => h('section.prepara', {}, h('p', {}, X.pregunta(x.numero, x.total)), h('h1', {}, x.pregunta?.tema ?? ''), x.modo?.id === 'pulsador' ? h('p.chico', {}, X.atento) : null);
+const pPresenta = (x: Vista): HTMLElement => h('section.presenta', {}, x.paso.juegos > 1 && !x.oro ? h('p.chico', {}, X.juego(x.paso.juego, x.paso.juegos)) : null, h('h1', {}, x.modo?.nombre ?? ''), h('p', {}, x.modo?.explicacion ?? ''), x.oro ? h('div.fichas', {}, ...x.jugadores.filter((j) => (x.oro ?? []).indexOf(j.id) >= 0).map((j) => ficha(j))) : null);
+const rotuloPregunta = (x: Vista): string => (x.oro ? (x.modo?.nombre ?? '') : X.pregunta(x.paso.pregunta, x.paso.preguntas));
+const pPrepara = (x: Vista): HTMLElement => h('section.prepara', {}, h('p', {}, rotuloPregunta(x)), h('h1', {}, x.pregunta?.tema ?? ''), x.modo?.id === 'pulsador' ? h('p.chico', {}, X.atento) : null);
 
+/* ---- Imagen de la pregunta ---- */
+let foto: { readonly id: string; readonly img: HTMLImageElement; paso: number } | null = null;
+const traeFoto = (id: string, lista: () => void): void => {
+  if (foto?.id === id) return lista();
+  const img = new Image();
+  foto = { id, img, paso: -1 };
+  let hecho = false;
+  /* Si la imagen falla, la pregunta sigue con el texto. */
+  const fin = (): void => { if (!hecho) { hecho = true; lista(); } };
+  img.onload = fin;
+  img.onerror = fin;
+  img.src = o.imagen(id);
+};
+const PASOS = 14;
+/** Dibuja la imagen en un lienzo. `claro`, de 0 a 1: con menos, los cuadros son más grandes. */
+const pintaFoto = (claro: number): void => {
+  const lienzo = document.getElementById('foto') as HTMLCanvasElement | null;
+  if (!lienzo || !foto || !foto.img.naturalWidth) return;
+  const paso = claro >= 1 ? PASOS : Math.floor(claro * PASOS);
+  if (foto.paso === paso && lienzo.getAttribute('data-paso') === String(paso)) return;
+  foto.paso = paso;
+  lienzo.setAttribute('data-paso', String(paso));
+  const { img } = foto;
+  const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+  /* Los dibujos vectoriales pueden ser diminutos: se agrandan para que no salgan borrosos. */
+  const w = Math.max(1, Math.round(img.naturalWidth * (img.naturalWidth < 400 ? 900 / img.naturalWidth : k)));
+  const alto = Math.max(1, Math.round((w * img.naturalHeight) / img.naturalWidth));
+  if (lienzo.width !== w || lienzo.height !== alto) { lienzo.width = w; lienzo.height = alto; }
+  const c = lienzo.getContext('2d');
+  if (!c) return;
+  if (paso >= PASOS) { c.imageSmoothingEnabled = true; c.clearRect(0, 0, w, alto); c.drawImage(img, 0, 0, w, alto); return; }
+  const n = Math.max(1, Math.round(6 * Math.pow(1.36, paso)));
+  const chico = document.createElement('canvas');
+  chico.width = Math.min(w, n);
+  chico.height = Math.max(1, Math.round((chico.width * alto) / w));
+  chico.getContext('2d')?.drawImage(img, 0, 0, chico.width, chico.height);
+  c.imageSmoothingEnabled = false;
+  c.clearRect(0, 0, w, alto);
+  c.drawImage(chico, 0, 0, w, alto);
+};
+const claridad = (x: Vista, t: number): number =>
+  !x.pregunta?.aclara || x.solucion ? 1 : x.fase === 'leer' ? 0 : x.fase === 'abrir' ? Math.min(0.99, Math.max(0, (t - x.abierto) / (x.segundos * 1000))) : (foto?.paso ?? 0) / PASOS;
+
+/* ---- Pregunta ---- */
+const conFichas = (x: Vista): readonly VistaJugador[] => juegan(x).filter((j) => !x.oro || x.oro.indexOf(j.id) >= 0);
 const pPregunta = (x: Vista): HTMLElement => {
   const p = x.pregunta;
-  const largo = (p?.texto.length ?? 0) > 85 ? '.larga' : '';
-  return h(`section.pregunta.${x.modo?.id ?? 'todos'}${p?.opciones ? '.con' : ''}`, {},
-    h('p.cinta', {}, h('span', {}, X.pregunta(x.numero, x.total)), h('span', {}, p?.tema ?? '')),
+  const n = p?.texto.length ?? 0;
+  const largo = n > 85 ? '.larga' : n > 52 && p?.imagen ? '.larga' : '';
+  const opciones = p?.opciones ? h('ol.opciones', {}, ...p.opciones.map((texto, i) => h(`li.opcion.o${i}`, { 'data-i': i }, forma(i), h('b', {}, LETRAS[i] ?? ''), h(`span.texto${texto.length > 26 ? '.apretado' : ''}`, {}, texto), h('span.cuenta', {})))) : null;
+  return h(`section.pregunta.${x.modo?.id ?? 'todos'}${p?.opciones ? '.con' : ''}${p?.imagen ? '.confoto' : ''}`, {},
+    h('p.cinta', {}, h('span', {}, rotuloPregunta(x)), h('b.reloj', { id: 'reloj' }), h('span', {}, p?.tema ?? '')),
     h(`h1.enunciado${largo}`, {}, p?.texto ?? ''),
     h('div.turno', { id: 'turno' }),
-    p?.opciones ? h('ol.opciones', {}, ...p.opciones.map((o, i) => h(`li.opcion.o${i}`, { 'data-i': i }, forma(i), h('b', {}, LETRAS[i] ?? ''), h('span.texto', {}, o), h('span.cuenta', {})))) : null,
+    h('div.zona', {}, p?.imagen ? h('div.marco', {}, h('canvas', { id: 'foto', role: 'img', 'aria-label': 'Imagen de la pregunta' })) : null, x.modo?.id === 'cifras' ? h('div.cifra', { id: 'cifra' }) : opciones),
     h('p.explica', { id: 'explica' }),
-    h('div.presentes', { id: 'presentes' }, ...juegan(x).map((j) => ficha(j))),
+    x.modo?.id === 'escalera' ? h('aside.escalones', { id: 'escalones' }) : h('div.presentes', { id: 'presentes' }, ...conFichas(x).map((j) => ficha(j))),
   );
 };
 
-const pPuntos = (x: Vista, final: boolean): HTMLElement => {
-  const orden = [...juegan(x)].sort((a, b) => b.puntos - a.puntos || a.nombre.localeCompare(b.nombre));
+/** Escalones de arriba abajo, con cada personaje en el suyo. */
+const pintaEscalones = (x: Vista): void => {
+  const lugar = document.getElementById('escalones');
+  const g = x.juego;
+  if (!lugar || g?.tipo !== 'escalera') return;
+  const k = JSON.stringify([g.peldanos, x.fase === 'abrir' || x.fase === 'leer' ? g.respondieron : 0, x.jugadores.map((j) => j.conectado)]);
+  if (lugar.getAttribute('data-k') === k) return;
+  lugar.setAttribute('data-k', k);
+  const en = (n: number, grada: boolean): HTMLElement[] => g.peldanos.filter((p) => p.nivel === n && (p.estado === 'planta' || p.estado === 'cae') === grada).map((p) => {
+    const j = quien(x, p.quien);
+    return j ? h(`span.en${g.respondieron.indexOf(j.id) >= 0 && !x.solucion ? '.hecho' : ''}${grada ? '.fuera' : ''}${j.conectado ? '' : '.ausente'}`, { 'data-id': j.id }, figura(j.figura, j.color)) : h('span');
+  });
+  const fila = (n: number): HTMLElement => {
+    const gente = [...en(n, false), ...en(n, true)];
+    return h(`div.escalon${n > 0 && seguro(n) === n ? '.seguro' : ''}`, {}, h('b', {}, n === 0 ? '' : T.puntos(PREMIOS[n - 1] ?? 0)), h(`div.ahi${gente.length > 5 ? '.apretados' : ''}`, {}, ...gente));
+  };
+  lugar.className = `escalones${g.niveles > 10 ? ' altos' : ''}`;
+  pon(lugar, ...Array.from({ length: g.niveles + 1 }, (_y, i) => fila(g.niveles - i)));
+};
+
+const pintaCifra = (x: Vista): void => {
+  const lugar = document.getElementById('cifra');
+  const g = x.juego;
+  if (!lugar || g?.tipo !== 'cifras') return;
+  const k = g.lista ? 'lista' : 'espera';
+  if (lugar.getAttribute('data-k') === k) return;
+  lugar.setAttribute('data-k', k);
+  const unidad = x.pregunta?.unidad ?? '';
+  if (!g.lista || x.solucion?.numero == null) return pon(lugar, h('p.pide', {}, X.escribid));
+  pon(lugar, h('strong', {}, T.cifra(x.solucion.numero, unidad)),
+    h('ol.cercanas', {}, ...g.lista.slice(0, 6).map((l, i) => {
+      const j = quien(x, l.quien);
+      return h(`li${l.puesto > 0 ? '.gana' : ''}`, { style: `animation-delay:${500 + i * 160}ms` }, j ? figura(j.figura, j.color) : null, h('span', {}, j?.nombre ?? ''), h('b', {}, T.cifra(l.valor, unidad === 'año' ? 'año' : '')));
+    })));
+};
+
+/* ---- Clasificación y podio ---- */
+type Fila = { readonly id: string; readonly nombre: string; readonly color: number; readonly figura: number | null; readonly puntos: number; readonly puesto: number; readonly sube: number; readonly gana: number };
+/** Lo que compite: personas o, jugando por equipos, equipos. */
+const filas = (x: Vista): readonly Fila[] => {
+  const todas: Fila[] = x.equipos.length
+    ? x.equipos.map((e) => ({ id: e.id, nombre: T.equipos[e.equipo] ?? '', color: e.equipo, figura: null, puntos: e.puntos, puesto: e.puesto, sube: e.sube, gana: e.gana }))
+    : juegan(x).map((j) => ({ id: j.id, nombre: j.nombre, color: j.color, figura: j.figura, puntos: j.puntos, puesto: j.puesto, sube: j.sube, gana: j.gana }));
+  return todas.sort((a, b) => b.puntos - a.puntos || a.nombre.localeCompare(b.nombre));
+};
+const dibujoDe = (f: Fila, x: Vista): HTMLElement => (f.figura === null ? h('span.pina', {}, ...juegan(x).filter((j) => j.equipo === f.color).slice(0, 4).map((j) => h('span', { 'data-id': j.id }, figura(j.figura, j.color)))) : h('span.solo', { 'data-id': f.id }, figura(f.figura, f.color)));
+
+const pPuntos = (x: Vista): HTMLElement => {
+  const orden = filas(x);
   const max = Math.max(1, orden[0]?.puntos ?? 1);
-  return h('section.clasifica', {},
-    h('h2', {}, final ? X.final : X.clasificacion),
+  return h(`section.clasifica${orden.length <= 5 ? '.pocos' : ''}`, {},
+    h('h2', {}, X.clasificacion),
     h('ol', {}, ...orden.slice(0, 8).map((j, i) => {
-      const barra = h('i.barra', { style: `transform:scaleX(${(Math.max(0, j.puntos) / max).toFixed(3)})` });
-      return h('li', { style: `animation-delay:${i * 70}ms` }, h('b.puesto', {}, String(j.puesto)), figura(j.figura, j.color), h('div.linea', {}, h('span', {}, j.nombre), barra),
-        h('span.cambio', {}, j.gana > 0 ? `+${T.puntos(j.gana)}` : j.gana < 0 ? `−${T.puntos(-j.gana)}` : ''), h(`span.sube${j.sube > 0 ? '.si' : j.sube < 0 ? '.no' : ''}`, {}, j.sube > 0 ? `▲${j.sube}` : j.sube < 0 ? `▼${-j.sube}` : ''), h('b.total', {}, T.puntos(j.puntos)));
+      const barra = h('i.barra', { style: `background:${COLORES[j.color] ?? ''};transform:scaleX(${(Math.max(0, j.puntos) / max).toFixed(3)})` });
+      return h('li', { style: `animation-delay:${i * 70}ms` }, h('b.puesto', {}, String(j.puesto)), dibujoDe(j, x), h('div.linea', {}, h('span', {}, j.nombre), barra),
+        h('span.cambio', {}, j.gana > 0 ? `+${T.puntos(j.gana)}` : j.gana < 0 ? T.puntos(j.gana) : ''), h(`span.sube${j.sube > 0 ? '.si' : j.sube < 0 ? '.no' : ''}`, {}, j.sube > 0 ? `▲${j.sube}` : j.sube < 0 ? `▼${-j.sube}` : ''), h('b.total', {}, T.puntos(j.puntos)));
     })),
     orden.length > 8 ? h('p.chico', {}, `y ${orden.length - 8} más`) : null,
   );
 };
 
+const confeti = (): HTMLElement => h('div.confeti', { 'aria-hidden': 'true' }, ...Array.from({ length: 48 }, (_x, i) => h('i', { style: `left:${(i * 37) % 100}%;background:${COLORES[i % COLORES.length] ?? ''};animation-delay:${2200 + ((i * 173) % 2600)}ms;animation-duration:${3200 + ((i * 311) % 2400)}ms` })));
 const pPodio = (x: Vista): HTMLElement => {
-  const orden = [...juegan(x)].sort((a, b) => b.puntos - a.puntos);
-  const cajon = (i: number): HTMLElement | null => { const j = orden[i]; return j ? h(`div.cajon.c${i + 1}`, {}, figura(j.figura, j.color), h('b', {}, j.nombre), h('div.bloque', {}, h('strong', {}, String(j.puesto)), h('span', {}, T.puntos(j.puntos)))) : null; };
+  const orden = filas(x);
+  const cajon = (i: number): HTMLElement | null => { const j = orden[i]; return j ? h(`div.cajon.c${i + 1}`, {}, dibujoDe(j, x), h('b', {}, j.nombre), h('div.bloque', {}, h('strong', {}, String(j.puesto)), h('span', {}, T.puntos(j.puntos)))) : null; };
   return h('section.podio', {},
     h('div.cajones', {}, cajon(1), cajon(0), cajon(2)),
     h('div.premios', {}, ...x.premios.map((p) => h('p', {}, h('span', {}, p.titulo), h('b', {}, quien(x, p.quien)?.nombre ?? ''), h('span', {}, p.dato))), h('p.chico', {}, X.otraVez)),
+    confeti(),
   );
 };
 
@@ -169,19 +291,24 @@ const claveEscena = (x: Vista): string => {
   return claveViva(x);
 };
 const claveViva = (x: Vista): string => {
-  if (x.fase === 'sala') return `sala|${x.jugadores.map((j) => `${j.id}${j.conectado}${j.anfitrion}`).join()}|${x.direcciones.join()}|${x.direccion}|${x.codigo}`;
+  if (x.fase === 'sala') return `sala|${x.jugadores.map((j) => `${j.id}${j.conectado}${j.anfitrion}${j.equipo}${j.presenta}`).join()}|${x.ajustes.equipos}|${x.direcciones.join()}|${x.direccion}|${x.codigo}`;
   if (enPregunta(x)) return `pregunta|${x.numero}|${x.pregunta?.opciones ? 1 : 0}|${juegan(x).map((j) => j.id).join()}`;
-  if (x.fase === 'puntos') return `puntos|${x.numero}|${juegan(x).map((j) => j.puntos).join()}`;
-  if (x.fase === 'podio') return `podio|${juegan(x).map((j) => j.puntos).join()}`;
+  if (x.fase === 'puntos') return `puntos|${x.numero}|${filas(x).map((j) => j.puntos).join()}`;
+  if (x.fase === 'podio') return `podio|${filas(x).map((j) => j.puntos).join()}`;
+  /* En ráfaga no hay cortinilla: la pregunta anterior se queda hasta que llega la siguiente. */
+  if (x.fase === 'preparar' && x.modo?.rafaga && escena.indexOf('pregunta|') === 0) return escena;
   return `${x.fase}|${x.numero}`;
 };
 
 const dibuja = (x: Vista, k: string): HTMLElement =>
-  k === 'apagado' ? pApagado() : x.fase === 'sala' ? pSala(x) : x.fase === 'presentacion' ? pPresenta(x) : x.fase === 'preparar' ? pPrepara(x) : x.fase === 'puntos' ? pPuntos(x, false) : x.fase === 'podio' ? pPodio(x) : pPregunta(x);
+  k === 'apagado' ? pApagado() : x.fase === 'sala' ? pSala(x) : x.fase === 'presentacion' ? pPresenta(x) : x.fase === 'preparar' ? pPrepara(x) : x.fase === 'puntos' ? pPuntos(x) : x.fase === 'podio' ? pPodio(x) : pPregunta(x);
 
 /** Cambios dentro de la misma pregunta, sin volver a dibujarla. */
 const retoca = (x: Vista): void => {
   if (!enPregunta(x)) return;
+  pintaFoto(claridad(x, conexion.horaJuego(x)));
+  pintaEscalones(x);
+  pintaCifra(x);
   const j = x.juego;
   const sol = x.solucion;
   const turno = document.getElementById('turno');
@@ -190,7 +317,7 @@ const retoca = (x: Vista): void => {
     const i = Number(e.getAttribute('data-i'));
     const mal = j?.tipo === 'pulsador' && j.descartadas.indexOf(i) >= 0;
     e.className = `opcion o${i}${sol ? (sol.correcta === i ? ' buena' : ' apagada') : ''}${mal ? ' descartada' : ''}`;
-    const n = j?.tipo === 'todos' && j.reparto ? (j.reparto[i] ?? 0) : null;
+    const n = (j?.tipo === 'todos' || j?.tipo === 'escalera') && j.reparto ? (j.reparto[i] ?? 0) : null;
     const c = e.querySelector('.cuenta');
     if (c) c.textContent = n === null || n === 0 ? '' : String(n);
   });
@@ -199,7 +326,7 @@ const retoca = (x: Vista): void => {
   Array.prototype.forEach.call(cuerpo.querySelectorAll('#presentes .ficha'), (e: HTMLElement) => {
     const id = e.getAttribute('data-id') ?? '';
     const p = quien(x, id);
-    const hecho = j?.tipo === 'todos' && j.respondieron.indexOf(id) >= 0;
+    const hecho = (j?.tipo === 'todos' || j?.tipo === 'cifras') && j.respondieron.indexOf(id) >= 0;
     const fuera = j?.tipo === 'pulsador' && j.fuera.indexOf(id) >= 0;
     e.className = `ficha${p?.conectado ? '' : ' ausente'}${hecho && !sol ? ' hecho' : ''}${fuera ? ' fuera' : ''}${sol && (p?.gana ?? 0) > 0 ? ' acierta' : ''}`;
   });
@@ -217,18 +344,20 @@ const retoca = (x: Vista): void => {
 
 const musicaDe = (x: Vista): Musica => {
   if (x.pausa || !encendido || !unida) return null;
+  if (x.modo?.rafaga && x.fase !== 'puntos' && x.fase !== 'podio' && x.fase !== 'sala' && x.fase !== 'presentacion') return 'lluvia';
   if (x.fase === 'sala' || x.fase === 'presentacion') return 'sala';
   if (x.fase === 'podio') return 'podio';
   if (x.fase === 'cerrar' || x.fase === 'revelar') return null;
   if (x.fase === 'puntos' || x.fase === 'preparar') return 'sala';
-  return x.modo?.id === 'pulsador' ? (x.juego?.tipo === 'pulsador' && x.juego.turno ? null : 'pulsador') : 'pensar';
+  if (x.modo?.id === 'pulsador') return x.juego?.tipo === 'pulsador' && x.juego.turno ? null : 'pulsador';
+  return x.modo?.id === 'escalera' ? 'escalera' : 'pensar';
 };
 
 const efectos = (a: Vista | null, b: Vista): void => {
   if (!a || !encendido || a.pausa || b.pausa) return;
   if (b.fase === 'sala' && b.jugadores.length > a.jugadores.length) sonido.efecto('entra');
   if (a.fase !== b.fase) {
-    if (b.fase === 'cerrar') sonido.efecto(b.ajustes.estilo === 'suspense' ? 'redoble' : 'tiempo');
+    if (b.fase === 'cerrar' && !b.modo?.rafaga) sonido.efecto(b.ajustes.estilo === 'suspense' ? 'redoble' : 'tiempo');
     if (b.fase === 'revelar') sonido.efecto(b.jugadores.some((j) => j.gana > 0) ? 'acierto' : 'fallo');
     if (b.fase === 'puntos') sonido.efecto('sube');
   }
@@ -263,8 +392,15 @@ const pinta = (antes: Vista | null, x: Vista): void => {
   if (x.fase === 'preparar' && listaPara !== x.numero) {
     listaPara = x.numero;
     const n = x.numero;
-    sonido.precarga(x.precarga, () => conexion.manda('lista', { numero: n }));
+    const img = x.pregunta?.imagen;
+    let faltan = img ? 2 : 1;
+    const una = (): void => { faltan -= 1; if (faltan === 0) conexion.manda('lista', { numero: n }); };
+    sonido.precarga(x.precarga, una);
+    if (img) traeFoto(img, una);
   }
+  /* La tele se ha recargado a mitad de pregunta: la imagen se vuelve a pedir. */
+  const suelta = enPregunta(x) ? x.pregunta?.imagen : null;
+  if (suelta && foto?.id !== suelta) traeFoto(suelta, () => { if (v) retoca(v); });
   pintaCapa();
 };
 
@@ -285,15 +421,18 @@ setInterval(() => {
     const p = l.piezas.filter((q) => t >= q.en && t < q.en + q.ms)[0];
     Array.prototype.forEach.call(cuerpo.querySelectorAll('.opcion'), (e: HTMLElement) => e.classList[p?.papel === 'opcion' && p.indice === Number(e.getAttribute('data-i')) ? 'add' : 'remove']('suena'));
   } else Array.prototype.forEach.call(cuerpo.querySelectorAll('.suena'), (e: HTMLElement) => e.classList.remove('suena'));
-  if (v.fase !== 'abrir') { ultimoSegundo = -1; return luces(v.fase === 'cerrar' ? 0 : BOMBILLAS, false); }
+  const reloj = document.getElementById('reloj');
+  if (v.fase !== 'abrir') { ultimoSegundo = -1; if (reloj) reloj.textContent = ''; return luces(v.fase === 'cerrar' ? 0 : BOMBILLAS, false); }
+  if (v.pregunta?.aclara) pintaFoto(claridad(v, t));
   const j = v.juego;
   const enTurno = j?.tipo === 'pulsador' && j.turnoHasta !== null;
   const fin = enTurno && j?.tipo === 'pulsador' ? (j.turnoHasta ?? 0) : v.cierre;
-  const todo = enTurno ? 7000 : v.ajustes.segundos * 1000;
+  const todo = enTurno ? 7000 : v.segundos * 1000;
   const queda = Math.max(0, fin - t);
   const s = Math.ceil(queda / 1000);
   luces(Math.ceil((queda / todo) * BOMBILLAS), s <= 5);
-  if (s !== ultimoSegundo) { ultimoSegundo = s; if (s <= 5 && s > 0 && !v.pausa && encendido) sonido.efecto('tic'); }
+  if (reloj) { reloj.textContent = String(s); reloj.className = `reloj${s <= 5 ? ' apuro' : ''}`; }
+  if (s !== ultimoSegundo) { ultimoSegundo = s; if (s <= 5 && s > 0 && !v.pausa && !v.modo?.rafaga && encendido) sonido.efecto('tic'); }
 }, 100);
 
 /* Desplaza todo unos píxeles cada minuto: cuida los paneles OLED y evita que la tele crea que la imagen está fija. */

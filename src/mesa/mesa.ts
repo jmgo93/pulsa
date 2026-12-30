@@ -1,7 +1,7 @@
 import * as M from '../dominio/motor.ts';
 import { acota, mediana, ventana } from '../dominio/reloj.ts';
 import type { Entorno, Fonoteca, Id, Mundo, Papel, Pregunta, Sala } from '../dominio/tipos.ts';
-import { esObjeto, leeOrden, limpiaNombre, mezclaAjustes } from '../dominio/validar.ts';
+import { esEstilo, esObjeto, leeOrden, limpiaNombre, mezclaAjustes } from '../dominio/validar.ts';
 import { vista } from '../dominio/vistas.ts';
 import { aleatorio, entero } from './azar.ts';
 
@@ -20,7 +20,7 @@ export const RED_LOCAL: Red = { letras: 4, topeIdaVuelta: 150, ventanaMax: 250 }
 /** Por internet los retrasos son mayores, así que el margen también. */
 export const RED_INTERNET: Red = { letras: 6, topeIdaVuelta: 500, ventanaMax: 500 };
 
-type Conexion = { readonly ws: Enchufe; papel: 'pantalla' | 'movil' | null; jugador: Id | null; rtts: number[]; ultima: string; fallos: number; cupo: number; sonido: boolean };
+type Conexion = { readonly ws: Enchufe; papel: 'pantalla' | 'movil' | null; jugador: Id | null; rtts: number[]; ultima: string; fallos: number; cupo: number; sonido: boolean; gesto: number };
 
 const LETRAS = 'ACDEFGHJKMNPRTUVWXY';
 const codigoNuevo = (n: number): string => Array.from({ length: n }, () => LETRAS[entero(LETRAS.length)]).join('');
@@ -29,29 +29,56 @@ const mundo = (): Mundo => ({ ahora: Date.now(), azar: (n) => entero(Math.max(1,
 const SIN_PANTALLA_MS = 4000;
 /** Quien lleva el mando tiene este margen para volver (recarga, bloqueo del móvil) antes de cederlo. */
 const RELEVO_MS = 15_000;
+/** Un corte breve no cuenta como ausencia: si no, la pregunta se cerraría sin esperar a quien está volviendo. */
+const AUSENCIA_MS = 3000;
+/** Tras reiniciar, quienes estaban siguen contando como presentes este rato: si no, el primero en volver cerraría la pregunta. */
+const REGRESO_MS = 8000;
 const LATIDO_MS = 5000;
 const CUPO = 40;
+const GESTO_MS = 700;
+const MAX_PUNTOS = 5000;
+/** Pasado este tiempo, una partida guardada es de otro día: se conservan los ajustes y lo ya preguntado, no la gente. */
+const CADUCA_MS = 4 * 3600_000;
 
-export type Mesa = { readonly conecta: (ws: Enchufe) => Extremo; readonly clip: (id: string) => string | null; readonly codigo: () => string; readonly guardaYa: () => void; readonly cierra: () => void };
+export type Mesa = {
+  readonly conecta: (ws: Enchufe) => Extremo;
+  readonly clip: (id: string) => string | null;
+  /** Imagen de la pregunta en curso, por su nombre al azar. */
+  readonly imagen: (id: string) => string | null;
+  readonly codigo: () => string;
+  readonly guardaYa: () => void;
+  readonly cierra: () => void;
+};
 
-export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: readonly Pregunta[]; readonly almacen: Almacen; readonly urls: () => readonly string[]; readonly red?: Red }): Mesa => {
+export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () => readonly Pregunta[]; readonly almacen: Almacen; readonly urls: () => readonly string[]; readonly red?: Red }): Mesa => {
   const red = o.red ?? RED_LOCAL;
   const codigo = (): string => codigoNuevo(red.letras);
   const conexiones = new Set<Conexion>();
   const aplicadas = new Map<Id, Set<Id>>();
-  const previa = o.almacen.lee();
+  const leida = o.almacen.lee();
+  const caducada = leida !== null && Date.now() - leida.hora > CADUCA_MS;
+  const previa = caducada ? null : leida;
   let sala: Sala = previa
-    ? M.pausa({ ...previa.sala, codigo: previa.sala.codigo.length === red.letras ? previa.sala.codigo : codigo(), jugadores: previa.sala.jugadores.map((j) => ({ ...j, conectado: false })) }, 'sin-jugadores', previa.hora)
-    : M.salaNueva(codigo());
+    ? M.pausa({ ...previa.sala, codigo: previa.sala.codigo.length === red.letras ? previa.sala.codigo : codigo(), jugadores: previa.sala.jugadores }, 'sin-jugadores', previa.hora)
+    : { ...M.salaNueva(codigo()), ...(leida ? { ajustes: leida.sala.ajustes, vistas: leida.sala.vistas } : {}) };
   let direccion = 0;
   let reloj: ReturnType<typeof setTimeout> | null = null;
   let envio: ReturnType<typeof setTimeout> | null = null;
   let sinPantalla: ReturnType<typeof setTimeout> | null = null;
   let relevo: ReturnType<typeof setTimeout> | null = null;
+  const ausencias = new Map<Id, ReturnType<typeof setTimeout>>();
+  /** Quienes estaban cuando se cerró el programa y aún no han vuelto. */
+  const faltan = new Set<Id>(previa ? previa.sala.jugadores.filter((j) => j.conectado).map((j) => j.id) : []);
+  const regreso = setTimeout(() => {
+    const s = [...faltan].reduce((x, j) => M.conecta(x, j, false), sala);
+    if (faltan.size === 0) return;
+    faltan.clear();
+    cambia(vigila(M.asienta(s, entorno())));
+  }, REGRESO_MS);
 
   const pantallas = (): readonly Conexion[] => [...conexiones].filter((c) => c.papel === 'pantalla');
   const deJugador = (): readonly Conexion[] => [...conexiones].filter((c) => c.jugador !== null);
-  const entorno = (): Entorno => ({ mundo: mundo(), fonoteca: o.fonoteca, banco: o.banco, ventanaMs: ventana(deJugador().map((c) => mediana(c.rtts)), red.ventanaMax) });
+  const entorno = (): Entorno => ({ mundo: mundo(), fonoteca: o.fonoteca, banco: o.banco(), ventanaMs: ventana(deJugador().map((c) => mediana(c.rtts)), red.ventanaMax) });
 
   const manda = (c: Conexion, x: unknown): void => {
     if (c.ws.abierto()) c.ws.envia(JSON.stringify(x));
@@ -84,7 +111,7 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
   /** Si se va todo el mundo o la tele, la partida espera sola; al volver, sigue sola. */
   const vigila = (s: Sala): Sala => {
     const t = Date.now();
-    const hayGente = s.jugadores.some((j) => j.conectado && !j.presenta);
+    const hayGente = s.jugadores.some((j) => j.conectado && !j.presenta && !faltan.has(j.id));
     const hayTele = pantallas().length > 0;
     let x = s;
     if (!s.jugadores.some((j) => j.id === s.anfitrion && j.conectado)) relevo ??= setTimeout(() => { relevo = null; cambia(M.hereda(sala)); }, RELEVO_MS);
@@ -118,8 +145,16 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
     const t = ent.mundo.ahora;
     const dato = esObjeto(d) ? d : {};
     const otro = typeof dato.quien === 'string' ? dato.quien : '';
+    /* Una respuesta que llega tarde es de la pregunta anterior: no puede contar para esta. */
+    if (tipo === 'accion' && typeof dato.numero === 'number' && dato.numero !== M.numeroPregunta(sala) + 1) return;
     if (tipo === 'accion') return cambia(M.actua(M.avanza(sala, ent), quien, d, acota(horaCliente, t, mediana(c.rtts), red.topeIdaVuelta), ent));
     if (tipo === 'salir') return expulsa(quien);
+    if (tipo === 'equipo') return cambia(M.cambiaEquipo(sala, quien, Number(dato.equipo)));
+    if (tipo === 'gesto') {
+      if (t - c.gesto < GESTO_MS) return;
+      c.gesto = t;
+      return pantallas().forEach((p) => manda(p, { tipo: 'gesto', quien }));
+    }
     if (quien !== sala.anfitrion && !j.presenta) return;
     switch (tipo) {
       case 'empezar': return cambia(vigila(M.empieza(sala, ent)));
@@ -130,11 +165,16 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
       case 'anular': return cambia(M.anula(sala, ent));
       case 'terminar': return cambia(M.termina(sala, ent));
       case 'sala': return cambia(M.aSala(sala));
-      case 'ajustes': return cambia({ ...sala, ajustes: mezclaAjustes(sala.ajustes, d) });
+      case 'ajustes': return cambia(M.conAjustes(sala, mezclaAjustes(sala.ajustes, d)));
+      case 'mezclar': return cambia(M.mezclaEquipos(sala, ent.mundo.azar));
+      case 'limpiar': return cambia(M.limpia(sala));
       case 'presentar': return cambia(vigila(M.presentador(sala, quien, dato.si === true)));
       case 'ceder': return cambia(sala.jugadores.some((x) => x.id === otro && x.conectado) ? { ...sala, anfitrion: otro } : sala);
       case 'expulsar': return otro === quien ? undefined : expulsa(otro);
-      case 'sumar': return j.presenta && (dato.puntos === 100 || dato.puntos === -100) ? cambia(M.suma(sala, otro, dato.puntos)) : undefined;
+      case 'tiempo': return Number.isInteger(dato.segundos) ? cambia(M.masTiempo(sala, Number(dato.segundos), ent)) : undefined;
+      case 'prestar': { const e = esEstilo(dato.estilo); return e && Number.isInteger(dato.preguntas) ? cambia(M.presta(sala, e, Math.min(20, Number(dato.preguntas)))) : undefined; }
+      /* Solo quien presenta: quien juega no se da puntos a sí mismo. */
+      case 'sumar': return j.presenta && Number.isInteger(dato.puntos) && Math.abs(Number(dato.puntos)) <= MAX_PUNTOS ? cambia(M.suma(sala, otro, Number(dato.puntos))) : undefined;
       default: return undefined;
     }
   };
@@ -144,6 +184,7 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
       manda(c, { tipo: 'fuera' });
       c.jugador = null;
     }
+    faltan.delete(quien);
     cambia(vigila(M.sale(sala, quien)));
   };
 
@@ -153,6 +194,9 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
       v.ws.cierra(4001);
     }
     c.jugador = jugador;
+    const a = ausencias.get(jugador);
+    if (a) { clearTimeout(a); ausencias.delete(jugador); }
+    faltan.delete(jugador);
     cambia(vigila(M.conecta(sala, jugador, true)));
   };
 
@@ -206,7 +250,7 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
   };
 
   const conecta = (ws: Enchufe): Extremo => {
-    const c: Conexion = { ws, papel: null, jugador: null, rtts: [], ultima: '', fallos: 0, cupo: CUPO, sonido: false };
+    const c: Conexion = { ws, papel: null, jugador: null, rtts: [], ultima: '', fallos: 0, cupo: CUPO, sonido: false, gesto: 0 };
     conexiones.add(c);
     const mide = (): void => { if (ws.abierto()) ws.sonda(String(performance.now())); };
     for (let i = 0; i < 5; i++) setTimeout(mide, i * 160);
@@ -221,7 +265,12 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
       if (!conexiones.has(c)) return;
       conexiones.delete(c);
       const j = c.jugador;
-      cambia(vigila(j && !deJugador().some((v) => v.jugador === j) ? M.asienta(M.conecta(sala, j, false), entorno()) : sala));
+      const esta = (): boolean => deJugador().some((v) => v.jugador === j);
+      if (j && !esta() && !ausencias.has(j)) ausencias.set(j, setTimeout(() => {
+        ausencias.delete(j);
+        if (!esta()) cambia(vigila(M.asienta(M.conecta(sala, j, false), entorno())));
+      }, AUSENCIA_MS));
+      cambia(vigila(sala));
       },
     };
   };
@@ -237,8 +286,12 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: reado
   return {
     conecta,
     clip: (x) => (Object.prototype.hasOwnProperty.call(sala.clips, x) ? (sala.clips[x] ?? null) : null),
+    imagen: (x) => {
+      const p = M.preguntaActual(sala);
+      return p !== null && p.imagen === x && sala.fase !== 'presentacion' ? (o.banco().find((q) => q.id === p.id)?.imagen ?? null) : null;
+    },
     codigo: () => sala.codigo,
     guardaYa: () => o.almacen.guarda(sala, Date.now()),
-    cierra: () => { clearInterval(latido); clearInterval(cupos); if (reloj) clearTimeout(reloj); if (envio) clearTimeout(envio); if (sinPantalla) clearTimeout(sinPantalla); if (relevo) clearTimeout(relevo); },
+    cierra: () => { clearInterval(latido); clearInterval(cupos); if (reloj) clearTimeout(reloj); if (envio) clearTimeout(envio); if (sinPantalla) clearTimeout(sinPantalla); if (relevo) clearTimeout(relevo); clearTimeout(regreso); ausencias.forEach((a) => clearTimeout(a)); },
   };
 };

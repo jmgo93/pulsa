@@ -1,5 +1,6 @@
 import type { ContextoPregunta, Id, Modo } from '../dominio/tipos.ts';
 import { esOpcion, esObjeto } from '../dominio/validar.ts';
+import { COMUN } from './base.ts';
 
 type Pulso = { readonly quien: Id; readonly en: number };
 type Estado = {
@@ -22,7 +23,12 @@ const REBOTE_MS = 10_000;
 /** Con tres fallos solo queda la buena: no tiene gracia seguir. */
 const MAX_INTENTOS = 3;
 
-const fuera = (e: Estado): readonly Id[] => e.intentos.map((i) => i.quien);
+/** Quien falla deja fuera a todo su equipo: si no, el más numeroso tendría más intentos. */
+const fuera = (e: Estado, c: ContextoPregunta): readonly Id[] => {
+  const fallaron = e.intentos.map((i) => i.quien);
+  const { equipos } = c;
+  return equipos === null ? fallaron : [...fallaron, ...c.jugadores.filter((j) => !fallaron.includes(j) && fallaron.some((f) => equipos[f] === equipos[j]))];
+};
 const cierre = (e: Estado, c: ContextoPregunta): number => Math.max(c.abierto + c.segundos * 1000, e.intentos.length ? e.reabierto + REBOTE_MS : 0);
 
 const daTurno = (e: Estado, c: ContextoPregunta): Estado => {
@@ -45,6 +51,7 @@ const falla = (e: Estado, opcion: number | null, c: ContextoPregunta): Estado =>
   e.turno === null ? e : { ...e, intentos: [...e.intentos, { quien: e.turno.quien, opcion }], turno: null, reabierto: c.ahora };
 
 export const pulsador: Modo<Estado, Accion> = {
+  ...COMUN,
   id: 'pulsador',
   nombre: 'Pulsador',
   explicacion: 'Pulsa en cuanto lo sepas, aunque la voz no haya terminado. Si fallas, hay rebote.',
@@ -62,7 +69,7 @@ export const pulsador: Modo<Estado, Accion> = {
         : falla(e, a.opcion, c);
     }
     const momento = Math.max(en, e.reabierto);
-    const vetado = e.turno !== null || fuera(e).includes(quien) || e.pulsos.some((p) => p.quien === quien) || momento < (e.espera[quien] ?? 0);
+    const vetado = e.turno !== null || fuera(e, c).includes(quien) || e.pulsos.some((p) => p.quien === quien) || momento < (e.espera[quien] ?? 0);
     return vetado ? e : { ...e, pulsos: [...e.pulsos, { quien, en: momento }], ventanaHasta: e.ventanaHasta ?? c.ahora + c.ventanaMs };
   },
   anticipa: (e, quien, c) => ({ ...e, espera: { ...e.espera, [quien]: Math.max(c.ahora, c.abierto) + CASTIGO_MS } }),
@@ -70,17 +77,18 @@ export const pulsador: Modo<Estado, Accion> = {
     e.ventanaHasta !== null && c.ahora >= e.ventanaHasta ? daTurno(e, c) : e.turno !== null && c.ahora >= e.turno.hasta ? falla(e, null, c) : e,
   plazo: (e, c) => e.ventanaHasta ?? e.turno?.hasta ?? cierre(e, c),
   cortaLectura: (e) => e.pulsos.length > 0 || e.turno !== null,
+  empezada: (e) => e.pulsos.length > 0 || e.turno !== null || e.intentos.length > 0,
   terminado: (e, c) =>
     e.ganador !== null ||
     e.intentos.length >= MAX_INTENTOS ||
-    (e.turno === null && e.ventanaHasta === null && ((c.jugadores.length > 0 && c.jugadores.every((j) => fuera(e).includes(j))) || c.ahora >= cierre(e, c))),
+    (e.turno === null && e.ventanaHasta === null && ((c.jugadores.length > 0 && c.jugadores.every((j) => fuera(e, c).includes(j))) || c.ahora >= cierre(e, c))),
   resultados: (e) =>
     e.intentos.map((i, n) => ({ quien: i.quien, acierto: i.quien === e.ganador, motivo: n > 0 ? ('rebote' as const) : ('pulsador' as const), gastado: 0 })),
-  vista: (e, quien, _revelado, _c) => ({
+  vista: (e, _r, quien, _revelado, c) => ({
     tipo: 'pulsador',
     turno: e.turno?.quien ?? null,
     turnoHasta: e.turno?.hasta ?? null,
-    fuera: fuera(e).filter((j) => j !== e.ganador),
+    fuera: fuera(e, c).filter((j) => j !== e.ganador && (e.ganador === null || c.equipos === null || c.equipos[j] !== c.equipos[e.ganador])),
     descartadas: e.intentos.filter((i) => i.quien !== e.ganador && i.opcion !== null).map((i) => i.opcion ?? -1),
     esperaHasta: quien === null ? null : (e.espera[quien] ?? null),
     miPulso:

@@ -5,6 +5,14 @@ const RACHA = 100;
 const RACHA_MAX = 500;
 const PULSADOR = 500;
 const RESTA = -250;
+/** Lluvia rápida: cada acierto. Fallar cuesta la mitad si la sala ha elegido restar. */
+const FIJO = 200;
+/** Acertar desde la grada mientras otros siguen en la escalera. */
+const GRADA = 200;
+/** El premio de la escalera es de adorno: al marcador pasa convertido, para no aplastar al resto de juegos. */
+export const NIVEL = 1000;
+const CERCANIA = [1000, 600, 300] as const;
+const EXACTA = 500;
 
 export const RACHA_CERO: Racha = { actual: 0, mejor: 0, aciertos: 0, pulsos: 0 };
 export const porVelocidad = (gastado: number): number => Math.round(P * (1 - gastado / 2));
@@ -26,22 +34,58 @@ export const anulaPregunta = (libro: readonly Apunte[], pregunta: number): reado
   );
 };
 
-export type Balance = { readonly apuntes: readonly Omit<Apunte, 'n'>[]; readonly rachas: Readonly<Record<Id, Racha>> };
+export const idEquipo = (n: number): Id => `#${n}`;
 
-export const reparte = (resultados: readonly Resultado[], presentes: readonly Id[], previas: Readonly<Record<Id, Racha>>, pregunta: number, porTiempo: boolean, restar: boolean): Balance => {
+type Suelto = Omit<Apunte, 'n'>;
+export type Balance = { readonly apuntes: readonly Suelto[]; readonly rachas: Readonly<Record<Id, Racha>> };
+export type Reglas = {
+  /** Cuenta la rapidez y se corta la racha de quien no contesta. */
+  readonly porTiempo: boolean;
+  readonly velocidad: boolean;
+  readonly restar: boolean;
+};
+
+const apuntesDe = (r: Resultado, seguidos: number, pregunta: number, reglas: Reglas): readonly Suelto[] => {
+  const base = { pregunta, para: r.quien };
+  switch (r.motivo) {
+    case 'velocidad':
+      return r.acierto ? [{ ...base, puntos: reglas.velocidad ? porVelocidad(r.gastado) : P, motivo: 'acierto' }, { ...base, puntos: porRacha(seguidos), motivo: 'racha' }] : [];
+    case 'fijo':
+      return r.acierto ? [{ ...base, puntos: FIJO, motivo: 'acierto' }] : reglas.restar ? [{ ...base, puntos: -FIJO / 2, motivo: 'fallo' }] : [];
+    case 'grada':
+      return r.acierto ? [{ ...base, puntos: GRADA, motivo: 'acierto' }] : [];
+    case 'nivel':
+      return [{ ...base, puntos: (r.valor ?? 0) * NIVEL, motivo: 'nivel' }];
+    case 'cercania':
+      return [{ ...base, puntos: CERCANIA[(r.valor ?? 0) - 1] ?? 0, motivo: 'cercania' }, { ...base, puntos: r.acierto ? EXACTA : 0, motivo: 'acierto' }];
+    case 'rebote':
+    case 'pulsador':
+      return r.acierto ? [r.motivo === 'rebote' ? { ...base, puntos: PULSADOR / 2, motivo: 'rebote' } : { ...base, puntos: PULSADOR, motivo: 'acierto' }] : reglas.restar ? [{ ...base, puntos: RESTA, motivo: 'fallo' }] : [];
+  }
+};
+
+export const reparte = (resultados: readonly Resultado[], presentes: readonly Id[], previas: Readonly<Record<Id, Racha>>, pregunta: number, reglas: Reglas): Balance => {
   const rachas: Record<Id, Racha> = { ...previas };
-  const apuntes: Omit<Apunte, 'n'>[] = [];
+  const apuntes: Suelto[] = [];
   for (const r of resultados) {
     const antes = rachas[r.quien] ?? RACHA_CERO;
     const actual = r.motivo === 'velocidad' ? (r.acierto ? antes.actual + 1 : 0) : antes.actual;
-    rachas[r.quien] = { actual, mejor: Math.max(antes.mejor, actual), aciertos: antes.aciertos + (r.acierto ? 1 : 0), pulsos: antes.pulsos + (r.motivo !== 'velocidad' && r.acierto ? 1 : 0) };
-    const base = { pregunta, para: r.quien };
-    if (r.motivo === 'velocidad') {
-      if (r.acierto) apuntes.push({ ...base, puntos: porVelocidad(r.gastado), motivo: 'acierto' }, { ...base, puntos: porRacha(actual), motivo: 'racha' });
-    } else if (r.acierto) apuntes.push({ ...base, puntos: r.motivo === 'rebote' ? PULSADOR / 2 : PULSADOR, motivo: r.motivo === 'rebote' ? 'rebote' : 'acierto' });
-    else if (restar) apuntes.push({ ...base, puntos: RESTA, motivo: 'fallo' });
+    const porPulso = (r.motivo === 'pulsador' || r.motivo === 'rebote') && r.acierto;
+    rachas[r.quien] = { actual, mejor: Math.max(antes.mejor, actual), aciertos: antes.aciertos + (r.acierto ? 1 : 0), pulsos: antes.pulsos + (porPulso ? 1 : 0) };
+    apuntes.push(...apuntesDe(r, actual, pregunta, reglas));
   }
-  if (porTiempo)
+  if (reglas.porTiempo)
     for (const j of presentes) if (!resultados.some((r) => r.quien === j)) rachas[j] = { ...(rachas[j] ?? RACHA_CERO), actual: 0 };
   return { apuntes, rachas };
 };
+
+/**
+ * Lo que gana cada equipo: la media de quienes estaban, para no premiar al más numeroso.
+ * En el pulsador contesta una sola persona por todos, así que cuenta entero.
+ */
+export const deEquipos = (apuntes: readonly Suelto[], equipos: Readonly<Record<Id, number>>, presentes: readonly Id[], pregunta: number, entero: boolean): readonly Suelto[] =>
+  [...new Set(presentes.map((j) => equipos[j] ?? 0))].map((n) => {
+    const miembros = Math.max(1, presentes.filter((j) => (equipos[j] ?? 0) === n).length);
+    const suma = apuntes.filter((a) => (equipos[a.para] ?? -1) === n).reduce((s, a) => s + a.puntos, 0);
+    return { pregunta, para: idEquipo(n), puntos: Math.round(suma / (entero ? 1 : miembros)), motivo: 'equipo' as const };
+  });

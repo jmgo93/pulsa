@@ -7,7 +7,7 @@ import type { Entorno, EstiloLectura, Pregunta, Sala } from '../src/dominio/tipo
 import { leePreguntas, limpiaNombre, mezclaAjustes } from '../src/dominio/validar.ts';
 import { vista } from '../src/dominio/vistas.ts';
 
-const banco: Pregunta[] = Array.from({ length: 24 }, (_, i) => ({ id: `p${i}`, texto: `Pregunta ${i}`, opciones: [`SECRETO${i}`, `b${i}`, `c${i}`, `d${i}`], explicacion: `PORQUE${i}`, tema: `T${i % 5}`, dificultad: 1 + (i % 5), edadMinima: 6 }));
+const banco: Pregunta[] = Array.from({ length: 24 }, (_, i) => ({ id: `p${i}`, texto: `Pregunta ${i}`, opciones: [`SECRETO${i}`, `b${i}`, `c${i}`, `d${i}`], explicacion: `PORQUE${i}`, tema: `T${i % 5}`, dificultad: 1 + (i % 5), edadMinima: 6, numero: null, imagen: null, aclara: false, propia: false }));
 let n = 0;
 const ent = (ahora: number): Entorno => ({ mundo: { ahora, azar: (m) => (n += 7) % m, id: () => `id${n++}` }, fonoteca: (t, r) => ({ archivo: `${t}.${r}`, ms: 1000 }), banco, ventanaMs: 120 });
 const extras = { direcciones: [], direccion: 0, haySonido: true, hayPantalla: true };

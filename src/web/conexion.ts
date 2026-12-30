@@ -6,6 +6,7 @@ export type Mensaje =
   | { tipo: 'bienvenida'; testigo: string }
   | { tipo: 'entra' }
   | { tipo: 'fuera' }
+  | { tipo: 'gesto'; quien: string }
   | { tipo: 'error'; texto: string };
 
 /** Lo mínimo de un WebSocket: lo cumplen el de verdad, el intermediario y el de la propia página. */
@@ -26,6 +27,7 @@ export type Conexion = {
   readonly horaJuego: (v: Vista) => number;
 };
 
+const REPITE_MS = 12_000;
 /** `crypto.randomUUID` no existe sin https, así que el identificador se hace aquí. */
 let cuenta = 0;
 const arranque = Math.random().toString(36).slice(2, 10);
@@ -38,6 +40,11 @@ export const conecta = (o: { readonly tubo: () => Tubo; readonly saluda: () => u
   const vuelo: Record<string, number> = {};
   let espera = 400;
   let ultimo = performance.now();
+  /**
+   * Lo último que ha hecho el jugador. Si la conexión se corta, puede haberse perdido sin aviso:
+   * al volver se repite con el mismo identificador, y la mesa descarta lo que ya tenía.
+   */
+  let recientes: { en: number; orden: unknown }[] = [];
 
   const crudo = (x: unknown): boolean => {
     if (!ws || ws.readyState !== 1) return false;
@@ -68,6 +75,8 @@ export const conecta = (o: { readonly tubo: () => Tubo; readonly saluda: () => u
       ultimo = performance.now();
       medidas = [];
       crudo({ id: nuevoId(), tipo: 'hola', datos: o.saluda() });
+      recientes = recientes.filter((x) => performance.now() - x.en < REPITE_MS);
+      recientes.forEach((x) => crudo(x.orden));
       sincroniza();
       o.estado(true, 0);
     };
@@ -110,6 +119,10 @@ export const conecta = (o: { readonly tubo: () => Tubo; readonly saluda: () => u
   return {
     hora,
     horaJuego: (v) => (v.pausa ? v.pausa.en : hora()) - v.pausado,
-    manda: (tipo, datos, en) => { crudo({ id: nuevoId(), tipo, datos, ...(en === undefined ? {} : { horaCliente: hora(en) }) }); },
+    manda: (tipo, datos, en) => {
+      const orden = { id: nuevoId(), tipo, datos, ...(en === undefined ? {} : { horaCliente: hora(en) }) };
+      if (tipo === 'accion') recientes = [...recientes, { en: performance.now(), orden }].slice(-4);
+      crudo(orden);
+    },
   };
 };

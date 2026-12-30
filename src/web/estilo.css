@@ -7,7 +7,7 @@ html,body{position:fixed;width:100%;-webkit-user-select:none;user-select:none;-w
 header{display:flex;align-items:center;padding:12px 18px;font-size:18px;flex:none}
 header .figura{width:36px;height:36px;margin-right:10px}
 header .puntos{margin-left:auto;font-family:Bowlby;font-weight:400;font-size:22px}
-section,form{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 18px 14px}
+section,form.entrada{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 18px 14px}
 h1{font-size:34px}
 .centro{align-items:center;justify-content:center;text-align:center}
 .centro p{font-size:19px;line-height:1.4;margin-top:14px;max-width:20em}
@@ -24,8 +24,8 @@ input[type=text]{width:100%;background:var(--crema);color:var(--noche);border:0;
 input::placeholder{color:#5d6f6c;font-weight:600}
 input.codigo{text-transform:uppercase;letter-spacing:6px}input.codigo::placeholder{letter-spacing:0;text-transform:none}
 .rotulo{margin:6px 0 8px;font-size:17px}
-.rejilla{display:grid;grid-template-columns:repeat(8,1fr);grid-gap:6px;margin-bottom:12px}
-.cuerpo,.color{height:44px;border-radius:12px;padding:5px;border:3px solid transparent}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:8px;margin-bottom:14px}
+.cuerpo,.color{height:56px;border-radius:12px;padding:5px;border:3px solid transparent}
 .cuerpo .figura{width:100%;height:100%}
 .cuerpo.si,.color.si{border-color:var(--crema)}
 .error{color:#ffb3a3;min-height:26px;font-size:17px}
@@ -76,3 +76,39 @@ footer>*+*{margin-left:10px}footer .principal{flex:1}
 .acciones{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-bottom:18px}
 .persona{display:flex;align-items:center;min-height:58px}.persona span:nth-child(2){flex:1}.persona .figura{width:32px;height:32px;margin-right:10px}.persona .lado{margin-left:6px;padding:8px 10px;font-size:14px}
 @media (orientation:landscape) and (max-height:500px){.mandoOpciones{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}.pulsador{width:46vh;height:46vh;font-size:28px;margin-bottom:26px}}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+button.muestra{display:block;touch-action:manipulation}
+.figura.salta{animation:salta .6s}
+@keyframes salta{35%{transform:translateY(-18px) rotate(-10deg) scale(1.08)}70%{transform:rotate(7deg)}}
+.cabeza.chica{margin-bottom:10px}.cabeza.chica .muestra .figura{width:58px;height:58px;margin:0 12px 0 0}.cabeza.chica h1{font-size:28px;margin:0}
+.fichita.equipo{border:3px solid var(--c)}.fichita.equipo.si{background:var(--c)}
+.centro fieldset{margin-top:26px}.centro .fichitas{justify-content:center;margin-right:0}
+.mando .lado{margin-bottom:14px}
+.medida{margin-top:14px;border-radius:16px;background:var(--verde);padding:4px 14px}
+.contador{display:flex;align-items:center;min-height:54px;font-size:17px}.contador+.contador{border-top:1px solid var(--claro)}
+.contador span{flex:1}.contador b{min-width:44px;text-align:center;font-size:20px}
+.contador .suma{background:var(--claro);width:46px;font-size:24px}.contador .suma:disabled{opacity:.35}
+details{border-top:1px solid var(--verde);padding:4px 0}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{opacity:.85;font-size:16px}summary span:after{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 4px 4px 12px}
+details[open] summary span:after{transform:rotate(225deg);margin-bottom:-2px}
+details fieldset{margin-top:8px}
+/* La escalera */
+.escalon{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;padding:0 4px 4px}.escalon b{font-size:18px}
+.op{position:relative}.votos{position:absolute;right:10px;top:8px;background:var(--noche);color:var(--crema);border-radius:10px;padding:2px 9px;font-style:normal;font-size:15px}
+.comodines{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px;padding-top:10px}.comodines .lado{padding:10px 4px;margin:0}.comodines .lado:disabled{opacity:.35;text-decoration:line-through}
+.planto{grid-column:1/-1;background:var(--crema);color:var(--noche);border-color:var(--crema)}.comodines .planto:disabled{text-decoration:none}
+.confirma{display:flex;flex-wrap:wrap;align-items:center;padding-top:10px;min-height:116px}.confirma p{width:100%;text-align:center;font-size:19px;margin-bottom:10px}.confirma .principal{flex:1}.confirma .lado{margin-right:10px;min-height:60px;min-width:84px}
+/* Aproxímate */
+.visor{display:block;background:var(--crema);color:var(--noche);border-radius:18px;font-family:Bowlby;font-size:34px;text-align:center;padding:12px;overflow-wrap:anywhere}.visor.vacio{font-family:Figtree;font-size:22px;opacity:.75;padding:20px 12px}
+.teclado{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px;margin:10px 0}
+.tecla{background:var(--verde);border-radius:16px;font-size:26px;font-weight:800;touch-action:none;min-height:44px}.tecla:active{background:var(--claro)}
+.envia{display:flex}.envia .principal{flex:1}.principal:disabled{opacity:.45}
+/* Órdenes */
+.dictado{display:block;padding:0;margin-bottom:16px;flex:none}.dictado label{font-size:15px;display:block;margin-bottom:8px}
+.renglon{display:flex}.renglon input[type=text]{margin:0 10px 0 0;font-size:18px;padding:12px 14px;min-width:0;border-radius:14px}.eco{min-height:24px;font-size:16px;margin-top:8px;line-height:1.35}
+.bola{display:block;width:28px;height:28px;border-radius:50%;margin-right:12px;flex:none}
+@media (max-height:640px){.op .forma{width:min(18vw,8vh);height:min(18vw,8vh)}.visor{font-size:26px;padding:8px}.tecla{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.figura.salta{animation:none}}

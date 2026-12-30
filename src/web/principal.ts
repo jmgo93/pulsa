@@ -1,5 +1,10 @@
-import type { Ajustes, EstiloLectura, VeladaId } from '../dominio/tipos.ts';
+import { interpreta } from '../dominio/ordenes.ts';
+import type { Dicho } from '../dominio/ordenes.ts';
+import type { Ajustes, Comodin, EstiloLectura, Fuente, ModoId, VeladaId } from '../dominio/tipos.ts';
+import { MAX_POR_JUEGO, mezclaAjustes } from '../dominio/validar.ts';
 import type { Vista, VistaJugador } from '../dominio/vistas.ts';
+import { MODOS } from '../modos/indice.ts';
+import { PREMIOS } from '../modos/escalera.ts';
 import { conecta } from './conexion.ts';
 import type { Mensaje, Tubo } from './conexion.ts';
 import { vigia } from './despierto.ts';
@@ -8,6 +13,7 @@ import { T } from './textos.ts';
 
 export const arrancaMovil = (o: { readonly tubo: () => Tubo; readonly codigo: string; readonly inicio: string | null }): void => {
 const M = T.movil;
+const E = T.escalera;
 const app = document.getElementById('app') as HTMLElement;
 const hoja = document.getElementById('hoja') as HTMLElement;
 const despierta = vigia(document.getElementById('vela') as HTMLVideoElement);
@@ -20,24 +26,39 @@ const memoria = {
 
 let testigo = memoria.lee(CLAVE);
 let v: Vista | null = null;
+/** Tal como la mandó la tele, y los ajustes tocados hace un instante, que puede no traer aún. */
+let recibida: Vista | null = null;
+let retoques: readonly { readonly en: number; readonly cambio: unknown }[] = [];
+const RETOQUE_MS = 1500;
 let clave = '';
 let hojaAbierta = false;
 /** Lo tocado en esta pregunta, para responder al dedo sin esperar a la red. */
 let tocado: { pregunta: number; opcion: number } | null = null;
 let pulsoEn = 0;
+/** La escalera pide confirmar: aquí vive lo que aún no es definitivo. */
+let duda: { pregunta: number; que: number | 'planta' } | null = null;
+let cifra: { pregunta: number; texto: string; enviada: boolean } = { pregunta: 0, texto: '', enviada: false };
+const abiertos: Record<string, boolean> = {};
 
 const al = Math.floor(Math.random() * 64);
-const eleccion = { nombre: memoria.lee('pulsa.nombre') ?? '', color: al % 8, figura: Math.floor(al / 8), codigo: o.codigo };
+const numeroDe = (k: string, si: number): number => { const n = Number(memoria.lee(k) ?? si); return n >= 0 && n < 8 ? Math.floor(n) : si; };
+const eleccion = { nombre: memoria.lee('pulsa.nombre') ?? '', color: numeroDe('pulsa.color', al % 8), figura: numeroDe('pulsa.figura', Math.floor(al / 8)), codigo: o.codigo };
 
 const conexion = conecta({
   tubo: o.tubo,
   saluda: () => ({ papel: 'movil', testigo }),
   recibe: (m: Mensaje) => {
-    if (m.tipo === 'vista') { v = m.vista; pinta(); }
+    if (m.tipo === 'vista') { recibida = m.vista; retoca(); }
     else if (m.tipo === 'bienvenida') { testigo = m.testigo; memoria.pon(CLAVE, testigo); }
-    else if (m.tipo === 'entra') { v = null; clave = ''; testigo = null; memoria.pon(CLAVE, null); pintaEntrada(); }
-    else if (m.tipo === 'error') { const e = document.getElementById('error'); if (e) e.textContent = m.texto; }
-    else if (m.tipo === 'fuera') { testigo = null; memoria.pon(CLAVE, null); v = null; clave = ''; cierraHoja(); mensaje(M.expulsado); }
+    else if (m.tipo === 'entra') { v = recibida = null; clave = ''; testigo = null; memoria.pon(CLAVE, null); pintaEntrada(); }
+    else if (m.tipo === 'error') {
+      const e = document.getElementById('error');
+      if (e) e.textContent = m.texto;
+      /* El QR puede ser de otra partida: entonces hay que poder escribir el código bueno. */
+      const c = document.getElementById('codigo');
+      if (c && /código/.test(m.texto)) { c.hidden = false; c.focus(); }
+    }
+    else if (m.tipo === 'fuera') { testigo = null; memoria.pon(CLAVE, null); v = recibida = null; clave = ''; cierraHoja(); mensaje(M.expulsado); }
   },
   estado: (unida, codigo) => {
     document.body.className = unida ? '' : 'suelta';
@@ -52,7 +73,7 @@ const mensaje = (texto: string): void => pon(app, h('section.centro', {}, h('h1'
 const pintaEntrada = (): void => {
   const muestra = h('div.muestra', {}, figura(eleccion.figura, eleccion.color));
   const nombre = h('input', { type: 'text', maxlength: 14, placeholder: M.nombre, 'aria-label': M.nombre, autocomplete: 'off', value: eleccion.nombre, enterkeyhint: 'go' }) as HTMLInputElement;
-  const codigo = h('input.codigo', { type: 'text', maxlength: 4, placeholder: M.codigo, 'aria-label': M.codigo, autocomplete: 'off', autocapitalize: 'characters', value: eleccion.codigo }) as HTMLInputElement;
+  const codigo = h('input.codigo', { id: 'codigo', type: 'text', maxlength: 6, placeholder: M.codigo, 'aria-label': M.codigo, autocomplete: 'off', autocapitalize: 'characters', value: eleccion.codigo, hidden: eleccion.codigo !== '' }) as HTMLInputElement;
   const elige = (): void => {
     pon(muestra, figura(eleccion.figura, eleccion.color));
     pon(cuerpos, ...Array.from({ length: FIGURAS }, (_x, i) => h(`button.cuerpo${i === eleccion.figura ? '.si' : ''}`, { type: 'button', 'aria-label': `Personaje ${i + 1}`, 'aria-pressed': String(i === eleccion.figura), click: () => { eleccion.figura = i; elige(); } }, figura(i, eleccion.color))));
@@ -64,21 +85,61 @@ const pintaEntrada = (): void => {
   pon(app, h('form.entrada', { submit: (e) => {
     e.preventDefault();
     despierta.arranca();
-    memoria.pon('pulsa.nombre', nombre.value);
     eleccion.nombre = nombre.value;
+    memoria.pon('pulsa.nombre', nombre.value);
+    memoria.pon('pulsa.color', String(eleccion.color));
+    memoria.pon('pulsa.figura', String(eleccion.figura));
     conexion.manda('entrar', { nombre: nombre.value, codigo: codigo.value, color: eleccion.color, figura: eleccion.figura });
-  } }, h('div.cabeza', {}, muestra, h('h1', {}, M.titulo)), nombre, eleccion.codigo ? null : codigo, h('p.rotulo', {}, M.elige), cuerpos, colores, h('p.error', { id: 'error', role: 'alert' }), h('button.principal', { type: 'submit' }, M.entrar)));
+  } }, h('div.cabeza', {}, muestra, h('h1', {}, M.titulo)), nombre, codigo, h('p.rotulo', {}, M.elige), cuerpos, colores, h('p.error', { id: 'error', role: 'alert' }), h('button.principal', { type: 'submit' }, M.entrar)));
 };
 
 const yo = (x: Vista): VistaJugador | undefined => x.jugadores.filter((j) => j.id === x.yo)[0];
 const otro = (x: Vista, id: string | null): string => x.jugadores.filter((j) => j.id === id)[0]?.nombre ?? '';
 const boton = (texto: string, clase: string, f: () => void): HTMLElement => h(`button${clase}`, { type: 'button', click: f }, texto);
+/** Responde al apoyar el dedo, sin esperar a levantarlo. Con teclado o lector de pantalla llega como `click` sin puntero. */
+const toca = (f: () => void): Record<string, (e: Event) => void> => ({ pointerdown: () => { atendido = true; f(); }, click: (e) => { if ((e as MouseEvent).detail === 0) f(); } });
 const orden = (tipo: string, datos?: unknown) => (): void => conexion.manda(tipo, datos);
-const ajusta = (a: Partial<{ [K in keyof Ajustes]: Partial<Ajustes[K]> }>): void => conexion.manda('ajustes', a);
+/** Los toques seguidos se suman sobre lo que ya se ve: esperando a la red, el segundo pisaría al primero. */
+const retoca = (): void => {
+  if (!recibida) return;
+  retoques = retoques.filter((r) => performance.now() - r.en < RETOQUE_MS);
+  v = { ...recibida, ajustes: retoques.reduce((a, r) => mezclaAjustes(a, r.cambio), recibida.ajustes) };
+  pinta();
+};
+const ajusta = (cambio: Partial<{ [K in keyof Ajustes]: Partial<Ajustes[K]> }>): void => {
+  conexion.manda('ajustes', cambio);
+  retoques = [...retoques, { en: performance.now(), cambio }];
+  apretado = 0;
+  retoca();
+  setTimeout(retoca, RETOQUE_MS + 50);
+};
+const actua = (x: Vista, datos: object): void => { conexion.manda('accion', { ...datos, numero: x.numero }, performance.now()); vibra(25); };
 
-const selector = <K extends string>(titulo: string, pares: Readonly<Record<K, string>>, actual: K, f: (k: K) => void): HTMLElement =>
-  h('fieldset', {}, h('legend', {}, titulo), h('div.fichitas', {}, ...(Object.keys(pares) as K[]).map((k) => h(`button.fichita${k === actual ? '.si' : ''}`, { type: 'button', 'aria-pressed': String(k === actual), click: () => f(k) }, pares[k]))));
+const chips = <K extends string>(pares: Readonly<Partial<Record<K, string>>>, si: (k: K) => boolean, f: (k: K) => void): HTMLElement =>
+  h('div.fichitas', {}, ...(Object.keys(pares) as K[]).map((k) => h(`button.fichita${si(k) ? '.si' : ''}`, { type: 'button', 'aria-pressed': String(si(k)), click: () => f(k) }, pares[k] ?? '')));
+const grupo = (titulo: string, ...dentro: readonly (HTMLElement | null)[]): HTMLElement => h('fieldset', {}, h('legend', {}, titulo), ...dentro);
+const selector = <K extends string>(titulo: string, pares: Readonly<Partial<Record<K, string>>>, actual: K, f: (k: K) => void): HTMLElement => grupo(titulo, chips(pares, (k) => k === actual, f));
 const interruptor = (texto: string, si: boolean, f: (x: boolean) => void): HTMLElement => h('label.interruptor', {}, h('span', {}, texto), h('input', { type: 'checkbox', checked: si, change: (e) => f((e.target as HTMLInputElement).checked) }));
+/** Se queda abierto aunque la pantalla se vuelva a pintar porque ha entrado alguien. */
+const plegable = (titulo: string, resumen: string, ...dentro: readonly (HTMLElement | null)[]): HTMLElement =>
+  h('details', { open: abiertos[titulo] === true, toggle: (e) => { abiertos[titulo] = (e.target as HTMLDetailsElement).open; } }, h('summary', {}, h('b', {}, titulo), h('span', {}, resumen)), ...dentro);
+
+/**
+ * Con el dedo apoyado no se repinta: otro jugador contesta, el botón se cambia por uno igual y el toque se perdería.
+ * Los que responden al apoyar el dedo ya han hecho lo suyo: con ellos no se espera.
+ */
+const APRETADO_MS = 700;
+let apretado = 0;
+let atendido = false;
+let pendiente = false;
+const suelta = (): void => { apretado = 0; if (pendiente) { pendiente = false; pinta(); } };
+document.addEventListener('pointerdown', () => {
+  const en = performance.now();
+  apretado = atendido ? 0 : en;
+  atendido = false;
+  if (apretado) setTimeout(() => { if (apretado === en) suelta(); }, APRETADO_MS);
+}, { passive: true });
+['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => setTimeout(suelta, 30), { passive: true }));
 
 const manda = (x: Vista): boolean => { const j = yo(x); return Boolean(j && (j.anfitrion || j.presenta)); };
 const pinta = (): void => {
@@ -87,107 +148,232 @@ const pinta = (): void => {
   const j = yo(x);
   if (!j) return;
   if (tocado && (tocado.pregunta !== x.numero || (x.fase !== 'leer' && x.fase !== 'abrir' && x.fase !== 'cerrar'))) tocado = null;
-  const k = JSON.stringify([x.fase, x.numero, x.pausa?.motivo, x.juego, x.ajustes, x.solucion, x.jugadores, x.haySonido, x.hayPantalla, x.aviso, tocado, x.hasta, Date.now() < pulsoEn]);
+  if (duda && (duda.pregunta !== x.numero || x.fase !== 'abrir')) duda = null;
+  if (cifra.pregunta !== x.numero || x.fase === 'preparar') cifra = { pregunta: x.numero, texto: '', enviada: false };
+  const k = JSON.stringify([x.fase, x.numero, x.pausa?.motivo, x.juego, x.ajustes, x.solucion, x.jugadores, x.haySonido, x.hayPantalla, x.aviso, x.banco, x.pregunta?.opciones, tocado, duda, cifra.enviada, x.hasta, Date.now() < pulsoEn]);
   if (k === clave) return;
+  if (apretado > 0) { pendiente = true; return; }
   clave = k;
   document.documentElement.style.setProperty('--mio', COLORES[j.color] ?? COLORES[0]);
+  const alto = app.querySelector('.mando,.guion')?.scrollTop ?? 0;
   pon(app, h('header', {}, figura(j.figura, j.color), h('b', {}, j.nombre), x.fase === 'sala' || j.presenta ? null : h('span.puntos', {}, T.puntos(j.puntos))), x.pausa && x.fase !== 'sala' ? pPausa(x) : j.presenta ? pPresentador(x) : pJuego(x, j), manda(x) ? barra(x, j) : null);
+  const desliza = app.querySelector('.mando,.guion');
+  if (desliza) desliza.scrollTop = alto;
   if (hojaAbierta) pintaHoja(x);
 };
 
 const centro = (titulo: string, sub = '', clase = ''): HTMLElement => h(`section.centro${clase}`, {}, h('h1', {}, titulo), sub ? h('p', {}, sub) : null);
 const pPausa = (x: Vista): HTMLElement => centro(M.pausa, x.pausa ? M.pausaMotivo[x.pausa.motivo] : '');
 
+const nombreEquipo = (n: number): string => T.equipos[n] ?? '';
+const eligeEquipo = (x: Vista, j: VistaJugador): HTMLElement | null =>
+  x.ajustes.equipos === 0 || j.presenta ? null : grupo(M.tuEquipo, h('div.fichitas', {}, ...Array.from({ length: x.ajustes.equipos }, (_y, n) => h(`button.fichita.equipo${n === j.equipo ? '.si' : ''}`, { type: 'button', style: `--c:${COLORES[n] ?? ''}`, 'aria-pressed': String(n === j.equipo), click: orden('equipo', { equipo: n }) }, nombreEquipo(n)))));
+const personaje = (j: VistaJugador): HTMLElement => h('button.muestra', { type: 'button', 'aria-label': M.saluda, ...toca(() => { conexion.manda('gesto'); vibra(20); const f = app.querySelector('.muestra .figura'); if (f) { f.classList.remove('salta'); void (f as HTMLElement).offsetWidth; f.classList.add('salta'); } }) }, figura(j.figura, j.color));
+
+const contador = (x: Vista, m: ModoId): HTMLElement => {
+  const n = x.ajustes.propia[m];
+  /* Parte de lo último, no de lo pintado: dos toques muy seguidos cuentan los dos. */
+  const cambia = (d: number) => (): void => ajusta({ propia: { [m]: Math.min(MAX_POR_JUEGO, Math.max(0, (v ?? x).ajustes.propia[m] + d)) } });
+  return h('div.contador', {}, h('span', {}, T.juego[m]), h('button.suma', { type: 'button', 'aria-label': `Quitar una de ${T.juego[m]}`, disabled: n === 0, click: cambia(-1) }, '−'), h('b', {}, String(n)), h('button.suma', { type: 'button', 'aria-label': `Añadir una de ${T.juego[m]}`, disabled: n === MAX_POR_JUEGO, click: cambia(1) }, '+'));
+};
+
 const pSala = (x: Vista, j: VistaJugador): HTMLElement => {
-  if (!j.anfitrion) return h('section.centro', {}, h('div.muestra', {}, figura(j.figura, j.color)), h('h1', {}, M.dentro), h('p', {}, M.mira));
-  const falta = !x.hayPantalla ? M.faltaTele : !x.haySonido ? M.faltaSonido : '';
+  if (!j.anfitrion) return h('section.centro', {}, personaje(j), h('h1', {}, M.dentro), h('p', {}, M.saluda), eligeEquipo(x, j));
+  const S = T.sala;
+  const a = x.ajustes;
+  const falta = !x.hayPantalla ? M.faltaTele : !x.haySonido ? M.faltaSonido : (x.aviso ?? '');
+  const ausentes = x.jugadores.some((p) => !p.conectado);
+  const quita = (t: string): void => { const ya = (v ?? x).ajustes.temasFuera; ajusta({ temasFuera: ya.indexOf(t) >= 0 ? ya.filter((y) => y !== t) : [...ya, t] }); };
   return h('section.mando', {},
-    h('h1', {}, M.mandas),
-    selector<VeladaId>('Partida', T.velada, x.ajustes.velada, (velada) => ajusta({ velada })),
-    selector<EstiloLectura>('Cómo lee la voz', T.estilo, x.ajustes.estilo, (estilo) => ajusta({ estilo })),
-    selector<string>('Tiempo para contestar', { 10: '10 s', 15: '15 s', 20: '20 s', 30: '30 s' }, String(x.ajustes.segundos), (s) => ajusta({ segundos: Number(s) })),
-    interruptor('Preguntas para peques', x.ajustes.peques, (peques) => ajusta({ peques })),
-    interruptor('Restar al fallar en el pulsador', x.ajustes.restar, (restar) => ajusta({ restar })),
-    interruptor('Solo presento: veo las soluciones y no juego', j.presenta, (si) => conexion.manda('presentar', { si })),
-    falta ? h('p.falta', {}, falta) : null,
+    h('div.cabeza.chica', {}, personaje(j), h('h1', {}, M.mandas)),
+    falta ? h('p.falta', { role: 'status' }, falta) : null,
+    grupo(S.partida, chips<VeladaId>(T.velada, (k) => k === a.velada, (velada) => ajusta({ velada })), a.velada === 'propia' ? h('div.medida', {}, ...MODOS.map((m) => contador(x, m))) : null),
+    grupo(S.unJuego, chips<VeladaId>(T.juego, (k) => k === a.velada, (velada) => ajusta({ velada }))),
+    grupo(S.equipos, chips<string>({ 0: S.libre, 2: '2', 3: '3', 4: '4', 5: '5', 6: '6' }, (k) => k === String(a.equipos), (n) => ajusta({ equipos: Number(n) })), a.equipos ? boton(S.mezclar, '.lado', orden('mezclar')) : null),
+    eligeEquipo(x, j),
+    selector<EstiloLectura>(S.voz, T.estilo, a.estilo, (estilo) => ajusta({ estilo })),
+    plegable(S.preguntas, x.banco ? `${x.banco.aptas + x.banco.numeros}` : '',
+      x.banco && x.banco.propias > 0 ? selector<Fuente>(S.fuente, T.fuente, a.fuente, (fuente) => ajusta({ fuente })) : null,
+      interruptor(S.peques, a.peques, (peques) => ajusta({ peques })),
+      x.banco ? grupo(S.temas, chips<string>(Object.fromEntries(x.banco.temas.map((t) => [t, t])), (t) => a.temasFuera.indexOf(t) < 0, quita)) : null,
+      x.banco ? h('p.nota', {}, S.hay(x.banco.aptas, x.banco.numeros)) : null),
+    plegable(S.reglas, `${a.segundos} s`,
+      selector<string>(S.tiempo, { 10: '10 s', 15: '15 s', 20: '20 s', 30: '30 s', 45: '45 s' }, String(a.segundos), (s) => ajusta({ segundos: Number(s) })),
+      interruptor(S.rapidez, a.velocidad, (velocidad) => ajusta({ velocidad })),
+      interruptor(S.restar, a.restar, (restar) => ajusta({ restar })),
+      interruptor(S.alcanza, a.alcanza, (alcanza) => ajusta({ alcanza }))),
+    interruptor(S.presento, j.presenta, (si) => conexion.manda('presentar', { si })),
+    ausentes ? boton(S.limpiar, '.lado', orden('limpiar')) : null,
   );
 };
 
 const responde = (i: number): void => {
   if (!v || tocado) return;
   tocado = { pregunta: v.numero, opcion: i };
-  conexion.manda('accion', { opcion: i }, performance.now());
-  vibra(25);
+  actua(v, { opcion: i });
   pinta();
 };
-const mandoOpciones = (textos: readonly string[] | null, elegida: number | null, fuera: readonly number[], activas: boolean): HTMLElement =>
-  h(`div.mandoOpciones${activas ? '' : '.quietas'}${elegida === null ? '' : '.elegida'}`, {}, ...LETRAS.map((l, i) =>
-    h(`button.op.o${i}${elegida === i ? '.mia' : ''}`, { type: 'button', disabled: !activas || elegida !== null || fuera.indexOf(i) >= 0, 'aria-label': `${l}. ${textos?.[i] ?? ''}`, pointerdown: () => responde(i), click: () => responde(i) }, forma(i), h('b', {}, l), h('span', {}, textos?.[i] ?? ''))));
+type Mando = { readonly textos: readonly string[] | null; readonly elegida: number | null; readonly fuera?: readonly number[]; readonly activas: boolean; readonly provisional?: boolean; readonly votos?: readonly number[] | null; readonly alTocar?: (i: number) => void };
+const mandoOpciones = (m: Mando): HTMLElement => {
+  const total = (m.votos ?? []).reduce((a, b) => a + b, 0);
+  const fija = m.elegida !== null && !m.provisional;
+  const vale = (i: number): boolean => m.activas && !fija && (m.fuera ?? []).indexOf(i) < 0;
+  return h(`div.mandoOpciones${m.activas ? '' : '.quietas'}${m.elegida === null ? '' : '.elegida'}`, {}, ...LETRAS.map((l, i) =>
+    h(`button.op.o${i}${m.elegida === i ? '.mia' : ''}`, { type: 'button', disabled: !vale(i), 'aria-label': `${l}. ${m.textos?.[i] ?? ''}`, ...toca(() => { if (vale(i)) (m.alTocar ?? responde)(i); }) },
+      forma(i), h('b', {}, l), h('span', {}, m.textos?.[i] ?? ''), m.votos ? h('i.votos', {}, total ? `${Math.round(((m.votos[i] ?? 0) / total) * 100)} %` : '–') : null)));
+};
 
 const pulsa = (): void => {
-  if (Date.now() < pulsoEn) return;
+  if (!v || Date.now() < pulsoEn) return;
   pulsoEn = Date.now() + 250;
-  conexion.manda('accion', { pulso: true }, performance.now());
+  conexion.manda('accion', { pulso: true, numero: v.numero }, performance.now());
   vibra(40);
   const b = document.getElementById('pulsador');
   if (b) b.className += ' hundido';
   setTimeout(pinta, 260);
 };
-const botonPulsador = (texto: string, clase: string): HTMLElement => h(`button.pulsador${clase}`, { id: 'pulsador', type: 'button', pointerdown: pulsa, keydown: (e) => { if ((e as KeyboardEvent).key === 'Enter') pulsa(); } }, h('span', {}, texto));
+const botonPulsador = (texto: string, clase: string): HTMLElement => h(`button.pulsador${clase}`, { id: 'pulsador', type: 'button', ...toca(pulsa) }, h('span', {}, texto));
 
-const pResultado = (x: Vista, j: VistaJugador): HTMLElement => {
+/** Puesto y distancia al de delante: del equipo, si se juega por equipos. */
+const lugar = (x: Vista, j: VistaJugador): HTMLElement => {
+  const filas = x.equipos.length ? x.equipos.map((e) => ({ id: e.id, nombre: nombreEquipo(e.equipo), puntos: e.puntos, puesto: e.puesto })) : x.jugadores.filter((p) => !p.presenta);
+  const mia = filas.filter((f) => f.id === (x.equipos.length ? `#${j.equipo}` : j.id))[0];
+  if (!mia) return h('p.lugar');
+  const delante = [...filas].sort((a, b) => b.puntos - a.puntos).filter((f) => f.puesto < mia.puesto).slice(-1)[0];
+  const empatado = filas.filter((f) => f.id !== mia.id && f.puesto === mia.puesto)[0];
+  return h('p.lugar', {}, h('b', {}, `${x.equipos.length ? `${mia.nombre}: ` : ''}${M.puesto(mia.puesto, filas.length)}`), ' ', delante ? M.delante(delante.puntos - mia.puntos, delante.nombre) : empatado ? M.empate(empatado.nombre) : M.primero);
+};
+
+const premio = (nivel: number): string => T.puntos(PREMIOS[nivel - 1] ?? 0);
+type Resumen = { readonly titulo: string; readonly tono: 'bien' | 'mal' | ''; readonly sub?: string };
+const resumen = (x: Vista, j: VistaJugador): Resumen => {
   const g = x.juego;
-  const participo = g?.tipo === 'todos' ? g.mia !== null : g?.tipo === 'pulsador' && (g.ganador === j.id || g.fuera.indexOf(j.id) >= 0);
-  const bien = j.gana > 0;
-  const orden = x.jugadores.filter((o) => !o.presenta).sort((a, b) => b.puntos - a.puntos);
-  const delante = orden.filter((o) => o.puesto < j.puesto).slice(-1)[0];
-  const empatado = orden.filter((o) => o.id !== j.id && o.puesto === j.puesto)[0];
-  return h(`section.centro.resultado${bien ? '.bien' : participo ? '.mal' : ''}`, {},
-    h('h1', {}, bien ? M.acierto : participo ? M.fallo : g?.tipo === 'pulsador' ? M.libre : M.nada),
-    j.gana !== 0 ? h('strong', {}, `${j.gana > 0 ? '+' : '−'}${T.puntos(Math.abs(j.gana))}`) : null,
-    x.solucion && !bien ? h('p.era', {}, forma(x.solucion.correcta), h('span', {}, x.pregunta?.opciones?.[x.solucion.correcta] ?? '')) : null,
-    bien && j.racha > 1 ? h('p', {}, `${j.racha} seguidas`) : null,
-    h('p.lugar', {}, h('b', {}, M.puesto(j.puesto, orden.length)), ' ', delante ? M.delante(delante.puntos - j.puntos, delante.nombre) : empatado ? M.empate(empatado.nombre) : M.primero));
+  if (g?.tipo === 'escalera' && g.mio && g.mio.antes.estado === 'sube') {
+    const m = g.mio;
+    if (m.hecho === 'planta') return { titulo: E.plantado, tono: 'bien', sub: E.vas(m.nivel, premio(m.nivel)) };
+    if (m.hecho === 'salto') return { titulo: E.saltado, tono: '', sub: E.igual };
+    if (m.nivel > m.antes.nivel) return { titulo: m.estado === 'cima' ? E.cima : E.sube, tono: 'bien', sub: E.vas(m.nivel, premio(m.nivel)) };
+    return m.estado === 'cae' ? { titulo: E.caes, tono: 'mal', sub: E.caesA(m.nivel) } : { titulo: M.nada, tono: '', sub: E.igual };
+  }
+  if (g?.tipo === 'cifras') {
+    const mia = (g.lista ?? []).filter((l) => l.quien === j.id)[0];
+    return !mia ? { titulo: M.nada, tono: '' } : mia.exacta ? { titulo: M.clavada, tono: 'bien' } : mia.puesto > 0 ? { titulo: M.cerca, tono: 'bien' } : { titulo: M.lejos, tono: 'mal' };
+  }
+  const participo = g?.tipo === 'todos' ? g.mia !== null : g?.tipo === 'escalera' ? g.mio?.opcion != null : g?.tipo === 'pulsador' && (g.ganador === j.id || g.fuera.indexOf(j.id) >= 0);
+  if (j.gana > 0) return { titulo: M.acierto, tono: 'bien' };
+  return participo ? { titulo: M.fallo, tono: 'mal' } : { titulo: g?.tipo === 'pulsador' ? M.libre : M.nada, tono: '' };
+};
+const pResultado = (x: Vista, j: VistaJugador): HTMLElement => {
+  const r = resumen(x, j);
+  const s = x.solucion;
+  return h(`section.centro.resultado${r.tono ? `.${r.tono}` : ''}`, {},
+    h('h1', {}, r.titulo),
+    j.gana !== 0 ? h('strong', {}, `${j.gana > 0 ? '+' : ''}${T.puntos(j.gana)}`) : null,
+    r.sub ? h('p', {}, r.sub) : null,
+    s && s.numero !== null ? h('p.era', {}, M.era(T.cifra(s.numero, x.pregunta?.unidad ?? ''))) : s && r.tono !== 'bien' ? h('p.era', {}, forma(s.correcta), h('span', {}, x.pregunta?.opciones?.[s.correcta] ?? '')) : null,
+    r.tono === 'bien' && j.racha > 1 && x.modo?.id === 'todos' ? h('p', {}, `${j.racha} seguidas`) : null,
+    x.modo?.rafaga && x.fase === 'revelar' ? null : lugar(x, j));
+};
+
+const pEscalera = (x: Vista): HTMLElement => {
+  const g = x.juego;
+  if (g?.tipo !== 'escalera' || !g.mio) return centro('…');
+  const m = g.mio;
+  const sube = m.estado === 'sube';
+  const abierta = x.fase === 'abrir' && m.hecho === null;
+  const elegida = m.opcion ?? tocado?.opcion ?? (typeof duda?.que === 'number' ? duda.que : null);
+  const guia = m.hecho === 'planta' ? E.plantado : m.hecho === 'salto' ? E.saltado : m.hecho !== null || tocado ? M.enviado : x.fase === 'leer' ? M.escucha : x.fase === 'cerrar' ? M.tarde : (x.pregunta?.texto ?? '');
+  /* Desde la grada no hay nada que perder: se contesta a la primera. */
+  const propone = (i: number): void => { if (!sube) return responde(i); duda = { pregunta: x.numero, que: i }; vibra(15); pinta(); };
+  const pie = !sube
+    ? h('p.guia', {}, E.grada)
+    : !abierta || tocado
+      ? h('p.guia', {}, m.hecho !== null || tocado ? E.espera : E.cae(m.seguro))
+      : duda?.que === 'planta'
+        ? h('div.confirma', {}, h('p', {}, E.plantarseSeguro(premio(m.nivel))), boton(E.no, '.lado', () => { duda = null; pinta(); }), boton(E.si, '.principal', () => { duda = null; actua(x, { planta: true }); pinta(); }))
+        : duda
+          ? h('div.confirma', {}, h('p', {}, E.segura), boton(E.definitiva, '.principal', () => { const q = duda?.que; if (typeof q === 'number') { duda = null; responde(q); } }))
+          : h('div.comodines', {}, ...(Object.keys(E.comodin) as Comodin[]).map((c) => h('button.lado', { type: 'button', title: E.comodinAyuda[c], 'aria-label': `${E.comodin[c]}. ${E.comodinAyuda[c]}`, disabled: m.gastados.indexOf(c) >= 0, click: () => { actua(x, { comodin: c }); } }, E.comodin[c])), h('button.lado.planto', { type: 'button', disabled: m.nivel === 0, click: () => { duda = { pregunta: x.numero, que: 'planta' }; pinta(); } }, E.plantarse));
+  return h('section.contesta', {},
+    h('p.escalon', {}, h('b', {}, sube ? E.vas(m.nivel, premio(m.nivel)) : m.estado === 'cima' ? E.cima : m.estado === 'planta' ? `${E.plantado} · ${premio(m.nivel)}` : E.caesA(m.nivel)), sube && abierta ? h('span', {}, E.cae(m.seguro)) : null),
+    h('p.guia', {}, guia),
+    mandoOpciones({ textos: x.pregunta?.opciones ?? null, elegida, fuera: m.quitadas, activas: abierta && !tocado, provisional: m.opcion === null && !tocado, votos: m.publico, alTocar: propone }),
+    pie);
+};
+
+const pCifras = (x: Vista): HTMLElement => {
+  const g = x.juego;
+  const unidad = x.pregunta?.unidad ?? '';
+  const mia = g?.tipo === 'cifras' ? g.mia : null;
+  if (mia !== null || cifra.enviada) return centro(M.enviado, T.cifra(mia ?? Number(cifra.texto), unidad));
+  if (x.fase !== 'abrir') return centro(x.fase === 'cerrar' ? M.tarde : M.escucha);
+  const visor = h('output.visor', { 'aria-live': 'polite' });
+  const enviar = h('button.principal', { type: 'button', click: () => { if (cifra.texto === '') return; cifra = { ...cifra, enviada: true }; actua(x, { valor: Number(cifra.texto) }); pinta(); } }, M.enviar) as HTMLButtonElement;
+  const muestra = (): void => { visor.textContent = cifra.texto === '' ? M.tuCifra : T.cifra(Number(cifra.texto), unidad); visor.className = `visor${cifra.texto === '' ? ' vacio' : ''}`; enviar.disabled = cifra.texto === ''; };
+  const tecla = (rotulo: string, f: () => void, nombre = rotulo): HTMLElement => h('button.tecla', { type: 'button', 'aria-label': nombre, ...toca(() => { f(); vibra(10); muestra(); }) }, rotulo);
+  const escribe = (d: string) => (): void => { const t = cifra.texto === '0' ? d : cifra.texto + d; if (t.length <= 12) cifra = { ...cifra, texto: t }; };
+  muestra();
+  return h('section.contesta', {}, h('p.guia', {}, x.pregunta?.texto ?? ''), visor,
+    h('div.teclado', {}, ...['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => tecla(d, escribe(d))), tecla('000', () => { if (cifra.texto !== '' && cifra.texto !== '0' && cifra.texto.length <= 9) cifra = { ...cifra, texto: `${cifra.texto}000` }; }, 'Tres ceros'), tecla('0', escribe('0')), tecla('⌫', () => { cifra = { ...cifra, texto: cifra.texto.slice(0, -1) }; }, M.borrar)),
+    h('div.envia', {}, enviar));
+};
+
+const pPulsador = (x: Vista, j: VistaJugador): HTMLElement => {
+  const g = x.juego;
+  if (g?.tipo !== 'pulsador') return centro('…');
+  if (g.turno === j.id) return h('section.contesta', {}, h('h1', {}, M.tuTurno), mandoOpciones({ textos: x.pregunta?.opciones ?? null, elegida: tocado?.opcion ?? null, fuera: g.descartadas, activas: true }));
+  if (g.fuera.indexOf(j.id) >= 0) return centro(x.equipos.length ? M.fueraEquipo : M.fuera, '', '.mal');
+  const mia = g.diferencias.filter((d) => d.quien === j.id)[0];
+  if (g.turno) return centro(M.otro(otro(x, g.turno), g.miPulso === 'perdido' && mia ? mia.ms : null));
+  if (x.fase === 'cerrar') return centro('…');
+  const veto = g.esperaHasta !== null && conexion.horaJuego(x) < g.esperaHasta;
+  if (veto) setTimeout(() => { clave = ''; pinta(); }, Math.max(60, (g.esperaHasta ?? 0) - conexion.horaJuego(x) + 20));
+  if (g.miPulso === 'enviado') return h('section.centro', {}, botonPulsador('…', '.hundido'), h('p', {}, M.esperando));
+  return h('section.centro', {}, botonPulsador(x.fase === 'preparar' ? M.ojo : M.pulsa, x.fase === 'preparar' ? '.pronto' : veto ? '.vetado' : ''), h('p', {}, veto ? M.pronto : g.rebote ? '¡Rebote!' : ' '));
+};
+
+const pPodio = (x: Vista, j: VistaJugador): HTMLElement => {
+  const e = x.equipos.filter((y) => y.equipo === j.equipo)[0];
+  const puesto = e?.puesto ?? j.puesto;
+  return h('section.centro.resultado', {}, personaje(j), h('h1', {}, puesto === 1 ? (e ? M.ganais : M.ganas) : M.fin), h('strong', {}, `${puesto}.º`),
+    h('p', {}, e ? `${nombreEquipo(e.equipo)}: ${T.puntos(e.puntos)} puntos. Tú, ${T.puntos(j.puntos)}` : `${T.puntos(j.puntos)} puntos entre ${x.jugadores.filter((p) => !p.presenta).length} jugadores`),
+    ...x.premios.filter((p) => p.quien === j.id).map((p) => h('p.premio', {}, `${p.titulo}: ${p.dato}`)));
 };
 
 const pJuego = (x: Vista, j: VistaJugador): HTMLElement => {
   const g = x.juego;
   if (x.fase === 'sala') return pSala(x, j);
+  if (x.fase === 'podio') return pPodio(x, j);
+  if (x.oro && x.oro.indexOf(j.id) < 0) return centro(M.oro, M.oroMira(x.oro.map((id) => otro(x, id)).join(' y ')));
   if (x.fase === 'presentacion') return centro(x.modo?.nombre ?? '', x.modo?.explicacion ?? '');
   if (x.fase === 'revelar' || x.fase === 'puntos') return pResultado(x, j);
-  if (x.fase === 'podio') {
-    const n = x.jugadores.filter((o) => !o.presenta).length;
-    return h('section.centro.resultado', {}, h('h1', {}, j.puesto === 1 ? '¡Has ganado!' : M.fin), h('strong', {}, `${j.puesto}.º`), h('p', {}, `${T.puntos(j.puntos)} puntos entre ${n} jugadores`), ...x.premios.filter((p) => p.quien === j.id).map((p) => h('p.premio', {}, `${p.titulo}: ${p.dato}`)));
-  }
-  if (g?.tipo === 'pulsador') {
-    if (g.turno === j.id) return h('section.contesta', {}, h('h1', {}, M.tuTurno), mandoOpciones(x.pregunta?.opciones ?? null, tocado?.opcion ?? null, g.descartadas, true));
-    if (g.fuera.indexOf(j.id) >= 0) return centro(M.fuera, '', '.mal');
-    const mia = g.diferencias.filter((d) => d.quien === j.id)[0];
-    if (g.turno) return centro(M.otro(otro(x, g.turno), g.miPulso === 'perdido' && mia ? mia.ms : null));
-    if (x.fase === 'cerrar') return centro('…');
-    const veto = g.esperaHasta !== null && conexion.horaJuego(x) < g.esperaHasta;
-    if (veto) setTimeout(() => { clave = ''; pinta(); }, Math.max(60, (g.esperaHasta ?? 0) - conexion.horaJuego(x) + 20));
-    if (g.miPulso === 'enviado') return h('section.centro', {}, botonPulsador('…', '.hundido'), h('p', {}, M.esperando));
-    return h('section.centro', {}, botonPulsador(x.fase === 'preparar' ? M.ojo : M.pulsa, x.fase === 'preparar' ? '.pronto' : veto ? '.vetado' : ''), h('p', {}, veto ? M.pronto : g.rebote ? '¡Rebote!' : ' '));
-  }
-  if (x.fase === 'preparar') return centro(T.pantalla.pregunta(x.numero, x.total), x.pregunta?.tema ?? '');
+  if (g?.tipo === 'pulsador') return pPulsador(x, j);
+  if (x.fase === 'preparar') return x.modo?.rafaga && x.paso.pregunta > 1 ? centro('…') : centro(T.pantalla.pregunta(x.paso.pregunta, x.paso.preguntas), x.pregunta?.tema ?? '');
+  if (g?.tipo === 'escalera') return pEscalera(x);
+  if (g?.tipo === 'cifras') return pCifras(x);
   const mia = g?.tipo === 'todos' ? (g.mia ?? tocado?.opcion ?? null) : null;
-  return h('section.contesta', {}, h('p.guia', {}, x.fase === 'leer' ? M.escucha : mia !== null ? M.enviado : x.fase === 'cerrar' ? M.tarde : x.pregunta?.texto ?? ''), mandoOpciones(x.pregunta?.opciones ?? null, mia, [], x.fase === 'abrir'));
+  const abierta = x.fase === 'abrir' || (x.modo?.rafaga === true && x.fase === 'leer');
+  return h('section.contesta', {}, h('p.guia', {}, mia !== null ? M.enviado : abierta ? (x.pregunta?.texto ?? '') : x.fase === 'leer' ? M.escucha : M.tarde), mandoOpciones({ textos: x.pregunta?.opciones ?? null, elegida: mia, activas: abierta }));
 };
 
 const pPresentador = (x: Vista): HTMLElement => {
   if (x.fase === 'sala') { const j = yo(x); return j ? pSala(x, { ...j, anfitrion: true }) : centro(''); }
   const g = x.juego;
   const p = x.pregunta;
+  const s = x.solucion;
   const juegan = x.jugadores.filter((j) => !j.presenta).sort((a, b) => b.puntos - a.puntos);
+  const respondieron = g && g.tipo !== 'pulsador' ? g.respondieron.length : null;
+  const fila = (id: string, nombre: string, puntos: number, dibujo: HTMLElement, conBotones: boolean): HTMLElement =>
+    h('li', {}, dibujo, h('span', {}, nombre), conBotones ? boton('−100', '.suma', orden('sumar', { quien: id, puntos: -100 })) : null, h('b', {}, T.puntos(puntos)), conBotones ? boton('+100', '.suma', orden('sumar', { quien: id, puntos: 100 })) : null);
   return h('section.guion', {},
-    h('p.guia', {}, `${T.pantalla.pregunta(x.numero, x.total)} · ${x.modo?.nombre ?? ''}`),
+    h('p.guia', {}, `${T.pantalla.pregunta(x.paso.pregunta, x.paso.preguntas)} · ${x.modo?.nombre ?? ''}`),
     p ? h('h1', {}, p.texto || p.tema) : null,
-    p && x.solucion ? h('p.solucion', {}, forma(x.solucion.correcta), `${LETRAS[x.solucion.correcta] ?? ''}. ${p.opciones?.[x.solucion.correcta] ?? ''}`) : null,
-    x.solucion?.explicacion ? h('p.nota', {}, x.solucion.explicacion) : null,
-    g?.tipo === 'todos' && x.fase === 'abrir' ? h('p', {}, `Han contestado ${g.respondieron.length} de ${juegan.length}`) : null,
+    p && s ? h('p.solucion', {}, s.numero !== null ? T.cifra(s.numero, p.unidad ?? '') : forma(s.correcta), s.numero !== null ? null : `${LETRAS[s.correcta] ?? ''}. ${p.opciones?.[s.correcta] ?? ''}`) : null,
+    s?.explicacion ? h('p.nota', {}, s.explicacion) : null,
+    respondieron !== null && x.fase === 'abrir' ? h('p', {}, `Han contestado ${respondieron} de ${juegan.length}`) : null,
     g?.tipo === 'pulsador' && g.turno ? h('p', {}, T.pantalla.contesta(otro(x, g.turno))) : null,
-    h('ul.marcador', {}, ...juegan.map((j) => h('li', {}, figura(j.figura, j.color), h('span', {}, j.nombre), boton('−100', '.suma', orden('sumar', { quien: j.id, puntos: -100 })), h('b', {}, T.puntos(j.puntos)), boton('+100', '.suma', orden('sumar', { quien: j.id, puntos: 100 }))))));
+    x.equipos.length ? h('ul.marcador', {}, ...[...x.equipos].sort((a, b) => b.puntos - a.puntos).map((e) => fila(e.id, nombreEquipo(e.equipo), e.puntos, h('i.bola', { style: `background:${COLORES[e.equipo] ?? ''}` }), true))) : null,
+    h('ul.marcador', {}, ...juegan.map((j) => fila(j.id, j.nombre, j.puntos, figura(j.figura, j.color), x.equipos.length === 0))));
 };
 
 const barra = (x: Vista, j: VistaJugador): HTMLElement => {
@@ -195,14 +381,37 @@ const barra = (x: Vista, j: VistaJugador): HTMLElement => {
   if (x.fase === 'sala') return h('footer', {}, mas, boton(M.empezar, '.principal', () => { despierta.arranca(); conexion.manda('empezar'); }));
   if (x.fase === 'podio') return h('footer', {}, boton(M.aSala, '.lado', orden('sala')), boton(M.otra, '.principal', orden('empezar')));
   if (x.pausa) return h('footer', {}, mas, x.pausa.motivo === 'manual' ? boton('Seguir', '.principal', orden('seguir')) : null);
-  const fino = !j.presenta && (x.fase === 'leer' || x.fase === 'abrir' || x.fase === 'cerrar' || x.fase === 'preparar');
+  const fino = !j.presenta && (x.fase === 'leer' || x.fase === 'abrir' || x.fase === 'cerrar' || x.fase === 'preparar' || x.modo?.rafaga === true);
   return h(`footer${fino ? '.fino' : ''}`, {}, mas, boton('Pausa', '.lado', orden('pausa')), fino ? null : boton('Siguiente', '.principal', orden('siguiente')));
 };
 
-const cierraHoja = (): void => { hojaAbierta = false; hoja.className = ''; pon(hoja); };
+/* Una sola caja de texto para toda la partida: si se volviera a crear, se perdería lo escrito. */
+const eco = h('p.eco', { role: 'status' });
+const dichoA = (x: Vista): Dicho | null => {
+  const equipos = x.equipos.map((e) => { const n = nombreEquipo(e.equipo); return { id: e.id, rotulo: n, nombres: [n, n.replace(/e?s$/, ''), n.replace(/s$/, '')] }; });
+  return interpreta(caja.value, [...equipos, ...(x.equipos.length ? [] : x.jugadores.filter((j) => !j.presenta).map((j) => ({ id: j.id, rotulo: j.nombre, nombres: [j.nombre] })))]);
+};
+const obedece = (e: Event): void => {
+  e.preventDefault();
+  const x = v;
+  if (!x || caja.value.trim() === '') return;
+  const d = dichoA(x);
+  if (!d) { eco.textContent = M.noEntiendo; return; }
+  if (d.tipo === 'sumar' && !yo(x)?.presenta) { eco.textContent = M.soloPresenta; return; }
+  if (d.confirma && !window.confirm(`¿${d.hace}?`)) return;
+  conexion.manda(d.tipo, d.datos);
+  eco.textContent = `Hecho: ${d.hace.charAt(0).toLowerCase()}${d.hace.slice(1)}.`;
+  caja.value = '';
+};
+const caja = h('input', { type: 'text', maxlength: 80, placeholder: M.ordenesEjemplo, 'aria-label': M.ordenes, autocomplete: 'off', enterkeyhint: 'send' }) as HTMLInputElement;
+const dictado = h('form.dictado', { submit: obedece }, h('label', {}, M.ordenes), h('div.renglon', {}, caja, h('button.lado', { type: 'submit' }, 'Hazlo')), eco);
+
+const cierraHoja = (): void => { hojaAbierta = false; hoja.className = ''; eco.textContent = ''; pon(hoja); };
 const pintaHoja = (x: Vista): void => {
   const j = yo(x);
   if (!j || !manda(x)) return cierraHoja();
+  /* Mientras se escribe una orden no se repinta: el teclado del móvil se cerraría. */
+  if (document.activeElement === caja && caja.value !== '') return;
   const jugando = x.fase !== 'sala' && x.fase !== 'podio';
   const y = hoja.scrollTop;
   const haz = (tipo: string, pregunta?: string) => (): void => { if (!pregunta || window.confirm(pregunta)) { conexion.manda(tipo); cierraHoja(); } };
@@ -211,12 +420,13 @@ const pintaHoja = (x: Vista): void => {
   pon(hoja, h('div.panel', {},
     h('div.tira', {}, h('h2', {}, 'Mando'), boton('Cerrar', '.lado', cierraHoja)),
     x.aviso ? h('p.falta', {}, x.aviso) : null,
+    jugando ? dictado : null,
     jugando ? h('div.acciones', {}, boton('Repetir pregunta', '.lado', haz('repetir')), boton('Siguiente', '.lado', haz('siguiente')), boton('Anular pregunta', '.lado', haz('anular', '¿Anular esta pregunta? Los puntos que haya dado se devuelven.')), boton('Terminar partida', '.lado', haz('terminar', '¿Terminar la partida y pasar al podio?'))) : null,
     selector<EstiloLectura>('Cómo lee la voz (desde la próxima lectura)', T.estilo, x.ajustes.estilo, (estilo) => ajusta({ estilo })),
     h('fieldset', {}, h('legend', {}, 'Volumen en la tele'), deslizador('Voz', 'voz'), deslizador('Música', 'musica'), deslizador('Efectos', 'efectos')),
     interruptor('Leer la explicación', x.ajustes.leeExplicacion, (leeExplicacion) => ajusta({ leeExplicacion })),
     interruptor('Pasar de pregunta automáticamente', x.ajustes.automatico, (automatico) => ajusta({ automatico })),
-    h('fieldset', {}, h('legend', {}, 'Jugadores'), ...x.jugadores.filter((o) => o.id !== j.id).map((o) => h('div.persona', {}, figura(o.figura, o.color), h('span', {}, `${o.nombre}${o.conectado ? '' : ' (sin conexión)'}`), boton('Dar mando', '.lado', orden('ceder', { quien: o.id })), boton('Sacar', '.lado', () => { if (window.confirm(`¿Sacar a ${o.nombre}?`)) conexion.manda('expulsar', { quien: o.id }); })))),
+    x.jugadores.length > 1 ? h('fieldset', {}, h('legend', {}, 'Jugadores'), ...x.jugadores.filter((p) => p.id !== j.id).map((p) => h('div.persona', {}, figura(p.figura, p.color), h('span', {}, `${p.nombre}${p.conectado ? '' : ' (sin conexión)'}`), boton('Dar mando', '.lado', orden('ceder', { quien: p.id })), boton('Sacar', '.lado', () => { if (window.confirm(`¿Sacar a ${p.nombre}?`)) conexion.manda('expulsar', { quien: p.id }); })))) : null,
     boton('Salir de la sala', '.lado', () => { if (window.confirm('¿Salir? Perderás tus puntos.')) { conexion.manda('salir'); cierraHoja(); } })));
   hoja.scrollTop = y;
 };

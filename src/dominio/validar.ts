@@ -1,4 +1,4 @@
-import type { Ajustes, EstiloLectura, Orden, Pregunta, VeladaId } from './tipos.ts';
+import type { Ajustes, EstiloLectura, Fuente, ModoId, Orden, Pregunta, VeladaId } from './tipos.ts';
 
 export const esObjeto = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 export const esOpcion = (x: unknown): x is { opcion: number } => esObjeto(x) && Number.isInteger(x.opcion) && Number(x.opcion) >= 0 && Number(x.opcion) < 4;
@@ -9,55 +9,95 @@ export const leeOrden = (x: unknown): Orden | null =>
     : null;
 
 const ESTILOS: readonly EstiloLectura[] = ['normal', 'rapido', 'ametralladora', 'lento', 'suspense', 'solo-pregunta', 'muda'];
-const VELADAS: readonly VeladaId[] = ['corta', 'larga', 'todos', 'pulsador'];
+const VELADAS: readonly VeladaId[] = ['corta', 'media', 'larga', 'maraton', 'sorpresa', 'todos', 'cifras', 'pulsador', 'lluvia', 'escalera', 'propia'];
+const FUENTES: readonly Fuente[] = ['todas', 'propias', 'serie'];
+export const esEstilo = (x: unknown): EstiloLectura | null => ESTILOS.find((e) => e === x) ?? null;
 const entre = (x: unknown, min: number, max: number, si: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : si);
 const logico = (x: unknown, si: boolean): boolean => (typeof x === 'boolean' ? x : si);
+export const MAX_POR_JUEGO = 15;
 
 /** Aplica solo los campos válidos; el resto se queda como estaba. */
 export const mezclaAjustes = (a: Ajustes, x: unknown): Ajustes => {
   if (!esObjeto(x)) return a;
   const v = esObjeto(x.volumen) ? x.volumen : {};
+  const n = esObjeto(x.propia) ? x.propia : {};
+  const cuantas = (m: ModoId): number => Math.round(entre(n[m], 0, MAX_POR_JUEGO, a.propia[m]));
+  const equipos = Math.round(entre(x.equipos, 0, 6, a.equipos));
   return {
-    estilo: ESTILOS.find((e) => e === x.estilo) ?? a.estilo,
+    estilo: esEstilo(x.estilo) ?? a.estilo,
     velada: VELADAS.find((e) => e === x.velada) ?? a.velada,
     leeExplicacion: logico(x.leeExplicacion, a.leeExplicacion),
     restar: logico(x.restar, a.restar),
     peques: logico(x.peques, a.peques),
     automatico: logico(x.automatico, a.automatico),
+    velocidad: logico(x.velocidad, a.velocidad),
+    alcanza: logico(x.alcanza, a.alcanza),
     segundos: Math.round(entre(x.segundos, 8, 60, a.segundos)),
+    equipos: equipos === 1 ? 0 : equipos,
+    propia: { todos: cuantas('todos'), cifras: cuantas('cifras'), pulsador: cuantas('pulsador'), lluvia: cuantas('lluvia'), escalera: cuantas('escalera') },
+    fuente: FUENTES.find((f) => f === x.fuente) ?? a.fuente,
+    temasFuera: Array.isArray(x.temasFuera) ? [...new Set(x.temasFuera.filter((t): t is string => typeof t === 'string' && t.length <= 30))].slice(0, 60) : a.temasFuera,
     volumen: { voz: entre(v.voz, 0, 1, a.volumen.voz), musica: entre(v.musica, 0, 1, a.volumen.musica), efectos: entre(v.efectos, 0, 1, a.volumen.efectos) },
   };
 };
 
 const VETADOS = ['puta', 'puto', 'mierda', 'gilipollas', 'cabron', 'polla', 'zorra', 'nazi', 'hitler', 'maricon', 'subnormal'];
-const llano = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/** Palabras y nombres corrientes que contienen alguna de las vetadas. */
+const INOCENTES = /computad|computo|disputa|diputad|reputa|amputa|imputa|ignazi|apolla|repollad/g;
+/** Sin tildes ni mayúsculas, para comparar. */
+export const llano = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export const limpiaNombre = (x: unknown): string | null => {
   if (typeof x !== 'string') return null;
   const n = x.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
-  return n.length > 0 && !VETADOS.some((v) => llano(n).replace(/[^a-z]/g, '').includes(v)) ? n : null;
+  const letras = llano(n).replace(/[^a-z]/g, '').replace(INOCENTES, '');
+  return n.length > 0 && !VETADOS.some((v) => letras.includes(v)) ? n : null;
 };
 
 const texto = (x: unknown, max: number): x is string => typeof x === 'string' && x.trim().length > 0 && x.length <= max;
+export const MAX_IMAGEN = 700_000;
+/** Solo imágenes incrustadas: sin direcciones de fuera, el juego funciona sin internet y nadie rastrea a quien juega. */
+const esImagen = (x: unknown): x is string => typeof x === 'string' && x.length <= MAX_IMAGEN && /^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(x);
 
-export const leePreguntas = (x: unknown, origen: string): { readonly buenas: readonly Pregunta[]; readonly errores: readonly string[] } => {
-  if (!Array.isArray(x)) return { buenas: [], errores: [`${origen}: tiene que ser una lista de preguntas`] };
+export type Origen = { readonly nombre: string; readonly propia: boolean };
+
+/** Una pregunta de fuera, o el motivo por el que no vale. */
+export const leePregunta = (p: unknown, origen: Origen): Pregunta | string => {
+  if (!esObjeto(p)) return 'no es una pregunta';
+  if (!texto(p.texto, 200)) return 'falta el texto, o pasa de 200 letras';
+  const numero = p.numero === undefined || p.numero === null ? null : p.numero;
+  const opciones = Array.isArray(p.opciones) ? p.opciones.filter((o): o is string => texto(o, 60)).map((o) => o.trim()) : [];
+  if (numero === null) {
+    if (!Array.isArray(p.opciones) || p.opciones.length !== 4 || opciones.length !== 4) return 'hacen falta 4 respuestas de hasta 60 letras (la primera, la buena) o un número';
+    if (new Set(opciones.map((o) => llano(o))).size !== 4) return 'hay respuestas repetidas';
+  } else if (!Number.isInteger(numero) || Number(numero) < 0 || Number(numero) > 999_999_999_999) return 'el número tiene que ser entero y no negativo';
+  if (p.imagen !== undefined && p.imagen !== null && p.imagen !== '' && !esImagen(p.imagen)) return 'la imagen no vale o pesa demasiado';
+  const clave = numero === null ? opciones[0] : String(numero);
+  return {
+    id: `${origen.nombre}:${p.texto.trim()}|${clave ?? ''}`,
+    texto: p.texto.trim(),
+    opciones: numero === null ? opciones : [],
+    numero: numero === null ? null : { valor: Number(numero), unidad: texto(p.unidad, 20) ? p.unidad.trim() : '' },
+    imagen: esImagen(p.imagen) ? p.imagen : null,
+    aclara: p.aclara === true && esImagen(p.imagen),
+    explicacion: texto(p.explicacion, 300) ? p.explicacion.trim() : '',
+    tema: texto(p.tema, 30) ? p.tema.trim() : 'General',
+    dificultad: Math.round(entre(p.dificultad, 1, 5, 2)),
+    edadMinima: entre(p.edadMinima, 0, 99, 0),
+    propia: origen.propia,
+  };
+};
+
+export const leePreguntas = (x: unknown, nombre: string, propia = false): { readonly buenas: readonly Pregunta[]; readonly errores: readonly string[] } => {
+  if (!Array.isArray(x)) return { buenas: [], errores: [`${nombre}: tiene que ser una lista de preguntas`] };
   const buenas: Pregunta[] = [];
   const errores: string[] = [];
+  const ya = new Set<string>();
   x.forEach((p: unknown, i) => {
-    const lista: readonly unknown[] = esObjeto(p) && Array.isArray(p.opciones) ? p.opciones : [];
-    const [a, b, c, d] = lista;
-    if (esObjeto(p) && texto(p.texto, 200) && lista.length === 4 && texto(a, 60) && texto(b, 60) && texto(c, 60) && texto(d, 60) && new Set(lista).size === 4)
-      buenas.push({
-        id: `${origen}:${p.texto}`,
-        texto: p.texto,
-        opciones: [a, b, c, d],
-        explicacion: texto(p.explicacion, 300) ? p.explicacion : '',
-        tema: texto(p.tema, 30) ? p.tema : 'General',
-        dificultad: entre(p.dificultad, 1, 5, 2),
-        edadMinima: entre(p.edadMinima, 0, 99, 0),
-      });
-    else errores.push(`${origen}, pregunta ${i + 1}: hace falta "texto" y 4 "opciones" distintas (la primera, la buena)`);
+    const q = leePregunta(p, { nombre, propia });
+    if (typeof q === 'string') errores.push(`${nombre}, pregunta ${i + 1}: ${q}`);
+    else if (ya.has(q.id)) errores.push(`${nombre}, pregunta ${i + 1}: está repetida`);
+    else { ya.add(q.id); buenas.push(q); }
   });
   return { buenas, errores };
 };

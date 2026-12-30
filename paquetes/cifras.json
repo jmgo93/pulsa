@@ -1,0 +1,272 @@
+[
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Cuántos huesos tiene un esqueleto adulto?",
+  "numero": 206,
+  "unidad": "huesos",
+  "explicacion": "Son doscientos seis. Al nacer hay cerca de trescientos, y muchos se sueldan al crecer."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántos dientes de leche tiene un niño cuando le han salido todos?",
+  "numero": 20,
+  "unidad": "dientes",
+  "explicacion": "Son veinte. Empiezan a caerse hacia los seis años."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántos metros mide la torre Eiffel, con sus antenas?",
+  "numero": 330,
+  "unidad": "metros",
+  "explicacion": "Mide trescientos treinta metros. Creció un poco en dos mil veintidós, al cambiarle la antena."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Cuántos metros de altura tiene el Everest?",
+  "numero": 8849,
+  "unidad": "metros",
+  "explicacion": "Tiene ocho mil ochocientos cuarenta y nueve metros, según la medida de dos mil veinte."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Cuántos metros de altura tiene el Teide?",
+  "numero": 3715,
+  "unidad": "metros",
+  "explicacion": "Tiene tres mil setecientos quince metros. Es el pico más alto de España."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántas provincias tiene España?",
+  "numero": 50,
+  "unidad": "provincias",
+  "explicacion": "Son cincuenta. Ceuta y Melilla son ciudades autónomas, no provincias."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuántos países forman la Unión Europea?",
+  "numero": 27,
+  "unidad": "países",
+  "explicacion": "Son veintisiete, desde que salió el Reino Unido en dos mil veinte."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Cuántos kilómetros mide la Tierra de lado a lado, por el ecuador?",
+  "numero": 12756,
+  "unidad": "kilómetros",
+  "explicacion": "Mide doce mil setecientos cincuenta y seis kilómetros. De polo a polo es un poco menos."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántas rayas tiene la bandera de Estados Unidos?",
+  "numero": 13,
+  "unidad": "rayas",
+  "explicacion": "Tiene trece rayas, una por cada colonia que se independizó. Las estrellas son cincuenta."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿En qué año pisó la Luna una persona por primera vez?",
+  "numero": 1969,
+  "unidad": "año",
+  "explicacion": "Fue en mil novecientos sesenta y nueve, el veinte de julio."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Cuántos kilómetros hay, de media, de la Tierra a la Luna?",
+  "numero": 384400,
+  "unidad": "kilómetros",
+  "explicacion": "Hay unos trescientos ochenta y cuatro mil cuatrocientos kilómetros. Caben casi treinta Tierras en fila."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Cuántos días tarda Marte en dar una vuelta al Sol?",
+  "numero": 687,
+  "unidad": "días",
+  "explicacion": "Tarda seiscientos ochenta y siete días: casi dos años de los nuestros."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿En qué año se inauguró la torre Eiffel?",
+  "numero": 1889,
+  "unidad": "año",
+  "explicacion": "Fue en mil ochocientos ochenta y nueve, para la Exposición Universal de París."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿En qué año se hundió el Titanic?",
+  "numero": 1912,
+  "unidad": "año",
+  "explicacion": "Se hundió en abril de mil novecientos doce, en su primer viaje."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿En qué año empezó la Revolución francesa?",
+  "numero": 1789,
+  "unidad": "año",
+  "explicacion": "Empezó en mil setecientos ochenta y nueve, con la toma de la Bastilla."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿En qué año cayó el Imperio romano de Occidente?",
+  "numero": 476,
+  "unidad": "año",
+  "explicacion": "Fue en el año cuatrocientos setenta y seis. El de Oriente duró casi mil años más."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuántos años duró la guerra de los Cien Años?",
+  "numero": 116,
+  "unidad": "años",
+  "explicacion": "Duró ciento dieciséis años, con treguas largas entre medias."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿En qué año se inauguró el museo del Prado?",
+  "numero": 1819,
+  "unidad": "año",
+  "explicacion": "Abrió en mil ochocientos diecinueve, con unos trescientos cuadros."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿En qué año se publicó la primera parte del Quijote?",
+  "numero": 1605,
+  "unidad": "año",
+  "explicacion": "Se publicó en mil seiscientos cinco. La segunda llegó diez años después."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuántos años tenía Mozart cuando murió?",
+  "numero": 35,
+  "unidad": "años",
+  "explicacion": "Tenía treinta y cinco años, y había escrito más de seiscientas obras."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuántas sinfonías numeradas compuso Beethoven?",
+  "numero": 9,
+  "unidad": "sinfonías",
+  "explicacion": "Compuso nueve. La última acaba con el Himno de la alegría."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuántos elementos tiene la tabla periódica?",
+  "numero": 118,
+  "unidad": "elementos",
+  "explicacion": "Tiene ciento dieciocho. El último es el oganesón."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuántos metros recorre el sonido en un segundo, en el aire a veinte grados?",
+  "numero": 343,
+  "unidad": "metros",
+  "explicacion": "Recorre trescientos cuarenta y tres metros. En el agua va más de cuatro veces más rápido."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántos minutos dura un partido de fútbol, sin contar los añadidos?",
+  "numero": 90,
+  "unidad": "minutos",
+  "explicacion": "Dura noventa minutos: dos partes de cuarenta y cinco."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántos metros mide de largo una piscina olímpica?",
+  "numero": 50,
+  "unidad": "metros",
+  "explicacion": "Mide cincuenta metros. En los mil quinientos libres se recorre treinta veces."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántas cartas tiene una baraja francesa, sin comodines?",
+  "numero": 52,
+  "unidad": "cartas",
+  "explicacion": "Tiene cincuenta y dos: trece de cada palo."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿En qué año ganó España su primer Mundial de fútbol masculino?",
+  "numero": 2010,
+  "unidad": "año",
+  "explicacion": "Fue en dos mil diez, en Sudáfrica, con un gol de Iniesta."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿En qué año se jugó el primer Mundial de fútbol?",
+  "numero": 1930,
+  "unidad": "año",
+  "explicacion": "Fue en mil novecientos treinta, y lo ganó Uruguay en su casa."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Cuántos minutos tiene un día entero?",
+  "numero": 1440,
+  "unidad": "minutos",
+  "explicacion": "Tiene mil cuatrocientos cuarenta: veinticuatro horas de sesenta minutos."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuánto suman todos los números del uno al cien?",
+  "numero": 5050,
+  "unidad": "",
+  "explicacion": "Suman cinco mil cincuenta. El truco es juntarlos por parejas que sumen ciento uno."
+ }
+]

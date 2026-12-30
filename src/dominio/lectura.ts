@@ -1,12 +1,12 @@
 import type { EstiloLectura, Fonoteca, Id, LecturaViva, Pieza, Ritmo } from './tipos.ts';
 
 export const LETRAS = ['A', 'B', 'C', 'D'] as const;
-export const VOZ_LETRAS = ['A.', 'Be.', 'Ce.', 'De.'] as const;
 export const FRASES = {
   bienvenida: '¡Bienvenidos! Escanead el código con el móvil, elegid nombre y en un minuto estamos jugando.',
   correcta: 'La respuesta correcta es:',
   podio: '¡Y hasta aquí hemos llegado! Vamos a ver quién se sube al podio.',
   ultima: 'Atención, que esta es la última pregunta.',
+  oro: '¡Empate! Lo decide una pregunta de oro. Solo pulsan quienes van en cabeza.',
 } as const;
 
 const POR_ESTILO: Readonly<Record<EstiloLectura, { ritmo: Ritmo; pausa: number; opciones: boolean; voz: boolean; dramaMs: number }>> = {

@@ -2,102 +2,103 @@ import { modos } from '../modos/indice.ts';
 import type { ModoOpaco } from '../modos/indice.ts';
 import { FRASES, estilo, guion } from './lectura.ts';
 import type { Trozo } from './lectura.ts';
-import { anulaPregunta, apunta, reparte, total } from './puntos.ts';
-import type { Ajustes, ContextoPregunta, Entorno, Fase, Id, Jugador, ModoId, MotivoPausa, Mundo, Pregunta, PreguntaViva, Sala, VeladaId } from './tipos.ts';
+import { anulaPregunta, apunta, deEquipos, idEquipo, reparte, total } from './puntos.ts';
+import type { Ajustes, ContextoPregunta, Entorno, EstiloLectura, Fase, Id, Jugador, MotivoPausa, Mundo, Pregunta, PreguntaViva, Ronda, Sala } from './tipos.ts';
+import { aptas, baraja, eligePreguntas, planDe } from './veladas.ts';
 
 export const MAX_JUGADORES = 40;
 const PREPARAR_MIN_MS = 1800;
+const PREPARAR_RAFAGA_MS = 250;
 const PREPARAR_MAX_MS = 8000;
-
-export const VELADAS: Readonly<Record<VeladaId, readonly { readonly modo: ModoId; readonly n: number }[]>> = {
-  corta: [{ modo: 'todos', n: 6 }, { modo: 'pulsador', n: 4 }],
-  larga: [{ modo: 'todos', n: 8 }, { modo: 'pulsador', n: 6 }, { modo: 'todos', n: 6 }],
-  todos: [{ modo: 'todos', n: 10 }],
-  pulsador: [{ modo: 'pulsador', n: 10 }],
-};
+const REVELAR_RAFAGA_MS = 1700;
+const CERRAR_RAFAGA_MS = 150;
 
 export const AJUSTES: Ajustes = {
-  estilo: 'normal', leeExplicacion: true, volumen: { voz: 1, musica: 0.5, efectos: 0.8 }, restar: false, peques: false, automatico: true, segundos: 15, velada: 'corta',
+  estilo: 'normal', leeExplicacion: true, volumen: { voz: 1, musica: 0.5, efectos: 0.8 }, restar: false, peques: false, automatico: true, segundos: 15, velocidad: true, alcanza: true, equipos: 0,
+  velada: 'corta', propia: { todos: 5, cifras: 2, pulsador: 3, lluvia: 10, escalera: 0 }, fuente: 'todas', temasFuera: [],
 };
 
 export const salaNueva = (codigo: string): Sala => ({
-  codigo, jugadores: [], anfitrion: null, ajustes: AJUSTES, fase: 'sala', desde: 0, hasta: null, rondas: [], ronda: 0, indice: 0, estadoModo: null, abierto: 0,
+  codigo, jugadores: [], anfitrion: null, ajustes: AJUSTES, fase: 'sala', desde: 0, hasta: null, rondas: [], ronda: 0, indice: 0, estadoModo: null, estadoRonda: null, estadoRondaAntes: null, abierto: 0, extra: 0, prestado: null,
   lectura: null, clips: {}, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, pausa: null, pausado: 0, vistas: [], aviso: null,
 });
+/** Una partida guardada por una versión anterior puede no traer todos los campos. */
+export const restaura = (x: Partial<Sala>): Sala => {
+  const base = salaNueva('');
+  const s = { ...base, ...x, ajustes: { ...base.ajustes, ...x.ajustes, propia: { ...base.ajustes.propia, ...x.ajustes?.propia } } };
+  return { ...s, jugadores: s.jugadores.map((j) => ({ ...j, equipo: j.equipo ?? 0 })) };
+};
 
 /** La hora de juego se congela en pausa: por eso ningún plazo hay que corregirlo al seguir. */
 export const horaJuego = (s: Sala, ahora: number): number => (s.pausa?.en ?? ahora) - s.pausado;
 
-export const preguntaActual = (s: Sala): PreguntaViva | null => s.rondas[s.ronda]?.preguntas[s.indice] ?? null;
+export const rondaActual = (s: Sala): Ronda | null => s.rondas[s.ronda] ?? null;
+export const preguntaActual = (s: Sala): PreguntaViva | null => rondaActual(s)?.preguntas[s.indice] ?? null;
 export const modoActual = (s: Sala): ModoOpaco | null => {
-  const r = s.rondas[s.ronda];
+  const r = rondaActual(s);
   return r ? modos[r.modo] : null;
 };
+/** Número único de pregunta en toda la partida: es la clave del libro de puntos. */
 export const numeroPregunta = (s: Sala): number => s.rondas.slice(0, s.ronda).reduce((n, r) => n + r.preguntas.length, 0) + s.indice;
 export const totalPreguntas = (s: Sala): number => s.rondas.reduce((n, r) => n + r.preguntas.length, 0);
 export const compiten = (s: Sala): readonly Jugador[] => s.jugadores.filter((j) => !j.presenta);
-const presentes = (s: Sala): readonly Id[] => compiten(s).filter((j) => j.conectado).map((j) => j.id);
+const presentes = (s: Sala): readonly Id[] => {
+  const oro = rondaActual(s)?.oro;
+  return compiten(s).filter((j) => j.conectado && (!oro || oro.includes(j.id))).map((j) => j.id);
+};
+export const segundosDe = (s: Sala): number => Math.max(3, (modoActual(s)?.segundos(s.ajustes.segundos) ?? s.ajustes.segundos) + s.extra);
+const equiposDe = (s: Sala): Readonly<Record<Id, number>> | null => (s.ajustes.equipos ? Object.fromEntries(s.jugadores.map((j) => [j.id, j.equipo])) : null);
 
-export const puestos = (s: Sala): Readonly<Record<Id, number>> => {
-  const t = compiten(s).map((j) => ({ id: j.id, p: total(s.libro, j.id) }));
+/** Puesto de cada uno. Empatar es compartir puesto. */
+const clasifica = (s: Sala, ids: readonly Id[]): Readonly<Record<Id, number>> => {
+  const t = ids.map((id) => ({ id, p: total(s.libro, id) }));
   return Object.fromEntries(t.map((x) => [x.id, 1 + t.filter((y) => y.p > x.p).length]));
 };
+export const equiposVivos = (s: Sala): readonly number[] => (s.ajustes.equipos ? Array.from({ length: s.ajustes.equipos }, (_, i) => i).filter((n) => compiten(s).some((j) => j.equipo === n)) : []);
+export const puestos = (s: Sala): Readonly<Record<Id, number>> => ({ ...clasifica(s, compiten(s).map((j) => j.id)), ...clasifica(s, equiposVivos(s).map(idEquipo)) });
 
 export const contexto = (s: Sala, ent: Entorno): ContextoPregunta | null => {
   const pregunta = preguntaActual(s);
-  return pregunta && { pregunta, ahora: horaJuego(s, ent.mundo.ahora), abierto: s.abierto, segundos: s.ajustes.segundos, jugadores: presentes(s), ventanaMs: ent.ventanaMs, azar: ent.mundo.azar };
+  return pregunta && { pregunta, ahora: horaJuego(s, ent.mundo.ahora), abierto: s.abierto, segundos: segundosDe(s), jugadores: presentes(s), equipos: equiposDe(s), ventanaMs: ent.ventanaMs, azar: ent.mundo.azar };
 };
 
-const baraja = <T>(xs: readonly T[], azar: Mundo['azar']): readonly T[] => {
-  const r = [...xs];
-  for (let i = r.length - 1; i > 0; i--) {
-    const j = azar(i + 1);
-    [r[i], r[j]] = [r[j] as T, r[i] as T];
-  }
-  return r;
-};
-
-const aviva = (p: Pregunta, azar: Mundo['azar']): PreguntaViva => {
-  const opciones = baraja(p.opciones, azar);
-  return { id: p.id, texto: p.texto, opciones, correcta: opciones.indexOf(p.opciones[0]), explicacion: p.explicacion, tema: p.tema };
-};
-
-/** Primero lo no visto; si no llega, lo que hace más tiempo que salió. Después, de fácil a difícil y sin repetir tema seguido. */
-const elige = (banco: readonly Pregunta[], vistas: readonly Id[], n: number, azar: Mundo['azar']): readonly Pregunta[] => {
-  const nuevas = baraja(banco.filter((p) => !vistas.includes(p.id)), azar);
-  const viejas = vistas.flatMap((v) => banco.filter((p) => p.id === v));
-  const quedan = [...nuevas, ...viejas].slice(0, n).sort((a, b) => a.dificultad - b.dificultad);
-  const orden: Pregunta[] = [];
-  while (quedan.length > 0) {
-    const i = quedan.findIndex((p) => p.tema !== orden[orden.length - 1]?.tema);
-    orden.push(...quedan.splice(Math.max(0, i), 1));
-  }
-  return orden;
+const aviva = (p: Pregunta, mundo: Mundo): PreguntaViva => {
+  const opciones = baraja(p.opciones, mundo.azar);
+  return { id: p.id, texto: p.texto, opciones, correcta: p.numero ? -1 : opciones.indexOf(p.opciones[0] ?? ''), numero: p.numero, imagen: p.imagen ? mundo.id() : null, aclara: p.aclara, explicacion: p.explicacion, tema: p.tema };
 };
 
 const a = (s: Sala, fase: Fase, ahora: number, dura: number | null): Sala => ({ ...s, fase, desde: ahora, hasta: dura === null ? null : ahora + dura, aviso: null });
 
+/** Manda lo más concreto: la ráfaga, luego lo prestado por el presentador y, si no, lo de la sala. */
+const estiloDe = (s: Sala): EstiloLectura => {
+  const e = s.prestado?.estilo ?? s.ajustes.estilo;
+  return modoActual(s)?.rafaga && e !== 'muda' ? 'ametralladora' : e;
+};
+
 const habla = (s: Sala, trozos: readonly Trozo[], inicio: number, ent: Entorno, suma = false): Sala => {
-  const g = guion(trozos, inicio, s.ajustes.estilo, ent.fonoteca, ent.mundo.id, s.clips);
+  const g = guion(trozos, inicio, estiloDe(s), ent.fonoteca, ent.mundo.id, s.clips);
   return { ...s, lectura: g.lectura, clips: suma ? { ...s.clips, ...g.clips } : g.clips };
 };
 
 const presenta = (s: Sala, t: number, ent: Entorno): Sala => {
+  const r = rondaActual(s);
   const m = modoActual(s);
-  if (!m) return s;
-  const h = habla(s, [{ papel: 'frase', texto: m.voz }], t + 900, ent);
-  return a(h, 'presentacion', t, Math.max(6000, (h.lectura?.fin ?? t) - t + 800));
+  if (!m || !r) return s;
+  /* La regla se explica sin prisa, aunque el juego sea a toda velocidad. */
+  const g = guion([{ papel: 'frase', texto: r.oro ? FRASES.oro : m.voz }], t + 900, s.ajustes.estilo, ent.fonoteca, ent.mundo.id, {});
+  const lista: Sala = { ...s, estadoRonda: m.iniciaRonda(r.preguntas.length), estadoRondaAntes: null, lectura: g.lectura, clips: g.clips };
+  return a(lista, 'presentacion', t, Math.max(6000, g.lectura.fin - t + 800));
 };
 
 const guionPregunta = (s: Sala, inicio: number, ent: Entorno): Sala => {
   const p = preguntaActual(s);
   const m = modoActual(s);
   if (!p || !m) return s;
-  const e = estilo(s.ajustes.estilo);
+  const e = estilo(estiloDe(s));
   return habla(
     s,
     [
-      { papel: 'pregunta', texto: p.texto, pausa: e.pausa + 250 },
+      { papel: 'pregunta', texto: p.texto, pausa: m.rafaga ? 0 : e.pausa + 250 },
       ...(m.leeOpciones && e.opciones ? p.opciones.map((texto, indice): Trozo => ({ papel: 'opcion', indice, texto })) : []),
     ],
     inicio,
@@ -105,18 +106,22 @@ const guionPregunta = (s: Sala, inicio: number, ent: Entorno): Sala => {
   );
 };
 
+const encadenada = (s: Sala): boolean => (modoActual(s)?.rafaga ?? false) && s.indice > 0;
+
 const prepara = (s: Sala, t: number, ent: Entorno): Sala => {
-  const ultima = numeroPregunta(s) === totalPreguntas(s) - 1 && totalPreguntas(s) > 1;
-  const h = guionPregunta({ ...s, estadoModo: modoActual(s)?.inicia() ?? null, abierto: 0, clips: {} }, t, ent);
+  const ultima = numeroPregunta(s) === totalPreguntas(s) - 1 && totalPreguntas(s) > 1 && !encadenada(s) && !rondaActual(s)?.oro;
+  const prestado = s.prestado && s.prestado.quedan > 0 ? { ...s.prestado, quedan: s.prestado.quedan - 1 } : null;
+  const h = guionPregunta({ ...s, prestado, extra: 0, estadoModo: modoActual(s)?.inicia(s.estadoRonda) ?? null, abierto: 0, clips: {} }, t, ent);
   const conFrase = ultima ? habla(h, [{ papel: 'frase', texto: FRASES.ultima }], t + 200, ent, true) : { ...h, lectura: null };
   /* Los clips de la pregunta viajan ya para precargarse; la pantalla avisa con `lista`. */
   return a(conFrase, 'preparar', t, PREPARAR_MAX_MS);
 };
 
 const lee = (s: Sala, t: number, ent: Entorno): Sala => {
-  const h = guionPregunta(s, t + 500, ent);
-  /* En los modos de pulsador vale desde que se ve la pregunta: si el botón está activo, pulsar no puede ser «demasiado pronto». */
-  return a({ ...h, abierto: modoActual(s)?.enLectura ? t : t + 500 }, 'leer', t, (h.lectura?.fin ?? t) - t);
+  const espera = encadenada(s) ? 100 : 500;
+  const h = guionPregunta(s, t + espera, ent);
+  /* Si se puede actuar durante la lectura, vale desde que se ve la pregunta: con el botón activo, pulsar no puede ser «demasiado pronto». */
+  return a({ ...h, abierto: modoActual(s)?.enLectura ? t : t + espera }, 'leer', t, (h.lectura?.fin ?? t) - t);
 };
 
 const abre = (s: Sala, t: number, corta: boolean): Sala => a({ ...s, abierto: corta ? s.abierto : t, lectura: null, clips: {} }, 'abrir', t, 0);
@@ -126,38 +131,67 @@ const revela = (s: Sala, t: number, ent: Entorno): Sala => {
   const c = contexto(s, ent);
   const m = modoActual(s);
   if (!p || !c || !m) return s;
-  const b = reparte(m.resultados(s.estadoModo, c), c.jugadores, s.rachas, numeroPregunta(s), !m.enLectura, s.ajustes.restar);
-  const anotada: Sala = { ...s, puestosAntes: s.libro.length ? puestos(s) : {}, rachasAntes: s.rachas, rachas: b.rachas, libro: apunta(s.libro, b.apuntes) };
-  const h = habla(
-    anotada,
-    [
-      { papel: 'frase', texto: FRASES.correcta, pausa: s.ajustes.estilo === 'suspense' ? 1200 : 120 },
-      { papel: 'solucion', texto: p.opciones[p.correcta] ?? '', pausa: 500 },
-      ...(s.ajustes.leeExplicacion && p.explicacion ? [{ papel: 'explicacion' as const, texto: p.explicacion }] : []),
-    ],
-    t + 500,
-    ent,
-  );
-  return a(h, 'revelar', t, Math.max(5500, (h.lectura?.fin ?? t) - t + 1200));
+  const n = numeroPregunta(s);
+  const b = reparte(m.resultados(s.estadoModo, c), c.jugadores, s.rachas, n, { porTiempo: m.id === 'todos', velocidad: s.ajustes.velocidad, restar: s.ajustes.restar });
+  const equipos = c.equipos ? deEquipos(b.apuntes, c.equipos, c.jugadores, n, m.id === 'pulsador') : [];
+  const anotada: Sala = {
+    ...s,
+    puestosAntes: s.libro.length ? puestos(s) : {},
+    rachasAntes: s.rachas,
+    rachas: b.rachas,
+    libro: apunta(s.libro, [...b.apuntes, ...equipos]),
+    estadoRondaAntes: s.estadoRonda,
+    estadoRonda: m.trasPregunta(s.estadoRonda, s.estadoModo, c),
+  };
+  if (m.rafaga) return a({ ...anotada, lectura: null, clips: {} }, 'revelar', t, REVELAR_RAFAGA_MS);
+  /* En las de número, la cifra se ve y la explicación la dice con palabras. */
+  const solucion: readonly Trozo[] = p.numero ? [] : [{ papel: 'frase', texto: FRASES.correcta, pausa: estiloDe(s) === 'suspense' ? 1200 : 120 }, { papel: 'solucion', texto: p.opciones[p.correcta] ?? '', pausa: 500 }];
+  const explicacion: readonly Trozo[] = s.ajustes.leeExplicacion && p.explicacion ? [{ papel: 'explicacion', texto: p.explicacion }] : [];
+  const h = habla(anotada, [...solucion, ...explicacion], t + (p.numero ? 1600 : 500), ent);
+  return a(h, 'revelar', t, Math.max(p.numero ? 7000 : 5500, (h.lectura?.fin ?? t) - t + 1200));
+};
+
+const acabada = (s: Sala): boolean => {
+  const r = rondaActual(s);
+  return !r || s.indice + 1 >= r.preguntas.length || (modoActual(s)?.rondaAcabada(s.estadoRonda, presentes(s)) ?? false);
+};
+
+/** Quienes comparten el primer puesto y siguen ahí. En equipos, todos sus miembros. */
+const empatados = (s: Sala): readonly Id[] => {
+  if (s.rondas.some((r) => r.oro)) return [];
+  const pos = puestos(s);
+  const gente = compiten(s).filter((j) => j.conectado);
+  const lideres = s.ajustes.equipos ? equiposVivos(s).filter((n) => pos[idEquipo(n)] === 1 && total(s.libro, idEquipo(n)) > 0 && gente.some((j) => j.equipo === n)) : gente.filter((j) => pos[j.id] === 1 && total(s.libro, j.id) > 0);
+  return lideres.length < 2 ? [] : s.ajustes.equipos ? gente.filter((j) => pos[idEquipo(j.equipo)] === 1).map((j) => j.id) : gente.filter((j) => pos[j.id] === 1).map((j) => j.id);
+};
+
+const oro = (s: Sala, ent: Entorno): Sala | null => {
+  const quienes = empatados(s);
+  if (quienes.length === 0) return null;
+  const usadas = s.rondas.flatMap((r) => r.preguntas.map((p) => p.id));
+  const [ronda] = eligePreguntas([{ modo: 'pulsador', n: 1 }], aptas(ent.banco, s.ajustes).filter((p) => !usadas.includes(p.id)), s.vistas, ent.mundo.azar, () => 'opciones');
+  const p = ronda?.preguntas[0];
+  return p ? { ...s, rondas: [...s.rondas, { modo: 'pulsador', preguntas: [aviva(p, ent.mundo)], oro: quienes }], ronda: s.rondas.length, indice: 0, vistas: [...s.vistas.filter((v) => v !== p.id), p.id] } : null;
 };
 
 const siguientePregunta = (s: Sala, t: number, ent: Entorno): Sala => {
-  const r = s.rondas[s.ronda];
-  if (r && s.indice + 1 < r.preguntas.length) return prepara({ ...s, indice: s.indice + 1 }, t, ent);
+  if (!acabada(s)) return prepara({ ...s, indice: s.indice + 1 }, t, ent);
   if (s.ronda + 1 < s.rondas.length) return presenta({ ...s, ronda: s.ronda + 1, indice: 0 }, t, ent);
-  return podio(s, t, ent);
+  const desempate = oro(s, ent);
+  return desempate ? presenta(desempate, t, ent) : podio(s, t, ent);
 };
 
-const podio = (s: Sala, t: number, ent: Entorno): Sala => a(habla(s, [{ papel: 'frase', texto: FRASES.podio }], t + 300, ent), 'podio', t, null);
+const podio = (s: Sala, t: number, ent: Entorno): Sala => a(habla({ ...s, clips: {} }, [{ papel: 'frase', texto: FRASES.podio }], t + 300, ent), 'podio', t, null);
 
 /** Revisa si la pregunta debe cortar la lectura, cerrarse o cambiar de plazo. */
 const asienta = (s: Sala, ent: Entorno): Sala => {
   const m = modoActual(s);
   const c = contexto(s, ent);
   if (!m || !c || (s.fase !== 'leer' && s.fase !== 'abrir')) return s;
-  if (s.fase === 'leer') return m.cortaLectura(s.estadoModo) ? asienta(abre(s, c.ahora, true), ent) : s;
-  return m.terminado(s.estadoModo, c) ? a(s, 'cerrar', c.ahora, estilo(s.ajustes.estilo).dramaMs) : { ...s, hasta: m.plazo(s.estadoModo, c) };
+  if (s.fase === 'leer') return m.cortaLectura(s.estadoModo, c) ? asienta(abre(s, c.ahora, true), ent) : s;
+  return m.terminado(s.estadoModo, c) ? cierra(s, c.ahora) : { ...s, hasta: m.plazo(s.estadoModo, c) };
 };
+const cierra = (s: Sala, t: number): Sala => a(s, 'cerrar', t, modoActual(s)?.rafaga ? CERRAR_RAFAGA_MS : estilo(estiloDe(s)).dramaMs);
 
 /** Un paso cuando vence el plazo. `forzado`: el presentador pide seguir ya. */
 const paso = (s: Sala, ent: Entorno, forzado: boolean): Sala => {
@@ -176,18 +210,19 @@ const paso = (s: Sala, ent: Entorno, forzado: boolean): Sala => {
       return asienta(abre(s, t, false), ent);
     case 'abrir':
       if (!m || !c) return s;
-      return forzado ? a(s, 'cerrar', t, estilo(s.ajustes.estilo).dramaMs) : asienta({ ...s, estadoModo: m.vence(s.estadoModo, c) }, ent);
+      return forzado ? cierra(s, t) : asienta({ ...s, estadoModo: m.vence(s.estadoModo, c) }, ent);
     case 'cerrar':
       return revela(s, t, ent);
     case 'revelar':
-      return a({ ...s, lectura: null, clips: {} }, 'puntos', t, 5500);
+      /* En ráfaga, la clasificación espera al final del juego. */
+      return m?.rafaga && !acabada(s) ? siguientePregunta(s, t, ent) : a({ ...s, lectura: null, clips: {} }, 'puntos', t, 5500);
     case 'puntos':
       return siguientePregunta(s, t, ent);
   }
 };
 
 const FASES_MANUALES: readonly Fase[] = ['revelar', 'puntos'];
-const espera = (s: Sala): boolean => !s.ajustes.automatico && FASES_MANUALES.includes(s.fase);
+const espera = (s: Sala): boolean => !s.ajustes.automatico && FASES_MANUALES.includes(s.fase) && !(s.fase === 'revelar' && modoActual(s)?.rafaga);
 
 export const avanza = (s: Sala, ent: Entorno): Sala => {
   let x = s;
@@ -201,23 +236,19 @@ export const siguiente = (s: Sala, ent: Entorno): Sala => (s.pausa ? s : paso(s,
 
 export const pantallaLista = (s: Sala, clave: number, ent: Entorno): Sala => {
   if (s.fase !== 'preparar' || clave !== numeroPregunta(s) || s.hasta === null) return s;
-  const min = Math.max(s.desde + PREPARAR_MIN_MS, s.lectura?.fin ?? 0);
+  const min = Math.max(s.desde + (encadenada(s) ? PREPARAR_RAFAGA_MS : PREPARAR_MIN_MS), s.lectura?.fin ?? 0);
   return avanza({ ...s, hasta: Math.min(s.hasta, min) }, ent);
 };
 
 export const empieza = (s: Sala, ent: Entorno): Sala => {
-  if ((s.fase !== 'sala' && s.fase !== 'podio') || presentes(s).length === 0) return s;
-  const plan = VELADAS[s.ajustes.velada];
-  const apto = ent.banco.filter((p) => !s.ajustes.peques || p.edadMinima <= 8);
-  const elegidas = elige(apto, s.vistas, plan.reduce((n, r) => n + r.n, 0), ent.mundo.azar);
-  if (elegidas.length === 0) return { ...s, aviso: 'No hay preguntas para jugar.' };
-  let desde = 0;
-  const rondas = plan
-    .map((r) => ({ modo: r.modo, preguntas: elegidas.slice(desde, (desde += r.n)).map((p) => aviva(p, ent.mundo.azar)) }))
-    .filter((r) => r.preguntas.length > 0);
-  const ids = elegidas.map((p) => p.id);
+  if ((s.fase !== 'sala' && s.fase !== 'podio') || presentes({ ...s, rondas: [] }).length === 0) return s;
+  const plan = planDe(s.ajustes, presentes({ ...s, rondas: [] }).length, ent.mundo.azar);
+  const elegidas = eligePreguntas(plan, aptas(ent.banco, s.ajustes), s.vistas, ent.mundo.azar, (m) => modos[m].pide);
+  if (elegidas.length === 0) return { ...s, aviso: 'No hay preguntas para esta partida. Cambia el juego, los temas o la procedencia.' };
+  const rondas = elegidas.map((r) => ({ modo: r.modo, preguntas: r.preguntas.map((p) => aviva(p, ent.mundo)) }));
+  const ids = elegidas.flatMap((r) => r.preguntas.map((p) => p.id));
   return presenta(
-    { ...s, rondas, ronda: 0, indice: 0, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, vistas: [...s.vistas.filter((v) => !ids.includes(v)), ...ids], pausa: null, pausado: 0 },
+    { ...s, rondas, ronda: 0, indice: 0, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, prestado: null, vistas: [...s.vistas.filter((v) => !ids.includes(v)), ...ids], pausa: null, pausado: 0 },
     ent.mundo.ahora,
     ent,
   );
@@ -227,10 +258,12 @@ export const actua = (s: Sala, quien: Id, accion: unknown, en: number, ent: Ento
   const m = modoActual(s);
   const c = contexto(s, ent);
   const j = s.jugadores.find((x) => x.id === quien);
-  if (!m || !c || !j || j.presenta || s.pausa) return s;
+  const solo = rondaActual(s)?.oro;
+  if (!m || !c || !j || j.presenta || s.pausa || (solo && !solo.includes(quien))) return s;
   const leida = m.lee(accion);
   if (leida === null) return s;
-  if (s.fase === 'preparar') return m.enLectura ? { ...s, estadoModo: m.anticipa(s.estadoModo, quien, c) } : s;
+  /* En ráfaga no hay salida falsa: quien toca entre dos preguntas llega tarde a la anterior. */
+  if (s.fase === 'preparar') return m.enLectura && !m.rafaga ? { ...s, estadoModo: m.anticipa(s.estadoModo, quien, c) } : s;
   if (s.fase !== 'abrir' && !(s.fase === 'leer' && m.enLectura)) return s;
   const hora = en - s.pausado;
   if (s.fase === 'leer' && hora < s.abierto) return { ...s, estadoModo: m.anticipa(s.estadoModo, quien, c) };
@@ -244,32 +277,70 @@ export const repite = (s: Sala, ent: Entorno): Sala => {
   const m = modoActual(s);
   const c = contexto(s, ent);
   if (s.pausa || !m || !c || (s.fase !== 'leer' && s.fase !== 'abrir')) return { ...s, aviso: 'Solo se puede repetir mientras se responde.' };
-  const v = m.vista(s.estadoModo, null, false, c);
-  const empezada = v.tipo === 'todos' ? v.respondieron.length > 0 : v.turno !== null || v.rebote || m.cortaLectura(s.estadoModo);
-  return empezada ? { ...s, aviso: 'Ya hay respuestas: no se puede repetir.' } : lee(s, c.ahora, ent);
+  return m.empezada(s.estadoModo) ? { ...s, aviso: 'Ya hay respuestas: no se puede repetir.' } : lee(s, c.ahora, ent);
 };
+
+/** El presentador alarga o acorta la pregunta en curso. */
+export const masTiempo = (s: Sala, segundos: number, ent: Entorno): Sala =>
+  s.pausa || (s.fase !== 'leer' && s.fase !== 'abrir') ? { ...s, aviso: 'Solo se puede cambiar el tiempo mientras se responde.' } : asienta({ ...s, extra: Math.min(120, Math.max(-60, s.extra + segundos)) }, ent);
+
+export const presta = (s: Sala, e: EstiloLectura, preguntas: number): Sala => ({ ...s, prestado: preguntas > 0 ? { estilo: e, quedan: preguntas } : null });
 
 /** Quita la pregunta: si ya había dado puntos, los devuelve con apuntes contrarios. */
 export const anula = (s: Sala, ent: Entorno): Sala => {
   if (s.pausa || ['sala', 'podio', 'presentacion'].includes(s.fase)) return s;
   const puntuada = s.fase === 'revelar' || s.fase === 'puntos';
-  return siguientePregunta(puntuada ? { ...s, libro: anulaPregunta(s.libro, numeroPregunta(s)), rachas: s.rachasAntes } : s, horaJuego(s, ent.mundo.ahora), ent);
+  return siguientePregunta(puntuada ? { ...s, libro: anulaPregunta(s.libro, numeroPregunta(s)), rachas: s.rachasAntes, estadoRonda: s.estadoRondaAntes } : s, horaJuego(s, ent.mundo.ahora), ent);
 };
 
 export const termina = (s: Sala, ent: Entorno): Sala => (s.fase === 'sala' || s.fase === 'podio' ? s : podio(sigue(s, ent.mundo.ahora), horaJuego(sigue(s, ent.mundo.ahora), ent.mundo.ahora), ent));
 export const aSala = (s: Sala): Sala => (s.fase === 'podio' ? { ...a({ ...s, lectura: null, clips: {}, rondas: [], libro: [], rachas: {} }, 'sala', 0, null) } : s);
 
-export const suma = (s: Sala, para: Id, puntos: number): Sala =>
-  s.fase === 'sala' || !compiten(s).some((j) => j.id === para) ? s : { ...s, libro: apunta(s.libro, [{ pregunta: null, para, puntos, motivo: 'manual' }]) };
+/** `para`: un jugador o, jugando por equipos, un equipo (`#0`). */
+export const suma = (s: Sala, para: Id, puntos: number): Sala => {
+  const vale = s.ajustes.equipos ? equiposVivos(s).some((n) => idEquipo(n) === para) : compiten(s).some((j) => j.id === para);
+  return s.fase === 'sala' || !vale ? s : { ...s, libro: apunta(s.libro, [{ pregunta: null, para, puntos, motivo: 'manual' }]) };
+};
 
-export const entra = (s: Sala, j: Omit<Jugador, 'conectado' | 'presenta'>): Sala | null =>
-  s.jugadores.length >= MAX_JUGADORES ? null : { ...s, jugadores: [...s.jugadores, { ...j, conectado: true, presenta: false }], anfitrion: s.anfitrion ?? j.id };
+/** El equipo con menos gente, para que se llenen a la par. */
+const equipoLibre = (jugadores: readonly Jugador[], equipos: number): number => {
+  const cuantos = Array.from({ length: Math.max(1, equipos) }, (_, n) => jugadores.filter((j) => j.equipo === n && !j.presenta).length);
+  return cuantos.indexOf(Math.min(...cuantos));
+};
+const reequipa = (jugadores: readonly Jugador[], equipos: number): readonly Jugador[] => {
+  let n = 0;
+  return jugadores.map((j) => ({ ...j, equipo: equipos && !j.presenta ? n++ % equipos : 0 }));
+};
+/** Los equipos no se tocan a mitad de partida: descuadraría los puntos ya dados. */
+export const conAjustes = (s: Sala, nuevos: Ajustes): Sala => {
+  const quieta = s.fase === 'sala' || s.fase === 'podio';
+  const ajustes = quieta ? nuevos : { ...nuevos, equipos: s.ajustes.equipos };
+  if (ajustes.equipos === s.ajustes.equipos) return { ...s, ajustes };
+  /* Con otros equipos, el marcador de la partida anterior ya no se puede enseñar. */
+  return { ...aSala(s), ajustes, jugadores: reequipa(s.jugadores, ajustes.equipos) };
+};
+export const cambiaEquipo = (s: Sala, quien: Id, equipo: number): Sala =>
+  s.fase !== 'sala' || !Number.isInteger(equipo) || equipo < 0 || equipo >= s.ajustes.equipos ? s : { ...s, jugadores: s.jugadores.map((j) => (j.id === quien ? { ...j, equipo } : j)) };
+export const mezclaEquipos = (s: Sala, azar: Mundo['azar']): Sala => {
+  if (s.fase !== 'sala' || !s.ajustes.equipos) return s;
+  const nuevos = reequipa(baraja(s.jugadores, azar), s.ajustes.equipos);
+  return { ...s, jugadores: s.jugadores.map((j) => ({ ...j, equipo: nuevos.find((x) => x.id === j.id)?.equipo ?? 0 })) };
+};
+
+export const entra = (s: Sala, j: Omit<Jugador, 'conectado' | 'presenta' | 'equipo'>): Sala | null => {
+  if (s.jugadores.length >= MAX_JUGADORES) return null;
+  const rivales = compiten(s);
+  const x = { ...s, jugadores: [...s.jugadores, { ...j, equipo: s.ajustes.equipos ? equipoLibre(s.jugadores, s.ajustes.equipos) : 0, conectado: true, presenta: false }], anfitrion: s.anfitrion ?? j.id };
+  if (s.fase === 'sala' || s.fase === 'podio' || !s.ajustes.alcanza || rivales.length === 0) return x;
+  const puntos = Math.max(0, Math.min(...rivales.map((r) => total(s.libro, r.id))));
+  return { ...x, libro: apunta(s.libro, [{ pregunta: null, para: j.id, puntos, motivo: 'entrada' }]) };
+};
 
 export const conecta = (s: Sala, id: Id, conectado: boolean): Sala => ({ ...s, jugadores: s.jugadores.map((j) => (j.id === id ? { ...j, conectado } : j)) });
-export const sale = (s: Sala, id: Id): Sala => {
-  const jugadores = s.jugadores.filter((j) => j.id !== id);
-  return { ...s, jugadores, anfitrion: s.anfitrion === id ? (jugadores.find((j) => j.conectado)?.id ?? jugadores[0]?.id ?? null) : s.anfitrion };
-};
+const sinEllos = (s: Sala, jugadores: readonly Jugador[]): Sala => ({ ...s, jugadores, anfitrion: jugadores.some((j) => j.id === s.anfitrion) ? s.anfitrion : (jugadores.find((j) => j.conectado)?.id ?? jugadores[0]?.id ?? null) });
+export const sale = (s: Sala, id: Id): Sala => sinEllos(s, s.jugadores.filter((j) => j.id !== id));
+/** Quita de la sala a quienes ya no están. A mitad de partida no: podrían volver. */
+export const limpia = (s: Sala): Sala => (s.fase === 'sala' ? sinEllos(s, s.jugadores.filter((j) => j.conectado)) : s);
 /** Si quien manda se ha ido, hereda el mando otra persona conectada. */
 export const hereda = (s: Sala): Sala => {
   const otro = s.jugadores.find((j) => j.conectado);

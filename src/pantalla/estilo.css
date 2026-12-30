@@ -44,7 +44,9 @@ section.quieta{animation:none}
 .presenta p{font-size:5rem;max-width:130rem;margin-top:4rem;line-height:1.3}
 .prepara p{font-size:5rem}.prepara h1{font-size:15rem;margin:1rem 0 3rem}
 .pregunta{justify-content:flex-start}
-.cinta{display:flex;justify-content:space-between;font-size:3rem;margin-bottom:1.6rem}
+.cinta{display:flex;justify-content:space-between;align-items:center;font-size:3rem;margin-bottom:1.6rem;height:4rem}
+.cinta span{flex:1}.cinta span:last-child{text-align:right}
+.reloj{font-family:Bowlby;font-weight:400;font-size:5rem;width:10rem;text-align:center;color:#ffd98a}.reloj.apuro{color:#ff9a7d}
 .enunciado{font-size:7.2rem;min-height:15.6rem;display:flex;align-items:center;letter-spacing:-.1rem}
 .enunciado.larga{font-size:5.8rem}
 .pulsador .enunciado{font-size:9rem;min-height:30rem}
@@ -75,12 +77,13 @@ section.quieta{animation:none}
 .presentes .hecho .figura,.presentes .acierta .figura{transform:scale(1.25) translateY(-.4rem)}
 .presentes .ficha.fuera,.presentes .ficha.ausente{opacity:.3}
 .clasifica h2{font-size:6rem;margin-bottom:2.4rem}
+.clasifica .figura{animation:none}
 .clasifica li{display:flex;align-items:center;height:8.4rem;font-size:4rem;animation:entra .4s both}
 .puesto{font-family:Bowlby;font-weight:400;width:8rem}
 .clasifica .figura{width:7rem;height:7rem;margin-right:2.4rem}
 .linea{flex:1}.barra{display:block;height:1rem;border-radius:.5rem;background:var(--o0);transform-origin:left;margin-top:.7rem;animation:crece .8s}
 @keyframes crece{from{transform:scaleX(0)}}
-.cambio{width:16rem;text-align:right;color:#ffd98a}.sube{width:11rem;text-align:right;font-size:3.2rem}.sube.si{color:#a9e6a0}.sube.no{color:#ffab98}
+.cambio{width:18rem;padding-left:2rem;box-sizing:border-box;text-align:right;color:#ffd98a}.sube{width:11rem;text-align:right;font-size:3.2rem}.sube.si{color:#a9e6a0}.sube.no{color:#ffab98}
 .clasifica .total{width:20rem;text-align:right;font-family:Bowlby;font-weight:400}
 .podio{flex-direction:row;align-items:stretch}
 .cajones{flex:1;display:flex;align-items:flex-end}
@@ -98,9 +101,63 @@ section.quieta{animation:none}
 #capa h1{font-size:10rem}#capa p{font-size:4rem;margin-top:3rem}
 #capa.aviso{display:block;position:fixed;bottom:4rem;left:50%;transform:translateX(-50%);background:var(--tomate);border-radius:5rem;padding:1.4rem 5rem}
 #capa.aviso p{margin:0;font-size:3.6rem;color:#fff}
-@media (prefers-reduced-motion:reduce){section,.ficha .figura,.opcion.buena,.clasifica li,.cajon,.barra{animation:none}}
 .guardia{font-size:2.4rem;opacity:.8}
 .apagado .guardia{font-size:2.6rem;margin-top:3rem}
 .sala .guardia{margin-top:3rem}
 #red{display:none}
 #red.visible{display:block;position:fixed;right:9.6rem;bottom:4rem;background:var(--tomate);color:#fff;font-size:3rem;padding:1.2rem 3.4rem;border-radius:4rem}
+.enlace{color:var(--crema);font-size:2.8rem;margin-top:3rem;padding:.6rem 1.6rem;text-underline-offset:.6rem}
+.enlace:focus{outline:.4rem solid var(--crema)}
+/* Saludo desde el móvil */
+.figura.salta,.ficha .figura.salta,.clasifica .figura.salta{animation:salta .7s}
+@keyframes salta{0%{transform:none}30%{transform:translateY(-3.4rem) rotate(-12deg) scale(1.12)}60%{transform:translateY(0) rotate(9deg)}80%{transform:translateY(-1rem)}100%{transform:none}}
+/* Equipos */
+.bandos{display:flex;flex-wrap:wrap;margin:3rem -1rem 1.6rem}
+.bando{flex:1 1 28%;min-width:28%;margin:0 1rem 2rem;border:.5rem solid;border-radius:2.6rem;padding:1.6rem 2rem .4rem;background:rgba(16,40,43,.62);min-height:26rem}
+.bando .nombre{font-family:Bowlby;font-weight:400;font-size:3.8rem;display:block}
+.bando .fichas{margin:1.4rem 0 0}.bando .varias .ficha{width:12rem;font-size:2.1rem;margin-bottom:.8rem}.bando .figura{width:6.4rem;height:6.4rem}
+.seis .bando{min-height:20rem;padding-top:1rem}.seis .nombre{font-size:3rem}.seis .figura{width:5rem;height:5rem}.seis .varias .ficha{width:9.4rem;font-size:1.8rem}
+.presenta .fichas{justify-content:center}
+/* Imagen de la pregunta */
+.confoto .zona{display:flex;align-items:flex-start}
+.marco{flex:none;width:94rem;height:52.8rem;margin:2rem 3.4rem 0 0}.escalera .marco{width:70rem}
+.marco canvas{display:block;width:100%;height:100%;object-fit:contain}
+.confoto .opciones{flex:1;grid-template-columns:1fr;grid-gap:1.6rem}
+.confoto .opcion,.confoto.pulsador .opcion{padding:0 2.4rem;font-size:4.2rem;height:12rem}
+.confoto .opcion .forma{width:5.4rem;height:5.4rem}.confoto .opcion b{font-size:4.4rem;margin:0 1.6rem}
+.confoto.pulsador .enunciado{min-height:12rem;font-size:6rem}.confoto.pulsador:not(.con) .marco{width:110rem;height:54rem}
+.opcion .apretado{font-size:.84em}
+/* Aproxímate */
+.cifras .enunciado{font-size:8.4rem;min-height:26rem}.cifras.confoto .enunciado{min-height:14rem;font-size:6.4rem}
+.cifra{flex:1;min-height:38rem}
+.pide{font-size:4.6rem;margin-top:2rem;opacity:.9}
+.cifra strong{display:block;font-family:Bowlby;font-weight:400;font-size:15rem;line-height:1.1;color:#ffd98a;animation:entra .6s .2s both}
+.confoto .cifra strong{font-size:9rem}
+.cercanas{display:flex;flex-wrap:wrap;margin:2.4rem -1rem 0}
+.cercanas li{display:flex;align-items:center;font-size:3.4rem;background:rgba(16,40,43,.75);border:.4rem solid var(--claro);border-radius:2.4rem;padding:1rem 2.4rem 1rem 1.4rem;margin:0 1rem 1.6rem;animation:entra .45s both}
+.cercanas .figura{width:6rem;height:6rem;margin-right:1.2rem}.cercanas b{font-family:Bowlby;font-weight:400;margin-left:2rem}
+.cercanas .gana{background:var(--crema);border-color:var(--crema);color:var(--noche)}
+/* La escalera */
+.pregunta.escalera{padding-right:48rem}
+.escalera .opcion{padding:0 2.4rem;font-size:4.4rem}.escalera .opcion .forma{width:6rem;height:6rem}.escalera .opcion b{margin:0 1.8rem;font-size:4.8rem}
+.escalera .enunciado{font-size:6.2rem}.escalera .enunciado.larga{font-size:5rem}
+.escalones{position:absolute;right:0;top:0;bottom:0;width:43rem;display:flex;flex-direction:column}
+.escalon{flex:1;display:flex;align-items:center;min-height:0;border-top:.3rem solid rgba(255,243,220,.16);font-size:3.2rem;padding:0 1rem}
+.escalon:first-child{border:0;color:#ffd98a}
+.escalon b{font-family:Bowlby;font-weight:400;width:17rem;text-align:right;margin-right:2rem;flex:none}
+.escalon.seguro{background:rgba(255,217,138,.2);border-radius:1rem}
+.escalon:last-child{border-top:.6rem solid var(--crema)}
+.ahi{display:flex;align-items:center;min-width:0}.ahi .figura{width:6.4rem;height:6.4rem}.ahi .en{margin-right:.4rem;transition:transform .2s}
+.ahi.apretados .en{margin-right:-2.6rem}
+.altos .escalon{font-size:2.6rem}.altos .ahi .figura{width:5rem;height:5rem}
+.en.hecho{transform:translateY(-.6rem) scale(1.14)}.en.fuera{opacity:.45}.en.ausente{opacity:.25}
+/* Ráfaga */
+.lluvia .enunciado{min-height:19rem}.pregunta.lluvia{animation-duration:.2s}
+/* Clasificación y podio por equipos */
+.solo{display:block;flex:none}.pina{display:flex;flex:none;margin-right:2.4rem}.clasifica .pina{width:24rem}.pina .figura{margin-right:-2.2rem}.pina span:last-child .figura{margin-right:0}
+.pocos li{height:12.4rem;font-size:5.4rem}.pocos .figura{width:10rem;height:10rem}.pocos .barra{height:1.4rem}.pocos .pina .figura{width:8rem;height:8rem}
+.cajon .pina{margin:0;justify-content:center}.cajon .pina .figura,.cajon.c1 .pina .figura{width:12rem;height:12rem;margin-right:-4rem}.cajon .pina span:last-child .figura{margin-right:0}
+.confeti{position:absolute;left:-9.6rem;right:-9.6rem;top:-10rem;bottom:-5.4rem;overflow:hidden;pointer-events:none}
+.confeti i{position:absolute;top:0;width:1.6rem;height:2.6rem;border-radius:.4rem;animation:nieva 4s linear infinite both}
+@keyframes nieva{from{transform:translateY(-6rem) rotate(0)}to{transform:translateY(118rem) rotate(800deg)}}
+@media (prefers-reduced-motion:reduce){section,.ficha .figura,.opcion.buena,.clasifica li,.cajon,.barra,.cifra strong,.cercanas li{animation:none}.confeti{display:none}}

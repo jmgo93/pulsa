@@ -5,8 +5,10 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
+import { MAX_IMAGEN } from '../dominio/validar.ts';
 import { creaMesa } from '../mesa/mesa.ts';
-import { almacen, cargaPreguntas, cargaVoz } from './archivos.ts';
+import { busca, fonotecaDe } from '../mesa/voces.ts';
+import { almacen, cargaPaquetes, cargaVoz, creaPropias } from './archivos.ts';
 import { mantenDespierto } from './despierto.ts';
 import { direcciones } from './red.ts';
 
@@ -16,13 +18,16 @@ const TIPOS: Readonly<Record<string, string>> = { '.html': 'text/html; charset=u
 
 /** Solo se sirve lo que ya está en memoria: ninguna ruta de fuera llega al disco. */
 const estaticos = new Map(readdirSync(PUBLICO).filter((f) => TIPOS[extname(f)]).map((f): readonly [string, { cuerpo: Buffer; tipo: string }] => [`/${f}`, { cuerpo: readFileSync(join(PUBLICO, f)), tipo: TIPOS[extname(f)] ?? '' }]));
-const voces = new Map(readdirSync(join(PUBLICO, 'voz')).filter((f) => f.endsWith('.mp3')).map((f) => [f, readFileSync(join(PUBLICO, 'voz', f))] as const));
+const { indice, tomos } = cargaVoz(join(RAIZ, 'voz'));
+const DATOS = process.env.PULSA_DATOS ?? join(RAIZ, 'datos');
 
-const { banco, errores } = cargaPreguntas(join(RAIZ, 'paquetes'));
+const { buenas: deSerie, errores } = cargaPaquetes(join(RAIZ, 'paquetes'));
 errores.forEach((e) => console.warn('  Aviso ·', e));
+const propias = creaPropias(DATOS);
+let banco = [...deSerie, ...propias.buenas()];
 
 let puerto = Number(process.env.PUERTO ?? 8080);
-const mesa = creaMesa({ fonoteca: cargaVoz(join(PUBLICO, 'voz')), banco, almacen: almacen(process.env.PULSA_DATOS ?? join(RAIZ, 'datos')), urls: () => direcciones().map((ip) => `http://${ip}:${puerto}`) });
+const mesa = creaMesa({ fonoteca: fonotecaDe(indice), banco: () => banco, almacen: almacen(DATOS), urls: () => direcciones().map((ip) => `http://${ip}:${puerto}`) });
 
 const envia = (req: IncomingMessage, res: ServerResponse, cuerpo: Buffer, tipo: string, cache: string): void => {
   const cab = { 'content-type': tipo, 'cache-control': cache, 'accept-ranges': 'bytes', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' };
@@ -36,13 +41,48 @@ const envia = (req: IncomingMessage, res: ServerResponse, cuerpo: Buffer, tipo: 
   res.writeHead(200, { ...cab, 'content-length': cuerpo.length }).end(req.method === 'HEAD' ? undefined : cuerpo);
 };
 
+const texto = (res: ServerResponse, estado: number, cuerpo: string, tipo = 'text/plain; charset=utf-8'): void => void res.writeHead(estado, { 'content-type': tipo, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(cuerpo);
+
+const imagen = (req: IncomingMessage, res: ServerResponse, datos: string): void => {
+  const m = /^data:(image\/[a-z+]+)[^,]*?(;base64)?,(.*)$/s.exec(datos);
+  if (!m) return texto(res, 404, 'No existe');
+  res.setHeader('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+  envia(req, res, m[2] ? Buffer.from(m[3] ?? '', 'base64') : Buffer.from(decodeURIComponent(m[3] ?? '')), m[1] ?? '', 'no-store');
+};
+
+/** El editor enseña las soluciones, así que solo se abre en el propio ordenador del juego, nunca desde un móvil de la wifi. */
+const esDeCasa = (req: IncomingMessage): boolean => /^(::1|127\.\d+\.\d+\.\d+|::ffff:127\.\d+\.\d+\.\d+)$/.test(req.socket.remoteAddress ?? '') && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? '');
+const MAX_PROPIAS = 60 * MAX_IMAGEN;
+const guardaPropias = (req: IncomingMessage, res: ServerResponse): void => {
+  /* Otra web abierta en este ordenador no puede escribir aquí. */
+  if (req.headers.origin !== `http://${req.headers.host ?? ''}`) return texto(res, 403, 'No permitido');
+  const trozos: Buffer[] = [];
+  let bytes = 0;
+  req.on('data', (b: Buffer) => { bytes += b.length; if (bytes > MAX_PROPIAS) { texto(res, 413, 'Demasiado grande'); req.destroy(); } else trozos.push(b); });
+  req.on('end', () => {
+    if (res.writableEnded) return;
+    try {
+      const malas = propias.guarda(JSON.parse(Buffer.concat(trozos).toString('utf8')) as unknown);
+      banco = [...deSerie, ...propias.buenas()];
+      texto(res, 200, JSON.stringify({ guardadas: propias.buenas().length, errores: malas }), 'application/json');
+    } catch { texto(res, 400, 'No se ha podido guardar'); }
+  });
+};
+
 const servidor = createServer((req, res) => {
   const ruta = (req.url ?? '/').split('?')[0] ?? '/';
   if (ruta === '/salud') return void res.writeHead(200, { 'content-type': 'text/plain' }).end('pulsa');
   const clip = /^\/voz\/([\w-]{12})$/.exec(ruta)?.[1];
-  const voz = clip ? voces.get(mesa.clip(clip) ?? '') : undefined;
-  if (voz) return envia(req, res, voz, 'audio/mpeg', 'no-store');
-  const pagina = ruta === '/pantalla' ? '/pantalla.html' : ruta === '/' || /^\/j\/[A-Za-z]{4}$/.test(ruta) ? '/movil.html' : ruta;
+  const donde = clip ? busca(indice, mesa.clip(clip) ?? '') : null;
+  const tomo = donde ? tomos[donde.ritmo] : undefined;
+  if (donde && tomo) return envia(req, res, tomo.subarray(donde.desde, donde.hasta), 'audio/mpeg', 'no-store');
+  const foto = /^\/imagen\/([\w-]{12})$/.exec(ruta)?.[1];
+  if (foto) return imagen(req, res, mesa.imagen(foto) ?? '');
+  if (ruta === '/editor' || ruta === '/editor.html' || ruta === '/mis-preguntas') {
+    if (!esDeCasa(req)) return texto(res, 403, 'El editor solo se abre en el ordenador donde está el juego: http://localhost');
+    if (ruta === '/mis-preguntas') return req.method === 'PUT' ? guardaPropias(req, res) : texto(res, 200, propias.texto(), 'application/json');
+  }
+  const pagina = ruta === '/pantalla' ? '/pantalla.html' : ruta === '/editor' ? '/editor.html' : ruta === '/' || /^\/j\/[A-Za-z]{4}$/.test(ruta) ? '/movil.html' : ruta;
   const f = estaticos.get(pagina);
   return f ? envia(req, res, f.cuerpo, f.tipo, 'no-cache') : void res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('No existe');
 });
@@ -91,7 +131,7 @@ servidor.on('error', (e: NodeJS.ErrnoException) => {
 });
 servidor.on('listening', () => {
   const ips = direcciones();
-  console.log(`\n  PULSA está en marcha · ${banco.length} preguntas\n\n  Pantalla en este equipo:  http://localhost:${puerto}/pantalla`);
+  console.log(`\n  PULSA está en marcha · ${banco.length} preguntas\n\n  Pantalla en este equipo:  http://localhost:${puerto}/pantalla\n  Tus propias preguntas:    http://localhost:${puerto}/editor`);
   ips.forEach((ip) => console.log(`  Pantalla en la tele:      http://${ip}:${puerto}/pantalla`));
   console.log(ips.length ? '\n  No cierres esta ventana mientras juegas.' : '\n  AVISO · No encuentro la red de casa. Conecta este equipo a la wifi.');
   abre(`http://localhost:${puerto}/pantalla`);

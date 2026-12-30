@@ -778,5 +778,1136 @@
    "Mil novecientos sesenta y nueve"
   ],
   "explicacion": "Cayó la noche del nueve de noviembre."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué animal construye presas en los ríos?",
+  "opciones": [
+   "El castor",
+   "La nutria",
+   "El hipopótamo",
+   "El pato"
+  ],
+  "explicacion": "Las hace con troncos, ramas y barro."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué tipo de animal es el delfín?",
+  "opciones": [
+   "Un mamífero",
+   "Un pez",
+   "Un reptil",
+   "Un anfibio"
+  ],
+  "explicacion": "Respira aire y sus crías maman."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Cuál es el ave más grande que existe?",
+  "opciones": [
+   "El avestruz",
+   "El águila real",
+   "El cóndor",
+   "El pingüino emperador"
+  ],
+  "explicacion": "No vuela, pero corre a unos setenta kilómetros por hora."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuál de estos árboles da bellotas?",
+  "opciones": [
+   "La encina",
+   "El olivo",
+   "El pino",
+   "El castaño"
+  ],
+  "explicacion": "También las dan el roble y el alcornoque."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Cómo se llama la transformación de una oruga en mariposa?",
+  "opciones": [
+   "Metamorfosis",
+   "Fotosíntesis",
+   "Hibernación",
+   "Mimetismo"
+  ],
+  "explicacion": "En medio pasa por una fase de crisálida."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cómo se llama la cría del jabalí?",
+  "opciones": [
+   "Jabato",
+   "Cervatillo",
+   "Lechón",
+   "Lobezno"
+  ],
+  "explicacion": "El cervatillo es la cría del ciervo y el lobezno, la del lobo."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Cuál de estos mamíferos pone huevos?",
+  "opciones": [
+   "El ornitorrinco",
+   "El canguro",
+   "El koala",
+   "El armadillo"
+  ],
+  "explicacion": "También los ponen los equidnas."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿De qué está hecho el cuerno del rinoceronte?",
+  "opciones": [
+   "De queratina",
+   "De hueso",
+   "De marfil",
+   "De cartílago"
+  ],
+  "explicacion": "Es el mismo material de nuestras uñas y nuestro pelo."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "Además de sus dos tentáculos, ¿cuántos brazos tiene un calamar?",
+  "opciones": [
+   "Ocho",
+   "Seis",
+   "Diez",
+   "Doce"
+  ],
+  "explicacion": "Los dos tentáculos son más largos y le sirven para cazar."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántos planetas tiene el sistema solar?",
+  "opciones": [
+   "Ocho",
+   "Siete",
+   "Nueve",
+   "Diez"
+  ],
+  "explicacion": "Plutón se considera un planeta enano desde dos mil seis."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué planeta es famoso por sus grandes anillos?",
+  "opciones": [
+   "Saturno",
+   "Marte",
+   "Venus",
+   "Mercurio"
+  ],
+  "explicacion": "Están hechos sobre todo de trozos de hielo."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Cómo se llama nuestra galaxia?",
+  "opciones": [
+   "La Vía Láctea",
+   "Andrómeda",
+   "La Osa Mayor",
+   "Orión"
+  ],
+  "explicacion": "Andrómeda es la gran galaxia vecina."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿En qué misión llegaron las primeras personas a la superficie de la Luna?",
+  "opciones": [
+   "Apolo once",
+   "Apolo trece",
+   "Géminis cuatro",
+   "Vostok uno"
+  ],
+  "explicacion": "La Apolo trece tuvo que volver sin pisarla, por una avería."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Cuál es el planeta más caliente del sistema solar?",
+  "opciones": [
+   "Venus",
+   "Mercurio",
+   "Marte",
+   "Júpiter"
+  ],
+  "explicacion": "Su atmósfera atrapa el calor y supera los cuatrocientos grados."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cómo se llamaba el primer satélite artificial?",
+  "opciones": [
+   "Sputnik",
+   "Apolo",
+   "Voyager",
+   "Hubble"
+  ],
+  "explicacion": "Lo lanzó la Unión Soviética en mil novecientos cincuenta y siete."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿Cuál es la luna más grande de Saturno?",
+  "opciones": [
+   "Titán",
+   "Europa",
+   "Ganímedes",
+   "Calisto"
+  ],
+  "explicacion": "Las otras tres son lunas de Júpiter."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuál es la capital de Italia?",
+  "opciones": [
+   "Roma",
+   "Milán",
+   "Venecia",
+   "Florencia"
+  ],
+  "explicacion": "Dentro de Roma hay otro país: la Ciudad del Vaticano."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿En qué continente está Brasil?",
+  "opciones": [
+   "América",
+   "África",
+   "Asia",
+   "Europa"
+  ],
+  "explicacion": "Es el país más grande de América del Sur."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuál es el país más grande del mundo?",
+  "opciones": [
+   "Rusia",
+   "Canadá",
+   "China",
+   "Estados Unidos"
+  ],
+  "explicacion": "Tiene más de diecisiete millones de kilómetros cuadrados."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿En qué cordillera está el Everest?",
+  "opciones": [
+   "En el Himalaya",
+   "En los Andes",
+   "En los Alpes",
+   "En los Pirineos"
+  ],
+  "explicacion": "Está en la frontera entre Nepal y China."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuál de estas comunidades autónomas no tiene costa?",
+  "opciones": [
+   "Extremadura",
+   "Cantabria",
+   "Murcia",
+   "Galicia"
+  ],
+  "explicacion": "Limita con Portugal, pero no llega al Atlántico."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuál es el país más pequeño del mundo?",
+  "opciones": [
+   "Ciudad del Vaticano",
+   "Mónaco",
+   "San Marino",
+   "Andorra"
+  ],
+  "explicacion": "Cabe entero dentro de Roma."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuál es la capital de Turquía?",
+  "opciones": [
+   "Ankara",
+   "Estambul",
+   "Esmirna",
+   "Antalya"
+  ],
+  "explicacion": "Estambul es la ciudad más poblada, pero no la capital."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué río pasa por Viena, Budapest y Belgrado?",
+  "opciones": [
+   "El Danubio",
+   "El Rin",
+   "El Elba",
+   "El Volga"
+  ],
+  "explicacion": "Nace en la Selva Negra y desemboca en el mar Negro."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuál de estos países no tiene salida al mar?",
+  "opciones": [
+   "Bolivia",
+   "Perú",
+   "Ecuador",
+   "Uruguay"
+  ],
+  "explicacion": "En América del Sur, solo Bolivia y Paraguay no tienen costa."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿Cuál es la capital de Nueva Zelanda?",
+  "opciones": [
+   "Wellington",
+   "Auckland",
+   "Christchurch",
+   "Queenstown"
+  ],
+  "explicacion": "Auckland es la ciudad más poblada."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Cuál es la capital de Kazajistán?",
+  "opciones": [
+   "Astaná",
+   "Almaty",
+   "Taskent",
+   "Biskek"
+  ],
+  "explicacion": "Almaty fue la capital hasta mil novecientos noventa y siete."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántos dedos suman las manos y los pies de una persona?",
+  "opciones": [
+   "Veinte",
+   "Diez",
+   "Quince",
+   "Veinticinco"
+  ],
+  "explicacion": "Cinco en cada mano y cinco en cada pie."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Qué articulación une el muslo con la pierna?",
+  "opciones": [
+   "La rodilla",
+   "El codo",
+   "El tobillo",
+   "La cadera"
+  ],
+  "explicacion": "Delante la protege un hueso suelto: la rótula."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Qué parte del ojo le da su color?",
+  "opciones": [
+   "El iris",
+   "La pupila",
+   "La retina",
+   "La córnea"
+  ],
+  "explicacion": "La pupila es el agujero por el que entra la luz."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué órgano produce la insulina?",
+  "opciones": [
+   "El páncreas",
+   "El hígado",
+   "El riñón",
+   "El bazo"
+  ],
+  "explicacion": "Ayuda a que el azúcar de la sangre entre en las células."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué vitamina fabrica la piel con la luz del sol?",
+  "opciones": [
+   "La vitamina D",
+   "La vitamina C",
+   "La vitamina A",
+   "La vitamina K"
+  ],
+  "explicacion": "Ayuda a aprovechar el calcio para los huesos."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuál es el músculo principal de la respiración?",
+  "opciones": [
+   "El diafragma",
+   "El bíceps",
+   "El deltoides",
+   "El gemelo"
+  ],
+  "explicacion": "Al bajar, los pulmones se llenan de aire."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿Cuántas vértebras tiene el cuello humano?",
+  "opciones": [
+   "Siete",
+   "Cinco",
+   "Nueve",
+   "Doce"
+  ],
+  "explicacion": "Las mismas que la jirafa, solo que las suyas son mucho más largas."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿De qué está hecho el queso?",
+  "opciones": [
+   "De leche",
+   "De huevo",
+   "De harina",
+   "De arroz"
+  ],
+  "explicacion": "Puede ser de vaca, de oveja, de cabra o de búfala."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué hortaliza hace llorar al cortarla?",
+  "opciones": [
+   "La cebolla",
+   "La zanahoria",
+   "El calabacín",
+   "La lechuga"
+  ],
+  "explicacion": "Al cortarla suelta un gas que irrita los ojos."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Con qué cereal se hacen las palomitas?",
+  "opciones": [
+   "Con maíz",
+   "Con trigo",
+   "Con arroz",
+   "Con cebada"
+  ],
+  "explicacion": "El agua de dentro del grano se convierte en vapor y lo revienta."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuál es el ingrediente principal del guacamole?",
+  "opciones": [
+   "El aguacate",
+   "El pepino",
+   "El guisante",
+   "El pimiento verde"
+  ],
+  "explicacion": "Lleva también lima, cebolla y cilantro."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Con qué fruto seco se hace el mazapán?",
+  "opciones": [
+   "Con almendra",
+   "Con avellana",
+   "Con nuez",
+   "Con pistacho"
+  ],
+  "explicacion": "El de Toledo es uno de los más conocidos."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuál de estas especias es la corteza de un árbol?",
+  "opciones": [
+   "La canela",
+   "La pimienta",
+   "El clavo",
+   "El azafrán"
+  ],
+  "explicacion": "El clavo es un capullo de flor y la pimienta, un fruto."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué es el tofu?",
+  "opciones": [
+   "Leche de soja cuajada",
+   "Harina de arroz cocida",
+   "Queso de cabra",
+   "Un tipo de alga"
+  ],
+  "explicacion": "Se hace de forma parecida al queso, pero sin leche animal."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿De qué animal es la leche de la mozzarella tradicional de Campania?",
+  "opciones": [
+   "De búfala",
+   "De vaca",
+   "De oveja",
+   "De cabra"
+  ],
+  "explicacion": "Hoy también se hace mucha de vaca."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Quiénes construyeron tres casas para librarse del lobo?",
+  "opciones": [
+   "Los tres cerditos",
+   "Los siete cabritillos",
+   "Los tres osos",
+   "Los siete enanitos"
+  ],
+  "explicacion": "La de ladrillo fue la única que aguantó los soplidos."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué perdió Cenicienta al salir del baile?",
+  "opciones": [
+   "Un zapato",
+   "Un guante",
+   "Un collar",
+   "La corona"
+  ],
+  "explicacion": "Tenía que volver antes de la medianoche."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Quién pintó La noche estrellada?",
+  "opciones": [
+   "Vincent van Gogh",
+   "Claude Monet",
+   "Pablo Picasso",
+   "Paul Cézanne"
+  ],
+  "explicacion": "La pintó en mil ochocientos ochenta y nueve."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Quién escribió La vuelta al mundo en ochenta días?",
+  "opciones": [
+   "Julio Verne",
+   "Alejandro Dumas",
+   "Víctor Hugo",
+   "Emilio Salgari"
+  ],
+  "explicacion": "Su protagonista se llama Phileas Fogg."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Quién esculpió el David de más de cinco metros que está en Florencia?",
+  "opciones": [
+   "Miguel Ángel",
+   "Donatello",
+   "Bernini",
+   "Verrocchio"
+  ],
+  "explicacion": "Lo sacó de un solo bloque de mármol."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Quién creó a la detective Miss Marple?",
+  "opciones": [
+   "Agatha Christie",
+   "Mary Shelley",
+   "Virginia Woolf",
+   "Emily Brontë"
+  ],
+  "explicacion": "También creó a Hércules Poirot."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Quién escribió Cien años de soledad?",
+  "opciones": [
+   "Gabriel García Márquez",
+   "Mario Vargas Llosa",
+   "Julio Cortázar",
+   "Isabel Allende"
+  ],
+  "explicacion": "Cuenta la historia de la familia Buendía, en Macondo."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Quién pintó El jardín de las delicias?",
+  "opciones": [
+   "El Bosco",
+   "El Greco",
+   "Diego Velázquez",
+   "Francisco de Goya"
+  ],
+  "explicacion": "Es un tríptico y está en el museo del Prado."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Qué poeta escribió Campos de Castilla?",
+  "opciones": [
+   "Antonio Machado",
+   "Miguel Hernández",
+   "Rafael Alberti",
+   "Gustavo Adolfo Bécquer"
+  ],
+  "explicacion": "Se publicó en mil novecientos doce."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántas patas suman dos perros y una gallina?",
+  "opciones": [
+   "Diez",
+   "Ocho",
+   "Doce",
+   "Seis"
+  ],
+  "explicacion": "Ocho de los perros y dos de la gallina."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuál es la mitad de ciento cincuenta?",
+  "opciones": [
+   "Setenta y cinco",
+   "Sesenta y cinco",
+   "Setenta",
+   "Ochenta y cinco"
+  ],
+  "explicacion": "Setenta y cinco más setenta y cinco son ciento cincuenta."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 2,
+  "edadMinima": 10,
+  "texto": "¿Qué porcentaje son tres cuartas partes?",
+  "opciones": [
+   "Setenta y cinco",
+   "Treinta y cuatro",
+   "Sesenta",
+   "Ochenta"
+  ],
+  "explicacion": "Cada cuarto es un veinticinco por ciento."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuántos segundos tiene una hora?",
+  "opciones": [
+   "Tres mil seiscientos",
+   "Seiscientos",
+   "Mil seiscientos",
+   "Seis mil"
+  ],
+  "explicacion": "Son sesenta minutos de sesenta segundos."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 3,
+  "edadMinima": 12,
+  "texto": "¿Cuál es la raíz cuadrada de ciento cuarenta y cuatro?",
+  "opciones": [
+   "Doce",
+   "Once",
+   "Catorce",
+   "Dieciséis"
+  ],
+  "explicacion": "Doce por doce son ciento cuarenta y cuatro."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuántas caras tiene un dodecaedro?",
+  "opciones": [
+   "Doce",
+   "Diez",
+   "Veinte",
+   "Ocho"
+  ],
+  "explicacion": "En el regular, cada cara es un pentágono."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿Cuánto es dos elevado a diez?",
+  "opciones": [
+   "Mil veinticuatro",
+   "Quinientos doce",
+   "Dos mil cuarenta y ocho",
+   "Cien"
+  ],
+  "explicacion": "Es multiplicar diez doses entre sí."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Cómo se llama la sucesión uno, uno, dos, tres, cinco, ocho?",
+  "opciones": [
+   "De Fibonacci",
+   "De Pitágoras",
+   "De Euler",
+   "De Gauss"
+  ],
+  "explicacion": "Cada número es la suma de los dos anteriores."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántos jugadores tiene en la pista un equipo de baloncesto?",
+  "opciones": [
+   "Cinco",
+   "Seis",
+   "Siete",
+   "Cuatro"
+  ],
+  "explicacion": "En balonmano son siete, contando al portero."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿En qué deporte se puede conseguir un hoyo en uno?",
+  "opciones": [
+   "En el golf",
+   "En el billar",
+   "En los bolos",
+   "En la petanca"
+  ],
+  "explicacion": "Es meter la bola con un solo golpe."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Qué instrumento tiene teclas y, dentro, cuerdas que se golpean?",
+  "opciones": [
+   "El piano",
+   "El acordeón",
+   "El órgano",
+   "La gaita"
+  ],
+  "explicacion": "Al pulsar una tecla, un macillo golpea las cuerdas."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿De qué color es la caja negra de los aviones?",
+  "opciones": [
+   "Naranja",
+   "Negra",
+   "Azul",
+   "Blanca"
+  ],
+  "explicacion": "Así es más fácil encontrarla tras un accidente."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Qué idioma tiene más hablantes nativos en el mundo?",
+  "opciones": [
+   "El chino mandarín",
+   "El inglés",
+   "El español",
+   "El hindi"
+  ],
+  "explicacion": "El español es el segundo."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cómo se llama el miedo a los espacios cerrados?",
+  "opciones": [
+   "Claustrofobia",
+   "Acrofobia",
+   "Aracnofobia",
+   "Hidrofobia"
+  ],
+  "explicacion": "La acrofobia es el miedo a las alturas."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 5,
+  "edadMinima": 12,
+  "texto": "¿Cuántas teclas tiene un piano moderno normal?",
+  "opciones": [
+   "Ochenta y ocho",
+   "Setenta y seis",
+   "Cien",
+   "Sesenta y cuatro"
+  ],
+  "explicacion": "Cincuenta y dos blancas y treinta y seis negras."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué guerreros del norte viajaban en barcos con cabeza de dragón?",
+  "opciones": [
+   "Los vikingos",
+   "Los romanos",
+   "Los samuráis",
+   "Los espartanos"
+  ],
+  "explicacion": "Venían de Escandinavia."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Qué construían los romanos para llevar el agua a las ciudades?",
+  "opciones": [
+   "Acueductos",
+   "Anfiteatros",
+   "Murallas",
+   "Calzadas"
+  ],
+  "explicacion": "El de Segovia sigue en pie."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cómo se llamaban los luchadores de los anfiteatros romanos?",
+  "opciones": [
+   "Gladiadores",
+   "Centuriones",
+   "Senadores",
+   "Aurigas"
+  ],
+  "explicacion": "El anfiteatro más famoso es el Coliseo de Roma."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿En qué año llegó Cristóbal Colón a América?",
+  "opciones": [
+   "Mil cuatrocientos noventa y dos",
+   "Mil cuatrocientos doce",
+   "Mil quinientos noventa y dos",
+   "Mil seiscientos doce"
+  ],
+  "explicacion": "Desembarcó el doce de octubre."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Qué ciudad romana quedó sepultada por el Vesubio?",
+  "opciones": [
+   "Pompeya",
+   "Cartago",
+   "Mérida",
+   "Éfeso"
+  ],
+  "explicacion": "Fue en el año setenta y nueve. También cubrió Herculano."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Quién completó la primera vuelta al mundo tras la muerte de Magallanes?",
+  "opciones": [
+   "Juan Sebastián Elcano",
+   "Hernán Cortés",
+   "Vasco de Gama",
+   "Américo Vespucio"
+  ],
+  "explicacion": "Volvió a Sanlúcar de Barrameda en mil quinientos veintidós."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuál de estas naves iba en el primer viaje de Colón?",
+  "opciones": [
+   "La Pinta",
+   "La Victoria",
+   "La Trinidad",
+   "La Concepción"
+  ],
+  "explicacion": "Las otras tres fueron en la expedición de Magallanes."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué pueblo construyó la ciudad de Machu Picchu?",
+  "opciones": [
+   "Los incas",
+   "Los mayas",
+   "Los aztecas",
+   "Los olmecas"
+  ],
+  "explicacion": "Está en Perú, a más de dos mil cuatrocientos metros de altura."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Qué rey mandó construir el monasterio de El Escorial?",
+  "opciones": [
+   "Felipe segundo",
+   "Carlos tercero",
+   "Fernando el Católico",
+   "Felipe quinto"
+  ],
+  "explicacion": "Las obras acabaron en mil quinientos ochenta y cuatro."
+ },
+ {
+  "tema": "Historia",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Qué hallazgo permitió descifrar los jeroglíficos egipcios?",
+  "opciones": [
+   "La piedra de Rosetta",
+   "La máscara de Tutankamón",
+   "El código de Hammurabi",
+   "Los manuscritos del mar Muerto"
+  ],
+  "explicacion": "Llevaba el mismo texto en tres escrituras."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué aparato sirve para mirar los planetas?",
+  "opciones": [
+   "El telescopio",
+   "El microscopio",
+   "El periscopio",
+   "El estetoscopio"
+  ],
+  "explicacion": "Galileo fue de los primeros en apuntar uno al cielo."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué mide un termómetro?",
+  "opciones": [
+   "La temperatura",
+   "El peso",
+   "La velocidad",
+   "La distancia"
+  ],
+  "explicacion": "El de la fiebre sirve para saber si estamos malos."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿A cuántos grados hierve el agua al nivel del mar?",
+  "opciones": [
+   "A cien",
+   "A ochenta",
+   "A noventa",
+   "A ciento veinte"
+  ],
+  "explicacion": "En lo alto de una montaña hierve a menos temperatura."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Quién formuló la teoría de la relatividad?",
+  "opciones": [
+   "Albert Einstein",
+   "Isaac Newton",
+   "Nikola Tesla",
+   "Galileo Galilei"
+  ],
+  "explicacion": "Isaac Newton explicó la gravedad más de dos siglos antes."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 3,
+  "edadMinima": 12,
+  "texto": "¿Qué elemento químico tiene por símbolo la letra O?",
+  "opciones": [
+   "El oxígeno",
+   "El oro",
+   "El osmio",
+   "El ozono"
+  ],
+  "explicacion": "El símbolo del oro viene de su nombre en latín, aurum."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué descubrió Alexander Fleming?",
+  "opciones": [
+   "La penicilina",
+   "La radiactividad",
+   "La vacuna de la rabia",
+   "Los rayos equis"
+  ],
+  "explicacion": "Fue en mil novecientos veintiocho, gracias a un moho."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Quién ganó un premio Nobel de Física y otro de Química?",
+  "opciones": [
+   "Marie Curie",
+   "Albert Einstein",
+   "Severo Ochoa",
+   "Max Planck"
+  ],
+  "explicacion": "Fue la primera persona en ganar dos."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Quién imprimió en Europa los primeros libros con tipos móviles?",
+  "opciones": [
+   "Johannes Gutenberg",
+   "Leonardo da Vinci",
+   "Galileo Galilei",
+   "Benjamin Franklin"
+  ],
+  "explicacion": "Su libro más famoso es una Biblia."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Cuál es el elemento más abundante del universo?",
+  "opciones": [
+   "El hidrógeno",
+   "El oxígeno",
+   "El helio",
+   "El carbono"
+  ],
+  "explicacion": "Es también el más ligero. Las estrellas lo usan de combustible."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Qué mide la escala de Mohs?",
+  "opciones": [
+   "La dureza de los minerales",
+   "La fuerza del viento",
+   "La fuerza de los terremotos",
+   "El picante de los chiles"
+  ],
+  "explicacion": "El diamante tiene la nota máxima: diez."
+ },
+ {
+  "tema": "Ciencia e inventos",
+  "dificultad": 5,
+  "edadMinima": 14,
+  "texto": "¿Qué científica descubrió los púlsares cuando era estudiante?",
+  "opciones": [
+   "Jocelyn Bell",
+   "Rosalind Franklin",
+   "Vera Rubin",
+   "Ada Lovelace"
+  ],
+  "explicacion": "Fue en mil novecientos sesenta y siete."
  }
 ]

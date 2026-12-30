@@ -1,6 +1,6 @@
 import type { LecturaViva } from '../dominio/tipos.ts';
 
-export type Musica = 'sala' | 'pensar' | 'pulsador' | 'podio' | null;
+export type Musica = 'sala' | 'pensar' | 'pulsador' | 'lluvia' | 'escalera' | 'podio' | null;
 export type Efecto = 'acierto' | 'fallo' | 'pulso' | 'tiempo' | 'tic' | 'entra' | 'redoble' | 'sube';
 type VentanaAudio = Window & { webkitAudioContext?: typeof AudioContext };
 
@@ -10,6 +10,8 @@ export type Sonido = {
   readonly volumen: (v: { voz: number; musica: number; efectos: number }) => void;
   readonly musica: (m: Musica) => void;
   readonly efecto: (e: Efecto) => void;
+  /** Cada persona saluda con su propia nota. */
+  readonly saludo: (n: number) => void;
   readonly precarga: (ids: readonly string[], lista: () => void) => void;
   /** `ahora`: hora de juego. Reanuda a mitad de frase si hace falta. */
   readonly lee: (l: LecturaViva, ahora: () => number) => void;
@@ -25,6 +27,9 @@ const TEMAS: Readonly<Record<Exclude<Musica, null>, Tema>> = {
   pensar: { bpm: 112, onda: 'sine', bajo: [-3, _, _, -3, _, _, 4, _, -3, _, _, -3, _, _, 7, _, -7, _, _, -7, _, _, 0, _, -5, _, _, -5, _, _, 2, _],
     voz: [_, _, 21, _, _, 24, _, _, _, _, 21, _, _, 28, _, _, _, _, 21, _, _, 24, _, _, _, _, 19, _, _, 23, _, _], bombo: [0, 8, 16, 24], caja: [] },
   pulsador: { bpm: 126, onda: 'square', bajo: [-3, _, -3, _, -3, _, -3, 0, -3, _, -3, _, -3, _, -5, -4], voz: [_], bombo: [0, 4, 8, 12], caja: [] },
+  lluvia: { bpm: 158, onda: 'triangle', bajo: [0, _, 0, _, 3, _, 5, _, 0, _, 0, _, 7, _, 5, 3], voz: [12, _, 15, 17, _, 19, _, 17, 12, _, 15, 17, _, 22, 19, _], bombo: [0, 4, 8, 12], caja: [4, 12] },
+  escalera: { bpm: 84, onda: 'sine', bajo: [-5, _, _, _, -5, _, _, _, -5, _, _, _, -5, _, _, -4, -5, _, _, _, -5, _, _, _, -8, _, _, _, -8, _, _, -7],
+    voz: [_, _, _, _, 19, _, _, _, _, _, _, _, 20, _, _, _, _, _, _, _, 19, _, _, _, _, _, _, _, 15, _, _, _], bombo: [0, 2, 16, 18], caja: [] },
   podio: { bpm: 120, onda: 'sawtooth', bajo: [0, _, 0, 0, 7, _, 7, _, 5, _, 5, 5, 7, _, 11, _], voz: [12, 12, 12, _, 16, _, 19, _, 17, 17, 17, _, 23, _, 24, _], bombo: [0, 4, 8, 12], caja: [4, 12, 14] },
 };
 const hz = (semitono: number): number => 261.63 * Math.pow(2, semitono / 12);
@@ -192,6 +197,7 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
     volumen: (v) => { if (cVoz) cVoz.gain.value = v.voz; if (cMusica) cMusica.gain.value = v.musica * 0.8; if (cEfectos) cEfectos.gain.value = v.efectos; },
     musica: (m) => { if (m !== tema) { tema = m; paso = 0; proximo = 0; } },
     efecto,
+    saludo: (n) => { if (ctx && ctx.state === 'running') [0, 5].forEach((d, i) => nota(cEfectos, hz([0, 2, 4, 7, 9, 12, 14, 16][Math.max(0, n) % 8] as number + 5 + d), ctx.currentTime + i * 0.09, 0.22, 0.16, 'triangle')); },
     precarga: (ids, lista) => {
       Object.keys(audios).forEach((k) => { if (ids.indexOf(k) < 0) delete audios[k]; });
       void Promise.all(ids.map((i) => trae(i).catch(() => undefined))).then(lista);
