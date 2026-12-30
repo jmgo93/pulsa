@@ -1,4 +1,5 @@
 /** Compila las dos versiones: `publico` + `programa` (servidor en casa) y `sitio` (GitHub Pages). */
+import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { preguntas, textos } from './textos.mjs';
@@ -35,6 +36,10 @@ if (faltan.length) {
   console.warn(`Sin voz grabada: ${faltan.length} textos (por ejemplo, «${faltan[0]}»). Grábalos con herramientas/genera_voz.py`);
   if (process.argv.includes('--estricto')) process.exit(1);
 }
+/* La app instalada guarda lo que funciona sin la tele. La versión cambia sola si cambia cualquiera de estos archivos. */
+const DE_APP = ['index.html', 'inicio.css', 'inicio.js', 'movil.html', 'movil.css', 'movil.js', 'config.js', 'editor.html', 'editor.css', 'editor.js', 'bowlby.woff2', 'figtree-600.woff2', 'figtree-800.woff2', 'icono.svg', 'icono-192.png', 'manifest.webmanifest'];
+const version = createHash('sha256').update(DE_APP.map((a) => readFileSync(`sitio/${a}`).toString('base64')).join('|')).digest('hex').slice(0, 12);
+await build({ ...base, format: 'iife', target: MOVIL, entryPoints: ['src/pages/sw.ts'], outfile: 'sitio/sw.js', define: { ARCHIVOS: JSON.stringify(['./', ...DE_APP]), VERSION: JSON.stringify(version) } });
 const archivos = readdirSync('sitio');
 if (archivos.length > 95) throw new Error('GitHub no admite más de 100 archivos en una subida desde el navegador.');
 console.log(`Compilado. sitio: ${archivos.length} archivos, ${(archivos.reduce((s, a) => s + statSync(`sitio/${a}`).size, 0) / 1e6).toFixed(1)} MB`);

@@ -61,14 +61,28 @@ Los nombres cambian según la marca. Si algo se apaga, la partida se guarda: vue
 | Quiero empezar de cero | Cierra el juego y borra `datos/partida.json`. Tus preguntas están en la misma carpeta: no la borres entera |
 
 ## Tus propias preguntas
-En el ordenador del juego, abre **Escribir mis propias preguntas** en la primera pantalla, o `http://localhost:8080/editor`. Puedes:
+En el ordenador del juego, abre **Mis preguntas y crear con IA** en la primera pantalla, o `http://localhost:8080/editor`. Puedes:
 
 - escribir preguntas de cuatro respuestas o de número;
 - poner una foto, y hacer que empiece borrosa y se vaya aclarando;
-- importar una hoja de cálculo: descarga la **plantilla CSV**, rellénala y súbela.
+- importar una hoja de cálculo: descarga la **plantilla CSV**, rellénala y súbela;
+- cargar un JSON, pegado o en un archivo;
+- crearlas con una IA.
 
 Se guardan en `datos/mis-preguntas.json`. En la sala, dentro de **Preguntas**, se elige si salen solo las tuyas o mezcladas. Desde los móviles no se puede abrir el editor, porque enseña las soluciones.
 
+### Con ChatGPT, Gemini u otra IA
+1. En **Crear con IA**, contesta a tres pasos: tema, quién juega y cuántas. Si son sobre tu familia, tu clase o tu empresa, cuéntale los datos.
+2. Copia o descarga el prompt, pégalo en la IA y envíalo.
+3. Copia la respuesta entera y pégala en el último paso. Da igual si trae saludos o texto alrededor.
+4. Repásalas: las IA a veces se equivocan. Desmarca las que no te gusten y añade el resto.
+
+Si alguna viene mal, **Copiar el arreglo para la IA** te da el texto para que la corrija. El juego no se conecta con ninguna IA: solo sale de aquí lo que tú copias.
+
+### Desde el móvil
+Quien lleva el mando puede cargar un JSON sin tocar el ordenador: en la sala, **Preguntas > Cargar preguntas**. Valen para esa sala, hasta 200, y se quitan desde el mismo sitio. Las que llevan foto solo se añaden desde el editor.
+
+### A mano
 También vale crear un archivo `.json` en `paquetes`. La **primera opción es la correcta**; el juego las baraja.
 
 ```json

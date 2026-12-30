@@ -6,6 +6,7 @@ export type Mensaje =
   | { tipo: 'bienvenida'; testigo: string }
   | { tipo: 'entra' }
   | { tipo: 'fuera' }
+  | { tipo: 'cargadas'; tanda: number; nuevas: number }
   | { tipo: 'gesto'; quien: string }
   | { tipo: 'error'; texto: string };
 

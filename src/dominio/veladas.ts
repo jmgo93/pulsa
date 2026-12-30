@@ -18,6 +18,8 @@ const FIJAS: Readonly<Record<Exclude<VeladaId, 'sorpresa' | 'propia'>, Plan>> = 
   escalera: [{ modo: 'escalera', n: 15 }],
 };
 
+export const planFijo = (v: Exclude<VeladaId, 'sorpresa' | 'propia'>): Plan => FIJAS[v];
+
 export const baraja = <T>(xs: readonly T[], azar: Mundo['azar']): readonly T[] => {
   const r = [...xs];
   for (let i = r.length - 1; i > 0; i--) {

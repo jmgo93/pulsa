@@ -38,7 +38,7 @@ export type Vista = {
   readonly precarga: readonly Id[];
   readonly premios: readonly { readonly titulo: string; readonly quien: Id; readonly dato: string }[];
   /** Lo que necesita quien prepara la partida. Nunca incluye preguntas. */
-  readonly banco: { readonly aptas: number; readonly numeros: number; readonly propias: number; readonly temas: readonly string[] } | null;
+  readonly banco: { readonly aptas: number; readonly numeros: number; readonly propias: number; readonly cargadas: number; readonly temas: readonly string[] } | null;
   readonly aviso: string | null;
   readonly yo: Id | null;
   readonly direcciones: readonly string[];
@@ -78,7 +78,7 @@ const premios = (s: Sala): Vista['premios'] => {
 const bancoDe = (s: Sala, ent: Entorno): Vista['banco'] => {
   const sirven = aptas(ent.banco, s.ajustes);
   const numeros = sirven.filter((p) => p.numero !== null).length;
-  return { aptas: sirven.length - numeros, numeros, propias: ent.banco.filter((p) => p.propia).length, temas: [...new Set(ent.banco.map((p) => p.tema))].sort((a, b) => a.localeCompare(b, 'es')) };
+  return { aptas: sirven.length - numeros, numeros, propias: ent.banco.filter((p) => p.propia).length, cargadas: s.cargadas.length, temas: [...new Set(ent.banco.map((p) => p.tema))].sort((a, b) => a.localeCompare(b, 'es')) };
 };
 
 /**

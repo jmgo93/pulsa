@@ -4,6 +4,7 @@ import { FRASES, estilo, guion } from './lectura.ts';
 import type { Trozo } from './lectura.ts';
 import { anulaPregunta, apunta, deEquipos, idEquipo, reparte, total } from './puntos.ts';
 import type { Ajustes, ContextoPregunta, Entorno, EstiloLectura, Fase, Id, Jugador, MotivoPausa, Mundo, Pregunta, PreguntaViva, Ronda, Sala } from './tipos.ts';
+import { huella } from './validar.ts';
 import { aptas, baraja, eligePreguntas, planDe } from './veladas.ts';
 
 export const MAX_JUGADORES = 40;
@@ -20,7 +21,7 @@ export const AJUSTES: Ajustes = {
 
 export const salaNueva = (codigo: string): Sala => ({
   codigo, jugadores: [], anfitrion: null, ajustes: AJUSTES, fase: 'sala', desde: 0, hasta: null, rondas: [], ronda: 0, indice: 0, estadoModo: null, estadoRonda: null, estadoRondaAntes: null, abierto: 0, extra: 0, prestado: null,
-  lectura: null, clips: {}, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, pausa: null, pausado: 0, vistas: [], aviso: null,
+  lectura: null, clips: {}, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, pausa: null, pausado: 0, vistas: [], cargadas: [], aviso: null,
 });
 /** Una partida guardada por una versión anterior puede no traer todos los campos. */
 export const restaura = (x: Partial<Sala>): Sala => {
@@ -341,6 +342,14 @@ const sinEllos = (s: Sala, jugadores: readonly Jugador[]): Sala => ({ ...s, juga
 export const sale = (s: Sala, id: Id): Sala => sinEllos(s, s.jugadores.filter((j) => j.id !== id));
 /** Quita de la sala a quienes ya no están. A mitad de partida no: podrían volver. */
 export const limpia = (s: Sala): Sala => (s.fase === 'sala' ? sinEllos(s, s.jugadores.filter((j) => j.conectado)) : s);
+export const MAX_CARGADAS = 200;
+/** Suma las preguntas que faltan, sin repetir las que ya hay en el juego ni pasar del tope. */
+export const carga = (s: Sala, nuevas: readonly Pregunta[], banco: readonly Pregunta[]): Sala => {
+  const hay = new Set([...banco, ...s.cargadas].map(huella));
+  const faltan = nuevas.filter((p) => { const h = huella(p); return hay.has(h) ? false : Boolean(hay.add(h)); });
+  return faltan.length ? { ...s, cargadas: [...s.cargadas, ...faltan].slice(0, MAX_CARGADAS) } : s;
+};
+export const descarga = (s: Sala): Sala => (s.cargadas.length ? { ...s, cargadas: [], ajustes: { ...s.ajustes, fuente: 'todas' } } : s);
 /** Si quien manda se ha ido, hereda el mando otra persona conectada. */
 export const hereda = (s: Sala): Sala => {
   const otro = s.jugadores.find((j) => j.conectado);

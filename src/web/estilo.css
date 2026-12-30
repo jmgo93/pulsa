@@ -1,4 +1,6 @@
 @import "./base.css";
+@import "./cargador.css";
+@import "./instala.css";
 html,body{position:fixed;width:100%;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* La vela ocupa toda la pantalla, tapada por el mando: así el navegador la cuenta como vídeo en marcha. */
 #vela{position:fixed;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:0}
@@ -112,3 +114,8 @@ details fieldset{margin-top:8px}
 .bola{display:block;width:28px;height:28px;border-radius:50%;margin-right:12px;flex:none}
 @media (max-height:640px){.op .forma{width:min(18vw,8vh);height:min(18vw,8vh)}.visor{font-size:26px;padding:8px}.tecla{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.figura.salta{animation:none}}
+/* Contenido que puede no caber: centrado si cabe, y si no, se desliza. */
+.larga{overflow:auto;justify-content:flex-start}.larga>:first-child{margin-top:auto}.larga>:last-child{margin-bottom:auto}.larga .invita{margin-top:26px;width:100%;flex:none}
+.mando .invita{margin-top:18px}.invita .lado,.panel .fila .lado{margin-bottom:0}.mando .fila{margin-bottom:14px}.mando .fila .lado{margin:0 10px 10px 0}
+a.lado{display:inline-flex;align-items:center;color:var(--crema);text-decoration:none}
+.panel .cargador{border-top:1px solid var(--verde);margin-top:18px;padding-top:16px}.mias:not(:empty){margin-top:14px;line-height:1.4}

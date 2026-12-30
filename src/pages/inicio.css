@@ -1,13 +1,21 @@
 @import "../web/base.css";
+@import "../web/instala.css";
 html,body{overflow:auto}
-body{display:flex;align-items:center;justify-content:center;padding:24px}
-main{width:100%;max-width:460px}
-h1{font-size:84px;letter-spacing:-2px;margin-bottom:28px}
-a,button{display:block;width:100%;text-align:center;text-decoration:none;font-family:Bowlby,"Arial Black",sans-serif;font-size:24px;border-radius:18px;padding:18px 20px 20px}
-a{background:var(--tomate);color:#fff;box-shadow:0 6px 0 var(--granate)}
-button{background:var(--crema);color:var(--noche)}
+body{display:flex;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top))}
+main{width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column}
+main>h1{font-size:84px;letter-spacing:-2px;margin-bottom:28px}
+.grande{display:block;width:100%;text-align:center;text-decoration:none;font-family:Bowlby,"Arial Black",sans-serif;font-size:24px;border-radius:18px;padding:18px 20px 20px}
+#tele,#volver{background:var(--tomate);color:#fff;box-shadow:0 6px 0 var(--granate)}
+#volver{margin-bottom:20px}
+form .grande{background:var(--crema);color:var(--noche)}
 a:focus,button:focus,input:focus{outline:4px solid #ffd98a;outline-offset:4px}
 form{margin-top:44px}label{font-size:20px;display:block;margin-bottom:10px}
-input{width:100%;border:0;border-radius:16px;padding:16px 18px;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:4px;background:#fff;color:var(--noche)}
+form input{width:100%;border:0;border-radius:16px;padding:16px 18px;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:4px;background:#fff;color:var(--noche)}
 input::placeholder{color:#5d6f6c;font-weight:600;letter-spacing:0;text-transform:none}
-p{min-height:28px;padding:6px 0;color:#ffb3a3}
+#error{min-height:28px;padding:6px 0;color:#ffb3a3}
+.lado{border:2px solid var(--claro);border-radius:14px;padding:12px 16px;min-height:48px;font-size:16px;background:var(--verde)}
+nav{display:flex;flex-wrap:wrap;margin-top:34px;border-top:1px solid var(--claro);padding-top:14px}
+nav a,nav button{color:var(--crema);font-size:17px;text-decoration:underline;text-underline-offset:4px;padding:12px 0;margin-right:24px}
+[hidden]{display:none!important}
+#invita:empty{display:none}#invita{margin-top:26px}
+.movil main{margin:0 auto}.movil main>h1{font-size:64px;margin:10px 0 20px}.movil form{margin-top:0;order:1}.movil #tele{order:2;margin-top:26px;background:var(--verde);box-shadow:none;border:2px solid var(--claro);font-size:20px}.movil #invita{order:3}.movil nav{order:4}

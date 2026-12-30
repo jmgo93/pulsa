@@ -1,45 +1,15 @@
 /** Versión de GitHub Pages: la tele es el servidor y todo pasa por intermediarios que pierden, retrasan y se caen. Uso: npm run pages */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
-import type { Server } from 'node:http';
-import { extname, join } from 'node:path';
-import { Aedes } from 'aedes';
 import type { Page } from 'playwright-core';
-import { WebSocketServer, createWebSocketStream } from 'ws';
 import { AJUSTES, salaNueva } from '../src/dominio/motor.ts';
 import type { Sala } from '../src/dominio/tipos.ts';
 import { abreNavegador, contesta, entra, errores, espera, estado, foto, recorre, teclea } from './navegador.ts';
+import { intermediario, sirve, trafico } from './web.ts';
 
-const SITIO = process.env.PULSA_SITIO ?? 'sitio';
-const TIPOS: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2' };
-createServer((q, r) => {
-  const ruta = decodeURIComponent((q.url ?? '').split('?')[0] ?? '').replace(/^\/pulsa\/$/, '/pulsa/index.html');
-  const a = join(SITIO, ruta.replace('/pulsa/', ''));
-  if (!ruta.startsWith('/pulsa/') || !existsSync(a)) return void r.writeHead(404).end();
-  r.writeHead(200, { 'content-type': TIPOS[extname(a)] ?? 'application/octet-stream' }).end(readFileSync(a));
-}).listen(8201);
-
-const canales = new Set<string>(); let claros = 0; let perdidos = 0; let todos = 0;
-const intermediario = async (puerto: number): Promise<{ http: Server; corta: () => void }> => {
-  const b = await Aedes.createBroker({
-    authorizePublish: (_c, p, sigue) => { canales.add(p.topic); if (/Ana|pregunta|opcion|testigo/.test(String(p.payload))) claros++; setTimeout(() => sigue(null), 15 + Math.random() * 90); },
-    authorizeForward: (_c, p) => { todos++; if (Math.random() < 0.15) { perdidos++; return null; } return p; },
-  });
-  const http = createServer(); const ws = new WebSocketServer({ server: http });
-  ws.on('connection', (s, q) => { const d = createWebSocketStream(s); d.on('error', () => undefined); b.handle(d, q); });
-  http.listen(puerto);
-  return { http, corta: () => { ws.clients.forEach((c) => c.terminate()); ws.close(); http.close(); } };
-};
+const U = sirve(8201, ['ws://localhost:8211/mqtt', 'ws://localhost:8212/mqtt', 'ws://localhost:8213/no-existe']);
 const uno = await intermediario(8211); await intermediario(8212);
 
-const { pagina } = await abreNavegador();
-const abre = async (n: string, movil: boolean): Promise<Page> => {
-  const p = await pagina(n, movil);
-  await p.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "window.PULSA_RELES=['ws://localhost:8211/mqtt','ws://localhost:8212/mqtt','ws://localhost:8213/no-existe']" }));
-  return p;
-};
-const U = 'http://localhost:8201/pulsa/';
+const { pagina: abre } = await abreNavegador();
 const tele = await abre('tele', false);
 await tele.goto(U); await espera(300); await foto(tele, 'g0-inicio');
 /* Ajustes de la partida de ayer y una pregunta propia guardada en este navegador. */
@@ -54,7 +24,7 @@ await tele.keyboard.press('Enter'); await tele.waitForSelector('.codigo b'); awa
 const codigo = (await tele.textContent('.codigo b')) ?? ''; assert.match(codigo, /^[A-Z]{6}$/); assert.notEqual(codigo, 'AYERNO');
 const [ana, luis, marta] = (await Promise.all(['Ana', 'Luis', 'Marta'].map((n) => abre(n, true)))) as [Page, Page, Page];
 await entra(ana, `${U}movil.html#${codigo}`, 'Ana', 0);
-await luis.goto(U); await luis.fill('#codigo', codigo.toLowerCase()); await luis.click('button'); await luis.waitForSelector('.entrada', { timeout: 15_000 }); await luis.fill('input', 'Luis'); await luis.click('button[type=submit]'); await luis.waitForSelector('header', { timeout: 15_000 });
+await luis.goto(U); await luis.fill('#codigo', codigo.toLowerCase()); await luis.click('button[type=submit]'); await luis.waitForSelector('.entrada', { timeout: 15_000 }); await luis.fill('input', 'Luis'); await luis.click('button[type=submit]'); await luis.waitForSelector('header', { timeout: 15_000 });
 await entra(marta, `${U}movil.html#${codigo}`, 'Marta', 2);
 /* Tres toques seguidos con la red lenta: tienen que contar los tres. */
 const mas = ana.locator('[aria-label="Añadir una de Pulsador"]'); await mas.click(); await mas.click(); await mas.click(); const menos = ana.locator('[aria-label="Quitar una de Pulsador"]'); await menos.click(); await menos.click(); await menos.click();
@@ -90,6 +60,6 @@ await tele.evaluate(() => (document.getElementById('fondo') as HTMLVideoElement)
 /* El vigilante mira cada 4 s: si mira justo durante la pausa, lo da por parado hasta el repaso siguiente. */
 await tele.waitForFunction(() => { const v = document.getElementById('fondo') as HTMLVideoElement; return !v.paused && (window as unknown as { pulsaEstado: () => { video: boolean } }).pulsaEstado().video; }, null, { timeout: 9000 });
 assert.ok(await sinTele, 'con un código que no existe, lo dice');
-assert.equal(claros, 0); assert.ok([...canales].every((t) => !t.includes(codigo)));
-console.log({ cortes, perdidos: `${perdidos} de ${todos}`, puntos: await tele.$$eval('.cajon', (xs) => xs.map((x) => x.textContent)) }); assert.deepEqual(errores, []);
+assert.equal(trafico.claros, 0); assert.ok([...trafico.canales].every((t) => !t.includes(codigo)));
+console.log({ cortes, perdidos: `${trafico.perdidos} de ${trafico.todos}`, puntos: await tele.$$eval('.cajon', (xs) => xs.map((x) => x.textContent)) }); assert.deepEqual(errores, []);
 console.log('PAGES: BIEN'); process.exit(0);

@@ -1,19 +1,17 @@
 /** Editor de preguntas propias. En casa guarda en el servidor; en la web, en este navegador. */
 import { PLANTILLA, escribeCsv, leeCsv } from '../dominio/csv.ts';
 import type { Pregunta } from '../dominio/tipos.ts';
-import { MAX_IMAGEN, leePregunta, leePreguntas } from '../dominio/validar.ts';
+import { MAX_IMAGEN, enLimpio, huella, leePregunta, leePreguntas } from '../dominio/validar.ts';
+import { creaCargador } from '../web/cargador.ts';
 import { LETRAS, forma, h, pon } from '../web/dom.ts';
+import { baja } from '../web/piezas.ts';
 import { T } from '../web/textos.ts';
+import { creaAsistente } from './asistente.ts';
 
-export type Archivo = { readonly lee: () => Promise<unknown>; readonly guarda: (x: unknown) => Promise<void>; readonly volver: string };
+export type Archivo = { readonly lee: () => Promise<unknown>; readonly guarda: (x: unknown) => Promise<void>; readonly volver: string; readonly rotuloVolver?: string; /** Cómo llegan estas preguntas a la partida. */ readonly comoJugar: string };
 
 const ORIGEN = { nombre: 'editor', propia: true };
-/** Lo que se escribe en el archivo: sin los campos vacíos, para que se pueda leer y retocar a mano. */
-const enLimpio = (p: Pregunta): object => ({
-  texto: p.texto,
-  ...(p.numero ? { numero: p.numero.valor, ...(p.numero.unidad ? { unidad: p.numero.unidad } : {}) } : { opciones: p.opciones }),
-  tema: p.tema, dificultad: p.dificultad, ...(p.edadMinima ? { edadMinima: p.edadMinima } : {}), ...(p.explicacion ? { explicacion: p.explicacion } : {}), ...(p.imagen ? { imagen: p.imagen, ...(p.aclara ? { aclara: true } : {}) } : {}),
-});
+
 
 /** Encoge la foto en el propio navegador: del móvil salen de varios megas. */
 const reduce = async (f: File): Promise<string> => {
@@ -36,15 +34,6 @@ const reduce = async (f: File): Promise<string> => {
     }
     throw new Error('pesa demasiado');
   } finally { URL.revokeObjectURL(url); }
-};
-
-const baja = (nombre: string, texto: string, tipo: string): void => {
-  const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
-  const a = h('a', { href: url, download: nombre }) as HTMLAnchorElement;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
 export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
@@ -111,16 +100,37 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
     e.preventDefault();
     const p = leePregunta(borrador(), ORIGEN);
     if (typeof p === 'string') return di(`Falta algo: ${p}.`, true);
-    if (lista.some((q, i) => q.id === p.id && i !== editando)) return di('Esa pregunta ya está en la lista.', true);
+    if (lista.some((q, i) => huella(q) === huella(p) && i !== editando)) return di('Esa pregunta ya está en la lista.', true);
     if (await guarda(editando < 0 ? [...lista, p] : lista.map((q, i) => (i === editando ? p : q)), 'Pregunta guardada. Saldrá en la próxima partida.')) { carga(null, -1); texto.focus(); }
   };
 
+  /* ---------- Las tres vistas: la lista, el asistente y pegar un JSON ---------- */
+  type Seccion = 'lista' | 'ia' | 'json';
+  const deUrl = (): Seccion => (location.hash === '#ia' ? 'ia' : location.hash === '#json' ? 'json' : 'lista');
+  let seccion = deUrl();
+  const ve = (x: Seccion): void => { if (deUrl() !== x) location.hash = x === 'lista' ? '' : x; seccion = x; pinta(); window.scrollTo(0, 0); };
+  window.addEventListener('hashchange', () => { if (deUrl() !== seccion) { seccion = deUrl(); pinta(); } });
+
+  const cuantas = (n: number): string => (n === 1 ? '1 pregunta' : `${n} preguntas`);
+  const cargador = creaCargador({
+    origen: 'editor', ya: () => lista, rotulo: (n) => `Añadir ${cuantas(n)}`,
+    acepta: async (ps) => {
+      if (!(await guarda([...lista, ...ps], ''))) return aviso.textContent ?? '';
+      rotula();
+      return [h('p', {}, h('b', {}, `${n1(ps.length)} a tus preguntas.`), ` ${archivo.comoJugar}`), h('div.fila', {}, h('button.lado', { type: 'button', click: () => { cargador.limpia(); ve('lista'); app.querySelector('.tira')?.scrollIntoView(); } }, 'Ver mis preguntas'), h('button.lado', { type: 'button', click: () => { cargador.limpia(); asistente.alPaso(0); ve('ia'); } }, 'Pedir más a la IA'))];
+    },
+  });
+  const n1 = (n: number): string => (n === 1 ? '1 añadida' : `${n} añadidas`);
+  const asistente = creaAsistente({ lista: () => lista, cargador: cargador.nodo });
+
   const importa = async (f: File): Promise<void> => {
-    const t = await f.text();
-    const json = /\.json$/i.test(f.name);
-    let r: ReturnType<typeof leePreguntas>;
-    try { r = json ? leePreguntas(JSON.parse(t) as unknown, 'editor', true) : leeCsv(t, 'editor'); } catch { return di('Ese archivo no se puede leer.', true); }
-    const nuevas = r.buenas.filter((p) => !lista.some((q) => q.id === p.id));
+    let t: string;
+    try { t = await f.text(); } catch { return di('Ese archivo no se puede leer.', true); }
+    /* Un JSON se repasa antes de añadirlo; una hoja de cálculo ya la ha repasado quien la ha escrito. */
+    if (!/\.csv$/i.test(f.name) && /[{[]/.test(t.trim().charAt(0))) { ve('json'); return cargador.mete(t); }
+    const r = leeCsv(t, 'editor');
+    const ya = new Set(lista.map(huella));
+    const nuevas = r.buenas.filter((p) => !ya.has(huella(p)));
     if (nuevas.length > 0 && !(await guarda([...lista, ...nuevas], ''))) return;
     pinta();
     di(`${nuevas.length === 1 ? '1 pregunta añadida' : `${nuevas.length} preguntas añadidas`}${r.buenas.length > nuevas.length ? `, ${r.buenas.length - nuevas.length} ya en la lista` : ''}.${r.errores.length ? ` ${r.errores.length} con problemas: ${r.errores.slice(0, 6).join(' · ')}` : ''}`, r.errores.length > 0);
@@ -129,10 +139,16 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
 
   const pestana = (t: typeof tipo, rotulo: string): HTMLElement => h(`button.fichita${tipo === t ? '.si' : ''}`, { type: 'button', 'aria-pressed': String(tipo === t), click: () => { tipo = t; pinta(); } }, rotulo);
   const boton = (rotulo: string, f: () => void): HTMLElement => h('button.lado', { type: 'button', click: f }, rotulo);
+  const nav = h('nav');
+  const rotula = (): void => pon(nav, ...([['lista', 'Mis preguntas'], ['ia', 'Crear con IA'], ['json', 'Cargar JSON']] as const).map(([k, t]) => h(`button${k === seccion ? '.si' : ''}`, { type: 'button', ...(k === seccion ? { 'aria-current': 'page' } : {}), click: () => ve(k) }, t)));
   const pinta = (): void => {
+    rotula();
+    const cabeza = h('header', {}, h('h1', {}, 'Preguntas'), h('a.lado', { href: archivo.volver }, archivo.rotuloVolver ?? 'Volver al juego'));
+    if (seccion === 'ia') { asistente.pinta(); return pon(app, cabeza, nav, asistente.nodo); }
+    if (seccion === 'json') return pon(app, cabeza, nav, h('section.asistente', {}, h('h2', {}, 'Cargar preguntas en JSON'), cargador.nodo));
     const temas = [...new Set(lista.map((p) => p.tema))];
     pon(app,
-      h('header', {}, h('h1', {}, 'Mis preguntas'), h('a.lado', { href: archivo.volver }, 'Volver al juego')),
+      cabeza, nav,
       h('main', {},
         h('form', { submit: (e) => void envia(e) },
           h('h2', {}, editando < 0 ? 'Nueva pregunta' : 'Cambiar pregunta'),
@@ -148,7 +164,7 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
         h('section', {}, h('h2', {}, 'En la tele'), tele,
           h('div.tira', {}, h('h2', {}, `Guardadas: ${lista.length}`), h('label.lado', { for: 'subida' }, 'Importar CSV o JSON', subida)),
           h('div.acciones', {}, boton('Plantilla CSV', () => baja('plantilla-pulsa.csv', PLANTILLA, 'text/csv')), lista.length ? boton('Descargar CSV', () => baja('mis-preguntas.csv', escribeCsv(lista), 'text/csv')) : null, lista.length ? boton('Descargar JSON', () => baja('mis-preguntas.json', JSON.stringify(lista.map(enLimpio), null, 1), 'application/json')) : null),
-          lista.length === 0 ? h('p.vacio', {}, 'Escribe la primera, o importa una hoja de cálculo con la plantilla. En la sala podrás elegir si salen solo estas o mezcladas con las del juego.') : h('ul.lista', {}, ...lista.map((p, i) => h('li', {},
+          lista.length === 0 ? h('p.vacio', {}, 'Escribe la primera, créalas con una IA o importa una hoja de cálculo con la plantilla. En la sala podrás elegir si salen solo estas o mezcladas con las del juego.') : h('ul.lista', {}, ...lista.map((p, i) => h('li', {},
             p.imagen ? h('img', { src: p.imagen, alt: '' }) : null,
             h('div', {}, h('b', {}, p.texto), h('span', {}, `${p.numero ? T.cifra(p.numero.valor, p.numero.unidad) : (p.opciones[0] ?? '')} · ${p.tema}`)),
             boton('Cambiar', () => { di(''); carga(p, i); window.scrollTo(0, 0); }), boton('Borrar', () => { if (window.confirm(`¿Borrar «${p.texto}»?`)) void guarda(lista.filter((_q, k) => k !== i), 'Borrada.').then((si) => { if (si) carga(null, -1); }); })))))));

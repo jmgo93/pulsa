@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Pulsa",
+  "short_name": "Pulsa",
+  "description": "Concurso de preguntas: la tele es el plató y tu móvil, el mando.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10282b",
+  "theme_color": "#10282b",
+  "categories": ["games", "entertainment"],
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-recortable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "captura-movil.jpg", "sizes": "540x1080", "type": "image/jpeg", "form_factor": "narrow", "label": "Contesta desde el móvil" },
+    { "src": "captura-pulsador.jpg", "sizes": "540x1080", "type": "image/jpeg", "form_factor": "narrow", "label": "El pulsador" },
+    { "src": "captura-tele.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "La pregunta, en la tele" }
+  ],
+  "shortcuts": [
+    { "name": "Crear preguntas con IA", "short_name": "Crear con IA", "url": "editor.html#ia", "icons": [{ "src": "icono-192.png", "sizes": "192x192" }] },
+    { "name": "Mis preguntas", "url": "editor.html", "icons": [{ "src": "icono-192.png", "sizes": "192x192" }] },
+    { "name": "Ser la tele", "url": "pantalla.html", "icons": [{ "src": "icono-192.png", "sizes": "192x192" }] }
+  ]
+}

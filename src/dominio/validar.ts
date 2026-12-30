@@ -101,3 +101,12 @@ export const leePreguntas = (x: unknown, nombre: string, propia = false): { read
   });
   return { buenas, errores };
 };
+
+/** Lo que hace única a una pregunta, venga de donde venga. */
+export const huella = (p: Pregunta): string => llano(p.id.slice(p.id.indexOf(':') + 1)).replace(/[^\p{L}\p{N}|]/gu, '');
+/** Lo que se escribe en el archivo: sin los campos vacíos, para que se pueda leer y retocar a mano. */
+export const enLimpio = (p: Pregunta): object => ({
+  texto: p.texto,
+  ...(p.numero ? { numero: p.numero.valor, ...(p.numero.unidad ? { unidad: p.numero.unidad } : {}) } : { opciones: p.opciones }),
+  tema: p.tema, dificultad: p.dificultad, ...(p.edadMinima ? { edadMinima: p.edadMinima } : {}), ...(p.explicacion ? { explicacion: p.explicacion } : {}), ...(p.imagen ? { imagen: p.imagen, ...(p.aclara ? { aclara: true } : {}) } : {}),
+});

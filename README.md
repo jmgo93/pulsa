@@ -21,7 +21,9 @@ Abre el enlace en la tele o en el ordenador conectado a ella, elige **Esta es la
 - **Veladas** de 5, 15, 30 y 60 minutos, a medida o por sorpresa. Si hay empate al final, pregunta de oro.
 - **Por libre o por equipos**, de 2 a 6. Hasta 40 personas.
 - **199 preguntas** con voz grabada en español, en once temas y cinco niveles, con 22 banderas. Hay 97 aptas para peques.
-- **Tus propias preguntas**, con fotos que pueden empezar borrosas, desde un editor o desde una hoja de cálculo.
+- **Tus propias preguntas**, con fotos que pueden empezar borrosas, desde un editor, una hoja de cálculo o un JSON.
+- **Preguntas hechas con IA.** Un [asistente](https://jmgo93.github.io/pulsa/editor.html#ia) prepara el prompt paso a paso para ChatGPT, Gemini o la que uses. Se pega la respuesta, se repasa y se manda a la tele desde el móvil.
+- **Se instala como una app**, con una guía para cada navegador.
 - **Siete formas de leer:** normal, con suspense, a toda velocidad, sin voz…
 - **Aguanta los cortes.** Si se recarga la tele, se bloquea un móvil o se reinicia el programa, la partida sigue donde estaba.
 - **Quien presenta** ve las soluciones, da puntos y puede escribir órdenes: «más despacio», «10 segundos más», «dale 200 a los verdes».
@@ -48,12 +50,13 @@ npm test             # reglas, contenido, mesa y 40 móviles a la vez
 npm run partida      # una velada entera en un navegador, con cortes
 npm run sala         # equipos, editor, imágenes y presentador
 npm run pages        # la versión web, con intermediarios que fallan
+npm run app          # instalación, asistente de IA y carga desde el móvil
 npm run publicada    # la web ya publicada, con los intermediarios de verdad
 ```
 
 TypeScript estricto, sin `any` y sin framework. El motor (`src/dominio`) es puro: no conoce red, pantalla ni reloj. Cada juego es un archivo en [`src/modos`](src/modos) y nunca decide puntos, que salen todos de [`puntos.ts`](src/dominio/puntos.ts). Lo que ve cada dispositivo sale solo de [`vistas.ts`](src/dominio/vistas.ts), y hay pruebas que comprueban que la solución no se escapa antes de tiempo.
 
-- [Decisiones de arquitectura](docs/decisiones/arquitectura.md) · [versión web](docs/decisiones/pages.md) · [juegos y reglas](docs/decisiones/juegos.md)
+- [Decisiones de arquitectura](docs/decisiones/arquitectura.md) · [versión web](docs/decisiones/pages.md) · [app y preguntas con IA](docs/decisiones/app-e-ia.md) · [juegos y reglas](docs/decisiones/juegos.md)
 - [Qué falta y qué no se ha probado](docs/pendiente.md)
 
 Cada cambio en `main` pasa las pruebas y publica la web. Cada etiqueta `v*` crea una versión con el ZIP listo para jugar.

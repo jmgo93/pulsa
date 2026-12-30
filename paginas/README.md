@@ -15,6 +15,14 @@ La tele lleva la partida y los móviles se conectan a ella por internet. No hay 
 2. Escanead el QR. Vale wifi o datos.
 3. No cierres la página de la tele: es la que lleva la partida. Si se recarga, sigue donde estaba.
 
+## Instalarla como app
+En el móvil, **Instalar la app** explica los pasos según el navegador. Se instala desde la portada, la sala o el podio. En el iPhone, la app no comparte memoria con Safari: hay que escribir el código de la tele la primera vez.
+
+Sin conexión se abren la portada, el editor y el asistente. Para jugar hace falta internet.
+
+## Preguntas desde el móvil
+Las que se crean en un móvil se quedan en ese móvil. Para jugarlas, entra en la sala, lleva tú el mando y toca **Preguntas > Cargar preguntas**.
+
 ## Probar el salvapantallas
 Deja la tele en la sala, sin tocar nada, más tiempo del que suele tardar en saltar. Abajo pone **Pantalla protegida** y los minutos que lleva.
 Si salta igualmente, desactívalo en los ajustes de la tele o conecta un ordenador por HDMI.
@@ -22,7 +30,7 @@ Si salta igualmente, desactívalo en los ajustes de la tele o conecta un ordenad
 ## Cambiar cosas
 | Archivo | Para qué |
 |---|---|
-| `editor.html` | Escribir preguntas propias. Se quedan guardadas **en ese navegador**: ábrelo en el mismo aparato que hace de tele, o descarga el JSON |
+| `editor.html` | Escribir preguntas propias o crearlas con una IA. Se quedan guardadas **en ese navegador** |
 | `mis-preguntas.json` | Preguntas para todo el que abra tu copia. Pega aquí el JSON que descarga el editor |
 | `config.js` | Intermediarios. Aquí irá tu servidor propio (MQTT por `wss://`) |
 

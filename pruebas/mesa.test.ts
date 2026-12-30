@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Sala } from '../src/dominio/tipos.ts';
+import { MAX_CARGADAS, carga as motorCarga } from '../src/dominio/motor.ts';
+import { leePreguntas } from '../src/dominio/validar.ts';
 import type { Vista } from '../src/dominio/vistas.ts';
 import { creaMesa } from '../src/mesa/mesa.ts';
 import type { Almacen, Extremo, Mesa } from '../src/mesa/mesa.ts';
@@ -63,4 +65,24 @@ test('solo quien presenta da puntos, y con tope', async () => {
   a.manda('sumar', { quien: luis, puntos: 200 }); a.manda('sumar', { quien: luis, puntos: 50_000 }); a.manda('sumar', { quien: luis, puntos: 0.5 }); await espera(40);
   assert.deepEqual(ultima()?.libro.map((x) => x.puntos), [200]);
   a.manda('gesto'); a.manda('gesto'); await espera(20); assert.equal(tele.textos.filter((t) => t.includes('"gesto"')).length, 1, 'los saludos tienen freno'); mesa.cierra();
+});
+
+const carga = (n: number, mas: object = {}): object => ({ texto: `¿Propia ${n}?`, opciones: [`SOLUCION${n}`, 'b', 'c', 'd'], ...mas });
+test('quien lleva el mando carga preguntas: sin repetir, sin fotos y sin que nadie vea la solución', async () => {
+  const { mesa, ultima } = abre(null); const tele = enchufa(mesa, { papel: 'pantalla' }); await espera(30);
+  const entra = async (nombre: string): Promise<Mando> => { const c = enchufa(mesa, { papel: 'movil' }); c.manda('entrar', { nombre, codigo: tele.v?.codigo, color: 0, figura: 0 }); await espera(30); return c; };
+  const a = await entra('Ana'); const b = await entra('Luis');
+  b.manda('cargar', { tanda: 1, lista: [carga(0)] }); await espera(30); assert.equal(ultima()?.cargadas.length, 0, 'solo quien lleva el mando');
+  a.manda('cargar', { tanda: 1, lista: [carga(1, { imagen: 'data:image/png;base64,AAAA' }), carga(2), carga(2), { texto: 'mala' }] }); a.manda('cargar', { tanda: 2, lista: [carga(2), carga(3)] }); a.manda('cargar', { tanda: 3, lista: 'nada' }); await espera(40);
+  assert.deepEqual(a.textos.filter((t) => t.includes('"tipo":"cargadas"')).map((t) => JSON.parse(t) as object), [{ tipo: 'cargadas', tanda: 1, nuevas: 2 }, { tipo: 'cargadas', tanda: 2, nuevas: 1 }, { tipo: 'cargadas', tanda: 3, nuevas: 0 }]);
+  assert.equal(ultima()?.cargadas.length, 3); assert.equal(ultima()?.cargadas[0]?.imagen, null); assert.equal(a.v?.banco?.cargadas, 3); assert.equal(a.v?.banco?.propias, 3); assert.equal(b.v?.banco, null);
+  assert.ok([tele, a, b].every((x) => !x.textos.some((t) => t.includes('SOLUCION'))), 'nadie recibe las respuestas');
+  a.manda('ajustes', { fuente: 'propias', velada: 'todos' }); a.manda('empezar'); await espera(40); assert.equal(ultima()?.rondas[0]?.preguntas.length, 3, 'se juega solo con ellas');
+  a.manda('cargar', { tanda: 4, lista: [carga(9)] }); a.manda('descargar'); await espera(40); assert.equal(ultima()?.cargadas.length, 3, 'a mitad de partida no se tocan'); mesa.cierra();
+});
+
+test('las preguntas cargadas sobreviven a un reinicio, tienen tope y se pueden quitar', async () => {
+  const muchas = leePreguntas(Array.from({ length: 230 }, (_, i) => carga(i)), 'sala', true).buenas; const s = motorCarga(conGente(['a', 'b']), muchas, banco); assert.equal(s.cargadas.length, MAX_CARGADAS);
+  const { mesa, ultima } = abre({ ...s, ajustes: { ...s.ajustes, fuente: 'propias' } }); enchufa(mesa, { papel: 'pantalla' }); const a = enchufa(mesa, { papel: 'movil', testigo: 'TESTIGO-a' }); await espera(60);
+  assert.equal(a.v?.banco?.cargadas, MAX_CARGADAS); a.manda('descargar'); await espera(40); assert.equal(ultima()?.cargadas.length, 0); assert.equal(ultima()?.ajustes.fuente, 'todas'); mesa.cierra();
 });

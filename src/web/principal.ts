@@ -1,17 +1,30 @@
 import { interpreta } from '../dominio/ordenes.ts';
 import type { Dicho } from '../dominio/ordenes.ts';
-import type { Ajustes, Comodin, EstiloLectura, Fuente, ModoId, VeladaId } from '../dominio/tipos.ts';
-import { MAX_POR_JUEGO, mezclaAjustes } from '../dominio/validar.ts';
+import type { Ajustes, Comodin, EstiloLectura, Fuente, ModoId, Pregunta, VeladaId } from '../dominio/tipos.ts';
+import { MAX_POR_JUEGO, enLimpio, mezclaAjustes } from '../dominio/validar.ts';
 import type { Vista, VistaJugador } from '../dominio/vistas.ts';
 import { MODOS } from '../modos/indice.ts';
 import { PREMIOS } from '../modos/escalera.ts';
+import { creaCargador } from './cargador.ts';
 import { conecta } from './conexion.ts';
 import type { Mensaje, Tubo } from './conexion.ts';
 import { vigia } from './despierto.ts';
 import { COLORES, FIGURAS, LETRAS, figura, forma, h, pon } from './dom.ts';
+import type { Instalador, creaInstalador } from './instala.ts';
 import { T } from './textos.ts';
 
-export const arrancaMovil = (o: { readonly tubo: () => Tubo; readonly codigo: string; readonly inicio: string | null }): void => {
+export type OpcionesMovil = {
+  readonly tubo: () => Tubo;
+  readonly codigo: string;
+  readonly inicio: string | null;
+  /** Solo en la web: en casa, sin https, el navegador no deja instalar nada. */
+  readonly instalador: typeof creaInstalador | null;
+  /** Preguntas guardadas en este móvil y página donde crearlas. En casa, el editor solo se abre en el ordenador. */
+  readonly propias: { readonly lee: () => readonly Pregunta[]; readonly crear: string } | null;
+  /** Avisa al entrar en la sala y al salir de ella. */
+  readonly alEntrar: (dentro: boolean) => void;
+};
+export const arrancaMovil = (o: OpcionesMovil): void => {
 const M = T.movil;
 const E = T.escalera;
 const app = document.getElementById('app') as HTMLElement;
@@ -48,7 +61,8 @@ const conexion = conecta({
   tubo: o.tubo,
   saluda: () => ({ papel: 'movil', testigo }),
   recibe: (m: Mensaje) => {
-    if (m.tipo === 'vista') { recibida = m.vista; retoca(); }
+    if (m.tipo === 'vista') { if (!recibida) o.alEntrar(true); recibida = m.vista; retoca(); }
+    else if (m.tipo === 'cargadas') alCargar?.(m.tanda, m.nuevas);
     else if (m.tipo === 'bienvenida') { testigo = m.testigo; memoria.pon(CLAVE, testigo); }
     else if (m.tipo === 'entra') { v = recibida = null; clave = ''; testigo = null; memoria.pon(CLAVE, null); pintaEntrada(); }
     else if (m.tipo === 'error') {
@@ -58,7 +72,7 @@ const conexion = conecta({
       const c = document.getElementById('codigo');
       if (c && /código/.test(m.texto)) { c.hidden = false; c.focus(); }
     }
-    else if (m.tipo === 'fuera') { testigo = null; memoria.pon(CLAVE, null); v = recibida = null; clave = ''; cierraHoja(); mensaje(M.expulsado); }
+    else if (m.tipo === 'fuera') { testigo = null; memoria.pon(CLAVE, null); v = recibida = null; clave = ''; o.alEntrar(false); cierraHoja(); mensaje(M.expulsado); }
   },
   estado: (unida, codigo) => {
     document.body.className = unida ? '' : 'suelta';
@@ -141,6 +155,7 @@ document.addEventListener('pointerdown', () => {
 }, { passive: true });
 ['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => setTimeout(suelta, 30), { passive: true }));
 
+const instalador: Instalador | null = o.instalador?.({ codigo: o.codigo, sal: () => conexion.manda('salir'), cambia: () => { clave = ''; pinta(); } }) ?? null;
 const manda = (x: Vista): boolean => { const j = yo(x); return Boolean(j && (j.anfitrion || j.presenta)); };
 const pinta = (): void => {
   const x = v;
@@ -178,7 +193,7 @@ const contador = (x: Vista, m: ModoId): HTMLElement => {
 };
 
 const pSala = (x: Vista, j: VistaJugador): HTMLElement => {
-  if (!j.anfitrion) return h('section.centro', {}, personaje(j), h('h1', {}, M.dentro), h('p', {}, M.saluda), eligeEquipo(x, j));
+  if (!j.anfitrion) return h('section.centro.larga', {}, personaje(j), h('h1', {}, M.dentro), h('p', {}, M.saluda), eligeEquipo(x, j), instalador?.tarjeta() ?? null);
   const S = T.sala;
   const a = x.ajustes;
   const falta = !x.hayPantalla ? M.faltaTele : !x.haySonido ? M.faltaSonido : (x.aviso ?? '');
@@ -196,7 +211,8 @@ const pSala = (x: Vista, j: VistaJugador): HTMLElement => {
       x.banco && x.banco.propias > 0 ? selector<Fuente>(S.fuente, T.fuente, a.fuente, (fuente) => ajusta({ fuente })) : null,
       interruptor(S.peques, a.peques, (peques) => ajusta({ peques })),
       x.banco ? grupo(S.temas, chips<string>(Object.fromEntries(x.banco.temas.map((t) => [t, t])), (t) => a.temasFuera.indexOf(t) < 0, quita)) : null,
-      x.banco ? h('p.nota', {}, S.hay(x.banco.aptas, x.banco.numeros)) : null),
+      x.banco ? h('p.nota', {}, S.hay(x.banco.aptas, x.banco.numeros)) : null,
+      h('div.fila', {}, boton(S.cargar, '.lado', abreCarga), x.banco && x.banco.cargadas > 0 ? boton(S.quitar(x.banco.cargadas), '.lado', orden('descargar')) : null)),
     plegable(S.reglas, `${a.segundos} s`,
       selector<string>(S.tiempo, { 10: '10 s', 15: '15 s', 20: '20 s', 30: '30 s', 45: '45 s' }, String(a.segundos), (s) => ajusta({ segundos: Number(s) })),
       interruptor(S.rapidez, a.velocidad, (velocidad) => ajusta({ velocidad })),
@@ -204,6 +220,7 @@ const pSala = (x: Vista, j: VistaJugador): HTMLElement => {
       interruptor(S.alcanza, a.alcanza, (alcanza) => ajusta({ alcanza }))),
     interruptor(S.presento, j.presenta, (si) => conexion.manda('presentar', { si })),
     ausentes ? boton(S.limpiar, '.lado', orden('limpiar')) : null,
+    instalador?.tarjeta() ?? null,
   );
 };
 
@@ -335,9 +352,9 @@ const pPulsador = (x: Vista, j: VistaJugador): HTMLElement => {
 const pPodio = (x: Vista, j: VistaJugador): HTMLElement => {
   const e = x.equipos.filter((y) => y.equipo === j.equipo)[0];
   const puesto = e?.puesto ?? j.puesto;
-  return h('section.centro.resultado', {}, personaje(j), h('h1', {}, puesto === 1 ? (e ? M.ganais : M.ganas) : M.fin), h('strong', {}, `${puesto}.º`),
+  return h('section.centro.resultado.larga', {}, personaje(j), h('h1', {}, puesto === 1 ? (e ? M.ganais : M.ganas) : M.fin), h('strong', {}, `${puesto}.º`),
     h('p', {}, e ? `${nombreEquipo(e.equipo)}: ${T.puntos(e.puntos)} puntos. Tú, ${T.puntos(j.puntos)}` : `${T.puntos(j.puntos)} puntos entre ${x.jugadores.filter((p) => !p.presenta).length} jugadores`),
-    ...x.premios.filter((p) => p.quien === j.id).map((p) => h('p.premio', {}, `${p.titulo}: ${p.dato}`)));
+    ...x.premios.filter((p) => p.quien === j.id).map((p) => h('p.premio', {}, `${p.titulo}: ${p.dato}`)), instalador?.tarjeta() ?? null);
 };
 
 const pJuego = (x: Vista, j: VistaJugador): HTMLElement => {
@@ -406,6 +423,59 @@ const obedece = (e: Event): void => {
 const caja = h('input', { type: 'text', maxlength: 80, placeholder: M.ordenesEjemplo, 'aria-label': M.ordenes, autocomplete: 'off', enterkeyhint: 'send' }) as HTMLInputElement;
 const dictado = h('form.dictado', { submit: obedece }, h('label', {}, M.ordenes), h('div.renglon', {}, caja, h('button.lado', { type: 'submit' }, 'Hazlo')), eco);
 
+/* ---------- Llevar preguntas del móvil a la tele ---------- */
+let alCargar: ((tanda: number, nuevas: number) => void) | null = null;
+const TANDA_BYTES = 2800;
+const ESPERA_CARGA_MS = 15_000;
+/** Los mensajes de la sala son cortos: van por tandas, y la tele confirma cada una. Repetir el envío no duplica nada. */
+const lleva = (ps: readonly Pregunta[]): Promise<number> => new Promise((si, no) => {
+  const tandas: object[][] = [];
+  let bytes = Infinity;
+  ps.map(enLimpio).forEach((p) => {
+    const b = new Blob([JSON.stringify(p)]).size + 1;
+    if (bytes + b > TANDA_BYTES) { tandas.push([]); bytes = 0; }
+    tandas[tandas.length - 1]?.push(p);
+    bytes += b;
+  });
+  const faltan = new Set(tandas.map((_t, i) => i));
+  let nuevas = 0;
+  let plazo: ReturnType<typeof setTimeout>;
+  const espera = (): void => { clearTimeout(plazo); plazo = setTimeout(() => { alCargar = null; no(new Error('sin respuesta')); }, ESPERA_CARGA_MS); };
+  alCargar = (tanda, n) => {
+    if (!faltan.delete(tanda)) return;
+    nuevas += n;
+    if (faltan.size > 0) return espera();
+    clearTimeout(plazo);
+    alCargar = null;
+    si(nuevas);
+  };
+  espera();
+  tandas.forEach((lista, tanda) => setTimeout(() => conexion.manda('cargar', { tanda, lista }), tanda * 120));
+});
+const abreCarga = (): void => {
+  const S = T.sala;
+  conexion.manda('reserva');
+  const acepta = async (ps: readonly Pregunta[], di: (t: string) => void): Promise<readonly HTMLElement[] | string> => {
+    const van = ps.filter((p) => !p.imagen);
+    const fotos = ps.length - van.length;
+    if (van.length === 0) return S.conFoto(fotos);
+    di(S.mandando);
+    let nuevas: number;
+    try { nuevas = await lleva(van); } catch { return S.noLlega; }
+    const elige = (fuente: Fuente) => (): void => { cierraHoja(); ajusta({ fuente }); };
+    return [h('p', {}, h('b', {}, S.llegan(nuevas, van.length - nuevas)), fotos ? ` ${S.conFoto(fotos)}` : ''), h('div.fila', {}, boton(S.soloEstas, '.lado.si', elige('propias')), boton(S.mezcladas, '.lado', elige('todas'))), h('p', {}, S.justo)];
+  };
+  const cargador = creaCargador({ origen: 'sala', ya: () => [], rotulo: S.cargarN, acepta });
+  const mias = o.propias?.lee() ?? [];
+  const resultado = h('div.mias', { role: 'status' });
+  const usa = mias.length ? boton(S.mandar(mias.length), '.lado.si', () => { void acepta(mias, (t) => { resultado.textContent = t; }).then((r) => { if (typeof r === 'string') resultado.textContent = r; else pon(resultado, h('div.cargadas', {}, ...r)); }); }) : null;
+  hojaAbierta = false;
+  hoja.className = 'abierta';
+  pon(hoja, h('div.panel', {}, h('div.tira', {}, h('h2', {}, S.cargar), boton('Cerrar', '.lado', cierraHoja)),
+    o.propias ? h('div.fila', {}, usa, h('a.lado', { href: o.propias.crear }, S.crear)) : null, resultado, cargador.nodo));
+  hoja.scrollTop = 0;
+};
+
 const cierraHoja = (): void => { hojaAbierta = false; hoja.className = ''; eco.textContent = ''; pon(hoja); };
 const pintaHoja = (x: Vista): void => {
   const j = yo(x);
@@ -427,12 +497,14 @@ const pintaHoja = (x: Vista): void => {
     interruptor('Leer la explicación', x.ajustes.leeExplicacion, (leeExplicacion) => ajusta({ leeExplicacion })),
     interruptor('Pasar de pregunta automáticamente', x.ajustes.automatico, (automatico) => ajusta({ automatico })),
     x.jugadores.length > 1 ? h('fieldset', {}, h('legend', {}, 'Jugadores'), ...x.jugadores.filter((p) => p.id !== j.id).map((p) => h('div.persona', {}, figura(p.figura, p.color), h('span', {}, `${p.nombre}${p.conectado ? '' : ' (sin conexión)'}`), boton('Dar mando', '.lado', orden('ceder', { quien: p.id })), boton('Sacar', '.lado', () => { if (window.confirm(`¿Sacar a ${p.nombre}?`)) conexion.manda('expulsar', { quien: p.id }); })))) : null,
+    instalador && !instalador.instalada() ? boton('Instalar la app', '.lado', () => { cierraHoja(); instalador.abre(); }) : null,
     boton('Salir de la sala', '.lado', () => { if (window.confirm('¿Salir? Perderás tus puntos.')) { conexion.manda('salir'); cierraHoja(); } })));
   hoja.scrollTop = y;
 };
 hoja.addEventListener('click', (e) => { if (e.target === hoja) cierraHoja(); });
 document.addEventListener('pointerdown', () => despierta.arranca(), { passive: true });
-document.addEventListener('contextmenu', (e) => e.preventDefault());
+/* El menú de mantener pulsado estorba al jugar, pero hace falta para pegar un texto. */
+document.addEventListener('contextmenu', (e) => { if (!(e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement)) e.preventDefault(); });
 
 pon(app, centro(M.conectando));
 };

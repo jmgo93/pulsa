@@ -232,6 +232,8 @@ export type Sala = {
   readonly pausa: { readonly en: number; readonly motivo: MotivoPausa } | null;
   readonly pausado: number;
   readonly vistas: readonly Id[];
+  /** Preguntas que ha cargado desde su móvil quien lleva el mando. Son de esta sala: no se mezclan con las que hay guardadas en el aparato de la tele. */
+  readonly cargadas: readonly Pregunta[];
   readonly aviso: string | null;
 };
 
