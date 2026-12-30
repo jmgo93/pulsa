@@ -1,0 +1,782 @@
+[
+ {
+  "tema": "Naturaleza",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántas patas tiene una araña?",
+  "opciones": [
+   "Ocho",
+   "Seis",
+   "Diez",
+   "Doce"
+  ],
+  "explicacion": "Las arañas son arácnidos y tienen ocho patas. Los insectos tienen seis."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué animal es el más grande del planeta?",
+  "opciones": [
+   "La ballena azul",
+   "El elefante africano",
+   "El tiburón ballena",
+   "La jirafa"
+  ],
+  "explicacion": "La ballena azul puede superar los veinticinco metros de largo."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Cuántos corazones tiene un pulpo?",
+  "opciones": [
+   "Tres",
+   "Uno",
+   "Dos",
+   "Ocho"
+  ],
+  "explicacion": "Dos envían sangre a las branquias y el tercero al resto del cuerpo."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Cuál es el único mamífero capaz de volar batiendo las alas?",
+  "opciones": [
+   "El murciélago",
+   "La ardilla voladora",
+   "El colugo",
+   "El pez volador"
+  ],
+  "explicacion": "Las ardillas voladoras y los colugos planean, pero no baten alas."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿En qué se convierte un renacuajo?",
+  "opciones": [
+   "En una rana",
+   "En una tortuga",
+   "En un pez",
+   "En una lagartija"
+  ],
+  "explicacion": "Los renacuajos son las crías de ranas y sapos."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Qué gas toman las plantas del aire para hacer la fotosíntesis?",
+  "opciones": [
+   "Dióxido de carbono",
+   "Oxígeno",
+   "Nitrógeno",
+   "Helio"
+  ],
+  "explicacion": "Con luz, agua y dióxido de carbono fabrican su alimento y liberan oxígeno."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Qué animal terrestre es el más rápido en carrera corta?",
+  "opciones": [
+   "El guepardo",
+   "El león",
+   "El avestruz",
+   "El caballo"
+  ],
+  "explicacion": "El guepardo gana a cualquiera en distancias cortas, pero se agota enseguida."
+ },
+ {
+  "tema": "Naturaleza",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Cómo se llaman los animales que solo comen plantas?",
+  "opciones": [
+   "Herbívoros",
+   "Carnívoros",
+   "Omnívoros",
+   "Insectívoros"
+  ],
+  "explicacion": "Los omnívoros comen tanto plantas como animales."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué planeta está más cerca del Sol?",
+  "opciones": [
+   "Mercurio",
+   "Venus",
+   "La Tierra",
+   "Marte"
+  ],
+  "explicacion": "Mercurio tarda solo ochenta y ocho días en dar una vuelta al Sol."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿A qué planeta llaman el planeta rojo?",
+  "opciones": [
+   "Marte",
+   "Júpiter",
+   "Venus",
+   "Neptuno"
+  ],
+  "explicacion": "El color se debe al óxido de hierro de su superficie."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Cuál es el planeta más grande del sistema solar?",
+  "opciones": [
+   "Júpiter",
+   "Saturno",
+   "Urano",
+   "La Tierra"
+  ],
+  "explicacion": "Dentro de Júpiter cabrían más de mil planetas como la Tierra."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Qué es el Sol?",
+  "opciones": [
+   "Una estrella",
+   "Un planeta",
+   "Un cometa",
+   "Un satélite"
+  ],
+  "explicacion": "Es la estrella más cercana a la Tierra."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Quién fue la primera persona en pisar la Luna?",
+  "opciones": [
+   "Neil Armstrong",
+   "Buzz Aldrin",
+   "Yuri Gagarin",
+   "Michael Collins"
+  ],
+  "explicacion": "Fue en julio de mil novecientos sesenta y nueve. Aldrin bajó unos minutos después."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuánto tarda, más o menos, la luz del Sol en llegar a la Tierra?",
+  "opciones": [
+   "Ocho minutos",
+   "Ocho segundos",
+   "Ocho horas",
+   "Un día"
+  ],
+  "explicacion": "Recorre unos ciento cincuenta millones de kilómetros."
+ },
+ {
+  "tema": "Espacio",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Quién fue la primera mujer que viajó al espacio?",
+  "opciones": [
+   "Valentina Tereshkova",
+   "Sally Ride",
+   "Svetlana Savítskaya",
+   "Mae Jemison"
+  ],
+  "explicacion": "Viajó en la nave Vostok seis, en mil novecientos sesenta y tres."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuál es la capital de Francia?",
+  "opciones": [
+   "París",
+   "Lyon",
+   "Marsella",
+   "Bruselas"
+  ],
+  "explicacion": "Lyon y Marsella son francesas; Bruselas es la capital de Bélgica."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuál es la capital de Portugal?",
+  "opciones": [
+   "Lisboa",
+   "Oporto",
+   "Coímbra",
+   "Faro"
+  ],
+  "explicacion": "Lisboa está junto a la desembocadura del Tajo."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuál es el océano más grande?",
+  "opciones": [
+   "El Pacífico",
+   "El Atlántico",
+   "El Índico",
+   "El Ártico"
+  ],
+  "explicacion": "Ocupa cerca de un tercio de la superficie de la Tierra."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿En qué país están las pirámides de Guiza?",
+  "opciones": [
+   "Egipto",
+   "México",
+   "Perú",
+   "Sudán"
+  ],
+  "explicacion": "Están muy cerca de El Cairo."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuál es la capital de Australia?",
+  "opciones": [
+   "Canberra",
+   "Sídney",
+   "Melbourne",
+   "Perth"
+  ],
+  "explicacion": "Se construyó como capital para zanjar la rivalidad entre Sídney y Melbourne."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuál es el pico más alto de España?",
+  "opciones": [
+   "El Teide",
+   "El Mulhacén",
+   "El Aneto",
+   "El Almanzor"
+  ],
+  "explicacion": "El Teide está en Tenerife. El Mulhacén es el más alto de la península."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Qué río pasa por Zaragoza?",
+  "opciones": [
+   "El Ebro",
+   "El Duero",
+   "El Tajo",
+   "El Guadiana"
+  ],
+  "explicacion": "El Ebro desemboca en el Mediterráneo formando un delta."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Cuál es la capital de Canadá?",
+  "opciones": [
+   "Ottawa",
+   "Toronto",
+   "Montreal",
+   "Vancouver"
+  ],
+  "explicacion": "Toronto es la ciudad más poblada, pero la capital es Ottawa."
+ },
+ {
+  "tema": "Geografía",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué estrecho separa España de Marruecos?",
+  "opciones": [
+   "Gibraltar",
+   "Bósforo",
+   "Mesina",
+   "Magallanes"
+  ],
+  "explicacion": "En su punto más estrecho mide unos catorce kilómetros."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuál es el órgano más grande del cuerpo humano?",
+  "opciones": [
+   "La piel",
+   "El corazón",
+   "El hígado",
+   "El cerebro"
+  ],
+  "explicacion": "El hígado es el órgano interno más grande."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué órgano bombea la sangre?",
+  "opciones": [
+   "El corazón",
+   "El pulmón",
+   "El riñón",
+   "El estómago"
+  ],
+  "explicacion": "En un adulto en reposo late unas setenta veces por minuto."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Dónde está el hueso más largo del cuerpo?",
+  "opciones": [
+   "En el muslo",
+   "En el brazo",
+   "En la espalda",
+   "En la pierna, bajo la rodilla"
+  ],
+  "explicacion": "Es el fémur."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Dónde está el hueso más pequeño del cuerpo?",
+  "opciones": [
+   "En el oído",
+   "En la nariz",
+   "En el meñique",
+   "En la muñeca"
+  ],
+  "explicacion": "Es el estribo y mide unos tres milímetros."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Cuántos dientes tiene una dentadura adulta completa, con las muelas del juicio?",
+  "opciones": [
+   "Treinta y dos",
+   "Veinte",
+   "Veintiocho",
+   "Treinta y seis"
+  ],
+  "explicacion": "La dentadura de leche tiene veinte dientes."
+ },
+ {
+  "tema": "Cuerpo humano",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Qué parte de la sangre transporta el oxígeno?",
+  "opciones": [
+   "Los glóbulos rojos",
+   "Los glóbulos blancos",
+   "Las plaquetas",
+   "Los anticuerpos"
+  ],
+  "explicacion": "Lo llevan gracias a una proteína llamada hemoglobina."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿De qué fruta se saca el vino?",
+  "opciones": [
+   "De la uva",
+   "De la cereza",
+   "De la manzana",
+   "De la ciruela"
+  ],
+  "explicacion": "De la manzana se hace la sidra."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué fabrican las abejas?",
+  "opciones": [
+   "Miel",
+   "Mermelada",
+   "Azúcar",
+   "Sirope"
+  ],
+  "explicacion": "La hacen con el néctar de las flores."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 2,
+  "edadMinima": 6,
+  "texto": "¿Con qué se hace el hummus tradicional?",
+  "opciones": [
+   "Garbanzos",
+   "Lentejas",
+   "Alubias",
+   "Guisantes"
+  ],
+  "explicacion": "Lleva también crema de sésamo, limón y ajo."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Qué ingrediente da color amarillo a la paella tradicional?",
+  "opciones": [
+   "El azafrán",
+   "El limón",
+   "La mostaza",
+   "El maíz"
+  ],
+  "explicacion": "Se obtiene de los estigmas de una flor."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿De qué país es típico el sushi?",
+  "opciones": [
+   "Japón",
+   "China",
+   "Tailandia",
+   "Vietnam"
+  ],
+  "explicacion": "La palabra sushi se refiere al arroz aliñado, no al pescado."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿De qué se saca el chocolate?",
+  "opciones": [
+   "De las semillas del cacao",
+   "De la raíz del cacao",
+   "De las hojas del cacao",
+   "De la corteza del cacao"
+  ],
+  "explicacion": "Las semillas se fermentan, se secan y se tuestan."
+ },
+ {
+  "tema": "Comida",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Qué lleva el gazpacho andaluz clásico?",
+  "opciones": [
+   "Tomate, pepino y pimiento",
+   "Tomate, zanahoria y patata",
+   "Calabaza, nata y cebolla",
+   "Remolacha, manzana y nuez"
+  ],
+  "explicacion": "Se sirve frío y no se cocina."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿A quién le crecía la nariz al mentir?",
+  "opciones": [
+   "A Pinocho",
+   "A Peter Pan",
+   "A Pulgarcito",
+   "Al Gato con Botas"
+  ],
+  "explicacion": "Lo escribió el italiano Carlo Collodi."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Quién escribió Don Quijote de la Mancha?",
+  "opciones": [
+   "Miguel de Cervantes",
+   "Lope de Vega",
+   "Francisco de Quevedo",
+   "Federico García Lorca"
+  ],
+  "explicacion": "La primera parte se publicó en mil seiscientos cinco."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Quién pintó la Mona Lisa?",
+  "opciones": [
+   "Leonardo da Vinci",
+   "Miguel Ángel",
+   "Rafael",
+   "Botticelli"
+  ],
+  "explicacion": "Se expone en el museo del Louvre, en París."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Contra qué lucha don Quijote creyendo que son gigantes?",
+  "opciones": [
+   "Molinos de viento",
+   "Árboles",
+   "Castillos",
+   "Campanarios"
+  ],
+  "explicacion": "Sancho Panza le avisa, pero no le hace caso."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Quién pintó el Guernica?",
+  "opciones": [
+   "Pablo Picasso",
+   "Salvador Dalí",
+   "Joan Miró",
+   "Francisco de Goya"
+  ],
+  "explicacion": "Puede verse en el museo Reina Sofía de Madrid."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Quién escribió Romeo y Julieta?",
+  "opciones": [
+   "William Shakespeare",
+   "Charles Dickens",
+   "Oscar Wilde",
+   "Jane Austen"
+  ],
+  "explicacion": "La historia ocurre en Verona, en Italia."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿Qué arquitecto diseñó el parque Güell?",
+  "opciones": [
+   "Antoni Gaudí",
+   "Rafael Moneo",
+   "Santiago Calatrava",
+   "Ricardo Bofill"
+  ],
+  "explicacion": "Está en Barcelona, igual que su Sagrada Familia."
+ },
+ {
+  "tema": "Arte y libros",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿En qué museo están Las meninas?",
+  "opciones": [
+   "El Prado",
+   "El Louvre",
+   "El Reina Sofía",
+   "El Thyssen"
+  ],
+  "explicacion": "Velázquez las pintó en mil seiscientos cincuenta y seis."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántos lados tiene un hexágono?",
+  "opciones": [
+   "Seis",
+   "Cinco",
+   "Siete",
+   "Ocho"
+  ],
+  "explicacion": "Las celdas de un panal tienen esa forma."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Cuántos minutos hay en dos horas?",
+  "opciones": [
+   "Ciento veinte",
+   "Cien",
+   "Noventa",
+   "Doscientos"
+  ],
+  "explicacion": "Son dos veces sesenta."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuánto es siete por ocho?",
+  "opciones": [
+   "Cincuenta y seis",
+   "Cincuenta y cuatro",
+   "Cuarenta y ocho",
+   "Sesenta y cuatro"
+  ],
+  "explicacion": "Truco: cinco, seis, siete, ocho. Cincuenta y seis es siete por ocho."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántos días tiene un año bisiesto?",
+  "opciones": [
+   "Trescientos sesenta y seis",
+   "Trescientos sesenta y cinco",
+   "Trescientos sesenta y cuatro",
+   "Trescientos sesenta y siete"
+  ],
+  "explicacion": "El día de más es el veintinueve de febrero."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Qué número romano es la letra C?",
+  "opciones": [
+   "Cien",
+   "Cincuenta",
+   "Quinientos",
+   "Mil"
+  ],
+  "explicacion": "La L es cincuenta, la D quinientos y la M mil."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cuánto suman los ángulos de un triángulo en un papel plano?",
+  "opciones": [
+   "Ciento ochenta grados",
+   "Noventa grados",
+   "Trescientos sesenta grados",
+   "Doscientos setenta grados"
+  ],
+  "explicacion": "Da igual la forma del triángulo: siempre suman lo mismo."
+ },
+ {
+  "tema": "Números",
+  "dificultad": 4,
+  "edadMinima": 10,
+  "texto": "¿Cuál de estos números es primo?",
+  "opciones": [
+   "Veintinueve",
+   "Veintisiete",
+   "Veintiuno",
+   "Treinta y tres"
+  ],
+  "explicacion": "Los otros tres se pueden dividir entre tres."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 1,
+  "edadMinima": 6,
+  "texto": "¿Qué color sale al mezclar pintura azul y amarilla?",
+  "opciones": [
+   "Verde",
+   "Morado",
+   "Naranja",
+   "Marrón"
+  ],
+  "explicacion": "Con azul y rojo sale el morado."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántas cuerdas tiene una guitarra española?",
+  "opciones": [
+   "Seis",
+   "Cuatro",
+   "Cinco",
+   "Ocho"
+  ],
+  "explicacion": "El violín tiene cuatro."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántos jugadores de cada equipo empiezan un partido de fútbol?",
+  "opciones": [
+   "Once",
+   "Diez",
+   "Nueve",
+   "Doce"
+  ],
+  "explicacion": "Diez jugadores de campo y un portero."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 2,
+  "edadMinima": 8,
+  "texto": "¿Cuántas casillas tiene un tablero de ajedrez?",
+  "opciones": [
+   "Sesenta y cuatro",
+   "Treinta y dos",
+   "Cuarenta y nueve",
+   "Cien"
+  ],
+  "explicacion": "Son ocho filas de ocho casillas."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 3,
+  "edadMinima": 8,
+  "texto": "¿Qué punto cardinal señala la aguja roja de una brújula?",
+  "opciones": [
+   "El norte",
+   "El sur",
+   "El este",
+   "El oeste"
+  ],
+  "explicacion": "Señala el norte magnético, que está cerca del geográfico."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Cada cuántos años se celebran los Juegos Olímpicos de verano?",
+  "opciones": [
+   "Cuatro",
+   "Dos",
+   "Tres",
+   "Cinco"
+  ],
+  "explicacion": "Los de invierno también son cada cuatro años, pero en años distintos."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 3,
+  "edadMinima": 10,
+  "texto": "¿Qué metal es líquido a temperatura ambiente?",
+  "opciones": [
+   "El mercurio",
+   "El plomo",
+   "El aluminio",
+   "El estaño"
+  ],
+  "explicacion": "Por eso se usó durante años en los termómetros."
+ },
+ {
+  "tema": "Cajón de sastre",
+  "dificultad": 4,
+  "edadMinima": 12,
+  "texto": "¿En qué año cayó el muro de Berlín?",
+  "opciones": [
+   "Mil novecientos ochenta y nueve",
+   "Mil novecientos setenta y nueve",
+   "Mil novecientos noventa y nueve",
+   "Mil novecientos sesenta y nueve"
+  ],
+  "explicacion": "Cayó la noche del nueve de noviembre."
+ }
+]

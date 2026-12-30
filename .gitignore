@@ -1,0 +1,9 @@
+node_modules
+datos
+pruebas/capturas
+
+# Se generan con «npm run compila»
+sitio
+programa
+publico/*.js
+publico/*.css

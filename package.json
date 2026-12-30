@@ -1,0 +1,27 @@
+{
+  "name": "pulsa",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test pruebas/motor.test.ts && node pruebas/carga.ts",
+    "compila": "node herramientas/compila.mjs",
+    "tipos": "tsc -p .",
+    "partida": "node pruebas/partida.ts",
+    "start": "node programa/servidor.mjs",
+    "pages": "node pruebas/pages.ts"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@fontsource/bowlby-one": "^6.0.0",
+    "@fontsource/figtree": "^6.0.1",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "aedes": "^2.2.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  },
+  "type": "module"
+}

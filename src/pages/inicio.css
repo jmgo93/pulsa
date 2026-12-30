@@ -1,0 +1,13 @@
+@import "../web/base.css";
+html,body{overflow:auto}
+body{display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:100%;max-width:460px}
+h1{font-size:84px;letter-spacing:-2px;margin-bottom:28px}
+a,button{display:block;width:100%;text-align:center;text-decoration:none;font-family:Bowlby,"Arial Black",sans-serif;font-size:24px;border-radius:18px;padding:18px 20px 20px}
+a{background:var(--tomate);color:#fff;box-shadow:0 6px 0 var(--granate)}
+button{background:var(--crema);color:var(--noche)}
+a:focus,button:focus,input:focus{outline:4px solid #ffd98a;outline-offset:4px}
+form{margin-top:44px}label{font-size:20px;display:block;margin-bottom:10px}
+input{width:100%;border:0;border-radius:16px;padding:16px 18px;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:4px;background:#fff;color:var(--noche)}
+input::placeholder{color:#5d6f6c;font-weight:600;letter-spacing:0;text-transform:none}
+p{min-height:28px;padding:6px 0;color:#ffb3a3}

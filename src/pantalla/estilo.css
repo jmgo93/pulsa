@@ -1,0 +1,106 @@
+@import "../web/base.css";
+body{cursor:default}
+#fondo{position:fixed;left:0;top:0;width:100%;height:100%;object-fit:cover}
+#todo{position:absolute;left:0;top:0;width:100%;height:100%;transition:transform 2s}
+#guirnalda{position:absolute;left:0;right:0;top:0;height:9rem}
+.bombilla{position:absolute;width:2.4rem;height:2.9rem;margin-left:-1.2rem;border-radius:50% 50% 46% 46%;background:#33524f}
+.bombilla:before{content:"";position:absolute;left:.7rem;top:-.7rem;width:1rem;height:1.1rem;background:#071819;border-radius:.2rem}
+.bombilla:after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;background:#ffd98a;box-shadow:0 0 2.6rem .7rem rgba(255,190,90,.5);opacity:0;transition:opacity .25s}
+.bombilla.viva:after{opacity:1}
+.apuro .bombilla:after{background:#ff7a55;box-shadow:0 0 2.6rem .7rem rgba(240,67,43,.55)}
+#plato{position:absolute;left:0;right:0;top:10rem;bottom:0}
+section{position:absolute;left:9.6rem;right:9.6rem;top:0;bottom:5.4rem;display:flex;flex-direction:column;justify-content:center;animation:entra .45s both}
+section.quieta{animation:none}
+@keyframes entra{from{opacity:0;transform:translateY(3rem)}to{opacity:1;transform:none}}
+.marca{font-size:15rem;letter-spacing:-.4rem;line-height:.9}
+.chico{font-size:2.8rem;opacity:.85}
+.apagado{align-items:center;text-align:center}
+.apagado .marca{font-size:30rem;margin-bottom:5rem}
+.boton{font-family:Bowlby,"Arial Black",sans-serif;font-size:5.4rem;padding:2.6rem 6rem 3rem;border-radius:8rem;background:var(--tomate);color:#fff;box-shadow:0 1.6rem 0 var(--granate)}
+.boton:focus{outline:.6rem solid var(--crema);outline-offset:1rem}
+.apagado p{font-size:3.2rem;margin-top:5.5rem}
+.sala{flex-direction:row;align-items:stretch;justify-content:flex-start}
+.invita{width:54rem;flex:none;background:var(--crema);color:var(--noche);border-radius:4rem;padding:3.2rem 4rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.invita h2{font-size:4.4rem}
+.qr{width:43rem;height:43rem;margin:1.6rem 0 1rem}
+.invita .url{font-size:3.7rem;font-weight:800;letter-spacing:-.05rem}
+.codigo{display:flex;align-items:center;font-size:2.8rem;margin-top:.6rem}
+.codigo b{font-family:Bowlby;font-weight:400;font-size:6.4rem;letter-spacing:.8rem;margin-left:2rem;line-height:1.1}
+.sinred{font-size:4rem;line-height:1.35;padding:6rem 0}
+.gente{flex:1;padding-left:7rem;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.gente .vacio{font-size:4.4rem;line-height:1.3;margin:5rem 0;max-width:80rem}
+.fichas{display:flex;flex-wrap:wrap;margin:4rem -1rem 2rem}
+.ficha{display:flex;flex-direction:column;align-items:center;font-size:3rem;width:20rem;margin:0 0 2.4rem;text-align:center}
+.ficha b{white-space:nowrap}
+.ficha .figura{width:12rem;height:12rem;animation:bota 2.4s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(-.7rem)}}
+.varias .ficha{width:16rem;font-size:2.4rem;margin-bottom:1.4rem}.varias .figura{width:8rem;height:8rem}
+.muchas .ficha{width:12rem;font-size:1.9rem;margin-bottom:.8rem}.muchas .figura{width:5.4rem;height:5.4rem}
+.ausente{opacity:.35}
+.pie{font-size:3.8rem}
+.discreto{align-self:flex-start;font-size:2.4rem;margin-top:2rem;padding:1rem 2rem;border-radius:3rem;background:rgba(16,40,43,.7);border:.2rem solid var(--claro)}
+.presenta,.prepara{align-items:center;text-align:center}
+.presenta h1{font-size:18rem;letter-spacing:-.4rem}
+.presenta p{font-size:5rem;max-width:130rem;margin-top:4rem;line-height:1.3}
+.prepara p{font-size:5rem}.prepara h1{font-size:15rem;margin:1rem 0 3rem}
+.pregunta{justify-content:flex-start}
+.cinta{display:flex;justify-content:space-between;font-size:3rem;margin-bottom:1.6rem}
+.enunciado{font-size:7.2rem;min-height:15.6rem;display:flex;align-items:center;letter-spacing:-.1rem}
+.enunciado.larga{font-size:5.8rem}
+.pulsador .enunciado{font-size:9rem;min-height:30rem}
+.pulsador.con .enunciado{font-size:5.6rem;min-height:12.4rem}
+.turno{display:none}
+.pulsador .turno{display:flex;align-items:center;font-size:6.4rem;min-height:17rem;font-family:Bowlby;margin-top:1rem}
+.pulsador.con .turno{min-height:12rem;font-size:5rem;margin:0}
+.turno .figura{width:13rem;height:13rem;margin-right:3rem}.con .turno .figura{width:10rem;height:10rem}
+.turno b{font-weight:400}
+.cola{font-family:Figtree;font-size:2.8rem;margin-top:.6rem}.cola span{margin-right:3rem}
+.opciones{display:grid;grid-template-columns:1fr 1fr;grid-gap:2.4rem;margin-top:2rem}
+.opcion{display:flex;align-items:center;background:var(--c);color:var(--noche);border-radius:2.6rem;height:19rem;padding:0 3.4rem;font-size:5.2rem;font-weight:800;line-height:1.08;transition:opacity .35s,transform .25s;position:relative}
+.con.pulsador .opcion{height:17rem}
+.opcion .forma{width:7.4rem;height:7.4rem}
+.opcion b{font-family:Bowlby;font-weight:400;font-size:5.6rem;margin:0 2.6rem}
+.opcion .texto{flex:1}
+.opcion .cuenta{font-family:Bowlby;font-weight:400;font-size:6rem;margin-left:2rem}
+.opcion.suena{transform:scale(1.035);box-shadow:0 0 0 .7rem var(--crema)}
+.opcion.apagada,.opcion.descartada{opacity:.28}
+.opcion.buena{opacity:1;transform:scale(1.035);box-shadow:0 0 0 1rem var(--crema);animation:late .5s 2}
+@keyframes late{50%{transform:scale(1.07)}}
+.explica{font-size:3.2rem;line-height:1.3;min-height:8.4rem;margin-top:3rem;max-width:150rem}
+.presentes{position:absolute;bottom:0;left:0;right:0;display:flex;flex-wrap:wrap}
+.presentes .ficha{flex-direction:row;width:auto;font-size:2.4rem;margin:.6rem 2.8rem 0 0;transition:opacity .2s}
+.presentes .figura{width:5rem;height:5rem;margin-right:.8rem;animation:none;transition:transform .2s}
+.todos .presentes .ficha{opacity:.5}
+.todos .presentes .hecho,.presentes .ficha.acierta{opacity:1}
+.presentes .hecho .figura,.presentes .acierta .figura{transform:scale(1.25) translateY(-.4rem)}
+.presentes .ficha.fuera,.presentes .ficha.ausente{opacity:.3}
+.clasifica h2{font-size:6rem;margin-bottom:2.4rem}
+.clasifica li{display:flex;align-items:center;height:8.4rem;font-size:4rem;animation:entra .4s both}
+.puesto{font-family:Bowlby;font-weight:400;width:8rem}
+.clasifica .figura{width:7rem;height:7rem;margin-right:2.4rem}
+.linea{flex:1}.barra{display:block;height:1rem;border-radius:.5rem;background:var(--o0);transform-origin:left;margin-top:.7rem;animation:crece .8s}
+@keyframes crece{from{transform:scaleX(0)}}
+.cambio{width:16rem;text-align:right;color:#ffd98a}.sube{width:11rem;text-align:right;font-size:3.2rem}.sube.si{color:#a9e6a0}.sube.no{color:#ffab98}
+.clasifica .total{width:20rem;text-align:right;font-family:Bowlby;font-weight:400}
+.podio{flex-direction:row;align-items:stretch}
+.cajones{flex:1;display:flex;align-items:flex-end}
+.cajon{flex:1;margin-right:2rem;text-align:center;font-size:4.4rem;display:flex;flex-direction:column;align-items:center;max-width:36rem;animation:entra .7s both}
+.cajon.c3{animation-delay:.2s}.cajon.c2{animation-delay:.9s}.cajon.c1{animation-delay:1.7s}
+.cajon .figura{width:18rem;height:18rem}.cajon.c1 .figura{width:24rem;height:24rem}
+.bloque{width:100%;background:var(--crema);color:var(--noche);border-radius:2.4rem 2.4rem 0 0;margin-top:1.6rem;padding:2rem;height:20rem}
+.c1 .bloque{height:42rem;background:var(--tomate);color:#fff}.c2 .bloque{height:30rem}
+.bloque strong{display:block;font-family:Bowlby;font-weight:400;font-size:9rem;line-height:1}
+.premios{width:52rem;padding-left:4rem;display:flex;flex-direction:column;justify-content:center}
+.premios p{display:flex;flex-direction:column;font-size:3rem;margin-bottom:3.4rem}
+.premios b{font-family:Bowlby;font-weight:400;font-size:5rem}
+#capa{display:none}
+#capa.visible{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(9,26,28,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12rem}
+#capa h1{font-size:10rem}#capa p{font-size:4rem;margin-top:3rem}
+#capa.aviso{display:block;position:fixed;bottom:4rem;left:50%;transform:translateX(-50%);background:var(--tomate);border-radius:5rem;padding:1.4rem 5rem}
+#capa.aviso p{margin:0;font-size:3.6rem;color:#fff}
+@media (prefers-reduced-motion:reduce){section,.ficha .figura,.opcion.buena,.clasifica li,.cajon,.barra{animation:none}}
+.guardia{font-size:2.4rem;opacity:.8}
+.apagado .guardia{font-size:2.6rem;margin-top:3rem}
+.sala .guardia{margin-top:3rem}
+#red{display:none}
+#red.visible{display:block;position:fixed;right:9.6rem;bottom:4rem;background:var(--tomate);color:#fff;font-size:3rem;padding:1.2rem 3.4rem;border-radius:4rem}

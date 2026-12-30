@@ -1,0 +1,244 @@
+import * as M from '../dominio/motor.ts';
+import { acota, mediana, ventana } from '../dominio/reloj.ts';
+import type { Entorno, Fonoteca, Id, Mundo, Papel, Pregunta, Sala } from '../dominio/tipos.ts';
+import { esObjeto, leeOrden, limpiaNombre, mezclaAjustes } from '../dominio/validar.ts';
+import { vista } from '../dominio/vistas.ts';
+import { aleatorio, entero } from './azar.ts';
+
+/** Un dispositivo conectado, venga por WebSocket, por intermediario o de la propia página. */
+export type Enchufe = {
+  readonly abierto: () => boolean;
+  readonly envia: (texto: string) => void;
+  /** Mide la ida y vuelta: el otro extremo devuelve la misma marca por `alEco`. */
+  readonly sonda: (marca: string) => void;
+  readonly cierra: (codigo: number) => void;
+};
+export type Extremo = { readonly mensaje: (texto: string) => void; readonly eco: (marca: string) => void; readonly fin: () => void };
+export type Almacen = { readonly lee: () => { readonly sala: Sala; readonly hora: number } | null; readonly guarda: (s: Sala, hora: number) => void };
+export type Red = { readonly letras: number; readonly topeIdaVuelta: number; readonly ventanaMax: number };
+export const RED_LOCAL: Red = { letras: 4, topeIdaVuelta: 150, ventanaMax: 250 };
+/** Por internet los retrasos son mayores, así que el margen también. */
+export const RED_INTERNET: Red = { letras: 6, topeIdaVuelta: 500, ventanaMax: 500 };
+
+type Conexion = { readonly ws: Enchufe; papel: 'pantalla' | 'movil' | null; jugador: Id | null; rtts: number[]; ultima: string; fallos: number; cupo: number; sonido: boolean };
+
+const LETRAS = 'ACDEFGHJKMNPRTUVWXY';
+const codigoNuevo = (n: number): string => Array.from({ length: n }, () => LETRAS[entero(LETRAS.length)]).join('');
+const id = (): Id => aleatorio(12);
+const mundo = (): Mundo => ({ ahora: Date.now(), azar: (n) => entero(Math.max(1, n)), id });
+const SIN_PANTALLA_MS = 4000;
+/** Quien lleva el mando tiene este margen para volver (recarga, bloqueo del móvil) antes de cederlo. */
+const RELEVO_MS = 15_000;
+const LATIDO_MS = 5000;
+const CUPO = 40;
+
+export type Mesa = { readonly conecta: (ws: Enchufe) => Extremo; readonly clip: (id: string) => string | null; readonly codigo: () => string; readonly guardaYa: () => void; readonly cierra: () => void };
+
+export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: readonly Pregunta[]; readonly almacen: Almacen; readonly urls: () => readonly string[]; readonly red?: Red }): Mesa => {
+  const red = o.red ?? RED_LOCAL;
+  const codigo = (): string => codigoNuevo(red.letras);
+  const conexiones = new Set<Conexion>();
+  const aplicadas = new Map<Id, Set<Id>>();
+  const previa = o.almacen.lee();
+  let sala: Sala = previa
+    ? M.pausa({ ...previa.sala, codigo: previa.sala.codigo.length === red.letras ? previa.sala.codigo : codigo(), jugadores: previa.sala.jugadores.map((j) => ({ ...j, conectado: false })) }, 'sin-jugadores', previa.hora)
+    : M.salaNueva(codigo());
+  let direccion = 0;
+  let reloj: ReturnType<typeof setTimeout> | null = null;
+  let envio: ReturnType<typeof setTimeout> | null = null;
+  let sinPantalla: ReturnType<typeof setTimeout> | null = null;
+  let relevo: ReturnType<typeof setTimeout> | null = null;
+
+  const pantallas = (): readonly Conexion[] => [...conexiones].filter((c) => c.papel === 'pantalla');
+  const deJugador = (): readonly Conexion[] => [...conexiones].filter((c) => c.jugador !== null);
+  const entorno = (): Entorno => ({ mundo: mundo(), fonoteca: o.fonoteca, banco: o.banco, ventanaMs: ventana(deJugador().map((c) => mediana(c.rtts)), red.ventanaMax) });
+
+  const manda = (c: Conexion, x: unknown): void => {
+    if (c.ws.abierto()) c.ws.envia(JSON.stringify(x));
+  };
+  const papelDe = (c: Conexion): Papel => (c.papel === 'pantalla' ? 'pantalla' : sala.jugadores.some((j) => j.id === c.jugador && j.presenta) ? 'presentador' : 'jugador');
+
+  const reparte = (): void => {
+    envio = null;
+    const ent = entorno();
+    const extras = { direcciones: o.urls(), direccion, haySonido: pantallas().some((p) => p.sonido), hayPantalla: pantallas().length > 0 };
+    for (const c of conexiones) {
+      if (c.papel === null || (c.papel === 'movil' && c.jugador === null)) continue;
+      const texto = JSON.stringify({ tipo: 'vista', vista: vista(sala, papelDe(c), c.jugador, ent, extras) });
+      if (texto !== c.ultima) {
+        c.ultima = texto;
+        if (c.ws.abierto()) c.ws.envia(texto);
+      }
+    }
+    o.almacen.guarda(sala, Date.now());
+  };
+
+  const cambia = (s: Sala): void => {
+    sala = M.avanza(s, entorno());
+    if (reloj) clearTimeout(reloj);
+    const f = M.falta(sala, Date.now());
+    reloj = f === null ? null : setTimeout(() => cambia(sala), Math.max(1, f));
+    envio ??= setTimeout(reparte, 12);
+  };
+
+  /** Si se va todo el mundo o la tele, la partida espera sola; al volver, sigue sola. */
+  const vigila = (s: Sala): Sala => {
+    const t = Date.now();
+    const hayGente = s.jugadores.some((j) => j.conectado && !j.presenta);
+    const hayTele = pantallas().length > 0;
+    let x = s;
+    if (!s.jugadores.some((j) => j.id === s.anfitrion && j.conectado)) relevo ??= setTimeout(() => { relevo = null; cambia(M.hereda(sala)); }, RELEVO_MS);
+    if (x.pausa?.motivo === 'sin-jugadores' && hayGente) x = M.sigue(x, t);
+    if (x.pausa?.motivo === 'sin-pantalla' && hayTele) x = M.sigue(x, t);
+    if (!hayGente) return M.pausa(x, 'sin-jugadores', t);
+    if (hayTele && sinPantalla) {
+      clearTimeout(sinPantalla);
+      sinPantalla = null;
+    } else if (!hayTele && !sinPantalla)
+      sinPantalla = setTimeout(() => {
+        sinPantalla = null;
+        if (pantallas().length === 0) cambia(M.pausa(sala, 'sin-pantalla', Date.now()));
+      }, SIN_PANTALLA_MS);
+    return x;
+  };
+
+  const repetida = (quien: Id, orden: Id): boolean => {
+    const s = aplicadas.get(quien) ?? new Set<Id>();
+    aplicadas.set(quien, s);
+    if (s.has(orden)) return true;
+    s.add(orden);
+    if (s.size > 200) for (const x of s) { s.delete(x); break; }
+    return false;
+  };
+
+  const ordena = (c: Conexion, quien: Id, tipo: string, d: unknown, horaCliente: number | undefined): void => {
+    const j = sala.jugadores.find((x) => x.id === quien);
+    if (!j) return;
+    const ent = entorno();
+    const t = ent.mundo.ahora;
+    const dato = esObjeto(d) ? d : {};
+    const otro = typeof dato.quien === 'string' ? dato.quien : '';
+    if (tipo === 'accion') return cambia(M.actua(M.avanza(sala, ent), quien, d, acota(horaCliente, t, mediana(c.rtts), red.topeIdaVuelta), ent));
+    if (tipo === 'salir') return expulsa(quien);
+    if (quien !== sala.anfitrion && !j.presenta) return;
+    switch (tipo) {
+      case 'empezar': return cambia(vigila(M.empieza(sala, ent)));
+      case 'siguiente': return cambia(M.siguiente(sala, ent));
+      case 'pausa': return cambia(M.pausa(sala, 'manual', t));
+      case 'seguir': return cambia(vigila(M.sigue(sala, t)));
+      case 'repetir': return cambia(M.repite(sala, ent));
+      case 'anular': return cambia(M.anula(sala, ent));
+      case 'terminar': return cambia(M.termina(sala, ent));
+      case 'sala': return cambia(M.aSala(sala));
+      case 'ajustes': return cambia({ ...sala, ajustes: mezclaAjustes(sala.ajustes, d) });
+      case 'presentar': return cambia(vigila(M.presentador(sala, quien, dato.si === true)));
+      case 'ceder': return cambia(sala.jugadores.some((x) => x.id === otro && x.conectado) ? { ...sala, anfitrion: otro } : sala);
+      case 'expulsar': return otro === quien ? undefined : expulsa(otro);
+      case 'sumar': return j.presenta && (dato.puntos === 100 || dato.puntos === -100) ? cambia(M.suma(sala, otro, dato.puntos)) : undefined;
+      default: return undefined;
+    }
+  };
+
+  const expulsa = (quien: Id): void => {
+    for (const c of deJugador()) if (c.jugador === quien) {
+      manda(c, { tipo: 'fuera' });
+      c.jugador = null;
+    }
+    cambia(vigila(M.sale(sala, quien)));
+  };
+
+  const adopta = (c: Conexion, jugador: Id): void => {
+    for (const v of deJugador()) if (v !== c && v.jugador === jugador) {
+      v.jugador = null;
+      v.ws.cierra(4001);
+    }
+    c.jugador = jugador;
+    cambia(vigila(M.conecta(sala, jugador, true)));
+  };
+
+  const hola = (c: Conexion, d: Record<string, unknown>): void => {
+    if (d.papel === 'pantalla') {
+      c.papel = 'pantalla';
+      return cambia(vigila(sala));
+    }
+    c.papel = 'movil';
+    const j = typeof d.testigo === 'string' ? sala.jugadores.find((x) => x.testigo === d.testigo) : undefined;
+    return j ? adopta(c, j.id) : manda(c, { tipo: 'entra' });
+  };
+
+  const entra = (c: Conexion, d: Record<string, unknown>): void => {
+    if (c.papel !== 'movil' || c.jugador) return;
+    const no = (texto: string): void => manda(c, { tipo: 'error', texto });
+    if (typeof d.codigo !== 'string' || d.codigo.trim().toUpperCase() !== sala.codigo) return no('Ese código no es el que sale en la tele.');
+    const nombre = limpiaNombre(d.nombre);
+    if (!nombre) return no('Prueba con otro nombre.');
+    if (sala.jugadores.some((j) => j.nombre.toLowerCase() === nombre.toLowerCase())) return no('Ese nombre ya está cogido.');
+    const n = (x: unknown): number => (Number.isInteger(x) ? Math.abs(Number(x)) % 8 : 0);
+    const nuevo = { id: id(), testigo: aleatorio(24), nombre, color: n(d.color), figura: n(d.figura) };
+    const s = M.entra(sala, nuevo);
+    if (!s) return no('La sala está llena.');
+    sala = s;
+    manda(c, { tipo: 'bienvenida', testigo: nuevo.testigo });
+    adopta(c, nuevo.id);
+  };
+
+  const recibe = (c: Conexion, crudo: string): void => {
+    if (c.cupo-- <= 0) return;
+    let x: unknown;
+    try {
+      x = JSON.parse(crudo);
+    } catch {
+      return;
+    }
+    const orden = leeOrden(x);
+    if (!orden) return;
+    const d = esObjeto(orden.datos) ? orden.datos : {};
+    if (orden.tipo === 'reloj') return manda(c, { tipo: 'reloj', id: orden.id, servidor: Date.now() });
+    if (orden.tipo === 'hola') return c.papel === null ? hola(c, d) : undefined;
+    if (orden.tipo === 'entrar') return entra(c, d);
+    if (c.papel === 'pantalla') {
+      if (orden.tipo === 'lista' && typeof d.numero === 'number') return cambia(M.pantallaLista(sala, d.numero - 1, entorno()));
+      if (orden.tipo === 'sonido') { c.sonido = d.si === true; return cambia(sala); }
+      if (orden.tipo === 'direccion') { direccion = (direccion + 1) % Math.max(1, o.urls().length); return cambia(sala); }
+      return;
+    }
+    if (c.jugador && !repetida(c.jugador, orden.id)) ordena(c, c.jugador, orden.tipo, orden.datos, orden.horaCliente);
+  };
+
+  const conecta = (ws: Enchufe): Extremo => {
+    const c: Conexion = { ws, papel: null, jugador: null, rtts: [], ultima: '', fallos: 0, cupo: CUPO, sonido: false };
+    conexiones.add(c);
+    const mide = (): void => { if (ws.abierto()) ws.sonda(String(performance.now())); };
+    for (let i = 0; i < 5; i++) setTimeout(mide, i * 160);
+    return {
+      eco: (marca) => {
+      c.fallos = 0;
+      const ms = performance.now() - Number(marca);
+      if (ms >= 0 && ms < 5000) c.rtts = [...c.rtts, ms].slice(-9);
+      },
+      mensaje: (texto) => recibe(c, texto),
+      fin: () => {
+      if (!conexiones.has(c)) return;
+      conexiones.delete(c);
+      const j = c.jugador;
+      cambia(vigila(j && !deJugador().some((v) => v.jugador === j) ? M.asienta(M.conecta(sala, j, false), entorno()) : sala));
+      },
+    };
+  };
+
+  const latido = setInterval(() => {
+    for (const c of conexiones) {
+      if (c.fallos++ >= 2) c.ws.cierra(4000);
+      else if (c.ws.abierto()) c.ws.sonda(String(performance.now()));
+    }
+  }, LATIDO_MS);
+  const cupos = setInterval(() => { for (const c of conexiones) c.cupo = CUPO; }, 1000);
+
+  return {
+    conecta,
+    clip: (x) => (Object.prototype.hasOwnProperty.call(sala.clips, x) ? (sala.clips[x] ?? null) : null),
+    codigo: () => sala.codigo,
+    guardaYa: () => o.almacen.guarda(sala, Date.now()),
+    cierra: () => { clearInterval(latido); clearInterval(cupos); if (reloj) clearTimeout(reloj); if (envio) clearTimeout(envio); if (sinPantalla) clearTimeout(sinPantalla); if (relevo) clearTimeout(relevo); },
+  };
+};
