@@ -4,7 +4,7 @@
  *  - con `#SALA`, entra directamente en esa sala (así vuelve sola si se recarga);
  *  - dentro de la página del móvil que lleva la partida, para duplicar su pantalla.
  */
-import './compatible.ts';
+import '../web/compatible.ts';
 import { codigoNuevo } from '../mesa/azar.ts';
 import { arrancaPantalla } from '../pantalla/principal.ts';
 import type { Pantalla } from '../pantalla/principal.ts';

@@ -1,5 +1,5 @@
 /** La tele lleva la partida: la mesa corre en esta misma página y los móviles se conectan a ella. */
-import './compatible.ts';
+import '../web/compatible.ts';
 import { arrancaPantalla } from '../pantalla/principal.ts';
 import { T } from '../web/textos.ts';
 import { montaCasa } from './anfitrion.ts';

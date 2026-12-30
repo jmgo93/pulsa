@@ -16,7 +16,13 @@ export const sirve = (puerto: number, reles: readonly string[]): string => {
     let a = join(SITIO, ruta.replace('/pulsa/', ''));
     if (!extname(a)) a += '.html';
     if (!ruta.startsWith('/pulsa/') || !existsSync(a)) return void r.writeHead(404).end();
-    r.writeHead(200, { 'content-type': TIPOS[extname(a)] ?? 'application/octet-stream' }).end(readFileSync(a));
+    const datos = readFileSync(a);
+    const tipo = TIPOS[extname(a)] ?? 'application/octet-stream';
+    /* Como GitHub Pages: los vídeos se pueden pedir a trozos. Sin eso, Chromium 38 no sabe volver al principio. */
+    const trozo = tipo.startsWith('video/') ? /^bytes=(\d+)-(\d*)$/.exec(q.headers.range ?? '') : null;
+    if (!trozo) return void r.writeHead(200, { 'content-type': tipo, ...(tipo.startsWith('video/') ? { 'accept-ranges': 'bytes' } : {}) }).end(datos);
+    const [desde, fin] = [Number(trozo[1]), trozo[2] ? Math.min(Number(trozo[2]), datos.length - 1) : datos.length - 1];
+    r.writeHead(206, { 'content-type': tipo, 'accept-ranges': 'bytes', 'content-range': `bytes ${desde}-${fin}/${datos.length}` }).end(datos.subarray(desde, fin + 1));
   }).listen(puerto);
   return `http://localhost:${puerto}/pulsa/`;
 };

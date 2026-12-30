@@ -1,4 +1,5 @@
 import type { LecturaViva } from '../dominio/tipos.ts';
+import { trae } from '../web/trae.ts';
 
 export type Musica = 'sala' | 'pensar' | 'pulsador' | 'lluvia' | 'escalera' | 'podio' | null;
 export type Efecto = 'acierto' | 'fallo' | 'pulso' | 'tiempo' | 'tic' | 'entra' | 'redoble' | 'sube';
@@ -35,11 +36,13 @@ const TEMAS: Readonly<Record<Exclude<Musica, null>, Tema>> = {
 const hz = (semitono: number): number => 261.63 * Math.pow(2, semitono / 12);
 
 export type TraeVoz = (clip: string) => Promise<ArrayBuffer>;
-export const vozServidor: TraeVoz = (id) => fetch(`/voz/${id}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))));
+export const vozServidor: TraeVoz = (id) => trae(`/voz/${id}`);
 
 export const creaSonido = (traeVoz: TraeVoz): Sonido => {
   const Clase = window.AudioContext || (window as VentanaAudio).webkitAudioContext;
   const ctx = Clase ? new Clase() : null;
+  /* Antes de Chrome 41 el audio no tiene estado ni se puede reanudar: suena siempre. */
+  const enMarcha = (): boolean => ctx !== null && ((ctx.state as string | undefined) ?? 'running') === 'running';
   const canal = (v: number): GainNode | null => {
     if (!ctx) return null;
     const g = ctx.createGain();
@@ -95,7 +98,7 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
   };
 
   setInterval(() => {
-    if (!ctx || !tema || ctx.state !== 'running') return;
+    if (!ctx || !tema || !enMarcha()) return;
     const t = TEMAS[tema];
     const semi = 60 / t.bpm / 4;
     if (proximo < ctx.currentTime) proximo = ctx.currentTime + 0.05;
@@ -129,10 +132,14 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
     if (ctx && baja) { baja.gain.cancelScheduledValues(ctx.currentTime); baja.gain.setTargetAtTime(1, ctx.currentTime, 0.25); }
   };
 
-  const trae = (id: string): Promise<void> => {
+  const prepara = (id: string): Promise<void> => {
     if (!ctx || audios[id]) return Promise.resolve();
     return traeVoz(id)
-      .then((b) => new Promise<void>((si, no) => { void ctx.decodeAudioData(b, (a) => { audios[id] = a; si(); }, no); }));
+      .then((b) => new Promise<void>((si, no) => {
+        /* Según la versión, avisa por aquí, por la promesa que devuelve o por las dos. */
+        const p = ctx.decodeAudioData(b, (a) => { audios[id] = a; si(); }, () => no(new Error('formato'))) as Promise<unknown> | undefined;
+        if (p) p.catch(() => no(new Error('formato')));
+      }));
   };
 
   const ESTILO_VOZ = { lento: 0.82, normal: 1, rapido: 1.3, ametralladora: 1.6 } as const;
@@ -142,24 +149,8 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
     if (!ctx || !cVoz) return;
     const suena = l.piezas.some((p) => p.en + p.ms > ahora());
     if (suena && baja) baja.gain.setTargetAtTime(0.22, ctx.currentTime, 0.12);
-    l.piezas.forEach((p, i) => {
-      if (p.en + p.ms <= ahora()) return;
-      const clip = p.clip;
-      if (clip) {
-        trae(clip).then(() => {
-          const b = audios[clip];
-          if (hablando !== l.clave || !b) return;
-          const retraso = (p.en - ahora()) / 1000;
-          const salto = Math.max(0, -retraso);
-          if (salto >= b.duration) return;
-          const s = ctx.createBufferSource();
-          s.buffer = b;
-          s.connect(cVoz);
-          s.start(ctx.currentTime + Math.max(0, retraso), salto);
-          fuentes[`${l.clave}${i}`] = s;
-        }, () => undefined);
-        return;
-      }
+    /** Sin grabación, o si no se puede abrir, lo lee la voz del navegador. */
+    const habla = (p: LecturaViva['piezas'][number]): void => {
       const voz = vozNavegador();
       if (!voz || cVoz.gain.value === 0) return;
       temporizadores.push(window.setTimeout(() => {
@@ -170,12 +161,32 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
         u.volume = Math.min(1, cVoz.gain.value);
         speechSynthesis.speak(u);
       }, Math.max(0, p.en - ahora())));
+    };
+    l.piezas.forEach((p, i) => {
+      if (p.en + p.ms <= ahora()) return;
+      const clip = p.clip;
+      if (clip) {
+        prepara(clip).then(() => {
+          const b = audios[clip];
+          if (hablando !== l.clave || !b) return;
+          const retraso = (p.en - ahora()) / 1000;
+          const salto = Math.max(0, -retraso);
+          if (salto >= b.duration) return;
+          const s = ctx.createBufferSource();
+          s.buffer = b;
+          s.connect(cVoz);
+          s.start(ctx.currentTime + Math.max(0, retraso), salto);
+          fuentes[`${l.clave}${i}`] = s;
+        }, () => { if (hablando === l.clave && p.en + p.ms > ahora()) habla(p); });
+        return;
+      }
+      habla(p);
     });
     temporizadores.push(window.setTimeout(() => { if (baja) baja.gain.setTargetAtTime(1, ctx.currentTime, 0.4); }, Math.max(0, l.fin - ahora())));
   };
 
   const efecto = (e: Efecto): void => {
-    if (!ctx || ctx.state !== 'running') return;
+    if (!ctx || !enMarcha()) return;
     const t = ctx.currentTime;
     const toca = (ns: readonly number[], cada: number, dura: number, f: number, onda: OscillatorType): void => ns.forEach((n, i) => nota(cEfectos, hz(n), t + i * cada, dura, f, onda));
     switch (e) {
@@ -192,15 +203,15 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
 
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
   return {
-    enciende: () => { if (ctx && ctx.state !== 'running') void ctx.resume(); },
-    suena: () => ctx !== null && ctx.state === 'running',
+    enciende: () => { if (ctx && !enMarcha()) void ctx.resume(); },
+    suena: enMarcha,
     volumen: (v) => { if (cVoz) cVoz.gain.value = v.voz; if (cMusica) cMusica.gain.value = v.musica * 0.8; if (cEfectos) cEfectos.gain.value = v.efectos; },
     musica: (m) => { if (m !== tema) { tema = m; paso = 0; proximo = 0; } },
     efecto,
-    saludo: (n) => { if (ctx && ctx.state === 'running') [0, 5].forEach((d, i) => nota(cEfectos, hz([0, 2, 4, 7, 9, 12, 14, 16][Math.max(0, n) % 8] as number + 5 + d), ctx.currentTime + i * 0.09, 0.22, 0.16, 'triangle')); },
+    saludo: (n) => { if (ctx && enMarcha()) [0, 5].forEach((d, i) => nota(cEfectos, hz([0, 2, 4, 7, 9, 12, 14, 16][Math.max(0, n) % 8] as number + 5 + d), ctx.currentTime + i * 0.09, 0.22, 0.16, 'triangle')); },
     precarga: (ids, lista) => {
       Object.keys(audios).forEach((k) => { if (ids.indexOf(k) < 0) delete audios[k]; });
-      void Promise.all(ids.map((i) => trae(i).catch(() => undefined))).then(lista);
+      void Promise.all(ids.map((i) => prepara(i).catch(() => undefined))).then(lista);
     },
     lee,
     calla,

@@ -47,9 +47,15 @@ const INOCENTES = /computad|computo|disputa|diputad|reputa|amputa|imputa|ignazi|
 /** Sin tildes ni mayúsculas, para comparar. */
 export const llano = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+/** Los navegadores de antes de 2018 no saben qué es una letra en general: se les da la lista de los alfabetos más usados. */
+const menos = (extra: string): RegExp => {
+  try { return new RegExp(`[^\\p{L}\\p{N}${extra}]`, 'gu'); } catch { return new RegExp(`[^0-9A-Za-z\u00aa\u00ba\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02af\u0370-\u1fff\u2c00-\u2dff\u3040-\ud7ff${extra}]`, 'g'); }
+};
+const NO_NOMBRE = menos(' ._-');
+const NO_LETRA = menos('|');
 export const limpiaNombre = (x: unknown): string | null => {
   if (typeof x !== 'string') return null;
-  const n = x.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
+  const n = x.replace(NO_NOMBRE, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
   const letras = llano(n).replace(/[^a-z]/g, '').replace(INOCENTES, '');
   return n.length > 0 && !VETADOS.some((v) => letras.includes(v)) ? n : null;
 };
@@ -103,7 +109,7 @@ export const leePreguntas = (x: unknown, nombre: string, propia = false): { read
 };
 
 /** Lo que hace única a una pregunta, venga de donde venga. */
-export const huella = (p: Pregunta): string => llano(p.id.slice(p.id.indexOf(':') + 1)).replace(/[^\p{L}\p{N}|]/gu, '');
+export const huella = (p: Pregunta): string => llano(p.id.slice(p.id.indexOf(':') + 1)).replace(NO_LETRA, '');
 /** Lo que se escribe en el archivo: sin los campos vacíos, para que se pueda leer y retocar a mano. */
 export const enLimpio = (p: Pregunta): object => ({
   texto: p.texto,

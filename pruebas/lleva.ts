@@ -8,8 +8,8 @@ import { intermediario, sirve } from './web.ts';
 
 /* Con SOLO=tele o SOLO=duplicando se prueba una parte, y las dos se pueden lanzar a la vez. */
 const D = process.env.SOLO === 'duplicando' ? 20 : 0;
-const U = sirve(8221 + D, [`ws://localhost:${8231 + D}/mqtt`, `ws://localhost:${8232 + D}/mqtt`]);
-await intermediario(8231 + D, 0.1); await intermediario(8232 + D, 0.1);
+const U = sirve(8321 + D, [`ws://localhost:${8331 + D}/mqtt`, `ws://localhost:${8332 + D}/mqtt`]);
+await intermediario(8331 + D, 0.1); await intermediario(8332 + D, 0.1);
 const { nav, pagina } = await abreNavegador();
 const salaDe = (m: Page) => (): Promise<Sala> => m.evaluate(() => (JSON.parse(localStorage.getItem('pulsa.partida') ?? '{}') as { sala: Sala }).sala);
 const deAyer = (m: Page, propia: Sala['ajustes']['propia']): Promise<void> => m.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, velada: 'propia', propia, estilo: 'ametralladora', leeExplicacion: false, segundos: 45 } } }));

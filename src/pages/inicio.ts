@@ -1,3 +1,4 @@
+import '../web/compatible.ts';
 import { creaInstalador, escuchaInstalacion } from '../web/instala.ts';
 import { registraApp } from './app.ts';
 import { CODIGO, reciente } from './reciente.ts';

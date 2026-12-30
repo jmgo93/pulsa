@@ -1,6 +1,7 @@
 /** Compila las dos versiones: `publico` + `programa` (servidor en casa) y `sitio` (GitHub Pages). */
 import { createHash } from 'node:crypto';
-import { build } from 'esbuild';
+import { transform as swc } from '@swc/core';
+import { build, transform } from 'esbuild';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { preguntas, textos } from './textos.mjs';
 
@@ -11,17 +12,31 @@ rmSync('sitio', { recursive: true, force: true });
 mkdirSync('sitio');
 
 const base = { bundle: true, minify: true, legalComments: 'none', external: ['*.woff2'], logLevel: 'warning' };
-const TELE = 'chrome66';
+/**
+ * La tele puede ser de 2016. TypeScript y esbuild ya no escriben JavaScript tan antiguo: esbuild junta el código, SWC lo traduce a ES5
+ * y esbuild lo encoge. En los estilos, las variables de `:root` nunca cambian, así que se ponen los valores.
+ */
+const jsTele = async (entrada, salida) => {
+  const { outputFiles } = await build({ ...base, minify: false, write: false, format: 'iife', target: 'es2022', entryPoints: [entrada], outfile: salida });
+  const { code } = await swc(outputFiles[0].text, { isModule: false, swcrc: false, configFile: false, jsc: { target: 'es5', parser: { syntax: 'ecmascript' } } });
+  writeFileSync(salida, (await transform(code, { minify: true, target: 'es5', legalComments: 'none' })).code);
+};
+const cssTele = async (entrada, salida) => {
+  const { outputFiles } = await build({ ...base, write: false, target: 'chrome38', entryPoints: [entrada], outfile: salida });
+  const texto = outputFiles[0].text;
+  const valores = Object.fromEntries([...(/:root\{([^}]*)\}/.exec(texto)?.[1] ?? '').matchAll(/(--[\w-]+):([^;]+)/g)].map((m) => [m[1], m[2]]));
+  writeFileSync(salida, texto.replace(/var\((--[\w-]+)\)/g, (v, n) => valores[n] ?? v));
+};
 const MOVIL = ['chrome80', 'safari14.1'];
 const js = (entrada, salida, target) => build({ ...base, format: 'iife', target, entryPoints: [entrada], outfile: salida });
 const css = (entrada, salida, target) => build({ ...base, target, entryPoints: [entrada], outfile: salida });
 await Promise.all([
-  js('src/pantalla/local.ts', 'publico/pantalla.js', TELE), css('src/pantalla/estilo.css', 'publico/pantalla.css', TELE),
+  jsTele('src/pantalla/local.ts', 'publico/pantalla.js'), cssTele('src/pantalla/estilo.css', 'publico/pantalla.css'),
   js('src/web/local.ts', 'publico/movil.js', MOVIL), css('src/web/estilo.css', 'publico/movil.css', MOVIL),
   js('src/editor/local.ts', 'publico/editor.js', MOVIL), css('src/editor/estilo.css', 'publico/editor.css', MOVIL),
-  js('src/pages/pantalla.ts', 'sitio/pantalla.js', TELE), js('src/pages/movil.ts', 'sitio/movil.js', MOVIL), js('src/pages/editor.ts', 'sitio/editor.js', MOVIL),
-  js('src/pages/lleva.ts', 'sitio/lleva.js', MOVIL), css('src/pages/lleva.css', 'sitio/lleva.css', MOVIL), js('src/pages/tele.ts', 'sitio/tele.js', TELE),
-  js('src/pages/inicio.ts', 'sitio/inicio.js', TELE), css('src/pages/inicio.css', 'sitio/inicio.css', TELE),
+  jsTele('src/pages/pantalla.ts', 'sitio/pantalla.js'), js('src/pages/movil.ts', 'sitio/movil.js', MOVIL), js('src/pages/editor.ts', 'sitio/editor.js', MOVIL),
+  js('src/pages/lleva.ts', 'sitio/lleva.js', MOVIL), css('src/pages/lleva.css', 'sitio/lleva.css', MOVIL), jsTele('src/pages/tele.ts', 'sitio/tele.js'),
+  jsTele('src/pages/inicio.ts', 'sitio/inicio.js'), cssTele('src/pages/inicio.css', 'sitio/inicio.css'),
   build({ ...base, external: [], minify: false, entryPoints: ['src/servidor/principal.ts'], outfile: 'programa/servidor.mjs', format: 'esm', platform: 'node', target: 'node20', banner: { js: "import{createRequire}from'node:module';const require=createRequire(import.meta.url);" } }),
 ]);
 for (const a of readdirSync('paginas')) copyFileSync(`paginas/${a}`, `sitio/${a}`);

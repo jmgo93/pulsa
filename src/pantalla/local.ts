@@ -1,3 +1,4 @@
+import '../web/compatible.ts';
 import { tuboLocal } from '../web/conexion.ts';
 import { T } from '../web/textos.ts';
 import { arrancaPantalla } from './principal.ts';

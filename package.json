@@ -11,7 +11,7 @@
     "start": "node programa/servidor.mjs",
     "compila": "node herramientas/compila.mjs",
     "tipos": "tsc -p .",
-    "test": "node herramientas/ejecuta.mjs pruebas/motor.test.ts pruebas/modos.test.ts pruebas/contenido.test.ts pruebas/guardado.test.ts pruebas/mesa.test.ts pruebas/red.test.ts pruebas/ia.test.ts pruebas/instala.test.ts pruebas/carga.ts",
+    "test": "node herramientas/ejecuta.mjs pruebas/motor.test.ts pruebas/modos.test.ts pruebas/contenido.test.ts pruebas/guardado.test.ts pruebas/mesa.test.ts pruebas/red.test.ts pruebas/ia.test.ts pruebas/cifra.test.ts pruebas/instala.test.ts pruebas/carga.ts",
     "partida": "node herramientas/ejecuta.mjs pruebas/partida.ts",
     "sala": "node herramientas/ejecuta.mjs pruebas/sala.ts",
     "pages": "node herramientas/ejecuta.mjs pruebas/pages.ts",
@@ -27,9 +27,11 @@
   "devDependencies": {
     "@fontsource/bowlby-one": "^6.0.0",
     "@fontsource/figtree": "^6.0.1",
+    "@swc/core": "^1.16.32",
     "@types/node": "^26.6.12",
     "@types/ws": "^8.18.2",
     "aedes": "^2.2.1",
+    "core-js": "^3.52.0",
     "esbuild": "^0.28.2",
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2"
