@@ -1,0 +1,52 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cuál es el ingrediente principal del guacamole?|Aguacate|Tomate verde|Pepino|Calabacín|1||Lleva también cebolla, cilantro y lima.
+¿De qué se hace el hummus?|Garbanzos|Lentejas|Habas|Judías blancas|1||Con tahini, que es crema de sésamo.
+¿Con qué se hace el vino?|Uvas|Manzanas|Cebada|Ciruelas|1||Con manzanas se hace la sidra.
+¿Con qué se hace la sidra?|Manzanas|Peras|Uvas|Cebada|1||En Asturias se escancia desde muy alto.
+¿Qué cereal se usa para casi toda la cerveza?|Cebada|Arroz|Avena|Maíz|1||Se malta, se cuece y se le añade lúpulo.
+¿Con qué se hace el tequila?|Agave azul|Caña de azúcar|Maíz|Cactus|2||El ron es el que sale de la caña.
+¿Con qué se hace el ron?|Caña de azúcar|Agave|Patata|Uva|1||Viene de la melaza o del jugo de la caña.
+¿Con qué se hace el tofu?|Soja|Leche de cabra|Arroz|Trigo|1||Es leche de soja cuajada.
+¿Con qué se hace la polenta?|Maíz|Trigo|Patata|Arroz|2||Es típica del norte de Italia.
+¿Qué especia da color amarillo a la paella?|El azafrán|La cúrcuma|El pimentón|La canela|1||Es la especia más cara del mundo.
+¿De qué comarca es el pimentón más famoso de Extremadura?|La Vera|Las Hurdes|La Siberia|El Jerte|2||En el Jerte lo famoso son las cerezas.
+¿De qué leche es el queso manchego?|De oveja|De vaca|De cabra|De búfala|1||De ovejas de raza manchega.
+¿De qué leche es la mozzarella tradicional?|De búfala|De oveja|De cabra|De burra|2||La mejor es la de Campania.
+¿De dónde es el queso de Cabrales?|Asturias|Cantabria|Galicia|León|1||Madura en cuevas de los Picos de Europa.
+¿De dónde es la torta del Casar?|Cáceres|Toledo|Zamora|Badajoz|2||Se come untada, abriendo la tapa.
+¿De qué país es el queso gouda?|Países Bajos|Suiza|Dinamarca|Bélgica|1||Gouda es una ciudad cercana a Róterdam.
+¿De qué país es el queso feta?|Grecia|Turquía|Chipre|Bulgaria|1||Es la base de la ensalada griega.
+¿De qué país es el brie?|Francia|Suiza|Italia|Bélgica|1||Brie es una región cercana a París.
+¿De dónde vino el tomate a Europa?|De América|De Asia|De África|De Oceanía|1||También la patata, el maíz y el cacao.
+¿Cuál de estos alimentos no vino de América?|La naranja|La patata|El tomate|El maíz|2||La naranja vino de Asia.
+¿Qué fruto seco lleva el mazapán?|Almendra|Avellana|Nuez|Pistacho|1||Los de Toledo son los más famosos.
+¿Qué se bebe tradicionalmente con doce uvas en Nochevieja?|Cava|Sidra|Vermú|Anís|1||Las uvas se toman una por campanada.
+¿Qué se come en España el 6 de enero?|Roscón|Buñuelos|Torrijas|Huesos de santo|1||Lleva escondidas una figurita y un haba.
+¿Qué dulce es típico de Todos los Santos?|Huesos de santo|Torrijas|Polvorones|Rosquillas de anís|1||Son de mazapán y suelen ir rellenos de yema.
+¿Qué lleva una tortilla de patatas que divide a España?|Cebolla|Ajo|Pimiento|Perejil|1||Se puede hacer con y sin. La discusión no tiene fin.
+¿Qué salsa se hace con aceite, huevo y limón o vinagre?|Mayonesa|Bechamel|Kétchup|Vinagreta|1||Dicen que nació en Mahón, en Menorca.
+¿Qué salsa se hace con mantequilla, harina y leche?|Bechamel|Mayonesa|Holandesa|Pesto|1||Es la base de las croquetas.
+¿Qué hierba lleva el pesto genovés?|Albahaca|Orégano|Perejil|Cilantro|1||Con piñones, queso, ajo y aceite.
+¿Qué salsa acompaña a las papas arrugadas?|Mojo|Alioli|Romesco|Chimichurri|1||Puede ser rojo o verde.
+¿Qué salsa acompaña a los calçots?|Romesco|Mojo|Pesto|Bechamel|2||Lleva ñoras, almendras y tomate asado.
+¿De qué país es el chimichurri?|Argentina|México|Perú|Cuba|2||Se le echa a la carne asada.
+¿Qué pescado se usa para la brandada?|Bacalao|Merluza|Atún|Salmón|2||Es bacalao desmigado con aceite.
+¿Qué son las angulas?|Crías de anguila|Fideos de pescado|Crías de calamar|Gusanos de mar|2||Las gulas las imitan con surimi.
+¿Qué son las cocochas?|Parte de la barbilla de la merluza|Tripas de bacalao|Huevas de lubina|Un marisco|3||Se cocinan mucho en el País Vasco.
+¿Qué son los callos?|Estómago de vaca|Pies de cerdo|Riñones|Lengua|1||En Madrid se hacen con chorizo y morcilla.
+¿De qué está hecha la morcilla de Burgos, además de sangre?|Arroz|Piñones|Pan|Patata|2||En otras zonas llevan cebolla.
+¿Qué ingrediente hace subir el pan?|La levadura|La sal|El aceite|El azúcar|1||Al fermentar suelta burbujas de gas.
+¿De qué planta sale el chocolate?|Del cacao|Del café|De la vainilla|De la algarroba|1||Los mayas y los aztecas lo bebían amargo.
+¿Qué país consume más café por habitante?|Finlandia|Italia|Brasil|Colombia|4||Brasil es el que más produce.
+¿Qué país produce más aceite de oliva?|España|Italia|Grecia|Túnez|1||Solo Jaén produce más que muchos países.
+¿Qué comida lleva wasabi, alga y arroz?|El sushi|El kimchi|El curry|El cuscús|1||El arroz se aliña con vinagre.
+¿Qué hace picar al chile?|La capsaicina|La cafeína|La pimienta|El vinagre|3||Los pájaros no la notan.
+¿Qué apaga mejor el picor del chile?|La leche|El agua|La cerveza|El pan mojado en agua|2||La grasa y las proteínas de la leche arrastran la capsaicina.
+¿Qué chef de El Bulli cambió la cocina con espumas y esferas?|Ferran Adrià|Karlos Arguiñano|José Andrés|Martín Berasategui|1|2002|El Bulli fue cinco veces el mejor restaurante del mundo.
+¿Qué cocinero remata sus recetas con perejil y chistes?|Karlos Arguiñano|Alberto Chicote|Jordi Cruz|David Muñoz|1|1991|Lleva cocinando en la tele desde los años noventa.
+¿Qué significan las estrellas Michelin?|Calidad de la cocina|Tamaño del local|Precio|Antigüedad|1|1926|La guía la publica una marca de neumáticos.
+¿Qué bebida inventó un farmacéutico de Atlanta en 1886?|Coca-Cola|Pepsi|Fanta|Tónica|1|1886|John Pemberton la vendía como tónico.
+¿Qué lleva un café bombón?|Leche condensada|Nata|Chocolate|Coñac|1||El que lleva licor es el carajillo.
+¿Qué lleva un mojito?|Ron, hierbabuena y lima|Ginebra y tónica|Tequila y limón|Vodka y tomate|1||Es cubano. Con vodka y tomate se hace el bloody mary.
+¿Qué diferencia hay entre pasas y uvas?|Las pasas son uvas secas|Son de otra planta|Las pasas son ciruelas|Las pasas llevan azúcar añadido|1||Las de Málaga son muy apreciadas.
+¿Qué parte del cerdo es el jamón?|La pata trasera|La pata delantera|El lomo|La panceta|1||La delantera es la paleta.

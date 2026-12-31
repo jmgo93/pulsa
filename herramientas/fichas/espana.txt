@@ -1,0 +1,75 @@
+# nombre | ciudad o provincia que se pregunta | nivel | artículo si se llama de otra forma
+Sagrada Familia|Barcelona|1|Templo Expiatorio de la Sagrada Familia
+Parque Güell|Barcelona|1
+Casa Batlló|Barcelona|1
+Casa Milà|Barcelona|2
+Torre Glòries|Barcelona|2
+Palacio de la Música Catalana|Barcelona|3
+Alhambra|Granada|1
+Giralda|Sevilla|1|Giralda
+Torre del Oro|Sevilla|1
+Plaza de España de Sevilla|Sevilla|1|Plaza de España (Sevilla)
+Metropol Parasol|Sevilla|2|Metropol Parasol
+Mezquita-catedral de Córdoba|Córdoba|1
+Alcazaba de Málaga|Málaga|3
+Alcazaba de Almería|Almería|3
+Puente Nuevo de Ronda|Málaga|2|Puente Nuevo (Ronda)
+Teatro romano de Mérida|Badajoz|2|Teatro romano de Mérida
+Acueducto de Segovia|Segovia|1
+Alcázar de Segovia|Segovia|2
+Murallas de Ávila|Ávila|1|Muralla de Ávila
+Catedral de Burgos|Burgos|2
+Catedral de León|León|2
+Catedral de Santiago de Compostela|La Coruña|1
+Torre de Hércules|La Coruña|2
+Playa de las Catedrales|Lugo|2
+Muralla de Lugo|Lugo|3|Muralla romana de Lugo
+Museo Guggenheim|Vizcaya|1|Museo Guggenheim Bilbao
+Puente de Vizcaya|Vizcaya|3
+San Juan de Gaztelugatxe|Vizcaya|2
+Playa de La Concha|Guipúzcoa|2|Playa de La Concha
+Basílica del Pilar|Zaragoza|1|Catedral-basílica de Nuestra Señora del Pilar
+Palacio de la Aljafería|Zaragoza|3
+Mallos de Riglos|Huesca|4
+Ciudad de las Artes y las Ciencias|Valencia|1
+Torres de Serranos|Valencia|3|Torres de Serranos
+Lonja de la Seda|Valencia|3|Lonja de la Seda
+Peñón de Ifach|Alicante|2
+Castillo de Peñíscola|Castellón|3|Castillo de Peñíscola
+Casas Colgadas|Cuenca|1|Casas colgadas
+Ciudad Encantada|Cuenca|2|Ciudad Encantada
+Molinos de Consuegra|Toledo|2|Consuegra
+Alcázar de Toledo|Toledo|2
+Monasterio de El Escorial|Madrid|1|Monasterio de El Escorial
+Puerta de Alcalá|Madrid|1
+Fuente de Cibeles|Madrid|1|Fuente de Cibeles
+Palacio Real de Madrid|Madrid|1
+Palacio de Cristal del Retiro|Madrid|2|Palacio de Cristal del Retiro
+Templo de Debod|Madrid|2
+Museo del Prado|Madrid|1
+Plaza Mayor de Salamanca|Salamanca|2|Plaza Mayor de Salamanca
+Casa de las Conchas|Salamanca|2|Casa de las Conchas (Salamanca)
+Dolmen de Menga|Málaga|3|Dolmen de Menga
+Las Médulas|León|2
+Lagos de Covadonga|Asturias|2|Lagos de Covadonga
+Picu Urriellu (Naranjo de Bulnes)|Asturias|2|Naranjo de Bulnes
+Santa María del Naranco|Asturias|3
+Cueva de Altamira|Cantabria|1
+El Capricho de Gaudí|Cantabria|3|El Capricho
+Teide|Santa Cruz de Tenerife|1|Teide
+Roque Nublo|Las Palmas|3
+Parque nacional de Timanfaya|Las Palmas|2
+Catedral de Palma|Islas Baleares|2|Catedral de Santa María de Palma de Mallorca
+Castillo de Bellver|Islas Baleares|3
+Castillo de Loarre|Huesca|3
+Castillo de Coca|Segovia|4
+Castillo de Olite|Navarra|3|Palacio Real de Olite
+Bardenas Reales|Navarra|2
+Monasterio de Montserrat|Barcelona|1|Monasterio de Montserrat
+Teatro-Museo Dalí|Gerona|2|Teatro-Museo Dalí
+Monasterio de Guadalupe|Cáceres|3|Real Monasterio de Nuestra Señora de Guadalupe
+Puente de Alcántara|Cáceres|4|Puente de Alcántara
+Caminito del Rey|Málaga|2
+Cabo de Gata|Almería|2|Parque natural del Cabo de Gata-Níjar
+Peñón de Gibraltar|-|1|Peñón de Gibraltar
+Real Casa de Correos|Madrid|1|Real Casa de Correos

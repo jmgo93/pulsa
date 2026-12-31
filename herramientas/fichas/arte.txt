@@ -1,0 +1,86 @@
+# título | autor | dónde está | nivel | artículo de Wikipedia si se llama de otra forma
+# «-» en dónde: no se pregunta
+La Gioconda|Leonardo da Vinci|Museo del Louvre|1
+La última cena|Leonardo da Vinci|Santa Maria delle Grazie, Milán|1|La Última Cena (Leonardo)
+La dama del armiño|Leonardo da Vinci|Museo Czartoryski, Cracovia|3
+Hombre de Vitruvio|Leonardo da Vinci|-|1
+La Virgen de las Rocas|Leonardo da Vinci|-|4
+La noche estrellada|Vincent van Gogh|MoMA de Nueva York|1
+Los girasoles|Vincent van Gogh|-|1|Los girasoles (Van Gogh)
+Los comedores de patatas|Vincent van Gogh|Museo Van Gogh, Ámsterdam|3|Los comedores de patatas (Van Gogh)
+Terraza de café por la noche|Vincent van Gogh|Museo Kröller-Müller|3
+El dormitorio en Arlés|Vincent van Gogh|Museo Van Gogh, Ámsterdam|2
+La joven de la perla|Johannes Vermeer|Mauritshuis de La Haya|1
+La lechera|Johannes Vermeer|Rijksmuseum de Ámsterdam|2|La lechera (Vermeer)
+Vista de Delft|Johannes Vermeer|Mauritshuis de La Haya|4
+La ronda de noche|Rembrandt|Rijksmuseum de Ámsterdam|2
+Lección de anatomía del Dr. Nicolaes Tulp|Rembrandt|Mauritshuis de La Haya|3
+El nacimiento de Venus|Sandro Botticelli|Galería Uffizi, Florencia|1
+La primavera|Sandro Botticelli|Galería Uffizi, Florencia|2|La primavera (Botticelli)
+Las meninas|Diego Velázquez|Museo del Prado|1
+La rendición de Breda|Diego Velázquez|Museo del Prado|2
+Las hilanderas|Diego Velázquez|Museo del Prado|3
+La fragua de Vulcano|Diego Velázquez|Museo del Prado|3|La fragua de Vulcano (Velázquez)
+El triunfo de Baco|Diego Velázquez|Museo del Prado|3
+Vieja friendo huevos|Diego Velázquez|Galería Nacional de Escocia|4
+Retrato de Inocencio X|Diego Velázquez|-|4|Retrato de Inocencio X (Velázquez)
+La maja vestida|Francisco de Goya|Museo del Prado|1
+El tres de mayo de 1808 en Madrid|Francisco de Goya|Museo del Prado|1
+Saturno devorando a su hijo|Francisco de Goya|Museo del Prado|2
+La familia de Carlos IV|Francisco de Goya|Museo del Prado|2
+Duelo a garrotazos|Francisco de Goya|Museo del Prado|3
+El quitasol|Francisco de Goya|Museo del Prado|2
+Perro semihundido|Francisco de Goya|Museo del Prado|4
+El entierro del conde de Orgaz|El Greco|Iglesia de Santo Tomé, Toledo|2
+El caballero de la mano en el pecho|El Greco|Museo del Prado|2
+Vista de Toledo|El Greco|Museo Metropolitano de Nueva York|3
+El jardín de las delicias|El Bosco|Museo del Prado|1
+El carro de heno|El Bosco|Museo del Prado|4
+La torre de Babel|Pieter Brueghel el Viejo|Museo de Historia del Arte de Viena|2|La torre de Babel (Brueghel)
+El triunfo de la Muerte|Pieter Brueghel el Viejo|Museo del Prado|4|El triunfo de la Muerte (Brueghel)
+Las tres Gracias|Peter Paul Rubens|Museo del Prado|2|Las tres Gracias (Rubens)
+La escuela de Atenas|Rafael|Museos Vaticanos|2
+La Libertad guiando al pueblo|Eugène Delacroix|Museo del Louvre|1
+La balsa de la Medusa|Théodore Géricault|Museo del Louvre|2
+La muerte de Marat|Jacques-Louis David|Museos Reales de Bellas Artes de Bélgica|3
+Napoleón cruzando los Alpes|Jacques-Louis David|-|2
+La gran odalisca|Jean-Auguste-Dominique Ingres|Museo del Louvre|4
+El beso|Gustav Klimt|Galería Belvedere, Viena|1|El beso (Klimt)
+Retrato de Adele Bloch-Bauer I|Gustav Klimt|Neue Galerie de Nueva York|3
+El grito|Edvard Munch|Museo Nacional de Oslo|1
+Impresión, sol naciente|Claude Monet|Museo Marmottan Monet, París|2
+Mujer con sombrilla|Claude Monet|-|3|Mujer con sombrilla
+Baile en el Moulin de la Galette|Pierre-Auguste Renoir|Museo de Orsay|3
+Almuerzo de remeros|Pierre-Auguste Renoir|Colección Phillips, Washington|4|El almuerzo de los remeros
+Olympia|Édouard Manet|Museo de Orsay|3|Olympia (Manet)
+Un bar del Folies Bergère|Édouard Manet|-|4|Un bar del Folies-Bergère
+Los jugadores de cartas|Paul Cézanne|-|3
+¿De dónde venimos? ¿Quiénes somos? ¿Adónde vamos?|Paul Gauguin|Museo de Bellas Artes de Boston|4
+Tarde de domingo en la isla de la Grande Jatte|Georges Seurat|Instituto de Arte de Chicago|3
+American Gothic|Grant Wood|Instituto de Arte de Chicago|2|Gótico estadounidense
+El caminante sobre el mar de nubes|Caspar David Friedrich|Kunsthalle de Hamburgo|2
+El matrimonio Arnolfini|Jan van Eyck|National Gallery de Londres|2
+El descendimiento|Rogier van der Weyden|Museo del Prado|3|El descendimiento de la cruz (Van der Weyden)
+Judit y Holofernes|Caravaggio|-|3|Judit y Holofernes (Caravaggio)
+La vocación de san Mateo|Caravaggio|San Luis de los Franceses, Roma|3
+Ofelia|John Everett Millais|Tate Britain, Londres|3|Ofelia (Millais)
+El Temerario remolcado a dique seco|William Turner|National Gallery de Londres|4
+La Anunciación|Fra Angelico|Museo del Prado|3|La Anunciación (Fra Angelico, Madrid)
+Vertumno|Giuseppe Arcimboldo|-|4
+Autorretrato con pelliza|Alberto Durero|Alte Pinakothek, Múnich|3
+Los embajadores|Hans Holbein el Joven|National Gallery de Londres|3
+La encajera|Johannes Vermeer|Museo del Louvre|3
+Niños en la playa|Joaquín Sorolla|Museo del Prado|2
+Paseo a orillas del mar|Joaquín Sorolla|Museo Sorolla, Madrid|2
+Doña Juana la Loca|Francisco Pradilla|Museo del Prado|3
+Fusilamiento de Torrijos y sus compañeros en las playas de Málaga|Antonio Gisbert|Museo del Prado|3
+La rendición de Granada|Francisco Pradilla|-|3
+Agnus Dei|Francisco de Zurbarán|Museo del Prado|3|Agnus Dei (Zurbarán)
+Niños comiendo uvas y melón|Bartolomé Esteban Murillo|Alte Pinakothek, Múnich|3
+El sueño de Jacob|José de Ribera|Museo del Prado|4
+La gran ola de Kanagawa|Hokusai|-|1
+La clase de danza|Edgar Degas|Museo de Orsay|2
+El ángelus|Jean-François Millet|Museo de Orsay|3
+Las espigadoras|Jean-François Millet|Museo de Orsay|3
+La madre de Whistler|James McNeill Whistler|Museo de Orsay|3|Retrato de la madre del artista
+El columpio|Jean-Honoré Fragonard|Colección Wallace, Londres|3

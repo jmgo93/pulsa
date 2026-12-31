@@ -1,0 +1,81 @@
+# personaje | obra | h o m | nivel | tema (C cine, S series, L libros, V videojuegos, T tebeos)
+Atticus Finch|Matar a un ruiseñor|h|3|L
+Dulcinea del Toboso|Don Quijote de la Mancha|m|1|L
+Sancho Panza|Don Quijote de la Mancha|h|1|L
+Aureliano Buendía|Cien años de soledad|h|2|L
+Capitán Ahab|Moby Dick|h|1|L
+Capitán Nemo|Veinte mil leguas de viaje submarino|h|1|L
+Phileas Fogg|La vuelta al mundo en ochenta días|h|1|L
+Long John Silver|La isla del tesoro|h|2|L
+El Sombrerero Loco|Alicia en el país de las maravillas|h|1|L
+Campanilla|Peter Pan y Wendy|m|1|L
+Winston Smith|1984|h|2|L
+Gregor Samsa|La metamorfosis|h|2|L
+Lisbeth Salander|Los hombres que no amaban a las mujeres|m|1|L
+Raskólnikov|Crimen y castigo|h|3|L
+Edmundo Dantés|El conde de Montecristo|h|2|L
+Jean Valjean|Los miserables|h|2|L
+Quasimodo|Nuestra Señora de París|h|1|L
+Heathcliff|Cumbres borrascosas|h|2|L
+Mr. Darcy|Orgullo y prejuicio|h|2|L
+Ofelia|Hamlet|m|2|L
+Desdémona|Otelo|m|3|L
+Holden Caulfield|El guardián entre el centeno|h|3|L
+Gollum|El señor de los anillos|h|1|L
+Beppo Barrendero|Momo|h|3|L
+Hannibal Lecter|El silencio de los corderos|h|1|C
+Norman Bates|Psicosis|h|2|C
+Rick Blaine|Casablanca|h|2|C
+Travis Bickle|Taxi Driver|h|3|C
+Vito Corleone|El padrino|h|1|C
+Ellen Ripley|Alien, el octavo pasajero|m|2|C
+Jack Dawson|Titanic|h|1|C
+Neo|Matrix|h|1|C
+Máximo Décimo Meridio|Gladiator|h|1|C
+Buzz Lightyear|Toy Story|h|1|C
+Simba|El rey león|h|1|C
+Úrsula|La sirenita|m|2|C
+Mike Wazowski|Monstruos, S. A.|h|1|C
+Rayo McQueen|Cars|h|1|C
+Dory|Buscando a Nemo|m|1|C
+Vincent Vega|Pulp Fiction|h|2|C
+Marty McFly|Regreso al futuro|h|1|C
+Tyler Durden|El club de la lucha|h|2|C
+Truman Burbank|El show de Truman|h|2|C
+Azarías|Los santos inocentes|h|2|C
+Walter White|Breaking Bad|h|1|S
+Tyrion Lannister|Juego de tronos|h|1|S
+Jon Nieve|Juego de tronos|h|1|S
+Sheldon Cooper|The Big Bang Theory|h|1|S
+Chandler Bing|Friends|h|1|S
+Homer Simpson|Los Simpson|h|1|S
+Patricio Estrella|Bob Esponja|h|1|S
+Eric Cartman|South Park|h|2|S
+Stewie Griffin|Padre de familia|h|2|S
+Bender|Futurama|h|2|S
+Dana Scully|Expediente X|m|1|S
+Once|Stranger Things|m|1|S
+El Profesor|La casa de papel|h|1|S
+Barney Stinson|Cómo conocí a vuestra madre|h|2|S
+Dwight Schrute|The Office|h|3|S
+Don Draper|Mad Men|h|2|S
+Thomas Shelby|Peaky Blinders|h|2|S
+Tony Soprano|Los Soprano|h|1|S
+Omar Little|The Wire (Bajo escucha)|h|4|S
+El portero Emilio Delgado|Aquí no hay quien viva|h|1|S
+Amador Rivas|La que se avecina|h|1|S
+Carlitos Alcántara|Cuéntame cómo pasó|h|1|S
+Chanquete|Verano azul|h|1|S
+Link|The Legend of Zelda|h|1|V
+Lara Croft|Tomb Raider|m|1|V
+Cloud Strife|Final Fantasy VII|h|2|V
+Solid Snake|Metal Gear Solid|h|2|V
+Kratos|God of War|h|2|V
+Geralt de Rivia|The Witcher 3: Wild Hunt|h|1|V
+Guybrush Threepwood|The Secret of Monkey Island|h|2|V
+Gordon Freeman|Half-Life|h|3|V
+Arthur Morgan|Red Dead Redemption 2|h|3|V
+Ellie|The Last of Us|m|2|V
+Tom Nook|Animal Crossing: New Horizons|h|2|V
+Dr. Robotnik|Sonic the Hedgehog|h|2|V
+Sefirot|Final Fantasy VII|h|3|V

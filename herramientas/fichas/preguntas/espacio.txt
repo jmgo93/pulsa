@@ -1,0 +1,34 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cuál es el planeta más grande del sistema solar?|Júpiter|Saturno|Neptuno|Urano|1||Dentro cabrían más de mil Tierras.
+¿Cuál es el planeta más cercano al Sol?|Mercurio|Venus|Marte|La Tierra|1||Un año allí dura 88 días.
+¿Cuál es el planeta más caliente?|Venus|Mercurio|Marte|Júpiter|2||Su atmósfera atrapa el calor: unos 460 ºC.
+¿Qué planeta se conoce como el planeta rojo?|Marte|Júpiter|Venus|Saturno|1||El color es de óxido de hierro.
+¿Qué planeta gira casi tumbado?|Urano|Neptuno|Saturno|Venus|3||Su eje está inclinado unos 98 grados.
+¿Qué dejó de ser planeta en 2006?|Plutón|Ceres|Eris|Caronte|1|2006|Ahora es un planeta enano.
+¿Cuántos planetas tiene el sistema solar?|Ocho|Siete|Nueve|Diez|1||Eran nueve hasta que en 2006 sacaron a Plutón.
+¿Qué es el Sol?|Una estrella|Un planeta|Un satélite|Un cometa|1||Es una estrella mediana, de unos 4.600 millones de años.
+¿Cuánto tarda la luz del Sol en llegar a la Tierra?|Unos ocho minutos|Unos ocho segundos|Unas ocho horas|Es instantánea|2||Recorre unos 150 millones de kilómetros.
+¿Cómo se llama nuestra galaxia?|Vía Láctea|Andrómeda|Triángulo|Sombrero|1||Tiene al menos cien mil millones de estrellas.
+¿Qué galaxia grande es la más cercana a la nuestra?|Andrómeda|La del Sombrero|La del Remolino|Centauro A|2||Está a unos dos millones y medio de años luz.
+¿Qué planeta tiene los anillos más visibles?|Saturno|Júpiter|Urano|Neptuno|1||Están hechos sobre todo de hielo.
+¿Qué estrella indica el norte?|La Polar|Sirio|Vega|Betelgeuse|1||Está casi justo encima del polo norte.
+¿Cuál es la estrella más brillante del cielo nocturno?|Sirio|La Polar|Vega|Antares|2||Está en la constelación del Can Mayor.
+¿Cuál es la estrella más cercana después del Sol?|Próxima Centauri|Sirio|Alfa Tauri|Vega|2||Está a unos 4,2 años luz.
+¿Qué constelación tiene forma de cazador con cinturón?|Orión|Casiopea|El Cisne|Perseo|2||En España se ve bien en invierno.
+¿Qué cometa vuelve cada 76 años, más o menos?|Halley|Hale-Bopp|Neowise|Encke|1|1986|Pasó en 1986 y volverá en 2061.
+¿Qué animal fue el primero en orbitar la Tierra?|La perra Laika|El chimpancé Ham|El gato Félix|La mosca Drosophila|1|1957|Viajó en el Sputnik 2 en 1957.
+¿Qué chimpancé viajó al espacio en 1961?|Ham|Laika|Enos|Copito|4|1961|Enos fue después y sí llegó a orbitar.
+¿Cómo se llamaba la nave que llevó a los primeros humanos a la Luna?|Apolo 11|Apolo 13|Soyuz 1|Gemini 4|1|1969|El módulo que alunizó se llamaba Águila.
+¿Quién se quedó en órbita mientras sus compañeros pisaban la Luna?|Michael Collins|Buzz Aldrin|John Glenn|Jim Lovell|2|1969|Dio vueltas a la Luna él solo durante casi un día.
+¿Qué misión lunar volvió tras un «Houston, tenemos un problema»?|Apolo 13|Apolo 11|Apolo 8|Apolo 17|1|1970|Explotó un tanque de oxígeno y no llegaron a alunizar.
+¿Quién fue el primer astronauta español de nacimiento y nacionalidad?|Pedro Duque|Pablo Álvarez|Miguel López-Alegría|Sara García|1|1998|Después fue ministro de Ciencia.
+¿Qué telescopio espacial se lanzó en 1990?|Hubble|James Webb|Kepler|Herschel|1|1990|El James Webb despegó en 2021.
+¿Qué es una estrella fugaz?|Un trocito de roca que arde al entrar|Una estrella que se cae|Un cometa|Un satélite|1||La mayoría no son más grandes que un grano de arena.
+¿Cómo se llaman las lluvias de estrellas de agosto?|Las Perseidas|Las Leónidas|Las Gemínidas|Las Oriónidas|1||También se llaman lágrimas de san Lorenzo.
+¿Qué planeta tiene la Gran Mancha Roja?|Júpiter|Marte|Venus|Saturno|2||Es una tormenta más ancha que la Tierra.
+¿Dónde está el volcán más alto del sistema solar?|En Marte|En la Tierra|En Venus|En la Luna|2||El monte Olimpo mide unos 22 kilómetros.
+¿Qué satélite de Saturno tiene atmósfera y lagos de metano?|Titán|Europa|Ganímedes|Encélado|3||La sonda Huygens se posó allí en 2005.
+¿Qué planeta lleva el nombre del dios romano de la guerra?|Marte|Júpiter|Mercurio|Neptuno|1||Sus lunas, Fobos y Deimos, son el miedo y el terror.
+¿Qué pasa en un eclipse de Sol?|La Luna tapa el Sol|La Tierra tapa la Luna|El Sol tapa la Luna|Venus tapa el Sol|1||Solo puede ocurrir con luna nueva.
+¿Quién fue la primera persona en salir a caminar por el espacio?|Alekséi Leónov|Yuri Gagarin|Ed White|Neil Armstrong|3|1965|Casi no puede volver a entrar: se le hinchó el traje.
+¿Qué ocurrió en España el 12 de agosto de 2026?|Un eclipse total de Sol|Una lluvia de meteoritos|El paso del cometa Halley|Una superluna azul|1|2026|Se vio al atardecer en una franja del norte y el este.

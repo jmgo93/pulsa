@@ -1,0 +1,81 @@
+# marca | país | sector | nivel | artículo si se llama de otra forma
+IKEA|Suecia|muebles|1
+Lego|Dinamarca|juguetes|1|The Lego Group
+Nokia|Finlandia|electrónica|1
+Samsung|Corea del Sur|electrónica|1
+LG|Corea del Sur|electrónica|2|LG Corporation
+Sony|Japón|electrónica|1
+Nintendo|Japón|electrónica|1
+Panasonic|Japón|electrónica|2
+Huawei|China|electrónica|1
+Xiaomi|China|electrónica|1
+Philips|Países Bajos|electrónica|2
+Bosch|Alemania|electrónica|2|Robert Bosch GmbH
+Siemens|Alemania|electrónica|2|Siemens AG
+Apple|Estados Unidos|electrónica|1
+Logitech|Suiza|electrónica|4
+Spotify|Suecia|internet|2
+Zara|España|ropa|1
+Mango|España|ropa|1|Mango (empresa)
+Camper|España|ropa|2|Camper
+H&M|Suecia|ropa|1
+Primark|Irlanda|ropa|3
+Lacoste|Francia|ropa|2
+Louis Vuitton|Francia|ropa|1
+Gucci|Italia|ropa|1
+Prada|Italia|ropa|1
+Benetton|Italia|ropa|2
+Adidas|Alemania|deporte|1
+Puma|Alemania|deporte|2|Puma (marca)
+Nike|Estados Unidos|deporte|1
+Asics|Japón|deporte|3
+Decathlon|Francia|deporte|2
+Rolex|Suiza|relojes|1
+Swatch|Suiza|relojes|1
+Casio|Japón|relojes|1
+Nestlé|Suiza|comida|2
+Ferrero|Italia|comida|2|Ferrero SpA
+Chupa Chups|España|comida|1
+Cola Cao|España|comida|1
+Red Bull|Austria|comida|2
+Heineken|Países Bajos|comida|1|Heineken International
+Guinness|Irlanda|comida|1
+Danone|Francia|comida|3
+Haribo|Alemania|comida|2
+Michelin|Francia|motor|2
+Pirelli|Italia|motor|2
+SEAT|España|motor|1
+Renault|Francia|motor|1
+Peugeot|Francia|motor|1
+Citroën|Francia|motor|1
+Volkswagen|Alemania|motor|1
+BMW|Alemania|motor|1
+Porsche|Alemania|motor|1
+Opel|Alemania|motor|2
+Fiat|Italia|motor|1
+Ferrari|Italia|motor|1
+Lamborghini|Italia|motor|1
+Volvo|Suecia|motor|1
+Škoda|República Checa|motor|2|Škoda Auto
+Dacia|Rumanía|motor|2|Dacia (empresa)
+Toyota|Japón|motor|1
+Honda|Japón|motor|1
+Mazda|Japón|motor|2
+Hyundai|Corea del Sur|motor|2|Hyundai Motor Company
+Kia|Corea del Sur|motor|2|Kia Motors
+BYD|China|motor|2|BYD Auto
+Tata|India|motor|3|Tata Motors
+Jaguar|Reino Unido|motor|2|Jaguar Cars
+Rolls-Royce|Reino Unido|motor|1|Rolls-Royce Motor Cars
+Aston Martin|Reino Unido|motor|1
+Vespa|Italia|motor|1|Vespa (motocicleta)
+Ducati|Italia|motor|2
+Harley-Davidson|Estados Unidos|motor|1
+Yamaha|Japón|motor|2|Yamaha Corporation
+KTM|Austria|motor|4|KTM
+Fender|Estados Unidos|música|3|Fender
+Santander|España|banca|1|Banco Santander
+Playmobil|Alemania|juguetes|2
+Barbie|Estados Unidos|juguetes|1
+Bic|Francia|papelería|2|Bic
+Faber-Castell|Alemania|papelería|3

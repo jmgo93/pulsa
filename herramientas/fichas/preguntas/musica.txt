@@ -1,0 +1,44 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Quién compuso «Las cuatro estaciones»?|Antonio Vivaldi|Johann Sebastian Bach|Händel|Tomaso Albinoni|1||Son cuatro conciertos para violín publicados en 1725.
+¿Quién compuso el «Himno a la alegría»?|Ludwig van Beethoven|Mozart|Franz Schubert|Johannes Brahms|1||Es el final de su Novena sinfonía, estrenada en 1824.
+¿Quién compuso el ballet «El lago de los cisnes»?|Chaikovski|Stravinski|Prokófiev|Rajmáninov|1||También son suyos «El cascanueces» y «La bella durmiente».
+¿Quién compuso la ópera «Carmen»?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini|2||Bizet murió tres meses después del estreno, en 1875.
+¿Quién compuso «La flauta mágica»?|Mozart|Beethoven|Haydn|Wagner|2||Se estrenó en Viena en 1791, el año en que murió.
+¿Quién compuso el «Bolero» que repite la misma melodía un cuarto de hora?|Maurice Ravel|Claude Debussy|Erik Satie|Camille Saint-Saëns|2|1928|Se estrenó en 1928 como música para un ballet.
+¿Quién compuso el «Concierto de Aranjuez»?|Joaquín Rodrigo|Isaac Albéniz|Enrique Granados|Francisco Tárrega|2|1940|Rodrigo era ciego desde los tres años.
+¿Quién compuso «La valquiria»?|Richard Wagner|Giuseppe Verdi|Richard Strauss|Gustav Mahler|2||Es parte de «El anillo del nibelungo».
+¿Quién compuso las óperas «La traviata», «Rigoletto» y «Aida»?|Giuseppe Verdi|Giacomo Puccini|Gaetano Donizetti|Vincenzo Bellini|2||Verdi las escribió entre 1851 y 1871.
+¿Qué ópera incluye el aria «Nessun dorma»?|Turandot|Tosca|La bohème|Madama Butterfly|3||Puccini murió sin terminarla.
+¿Cuántas cuerdas tiene una guitarra española?|Seis|Cuatro|Cinco|Ocho|1||De la más grave a la más aguda: mi, la, re, sol, si, mi.
+¿Cuántas teclas tiene un piano moderno?|88|76|92|100|2||Son 52 blancas y 36 negras.
+¿Cuántas líneas tiene un pentagrama?|Cinco|Cuatro|Seis|Siete|1||Penta quiere decir cinco en griego.
+¿A qué familia pertenece el saxofón?|Viento madera|Viento metal|Cuerda|Percusión|3||Es de metal, pero suena con una caña, como el clarinete.
+¿Qué grupo formaban John, Paul, George y Ringo?|The Beatles|The Rolling Stones|The Who|The Beach Boys|1|1962|Tocaron juntos hasta 1970.
+¿De qué ciudad eran los Beatles?|Liverpool|Londres|Mánchester|Birmingham|1|1960|Tocaron cientos de veces en el club The Cavern.
+¿De qué país era el grupo ABBA?|Suecia|Dinamarca|Noruega|Países Bajos|1|1974|El nombre sale de las iniciales Agnetha, Björn, Benny y Anni-Frid.
+¿De qué país es el grupo U2?|Irlanda|Reino Unido|Estados Unidos|Australia|1|1976|Se formó en un instituto de Dublín.
+¿En qué país se formó AC/DC?|Australia|Reino Unido|Estados Unidos|Canadá|2|1973|Los hermanos Young habían nacido en Escocia.
+¿Quién cantaba «Resistiré» en 1988?|Dúo Dinámico|Los Bravos|Fórmula V|Los Brincos|1|1988|En 2020 volvió a sonar en todos los balcones.
+¿Con qué canción ganó Massiel Eurovisión?|La, la, la|Vivo cantando|Eres tú|En un mundo nuevo|1|1968|Ganó en Londres por un solo punto.
+¿Qué canción española empató en el primer puesto de Eurovisión 1969?|Vivo cantando|La, la, la|Eres tú|Gwendolyne|2|1969|La cantó Salomé y hubo cuatro países ganadores.
+¿Quién quedó tercera en Eurovisión 2022 con «SloMo»?|Chanel|Rosalía|Blanca Paloma|Ana Mena|1|2022|Fue el mejor puesto de España en veintisiete años.
+¿Quién representó a España en Eurovisión 2003 con «Dime»?|Beth|Rosa López|Las Ketchup|David Civera|2|2003|Quedó octava en Riga.
+¿Qué tres tenores cantaron juntos en el Mundial de Italia?|Carreras, Domingo y Pavarotti|Kraus, Domingo y Bocelli|Caruso, Carreras y Bocelli|Pavarotti, Kraus y Carreras|2|1990|Fue en las Termas de Caracalla, en Roma.
+¿Qué grupo cantaba «Barco a Venus» y «Me colé en una fiesta»?|Mecano|Alaska y Dinarama|Olé Olé|Radio Futura|1|1982|Ana Torroja y los hermanos Cano.
+¿Quién cantaba «A quién le importa»?|Alaska y Dinarama|Mecano|Los Pegamoides|Olé Olé|1|1986|La canción se volvió un himno del Orgullo.
+¿Quién es el Rey del Pop?|Michael Jackson|Prince|Elvis Presley|Justin Timberlake|1|1982|A Elvis lo llamaban el Rey del Rock and Roll.
+¿Qué festival reunió a unas 400.000 personas en agosto de 1969?|Woodstock|Monterrey|Glastonbury|Isla de Wight|2|1969|Se celebró en una granja del estado de Nueva York.
+¿Qué concierto benéfico se celebró a la vez en Londres y Filadelfia en 1985?|Live Aid|Live 8|Band Aid|Farm Aid|2|1985|Recaudó dinero contra el hambre en Etiopía.
+¿Qué cadena de televisión empezó con el vídeo «Video Killed the Radio Star»?|MTV|VH1|BBC|Los 40 TV|2|1981|Lo emitió el 1 de agosto de 1981.
+¿Qué instrumento tocaba Miles Davis?|Trompeta|Saxofón|Piano|Contrabajo|2|1959|Su disco «Kind of Blue» es de 1959.
+¿Qué instrumento tocaba Jimi Hendrix?|Guitarra|Batería|Bajo|Teclado|1|1967|Era zurdo y tocaba una guitarra de diestro al revés.
+¿Quién cantaba «Bailar pegados»?|Sergio Dalma|Alejandro Sanz|David Bisbal|Manolo García|2|1991|Con ella quedó cuarto en Eurovisión 1991.
+¿Quién era el cantante de El Último de la Fila?|Manolo García|Quimi Portet|Enrique Bunbury|Santiago Auserón|3|1985|Quimi Portet era el guitarrista.
+¿Quién era el cantante de Héroes del Silencio?|Enrique Bunbury|Manolo García|Santiago Auserón|Loquillo|1|1990|El grupo era de Zaragoza.
+¿Qué cantante ganó la primera edición de «Operación Triunfo»?|Rosa López|David Bisbal|Chenoa|David Bustamante|1|2002|Bisbal quedó segundo y Bustamante, tercero.
+¿Quién cantaba «Ave María» y «Bulería»?|David Bisbal|David Bustamante|Manuel Carrasco|Pablo Alborán|1|2002|Es de Almería y salió de Operación Triunfo.
+¿Qué palo del flamenco es típico de Cádiz?|Las alegrías|Las sevillanas|Los verdiales|La granaína|3||Las sevillanas son de Sevilla y los verdiales, de Málaga.
+¿Cómo se llama el baile nacional argentino que nació en los arrabales?|Tango|Chacarera|Milonga|Zamba|1||Carlos Gardel fue su cantante más famoso.
+¿De qué país es la cumbia?|Colombia|Cuba|Brasil|Puerto Rico|2||Mezcla raíces indígenas, africanas y españolas.
+¿De qué país es el fado?|Portugal|Brasil|Italia|Francia|1||Amália Rodrigues fue su voz más conocida.
+¿Qué grupo coreano canta «Dynamite» y «Butter»?|BTS|Blackpink|EXO|Stray Kids|1|2020|«Dynamite» llegó al número uno en Estados Unidos.

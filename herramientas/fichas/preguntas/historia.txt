@@ -1,0 +1,85 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿En qué año llegó Colón a América?|1492|1482|1498|1512|1|1492|Desembarcó el 12 de octubre en una isla de las Bahamas.
+¿Cómo se llamaba la nao capitana de Colón en 1492?|Santa María|La Pinta|La Niña|Victoria|1|1492|La Pinta y la Niña eran carabelas, más pequeñas.
+¿Qué marinero gritó «¡Tierra!» en 1492?|Rodrigo de Triana|Martín Alonso Pinzón|Juan de la Cosa|Américo Vespucio|2|1492|Iba a bordo de la Pinta.
+¿Qué ciudad conquistaron los Reyes Católicos en enero de 1492?|Granada|Sevilla|Málaga|Toledo|1|1492|Boabdil les entregó la Alhambra.
+¿Qué batalla ganó la Liga Santa a los otomanos en 1571?|Lepanto|Trafalgar|San Quintín|Navas de Tolosa|2|1571|Allí hirieron a Cervantes en la mano izquierda.
+¿Contra quién iba la Armada Invencible?|Inglaterra|Francia|Holanda|Turquía|1|1588|Las tormentas hundieron buena parte de los barcos.
+¿Qué día se levantó Madrid contra las tropas de Napoleón?|2 de mayo|12 de octubre|23 de febrero|14 de abril|1|1808|Es la fiesta de la Comunidad de Madrid.
+¿Cómo llamaron a la Constitución de Cádiz de 1812?|La Pepa|La Gloriosa|La Lola|La Niña Bonita|1|1812|Se aprobó el 19 de marzo, día de San José.
+¿Qué colonias perdió España en 1898?|Cuba, Puerto Rico y Filipinas|México y Perú|Guinea y el Sáhara|Argentina y Chile|2|1898|También cedió la isla de Guam a Estados Unidos.
+¿Qué día se proclamó la Segunda República española?|14 de abril de 1931|18 de julio de 1936|1 de abril de 1939|6 de diciembre de 1930|2|1931|Alfonso XIII salió de España esa misma noche.
+¿Cuántos años duró la guerra civil española?|Casi tres|Uno|Cinco|Siete|1|1936|Empezó en julio de 1936 y acabó el 1 de abril de 1939.
+¿En qué fecha murió Franco?|20 de noviembre de 1975|23 de febrero de 1981|6 de diciembre de 1978|15 de junio de 1977|1|1975|Arias Navarro lo anunció por televisión.
+¿Qué se votó en España el 6 de diciembre de 1978?|La Constitución|Entrar en la OTAN|La monarquía|El Estatuto de Autonomía|1|1978|La aprobó cerca del 88 % de los votantes.
+¿Qué teniente coronel entró en el Congreso el 23-F?|Antonio Tejero|Jaime Milans del Bosch|Alfonso Armada|Luis Carrero|1|1981|Gritó «¡Quieto todo el mundo!».
+¿En qué año entró España en la Comunidad Económica Europea?|1986|1978|1982|1992|2|1986|Entró a la vez que Portugal.
+¿Qué moneda usaba España antes del euro?|Peseta|Real|Duro|Escudo|1|2001|Un euro son 166,386 pesetas.
+¿Qué presidente del Gobierno gobernó España de 1982 a 1996?|Felipe González|Adolfo Suárez|José María Aznar|Leopoldo Calvo-Sotelo|1|1982|Ganó cuatro elecciones seguidas.
+¿En qué año abdicó Juan Carlos I?|2014|2010|2012|2018|2|2014|Lo sucedió su hijo, Felipe VI.
+¿Quién lideró a los musulmanes que cruzaron el estrecho en 711?|Táriq|Almanzor|Boabdil|Abderramán III|3|0711|Gibraltar significa «monte de Táriq».
+¿Quién fundó el califato de Córdoba en 929?|Abderramán III|Almanzor|Boabdil|Al-Mutamid|3|0929|Mandó construir la ciudad palacio de Medina Azahara.
+¿Cómo se llamaba de verdad el Cid?|Rodrigo Díaz de Vivar|Alfonso Fernández|Gonzalo de Berceo|Fernán González|1|1099|Murió en Valencia, ciudad que había conquistado.
+¿Cómo se llamaba el caballo del Cid?|Babieca|Rocinante|Bucéfalo|Marengo|1|1090|Rocinante era el de don Quijote.
+¿Qué guerra enfrentó a Inglaterra y Francia durante más de un siglo?|La guerra de los Cien Años|La guerra de las Dos Rosas|La guerra de los Treinta Años|La guerra de Sucesión|2|1337|Duró 116 años, de 1337 a 1453.
+¿Qué enfermedad mató a cerca de un tercio de Europa en el siglo XIV?|La peste negra|La viruela|El cólera|La gripe|1|1348|Llegó en barcos desde el mar Negro.
+¿Qué imperio cayó con la toma de Constantinopla en 1453?|El bizantino|El romano de Occidente|El persa|El otomano|2|1453|Muchos historiadores cierran ahí la Edad Media.
+¿Qué edificio asaltaron los parisinos el 14 de julio de 1789?|La Bastilla|El Louvre|Versalles|Las Tullerías|1|1789|Dentro solo quedaban siete presos.
+¿Qué lema dejó la Revolución francesa?|Libertad, igualdad, fraternidad|Paz, pan y tierra|Dios, patria y rey|Orden y progreso|1|1789|«Orden y progreso» es el de la bandera de Brasil.
+¿En qué isla murió Napoleón?|Santa Elena|Elba|Córcega|Malta|2|1821|De Elba se había escapado en 1815.
+¿Qué isla vio nacer a Napoleón?|Córcega|Elba|Cerdeña|Sicilia|2|1769|Francia la había comprado un año antes.
+¿En qué batalla perdió definitivamente Napoleón?|Waterloo|Austerlitz|Trafalgar|Leipzig|1|1815|Waterloo está en Bélgica.
+¿Qué almirante británico murió en Trafalgar?|Nelson|Drake|Cook|Wellington|2|1805|La batalla fue frente a la costa de Cádiz.
+¿En qué país empezó la Revolución Industrial?|Gran Bretaña|Alemania|Francia|Estados Unidos|1|1770|La máquina de vapor de Watt fue decisiva.
+¿Qué asesinato hizo estallar la Primera Guerra Mundial?|El de Francisco Fernando|El del zar Nicolás II|El de Jean Jaurès|El de Rasputín|1|1914|Lo mataron en Sarajevo el 28 de junio de 1914.
+¿En qué año acabó la Primera Guerra Mundial?|1918|1916|1920|1914|1|1918|El armisticio se firmó el 11 de noviembre.
+¿Qué transatlántico se hundió en abril de 1912?|El Titanic|El Lusitania|El Britannic|El Olympic|1|1912|Murieron unas 1.500 personas.
+¿Qué dinastía reinaba en Rusia cuando estalló la Revolución?|Los Romanov|Los Habsburgo|Los Borbones|Los Hohenzollern|2|1917|Fusilaron al zar y a su familia en 1918.
+¿Qué crac hundió la economía mundial en 1929?|El de la Bolsa de Nueva York|El de la Bolsa de Londres|El del petróleo|El de los tulipanes|1|1929|El peor día se conoce como el Martes Negro.
+¿Qué país invadió Alemania para empezar la Segunda Guerra Mundial?|Polonia|Francia|Checoslovaquia|Bélgica|1|1939|Fue el 1 de septiembre de 1939.
+¿Qué base estadounidense atacó Japón en 1941?|Pearl Harbor|Midway|Guam|Guantánamo|1|1941|Está en Hawái.
+¿Cómo se llamó el desembarco aliado en Normandía?|Operación Overlord|Operación Barbarroja|Operación León Marino|Operación Valquiria|3|1944|Fue el 6 de junio de 1944, el Día D.
+¿Sobre qué ciudad cayó la primera bomba atómica?|Hiroshima|Nagasaki|Tokio|Kioto|1|1945|Tres días después cayó otra sobre Nagasaki.
+¿En qué ciudad juzgaron a los jefes nazis?|Núremberg|Berlín|Múnich|La Haya|1|1945|Los juicios empezaron en noviembre de 1945.
+¿En qué año cayó el Muro de Berlín?|1989|1985|1991|1993|1|1989|Fue la noche del 9 de noviembre.
+¿En qué año levantaron el Muro de Berlín?|1961|1945|1953|1968|3|1961|Lo empezaron en una sola noche, la del 12 al 13 de agosto.
+¿Qué país puso en órbita el primer satélite, el Sputnik?|Unión Soviética|Estados Unidos|China|Francia|1|1957|Daba una vuelta a la Tierra cada 96 minutos.
+¿En qué año llegó el ser humano a la Luna?|1969|1965|1972|1959|1|1969|El Apolo 11 alunizó el 20 de julio.
+¿Qué accidente nuclear ocurrió en Ucrania en 1986?|Chernóbil|Fukushima|Three Mile Island|Palomares|1|1986|Explotó el reactor número 4.
+¿Quién era presidente de Estados Unidos durante el caso Watergate?|Richard Nixon|Lyndon B. Johnson|Gerald Ford|Jimmy Carter|1|1974|Es el único presidente que ha dimitido.
+¿Qué primer ministro sueco murió a tiros al salir del cine en 1986?|Olof Palme|Ingvar Carlsson|Willy Brandt|Aldo Moro|3|1986|Volvía a casa andando y sin escolta.
+¿Qué régimen terminó en Sudáfrica en los años noventa?|El apartheid|El feudalismo|El peronismo|El sandinismo|1|1994|Mandela ganó las primeras elecciones para todos en 1994.
+¿Qué país se dividió en siete durante los años noventa y después?|Yugoslavia|Checoslovaquia|Rumanía|Albania|2|1991|Kosovo es el último y no todos lo reconocen.
+¿Qué huracán inundó Nueva Orleans en 2005?|Katrina|Andrew|Sandy|Mitch|1|2005|Fallaron los diques y se inundó el 80 % de la ciudad.
+¿Qué se derrumbó el 11 de septiembre de 2001?|Las Torres Gemelas|El Empire State|El puente de Brooklyn|La Casa Blanca|1|2001|Los terroristas estrellaron dos aviones contra ellas.
+¿Qué país abandonó la Unión Europea en 2020?|Reino Unido|Noruega|Suiza|Islandia|1|2020|Los otros tres nunca han sido miembros.
+¿Qué emperador nombró cónsul a su caballo, según la leyenda?|Calígula|Nerón|Tiberio|Cómodo|2|0040|El caballo se llamaba Incitato.
+¿Qué emperador dicen que tocaba la lira mientras ardía Roma?|Nerón|Calígula|Trajano|Adriano|1|0064|Es una leyenda: ni siquiera estaba en la ciudad al empezar el fuego.
+¿Qué dos emperadores romanos nacieron en Itálica o su entorno?|Trajano y Adriano|Augusto y Tiberio|Nerón y Calígula|Constantino y Teodosio|3|0117|Itálica está junto a Sevilla.
+¿Qué general cartaginés cruzó los Alpes con elefantes?|Aníbal|Amílcar|Asdrúbal|Escipión|1|-0218|Salió de Cartago Nova, hoy Cartagena.
+¿Qué ciudad celtíbera resistió años a Roma antes de caer?|Numancia|Sagunto|Tarraco|Ampurias|2|-0133|Está en Soria. Sagunto había resistido a Aníbal.
+¿Qué volcán sepultó Pompeya?|El Vesubio|El Etna|El Estrómboli|El Vulcano|1|0079|También cubrió Herculano.
+¿Qué escribieron los antiguos egipcios en jeroglíficos y permitió descifrarlos?|La piedra de Rosetta|El Código de Hammurabi|Los rollos del mar Muerto|El papiro Rhind|2|1799|Tiene el mismo texto en tres escrituras.
+¿Quién descifró los jeroglíficos egipcios?|Champollion|Howard Carter|Schliemann|Napoleón|3|1822|Lo consiguió en 1822 con la piedra de Rosetta.
+¿Qué pueblo construyó Machu Picchu?|Los incas|Los mayas|Los aztecas|Los olmecas|1|1450|La construyeron a mediados del siglo XV.
+¿Cuál era la capital del Imperio azteca?|Tenochtitlan|Cuzco|Teotihuacán|Tikal|2|1521|Ciudad de México está construida encima.
+¿Qué emperador azteca recibió a Cortés?|Moctezuma|Atahualpa|Cuauhtémoc|Huáscar|2|1519|Atahualpa era el inca.
+¿Qué pueblo del norte asaltaba costas en barcos largos llamados drakkar?|Los vikingos|Los sajones|Los hunos|Los vándalos|1|0793|El ataque a Lindisfarne, en 793, marca el inicio de su época.
+¿Quién lideraba a los hunos?|Atila|Gengis Kan|Alarico|Odoacro|1|0450|Lo llamaban el azote de Dios.
+¿Quién fundó el Imperio mongol?|Gengis Kan|Kublai Kan|Tamerlán|Atila|1|1206|Llegó a ser el imperio de tierras seguidas más grande.
+¿Qué rey inglés firmó la Carta Magna?|Juan sin Tierra|Ricardo Corazón de León|Enrique VIII|Guillermo el Conquistador|3|1215|Los barones lo obligaron a limitar su poder.
+¿Quién clavó sus tesis contra las indulgencias en Wittenberg?|Martín Lutero|Juan Calvino|Erasmo|Tomás Moro|1|1517|Eran 95 y empezaron la Reforma protestante.
+¿Quién inventó la imprenta de tipos móviles en Europa?|Gutenberg|Da Vinci|Fust|Aldo Manucio|1|1450|Su Biblia de 42 líneas es de hacia 1455.
+¿Qué rey francés dijo ser el Rey Sol?|Luis XIV|Luis XVI|Francisco I|Enrique IV|1|1682|Se instaló en Versalles en 1682.
+¿Qué reina francesa murió guillotinada en 1793?|María Antonieta|Catalina de Médici|Josefina|Ana de Austria|1|1793|A su marido, Luis XVI, lo habían ejecutado meses antes.
+¿Qué país regaló la Estatua de la Libertad a Estados Unidos?|Francia|Reino Unido|España|Italia|1|1886|La estructura interior es de Gustave Eiffel.
+¿Qué guerra acabó con la esclavitud en Estados Unidos?|La de Secesión|La de Independencia|La de Vietnam|La de 1812|1|1865|El norte venció al sur en 1865.
+¿En qué fecha se independizó Estados Unidos?|4 de julio de 1776|14 de julio de 1789|1 de enero de 1800|12 de octubre de 1782|1|1776|Ese día se aprobó la Declaración de Independencia.
+¿A qué país compró Estados Unidos Alaska?|Rusia|Canadá|Reino Unido|Dinamarca|2|1867|Pagó 7,2 millones de dólares.
+¿Qué guerra enfrentó a Argentina y el Reino Unido en 1982?|La de las Malvinas|La del Chaco|La del Pacífico|La del Beagle|1|1982|Duró 74 días.
+¿Qué premio Nobel de la Paz lideró el sindicato Solidaridad en Polonia?|Lech Wałęsa|Václav Havel|Imre Nagy|Alexander Dubček|2|1980|Era electricista en los astilleros de Gdansk.
+¿Qué país gobernaba Ceaușescu?|Rumanía|Bulgaria|Hungría|Albania|2|1989|Lo fusilaron el día de Navidad de 1989.
+¿Qué papa visitó más países?|Juan Pablo II|Francisco|Benedicto XVI|Pablo VI|1|1978|Visitó 129 países en casi 27 años.
+¿Cuál de estos hechos ocurrió antes?|La caída de Constantinopla|El viaje de Colón a América|La Reforma de Lutero|La batalla de Lepanto|2||1453, 1492, 1517 y 1571, por orden.
+¿Cuál de estos hechos ocurrió antes?|La Revolución francesa|La batalla de Waterloo|La Constitución de Cádiz|La independencia de México|2||Empezó en 1789. La Pepa es de 1812 y Waterloo, de 1815.
+¿Cuál de estos hechos ocurrió después?|La caída de la Unión Soviética|La caída del Muro de Berlín|El accidente de Chernóbil|La entrada de España en la OTAN|2||La URSS se disolvió en diciembre de 1991.

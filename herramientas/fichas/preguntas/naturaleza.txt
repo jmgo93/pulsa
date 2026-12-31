@@ -1,0 +1,56 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cuál es el animal más grande que ha existido?|La ballena azul|El elefante africano|El diplodocus|El tiburón ballena|1||Puede pasar de 25 metros y de cien toneladas.
+¿Cuál es el animal terrestre más rápido?|El guepardo|El león|La gacela|El galgo|1||Supera los cien kilómetros por hora, pero solo unos segundos.
+¿Cuál es el ave más rápida en picado?|El halcón peregrino|El águila real|El vencejo|El avestruz|2||Pasa de trescientos kilómetros por hora.
+¿Cuál es el ave más grande?|El avestruz|El cóndor|El albatros|El emú|1||No vuela, pero corre a setenta por hora.
+¿Cuántas patas tiene una araña?|Ocho|Seis|Diez|Doce|1||Por eso no es un insecto: los insectos tienen seis.
+¿Cuántos corazones tiene un pulpo?|Tres|Uno|Dos|Ocho|2||Y la sangre azul.
+¿Qué mamífero vuela?|El murciélago|La ardilla voladora|El colugo|El petauro|1||Los otros tres solo planean.
+¿Qué mamífero pone huevos?|El ornitorrinco|El murciélago|El delfín|El castor|1||El equidna también los pone.
+¿Cómo se llama la cría de la vaca?|Ternero|Potro|Lechón|Cordero|1||El potro es de la yegua y el lechón, de la cerda.
+¿Cómo se llama la cría del jabalí?|Jabato|Lobezno|Cervatillo|Gazapo|2||Nacen a rayas.
+¿Cómo se llama la cría del conejo?|Gazapo|Lebrato|Jabato|Pollino|2||El lebrato es la cría de la liebre.
+¿Cómo se llama la cría de la rana?|Renacuajo|Alevín|Larva|Polluelo|1||Al principio respira por branquias.
+¿Cómo se llama un grupo de lobos?|Manada|Piara|Bandada|Enjambre|1||La piara es de cerdos.
+¿Cómo se llama un grupo de peces?|Banco|Rebaño|Jauría|Recua|1||También se dice cardumen.
+¿Qué sonido hace la oveja?|Bala|Muge|Relincha|Grazna|1||Muge la vaca y grazna el cuervo.
+¿Qué animal barrita?|El elefante|El camello|El rinoceronte|El hipopótamo|2||El tigre ruge y el ciervo berrea.
+¿Qué animal duerme boca abajo?|El murciélago|El búho|El perezoso|El loro|1||Le basta con dejarse caer para echar a volar.
+¿Qué come un koala?|Hojas de eucalipto|Bambú|Insectos|Fruta|1||Y duerme unas veinte horas al día.
+¿Qué come sobre todo un panda?|Bambú|Eucalipto|Pescado|Hierba|1||Puede comer más de doce kilos al día.
+¿Qué insecto fabrica la miel?|La abeja|La avispa|El abejorro|La hormiga|1||Una abeja hace en su vida menos de una cucharadita.
+¿Qué animal cambia de color para comunicarse y camuflarse?|El camaleón|La iguana|El cocodrilo|La tortuga|1||La sepia y el pulpo también lo hacen, y más deprisa.
+¿Cuántas jorobas tiene un dromedario?|Una|Dos|Tres|Ninguna|1||El camello bactriano tiene dos.
+¿Qué guarda un camello en la joroba?|Grasa|Agua|Aire|Leche|2||La grasa le sirve de reserva de energía.
+¿De qué está hecho el cuerno del rinoceronte?|De queratina|De hueso|De marfil|De cartílago|3||Lo mismo que nuestras uñas y nuestro pelo.
+¿Qué pez lucha remontando el río para desovar?|El salmón|La trucha|La sardina|El atún|1||Vuelve al río donde nació.
+¿Quién lleva los huevos en la pareja del caballito de mar?|El macho|La hembra|Los dos|Ninguno|1||Los guarda en una bolsa hasta que nacen.
+¿Qué animal construye presas en los ríos?|El castor|La nutria|El topo|El tejón|1||La entrada de su casa está bajo el agua.
+¿Qué felino salvaje en peligro vive en Doñana?|El lince ibérico|El puma|El leopardo|El ocelote|1||En 2002 quedaban menos de cien; hoy pasan de dos mil.
+¿Qué gran oso vive en la cordillera Cantábrica?|El oso pardo|El oso negro|El oso polar|El oso malayo|1||También queda alguno en los Pirineos.
+¿Qué perro lleva un barrilito al cuello en los dibujos?|San Bernardo|Mastín|Terranova|Dálmata|1||Rescataban a viajeros en los Alpes. El barril es leyenda.
+¿Qué raza de perro es la más pequeña?|Chihuahua|Yorkshire|Pomerania|Teckel|1||Lleva el nombre de un estado de México.
+¿Qué raza de gato no tiene pelo?|Sphynx|Persa|Siamés|Maine Coon|2||A la vista parece liso, pero lleva una pelusa muy fina.
+¿Qué dinosaurio tenía tres cuernos?|Triceratops|Estegosaurio|Velociraptor|Diplodocus|1||El nombre significa «cara con tres cuernos».
+¿Qué cayó hace 66 millones de años y acabó con los dinosaurios?|Un asteroide|Un trozo de Luna|Un cometa de hielo|Una estrella|1||Dejó un cráter en Yucatán, en México.
+¿Qué descendientes de los dinosaurios viven hoy?|Las aves|Los cocodrilos|Los lagartos|Las tortugas|2||Las gallinas son parientes del tiranosaurio.
+¿Qué ave extinguida vivía en la isla Mauricio?|El dodo|El moa|El alca gigante|El kiwi|1|1662|Desapareció en el siglo XVII, poco después de llegar los marineros.
+¿Cuál es el árbol más alto del mundo?|Una secuoya roja|Un baobab|Un eucalipto|Un ciprés|2||Se llama Hyperion y mide unos 116 metros.
+¿De qué árbol sale el corcho?|Del alcornoque|De la encina|Del pino|Del castaño|1||Se pela cada nueve años, más o menos.
+¿Qué da la encina?|Bellotas|Piñas|Castañas|Avellanas|1||Son el manjar del cerdo ibérico.
+¿Qué árbol pierde la hoja en otoño?|El haya|El pino|La encina|El olivo|2||La Selva de Irati, en Navarra, es uno de los mayores hayedos.
+¿De qué flor sale el azafrán?|De un azafrán de otoño|De la amapola|Del girasol|Del cardo|1||Hacen falta unas 150.000 flores para un kilo.
+¿Qué flor simboliza a los Países Bajos?|El tulipán|La rosa|El clavel|El lirio|1||En el siglo XVII un bulbo llegó a valer como una casa.
+¿Qué planta se usa para calmar las quemaduras?|Aloe vera|Ortiga|Romero|Hiedra|1||Se usa el gel de dentro de las hojas.
+¿Qué planta pica al tocarla?|La ortiga|La manzanilla|El trébol|El helecho|1||Tiene pelitos con un líquido irritante.
+¿Cuántos brazos suele tener una estrella de mar?|Cinco|Seis|Cuatro|Diez|1||Si pierde uno, le puede volver a crecer.
+¿Qué animal tiene las huellas dactilares más parecidas a las nuestras?|El koala|El chimpancé|El mapache|El oso|4||Se parecen tanto que cuesta distinguirlas al microscopio.
+¿Qué animal puede sobrevivir en el vacío del espacio?|El tardígrado|La cucaracha|El escorpión|La hormiga|3|2007|Lo llaman osito de agua y mide menos de un milímetro.
+¿Qué serpiente es la más pesada del mundo?|La anaconda verde|La pitón reticulada|La boa|La cobra real|2||La pitón reticulada es más larga.
+¿Qué lagarto echa sangre por los ojos?|El lagarto cornudo|El basilisco|La iguana marina|El gecko|5||Así espanta a los coyotes en los desiertos de América.
+¿Qué reptil corre sobre el agua?|El basilisco|El camaleón|La iguana|El varano|3||Por eso lo llaman lagarto Jesucristo.
+¿Cuál es el mayor bosque tropical del mundo?|El Amazonas|El del Congo|El de Borneo|El de Daintree|1||Ocupa parte de nueve países o territorios.
+¿Qué nube trae tormentas y tiene forma de yunque?|Cumulonimbo|Cirro|Estrato|Cúmulo|3||Puede medir más de doce kilómetros de alto.
+¿Qué fenómeno calienta el Pacífico y altera el clima?|El Niño|La Gota Fría|El Monzón|El Siroco|2||Le pusieron el nombre los pescadores peruanos, porque llega por Navidad.
+¿Cómo se llama el viento frío y seco del norte de Cataluña?|Tramontana|Levante|Poniente|Cierzo|2||El cierzo sopla en el valle del Ebro.
+¿Qué estación empieza en España hacia el 21 de marzo?|La primavera|El verano|El otoño|El invierno|1||En Argentina empieza el otoño.

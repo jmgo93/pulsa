@@ -1,0 +1,58 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Qué gas necesitamos respirar para vivir?|Oxígeno|Nitrógeno|Helio|Dióxido de carbono|1||Pero el gas más abundante del aire es el nitrógeno.
+¿Qué gas forma la mayor parte del aire?|Nitrógeno|Oxígeno|Dióxido de carbono|Argón|2||Es el 78 %. El oxígeno, el 21 %.
+¿Qué gas hace flotar los globos de feria?|Helio|Hidrógeno|Oxígeno|Neón|1||El hidrógeno también flota, pero arde.
+¿Cuál es la fórmula del agua?|H₂O|CO₂|O₂|H₂O₂|1||Dos átomos de hidrógeno y uno de oxígeno.
+¿Qué sustancia tiene por fórmula NaCl?|La sal común|El azúcar|La lejía|El bicarbonato|1||Es cloruro de sodio.
+¿Qué metal es líquido a temperatura ambiente?|Mercurio|Plomo|Estaño|Aluminio|1||Por eso se usaba en los termómetros.
+¿De qué está hecho un diamante?|De carbono|De cuarzo|De silicio|De vidrio|1||Lo mismo que el grafito de un lápiz, con otra estructura.
+¿Qué mide el pH?|La acidez|La presión|La densidad|La temperatura|1||El 7 es neutro. Por debajo es ácido.
+¿Qué mide un barómetro?|La presión del aire|La humedad|El viento|La lluvia|2||Un higrómetro mide la humedad.
+¿Qué mide un anemómetro?|El viento|La altura|La luz|La lluvia|3||Lleva unas cazoletas que giran.
+¿Qué mide la escala de Richter?|Los terremotos|Los huracanes|El ruido|El picante|1||El picante se mide con la escala Scoville.
+¿En qué unidad se mide la intensidad del sonido?|Decibelios|Hercios|Vatios|Amperios|1||Una conversación ronda los sesenta.
+¿En qué unidad se mide la corriente eléctrica?|Amperios|Voltios|Ohmios|Vatios|2||Los voltios miden la tensión.
+¿A cuántos grados hierve el agua al nivel del mar?|100 ºC|90 ºC|120 ºC|80 ºC|1||En lo alto del Everest hierve a unos 70 ºC.
+¿Qué viaja más rápido?|La luz|El sonido|Una bala|Un cohete|1||Unos 300.000 kilómetros por segundo.
+¿Cuántos colores se suelen contar en el arcoíris?|Siete|Cinco|Seis|Nueve|1||Newton los contó así, quizá por las siete notas.
+¿Qué color sale de mezclar pintura azul y amarilla?|Verde|Naranja|Morado|Marrón|1||Con luz es otra cosa: azul y amarilla dan blanco.
+¿Qué teorema habla de la hipotenusa y los catetos?|El de Pitágoras|El de Tales|El de Fermat|El de Bayes|1||El cuadrado de la hipotenusa es la suma de los cuadrados de los catetos.
+¿Cuántos lados tiene un heptágono?|Siete|Seis|Ocho|Nueve|2||La moneda británica de 50 peniques tiene siete.
+¿Cuál es el único número primo que es par?|2|4|6|0|1||Los demás pares se pueden dividir entre dos.
+¿Cuánto suman los ángulos de un triángulo?|180 grados|90 grados|360 grados|270 grados|1||En un cuadrado suman 360.
+¿Qué número romano es la L?|50|100|500|10|1||C es cien y D, quinientos.
+¿Cómo se llama el resultado de una división?|Cociente|Producto|Factor|Divisor|2||El producto es el de la multiplicación.
+¿Qué científico gritó «¡Eureka!» en la bañera?|Arquímedes|Euclides|Pitágoras|Tales|1||Había dado con la manera de medir el volumen de una corona.
+¿Quién propuso que la Tierra gira alrededor del Sol, en 1543?|Copérnico|Ptolomeo|Kepler|Brahe|2|1543|El libro salió el año de su muerte.
+¿Quién ordenó los elementos en la tabla periódica?|Mendeléyev|Lavoisier|Dalton|Bohr|2|1869|Dejó huecos para elementos que aún no se conocían.
+¿Quién estudió la herencia cruzando guisantes?|Gregor Mendel|Charles Darwin|Louis Pasteur|Carlos Linneo|2|1866|Era un monje de la actual República Checa.
+¿Quiénes describieron la doble hélice del ADN en 1953?|Watson y Crick|Curie y Becquerel|Fleming y Florey|Bohr y Heisenberg|2|1953|Usaron una imagen de Rosalind Franklin sin que ella lo supiera.
+¿Quién creó la primera vacuna, contra la viruela?|Edward Jenner|Louis Pasteur|Robert Koch|Jonas Salk|2|1796|Usó la viruela de las vacas; de ahí el nombre.
+¿Qué enfermedad es la única humana erradicada?|La viruela|La polio|El sarampión|La malaria|2|1980|La OMS lo anunció en 1980.
+¿Qué médico español llevó la vacuna de la viruela a América?|Francisco Javier Balmis|Ramón y Cajal|Miguel Servet|Severo Ochoa|3|1803|La enfermera Isabel Zendal cuidó de los niños que la portaban.
+¿Qué inventó Alexander Graham Bell, según la patente?|El teléfono|La radio|El telégrafo|El fonógrafo|1|1876|Antonio Meucci había hecho antes un aparato parecido.
+¿Qué inventó el español Isaac Peral?|Un submarino eléctrico|El autogiro|El futbolín|La fregona|2|1888|Se puede ver en Cartagena.
+¿Qué inventó Juan de la Cierva?|El autogiro|El submarino|El dirigible|El teleférico|2|1923|Es un antepasado del helicóptero.
+¿Qué invento se atribuye al español Manuel Jalón?|La fregona|El chupachups|El futbolín|El botijo|1|1956|También creó una jeringuilla desechable.
+¿Quiénes volaron por primera vez en un avión con motor en 1903?|Los hermanos Wright|Los hermanos Montgolfier|Los hermanos Lumière|Los hermanos Marx|1|1903|El primer vuelo duró doce segundos.
+¿Quiénes inventaron el globo aerostático?|Los hermanos Montgolfier|Los hermanos Wright|Los hermanos Lumière|Los hermanos Grimm|2|1783|Los primeros pasajeros fueron una oveja, un pato y un gallo.
+¿Quién inventó la dinamita?|Alfred Nobel|Robert Oppenheimer|Samuel Colt|Wernher von Braun|1|1867|Dejó su fortuna para los premios que llevan su nombre.
+¿Quién inventó la pila eléctrica?|Alessandro Volta|Luigi Galvani|Michael Faraday|André-Marie Ampère|2|1800|De ahí viene la palabra voltio.
+¿Quién creó la World Wide Web?|Tim Berners-Lee|Bill Gates|Vint Cerf|Steve Wozniak|2|1989|La ideó en el CERN, en Suiza.
+¿Qué famosa partícula encontró el CERN en 2012?|El bosón de Higgs|El neutrino|El electrón|El quark top|2|2012|Peter Higgs la había predicho en 1964.
+¿Qué animal fue el primer mamífero clonado de una célula adulta?|La oveja Dolly|La mona Laika|El ratón Mickey|El toro Got|1|1996|Nació en Escocia en 1996.
+¿Qué significa la «e» de E = mc²?|Energía|Electricidad|Espacio|Entropía|1|1905|La m es la masa y la c, la velocidad de la luz.
+¿Qué elemento tiene el símbolo Au?|Oro|Plata|Aluminio|Arsénico|1||Viene del latín «aurum».
+¿Qué elemento tiene el símbolo Fe?|Hierro|Flúor|Fósforo|Francio|1||Viene del latín «ferrum».
+¿Qué elemento tiene el símbolo K?|Potasio|Criptón|Calcio|Cobalto|2||Viene del latín «kalium». El plátano lleva bastante.
+¿Qué elemento descubrieron dos hermanos españoles en Vergara?|Wolframio|Platino|Vanadio|Galio|3|1783|Fausto y Juan José Elhuyar lo aislaron en 1783.
+¿Qué parte de la planta hace la fotosíntesis?|Las hojas|Las raíces|Las flores|Las semillas|1||La clorofila les da el color verde.
+¿Qué estudia un entomólogo?|Los insectos|Las palabras|Los huesos|Las setas|2||El que estudia el origen de las palabras es el etimólogo.
+¿Qué estudia la sismología?|Los terremotos|Los volcanes|Las mareas|Los rayos|1||Los volcanes son cosa de la vulcanología.
+¿Qué es más duro?|Un diamante|El acero|El cuarzo|El vidrio|1||Tiene un diez en la escala de Mohs.
+¿Qué hay en el núcleo de un átomo?|Protones y neutrones|Electrones|Moléculas|Fotones|2||Los electrones están alrededor.
+¿Qué tipo de roca es el granito?|Magmática|Sedimentaria|Metamórfica|Orgánica|3||Se forma cuando el magma se enfría despacio.
+¿En qué siglo se inventó el papel higiénico en rollo?|En el XIX|En el XV|En el XVII|En el XX|3|1890|Una patente de 1891 ya lo dibuja cayendo por delante.
+¿Qué quiere decir «www»?|World Wide Web|Web Without Wires|World Web Windows|Wide World Wifi|1|1989|En español, red informática mundial.
+¿Cuántos bits tiene un byte?|Ocho|Dos|Diez|Dieciséis|1||Con ocho bits se pueden formar 256 combinaciones.
+¿Qué animal real dio nombre a los fallos informáticos?|Un bicho (bug)|Un virus|Un gusano|Un ratón|1|1947|En 1947 pegaron en un cuaderno una polilla sacada de un ordenador.

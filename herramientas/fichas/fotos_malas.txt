@@ -1,0 +1,30 @@
+# clave de la ficha cuya foto no sirve | motivo
+esculturas/La Sirenita|la figura está recortada en blanco
+gente/Hernán Cortés|lleva el nombre escrito
+gente/Francisco de Quevedo|lleva el nombre escrito
+gente/Miguel de Cervantes|lleva el nombre escrito
+gente/Usain Bolt|lleva el nombre en el dorsal
+gente/Rosalind Franklin|no se le ve la cara
+gente/Severiano Ballesteros|no se le ve la cara
+gente/Miguel Induráin|tapado por los micrófonos
+gente/Rosa Parks|salen dos personas
+gente/Valentina Tereshkova|de lejos y muchos años después
+gente/Hipatia|dibujo imaginario
+monumentos/Mezquita Hassan II|a contraluz
+espana/Roque Nublo|apenas se ve
+espana/Molinos de Consuegra|no se ven los molinos
+platos/Calçots|no se distinguen
+platos/Jamón ibérico|muy pequeño
+platos/Turrón|lleva un cartel
+animales/Búho real|camuflado
+animales/Zorro ártico|con el pelo de verano y un collar
+animales/Insecto palo|recortado y torcido
+objetos/Pandereta|dibujo con el nombre escrito
+objetos/Lichi|sale el árbol, no la fruta
+objetos/Maracuyá|sale la flor, no la fruta
+objetos/Membrillo|sale la flor, no la fruta
+objetos/Chumbo|sale la planta, no la fruta
+objetos/Rueca|varias, detrás de un cristal
+objetos/Diapasón|cuesta verlo
+objetos/Astrolabio|parece un planisferio
+objetos/Catalejo|es un telescopio terrestre moderno

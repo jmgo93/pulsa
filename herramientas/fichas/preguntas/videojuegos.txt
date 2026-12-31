@@ -1,0 +1,26 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cómo se llama el hermano de Mario?|Luigi|Wario|Toad|Yoshi|1|1983|Va de verde y salta un poco más.
+¿Quién es el enemigo principal de Mario?|Bowser|Ganon|Doctor Eggman|Donkey Kong|1|1985|Secuestra a la princesa Peach una y otra vez.
+¿Cómo se llama la princesa que rescata Link?|Zelda|Peach|Daisy|Samus|1|1986|Mucha gente llama Zelda al héroe por error.
+¿Qué consola de Nintendo se podía llevar en el bolsillo en 1989?|Game Boy|Switch|Game Gear|DS|1|1989|Se vendía con el Tetris.
+¿Qué empresa hace la PlayStation?|Sony|Microsoft|Nintendo|Sega|1|1994|Microsoft hace la Xbox.
+¿Qué empresa hace la Xbox?|Microsoft|Sony|Nintendo|Valve|1|2001|La primera salió en 2001.
+¿Qué empresa creó a Sonic?|Sega|Nintendo|Capcom|Namco|1|1991|Hoy sale en juegos junto a Mario.
+¿Cuál es la consola más vendida de la historia?|PlayStation 2|Wii|Game Boy|Xbox 360|3|2000|Sony vendió unos 160 millones.
+¿Qué número tiene Pikachu en la Pokédex?|25|1|150|7|3|1996|El número 1 es Bulbasaur.
+¿De qué tipo es Charmander?|Fuego|Agua|Planta|Eléctrico|1|1996|Si se apaga la llama de su cola, muere.
+¿En qué evoluciona Pikachu con la piedra trueno?|Raichu|Pichu|Jolteon|Electabuzz|1|1996|Pichu es su forma de bebé.
+¿Qué fabrica un jugador de Minecraft para dormir?|Una cama|Una tienda|Una hamaca|Un saco|1|2011|En el Nether explota si te acuestas.
+¿Qué monstruo verde de Minecraft se acerca y explota?|Creeper|Zombi|Enderman|Slime|1|2011|Nació de un error al dibujar un cerdo.
+¿Cómo se llaman los fantasmas de Pac-Man?|Blinky, Pinky, Inky y Clyde|Winky, Dinky, Pinky y Bob|Tinky, Winky, Dipsy y Lala|Rojo, Rosa, Azul y Gris|3|1980|Tinky Winky, Dipsy, Laa-Laa y Po son los Teletubbies.
+¿Qué país es la cuna del Tetris?|Unión Soviética|Japón|Estados Unidos|Finlandia|2|1985|Lo creó Alekséi Pázhitnov en Moscú.
+¿Qué juego español de 1987 está inspirado en «El nombre de la rosa»?|La abadía del crimen|La pulga|Game Over|Army Moves|3|1987|Lo programó Paco Menéndez.
+¿Qué ordenador tenía teclas de goma y se usaba con casetes?|ZX Spectrum|Amiga 500|Commodore 64|MSX|2|1982|Cargar un juego llevaba varios minutos.
+¿Qué juego venía con Windows y tenía banderitas rojas?|Buscaminas|Solitario|Pinball|Corazones|1|1992|Los números dicen cuántas minas hay alrededor.
+¿Qué juego de los móviles Nokia tenía una serpiente?|Snake|Worms|Python|Nibbles|1|1997|La serpiente crecía al comer.
+¿Qué se comía el protagonista de Pac-Man para perseguir a los fantasmas?|Una bola grande|Una fresa|Una llave|Una estrella|1|1980|Los fantasmas se ponían azules.
+¿Qué código empieza por «arriba, arriba, abajo, abajo»?|El código Konami|El código Morse|El código Da Vinci|El código Nintendo|2|1986|Daba ventajas en «Gradius» y en «Contra».
+¿Cómo se llama la moneda de Fortnite?|Pavos|Robux|Gemas|Rupias|1|2017|Robux es la de Roblox. En inglés son V-Bucks.
+¿Cómo se llama la moneda de Roblox?|Robux|Pavos|Minecoins|Rupias|1|2006|Las rupias son de «Zelda».
+¿Cuál de estos juegos salió antes?|Pong|Pac-Man|Tetris|Space Invaders|2||1972, 1980, 1985 y 1978.
+¿Cuál de estos juegos salió después?|Fortnite|Minecraft|World of Warcraft|League of Legends|1||Es de 2017.

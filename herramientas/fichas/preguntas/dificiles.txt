@@ -1,0 +1,222 @@
+# Para quien va sobrado: niveles 3 a 5. tema | pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+Historia|¿Qué paz puso fin a la guerra de los Treinta Años?|La de Westfalia|La de Utrecht|La de los Pirineos|La de Versalles|4|1648|Se firmó en 1648 en dos ciudades: Münster y Osnabrück.
+Historia|¿En qué batalla derrotó Carlos Martel a los musulmanes en 732?|Poitiers|Covadonga|Roncesvalles|Las Navas de Tolosa|3|732|También se la llama batalla de Tours.
+Historia|¿Qué tratado cedió Gibraltar a Gran Bretaña?|El de Utrecht|El de Tordesillas|El de París|El de Fontainebleau|3|1713|Se firmó en 1713, al acabar la guerra de Sucesión.
+Historia|¿Entre qué dos países repartió el mundo el Tratado de Tordesillas?|Castilla y Portugal|Castilla y Francia|Inglaterra y Francia|Portugal y Holanda|2|1494|Se firmó en 1494.
+Historia|¿Qué emperador romano dividió por última vez el Imperio entre sus hijos?|Teodosio|Constantino|Diocleciano|Justiniano|4|395|A Honorio le tocó Occidente y a Arcadio, Oriente.
+Historia|¿Qué emperador romano legalizó el cristianismo en 313?|Constantino|Nerón|Trajano|Marco Aurelio|3|313|Lo hizo con el Edicto de Milán.
+Historia|¿Qué rey visigodo convirtió su reino al catolicismo?|Recaredo|Leovigildo|Don Rodrigo|Wamba|4|589|Fue en el III Concilio de Toledo.
+Historia|¿Quién fue el último rey de la casa de Austria en España?|Carlos II|Felipe IV|Felipe III|Carlos I|2|1700|Murió sin hijos en 1700 y empezó la guerra de Sucesión.
+Historia|¿Quién fue el primer rey Borbón de España?|Felipe V|Carlos III|Fernando VI|Luis I|3|1700|Era nieto de Luis XIV de Francia.
+Historia|¿Qué rey italiano reinó en España de 1871 a 1873?|Amadeo I|Alfonso XII|José I|Humberto I|3|1871|Renunció a los dos años y se proclamó la Primera República.
+Historia|¿Quién fue el primer presidente de la Primera República española?|Estanislao Figueras|Emilio Castelar|Nicolás Salmerón|Francisco Pi y Margall|5|1873|En once meses hubo cuatro presidentes.
+Historia|¿Quién presidía la Segunda República cuando empezó la Guerra Civil?|Manuel Azaña|Niceto Alcalá-Zamora|Juan Negrín|Francisco Largo Caballero|4|1936|Llevaba en el cargo desde mayo de 1936.
+Historia|¿Qué general español dio un golpe de Estado en 1923?|Miguel Primo de Rivera|José Sanjurjo|Emilio Mola|Francisco Serrano|3|1923|Gobernó hasta 1930.
+Historia|¿Qué ministro de Carlos IV era conocido como el Príncipe de la Paz?|Manuel Godoy|El conde de Aranda|El marqués de Esquilache|Jovellanos|4|1795|El título se lo dio la Paz de Basilea.
+Historia|¿Qué prenda desató el motín de Esquilache?|La capa larga|El sombrero de copa|La peluca|El corsé|4|1766|Se quiso prohibir la capa larga y el sombrero de ala ancha.
+Historia|¿Qué batalla de 1815 fue la última de Napoleón?|Waterloo|Austerlitz|Leipzig|Borodinó|1|1815|Está en la actual Bélgica.
+Historia|¿Qué revolución rusa llevó a los bolcheviques al poder?|La de Octubre|La de Febrero|La de Mayo|La Decembrista|3|1917|Para el calendario actual fue en noviembre.
+Historia|¿Cómo se llamaba la política de apertura de Gorbachov, además de «perestroika»?|Glásnost|Ostpolitik|Détente|Sputnik|4|1986|Quiere decir «transparencia».
+Historia|¿Qué ciudad resistió a los nazis casi novecientos días de sitio?|Leningrado|Stalingrado|Moscú|Varsovia|3|1941|Hoy se llama San Petersburgo.
+Historia|¿Qué plan estadounidense ayudó a reconstruir Europa tras la Segunda Guerra Mundial?|El Plan Marshall|El New Deal|El Plan Dawes|El Plan Schuman|2|1948|Lleva el nombre del secretario de Estado.
+Historia|¿En qué ciudad se reunieron Churchill, Roosevelt y Stalin en febrero de 1945?|Yalta|Potsdam|Teherán|Casablanca|3|1945|Está en la península de Crimea.
+Historia|¿Quién fue la primera mujer del mundo elegida jefa de Gobierno?|Sirimavo Bandaranaike|Indira Gandhi|Golda Meir|Margaret Thatcher|5|1960|Gobernó Ceilán, la actual Sri Lanka.
+Historia|¿Qué dinastía china construyó casi toda la muralla que se visita hoy?|Ming|Qing|Han|Tang|4||Gobernó de 1368 a 1644.
+Historia|¿Qué faraona gobernó Egipto con barba postiza?|Hatshepsut|Nefertiti|Cleopatra|Nefertari|3||Su templo está en Deir el-Bahari.
+Historia|¿Qué faraón impuso el culto a un solo dios, Atón?|Akenatón|Ramsés II|Tutankamón|Keops|3||Se casó con Nefertiti.
+Historia|¿Qué arqueólogo encontró la tumba de Tutankamón?|Howard Carter|Heinrich Schliemann|Arthur Evans|Hiram Bingham|2|1922|Fue en noviembre de 1922.
+Historia|¿Qué arqueólogo excavó las ruinas de Troya?|Heinrich Schliemann|Howard Carter|Arthur Evans|Jean-François Champollion|4|1871|Se guio por los poemas de Homero.
+Historia|¿Contra qué ciudad luchó Atenas en la guerra del Peloponeso?|Esparta|Tebas|Corinto|Troya|2||Ganó Esparta en el año 404 antes de Cristo.
+Historia|¿Qué rey persa invadió Grecia y se enfrentó a los espartanos en las Termópilas?|Jerjes|Darío|Ciro|Artajerjes|3||Fue en el año 480 antes de Cristo.
+Historia|¿Qué rey francés murió en la guillotina?|Luis XVI|Luis XIV|Luis XV|Carlos X|2|1793|Fue en enero de 1793.
+Historia|¿Quién mató a Marat en la bañera?|Charlotte Corday|Olympe de Gouges|Madame Roland|Danton|4|1793|El pintor David lo retrató muerto.
+Historia|¿Qué país africano nunca fue colonia europea, salvo una breve ocupación italiana?|Etiopía|Kenia|Ghana|Nigeria|3||La ocupación duró de 1936 a 1941.
+Historia|¿Qué expedición dio la primera vuelta al mundo?|La de Magallanes y Elcano|La de Vasco de Gama|La de James Cook|La de Francis Drake|1|1522|Volvieron 18 hombres en la nao Victoria.
+Historia|¿Qué ley estadounidense prohibió vender alcohol en los años veinte?|La ley seca|La ley Taft|La ley marcial|La ley Jones|1|1920|Estuvo en vigor de 1920 a 1933.
+Ciencia e inventos|¿Qué partícula tiene carga negativa?|El electrón|El protón|El neutrón|El fotón|2||La descubrió J. J. Thomson en 1897.
+Ciencia e inventos|¿Qué científica descubrió los púlsares siendo estudiante?|Jocelyn Bell Burnell|Vera Rubin|Lise Meitner|Rosalind Franklin|5|1967|El Nobel se lo dieron a su director de tesis.
+Ciencia e inventos|¿Qué unidad mide la resistencia eléctrica?|El ohmio|El voltio|El vatio|El faradio|3||Lleva el nombre de Georg Ohm.
+Ciencia e inventos|¿Qué unidad mide la frecuencia?|El hercio|El pascal|El julio|El newton|2||Un hercio es una vez por segundo.
+Ciencia e inventos|¿Qué unidad mide la presión en el sistema internacional?|El pascal|El newton|El julio|El bar|3||Es un newton por metro cuadrado.
+Ciencia e inventos|¿Cuál es el metal más abundante de la corteza terrestre?|El aluminio|El hierro|El cobre|El calcio|4||El hierro va justo detrás.
+Ciencia e inventos|¿Cuál es el elemento más abundante del universo?|El hidrógeno|El helio|El oxígeno|El carbono|2||Es casi tres cuartas partes de la materia normal.
+Ciencia e inventos|¿Qué gas da olor a los huevos podridos?|El sulfuro de hidrógeno|El metano|El amoniaco|El ozono|4||Huele fuerte aunque haya poquísimo.
+Ciencia e inventos|¿Qué ácido hay en el estómago?|El clorhídrico|El sulfúrico|El nítrico|El cítrico|3||Ayuda a digerir las proteínas.
+Ciencia e inventos|¿Qué científico descubrió la penicilina por un descuido?|Alexander Fleming|Louis Pasteur|Robert Koch|Joseph Lister|1|1928|Un moho había contaminado una de sus placas.
+Ciencia e inventos|¿Qué premio Nobel español describió las neuronas?|Santiago Ramón y Cajal|Severo Ochoa|José Echegaray|Gregorio Marañón|2|1906|Compartió el premio con Camillo Golgi.
+Ciencia e inventos|¿Qué español ganó el Nobel de Medicina en 1959?|Severo Ochoa|Santiago Ramón y Cajal|Margarita Salas|Joan Oró|3|1959|Lo compartió con Arthur Kornberg.
+Ciencia e inventos|¿Qué principio dice que no se puede saber a la vez la posición y la velocidad exactas de una partícula?|El de incertidumbre|El de exclusión|El de Arquímedes|El de equivalencia|3|1927|Lo formuló Werner Heisenberg.
+Ciencia e inventos|¿Qué constante es, más o menos, 2,718?|El número e|El número pi|El número áureo|La raíz de dos|4||Es la base de los logaritmos naturales.
+Ciencia e inventos|¿Qué sucesión empieza por 1, 1, 2, 3, 5, 8?|La de Fibonacci|La de Cauchy|La de Lucas|La de Pascal|2||Cada número es la suma de los dos anteriores.
+Ciencia e inventos|¿Qué teorema tardó más de trescientos años en demostrarse?|El último de Fermat|El de Pitágoras|El de Tales|El de Bayes|3|1994|Lo logró Andrew Wiles.
+Ciencia e inventos|¿Qué científica ganó dos Nobel en ciencias distintas?|Marie Curie|Irène Joliot-Curie|Dorothy Hodgkin|Barbara McClintock|1|1911|El de Física en 1903 y el de Química en 1911.
+Ciencia e inventos|¿Quién escribió el primer algoritmo para una máquina?|Ada Lovelace|Grace Hopper|Hedy Lamarr|Mary Somerville|3|1843|Era para la máquina analítica de Babbage.
+Ciencia e inventos|¿Qué actriz de Hollywood ayudó a inventar una técnica de radio pariente del wifi?|Hedy Lamarr|Rita Hayworth|Ava Gardner|Greta Garbo|3|1942|La patentó con el compositor George Antheil.
+Ciencia e inventos|¿Qué era geológica es la de los dinosaurios?|La Mesozoica|La Paleozoica|La Cenozoica|La Arcaica|3||Se divide en Triásico, Jurásico y Cretácico.
+Ciencia e inventos|¿Qué mineral es el más blando de la escala de Mohs?|El talco|El yeso|La calcita|El cuarzo|3||Se raya con la uña.
+Ciencia e inventos|¿A cuántos grados Fahrenheit se congela el agua?|32|0|100|212|3||Y hierve a 212.
+Ciencia e inventos|¿Cómo se llama el cero absoluto en grados centígrados?|273,15 bajo cero|100 bajo cero|459 bajo cero|180 bajo cero|3||Es el cero de la escala Kelvin.
+Ciencia e inventos|¿Qué componente electrónico inventaron en los Laboratorios Bell en 1947?|El transistor|El diodo|El microchip|El condensador|3|1947|Les valió el Nobel a Bardeen, Brattain y Shockley.
+Geografía|¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth|2||Se construyó a propósito entre Sídney y Melbourne.
+Geografía|¿Cuál es el segundo monte más alto del mundo?|El K2|El Kanchenjunga|El Lhotse|El Annapurna|2||Está entre Pakistán y China.
+Geografía|¿Qué país tiene más islas del mundo?|Suecia|Indonesia|Filipinas|Grecia|5||Tiene más de doscientas mil, casi todas desiertas.
+Geografía|¿Qué país tiene más husos horarios, contando sus territorios?|Francia|Rusia|Estados Unidos|Reino Unido|5||Tiene doce, por sus territorios de ultramar.
+Geografía|¿Cuál es el lago más grande de África?|El Victoria|El Tanganica|El Malaui|El Chad|2||Lo comparten Uganda, Kenia y Tanzania.
+Geografía|¿Qué río pasa por Bagdad?|El Tigris|El Éufrates|El Jordán|El Nilo|3||Entre el Tigris y el Éufrates estaba Mesopotamia.
+Geografía|¿Qué río forma las cataratas Victoria?|El Zambeze|El Congo|El Níger|El Limpopo|4||Están entre Zambia y Zimbabue.
+Geografía|¿En qué país está el salto Ángel?|Venezuela|Brasil|Colombia|Guyana|2||Es la catarata más alta del mundo.
+Geografía|¿Qué mar baña Odesa y Estambul?|El mar Negro|El mar Caspio|El mar Egeo|El mar Adriático|2||El Bósforo lo une con el mar de Mármara.
+Geografía|¿Qué mar se ha secado casi por completo entre Kazajistán y Uzbekistán?|El mar de Aral|El mar Caspio|El mar de Azov|El mar Muerto|3||Se desviaron sus ríos para regar algodón.
+Geografía|¿Qué país cambió su nombre de Suazilandia en 2018?|Esuatini|Lesoto|Botsuana|Malaui|4|2018|Es una monarquía del sur de África.
+Geografía|¿Cómo se llamaba Burkina Faso hasta 1984?|Alto Volta|Dahomey|Costa de Oro|Rodesia|5|1984|El nombre actual significa «tierra de gente íntegra».
+Geografía|¿Cómo se llamaba Zimbabue antes de independizarse?|Rodesia|Alto Volta|Dahomey|Bechuanalandia|4|1980|Llevaba el nombre de Cecil Rhodes.
+Geografía|¿Cuál de estos países tiene costa en dos océanos?|Colombia|Ecuador|Perú|Venezuela|2||En el Pacífico y en el Atlántico, por el Caribe.
+Geografía|¿Qué estrecho separa Sicilia de la península itálica?|El de Mesina|El de Bonifacio|El de Otranto|El de los Dardanelos|4||Tiene unos tres kilómetros en su parte más estrecha.
+Geografía|¿Qué estrecho separa Córcega de Cerdeña?|El de Bonifacio|El de Mesina|El de Ormuz|El de Skagerrak|5||Córcega es francesa y Cerdeña, italiana.
+Geografía|¿A qué país pertenecen las islas Azores?|Portugal|España|Francia|Reino Unido|2||Están en medio del Atlántico.
+Geografía|¿A qué país pertenecen las islas Feroe?|Dinamarca|Noruega|Islandia|Reino Unido|3||Tienen su propio Gobierno.
+Geografía|¿Cuál es la ciudad más poblada de África del Norte?|El Cairo|Casablanca|Argel|Túnez|2||Está a orillas del Nilo.
+Geografía|¿Qué desierto ocupa el sur de Mongolia?|El Gobi|El Taklamakán|El Kalahari|El Thar|2||En invierno puede haber nieve sobre las dunas.
+Geografía|¿Cuál es la capital de Kazajistán?|Astaná|Almaty|Taskent|Biskek|4||Entre 2019 y 2022 se llamó Nur-Sultán.
+Geografía|¿Qué país tiene la bandera que no es rectangular ni cuadrada?|Nepal|Bután|Suiza|Baréin|2||Son dos triángulos superpuestos.
+España|¿Cuál es el río más largo que nace y muere en España?|El Ebro|El Tajo|El Guadalquivir|El Duero|3||El Tajo es más largo, pero acaba en Portugal.
+España|¿Cuál es la provincia más extensa de España?|Badajoz|Cáceres|Ciudad Real|Zaragoza|4||Tiene más de 21.000 kilómetros cuadrados.
+España|¿Cuál es la capital de provincia más alta de España?|Ávila|Soria|Teruel|Segovia|3||Está a más de 1.100 metros.
+España|¿Cuál es el pico más alto de la península?|El Mulhacén|El Aneto|El Veleta|El Almanzor|2||Está en Sierra Nevada, en Granada.
+España|¿Cuál es el pico más alto de los Pirineos?|El Aneto|El Monte Perdido|El Posets|El Vignemale|2||Está en la provincia de Huesca.
+España|¿Dónde nace el río Tajo?|En la sierra de Albarracín|En los Picos de Urbión|En las lagunas de Ruidera|En Fontibre|4||Está en la provincia de Teruel.
+España|¿Dónde nace el río Duero?|En los Picos de Urbión|En la sierra de Albarracín|En Fontibre|En la sierra de Cazorla|4||Está en la provincia de Soria.
+España|¿Qué ciudad se llamó Hispalis en época romana?|Sevilla|Zaragoza|Mérida|Tarragona|2||De ahí viene «hispalense».
+España|¿Qué ciudad se llamó Cesaraugusta en época romana?|Zaragoza|Mérida|Astorga|Lugo|2||Lleva el nombre del emperador Augusto.
+España|¿Qué ciudad se llamó Emerita Augusta en época romana?|Mérida|Badajoz|León|Cartagena|3||Se fundó para soldados veteranos.
+España|¿Qué ciudad se llamó Malaca?|Málaga|Melilla|Almería|Cádiz|3||La fundaron los fenicios.
+España|¿Qué isla canaria tiene un lenguaje silbado?|La Gomera|El Hierro|La Palma|Lanzarote|2||Es Patrimonio de la Humanidad.
+España|¿Cuál es la isla más extensa de España?|Mallorca|Tenerife|Fuerteventura|Gran Canaria|2||Tenerife es la segunda.
+España|¿Qué volcán entró en erupción en La Palma en 2021?|El de Tajogaite, en Cumbre Vieja|El Teide|El Teneguía|El Timanfaya|3|2021|Estuvo activo 85 días.
+Deportes|¿En qué ciudad se celebraron los Juegos Olímpicos de 1936?|Berlín|Múnich|Ámsterdam|Los Ángeles|2|1936|Jesse Owens ganó cuatro oros.
+Deportes|¿Qué gimnasta logró el primer diez olímpico?|Nadia Comăneci|Olga Korbut|Simone Biles|Larisa Latýnina|2|1976|El marcador no podía enseñarlo y puso 1,00.
+Deportes|¿Qué ciudad acogió los Juegos Olímpicos del año 2000?|Sídney|Atlanta|Atenas|Pekín|2|2000|El estadio olímpico tenía 110.000 asientos.
+Deportes|¿Quién ganó el primer Mundial de fútbol?|Uruguay|Argentina|Brasil|Italia|2|1930|También lo organizó.
+Deportes|¿Qué jugador marcó trece goles en un solo Mundial?|Just Fontaine|Gerd Müller|Pelé|Eusébio|4|1958|Lo hizo con Francia en Suecia.
+Deportes|¿Quién saltó 8,90 metros en México 68?|Bob Beamon|Carl Lewis|Mike Powell|Jesse Owens|4|1968|Su récord duró casi 23 años.
+Deportes|¿Qué saltador cambió para siempre el salto de altura al pasar de espaldas?|Dick Fosbury|Javier Sotomayor|Bob Beamon|Serguéi Bubka|3|1968|Fue oro en México 68.
+Deportes|¿Qué corredor etíope ganó la maratón de Roma 60 descalzo?|Abebe Bikila|Haile Gebrselassie|Kenenisa Bekele|Paul Tergat|3|1960|Cuatro años después repitió en Tokio, con zapatillas.
+Deportes|¿Quién ganó siete oros en natación en Múnich 72?|Mark Spitz|Michael Phelps|Ian Thorpe|Johnny Weissmuller|3|1972|Y los siete con récord del mundo.
+Deportes|¿Contra quién boxeó Muhammad Ali en la pelea de Kinsasa de 1974?|George Foreman|Joe Frazier|Sonny Liston|Ken Norton|3|1974|Ganó en el octavo asalto.
+Deportes|¿Cuántos Tours de Francia ganó Miguel Induráin?|Cinco|Cuatro|Siete|Tres|2|1995|Todos seguidos, de 1991 a 1995.
+Deportes|¿Qué país ganó la Eurocopa de 2004 por sorpresa?|Grecia|Portugal|República Checa|Dinamarca|2|2004|Venció a Portugal, que jugaba en casa.
+Deportes|¿Quién marcó el gol de la victoria de España en la final de la Eurocopa de 1964?|Marcelino|Luis Suárez|Amancio|Gento|4|1964|Fue de cabeza contra la Unión Soviética.
+Deportes|¿Qué piloto español ganó doce más un mundiales de motociclismo?|Ángel Nieto|Sito Pons|Jorge Martínez «Aspar»|Álex Crivillé|2||No decía «trece» por superstición.
+Deportes|¿Qué ajedrecista perdió contra el ordenador Deep Blue en 1997?|Garri Kaspárov|Anatoli Kárpov|Bobby Fischer|Viswanathan Anand|2|1997|El año anterior había ganado él.
+Deportes|¿Contra quién ganó Bobby Fischer el Mundial de ajedrez de 1972?|Borís Spaski|Anatoli Kárpov|Mijaíl Tal|Tigrán Petrosián|4|1972|Jugaron en Reikiavik, en plena Guerra Fría.
+Deportes|¿Cuántos metros mide de largo una piscina olímpica?|50|25|100|33|1||Tiene diez calles, aunque se usan ocho.
+Deportes|¿Cuánto mide de alto una canasta de baloncesto?|3,05 metros|2,75 metros|3,50 metros|2,95 metros|3||Son diez pies.
+Lengua y refranes|¿Cuál de estas palabras es aguda?|Reloj|Árbol|Lápiz|Pájaro|2||La sílaba fuerte es la última.
+Lengua y refranes|¿Cómo se llama la figura que exagera?|Hipérbole|Metáfora|Anáfora|Ironía|2||«Te lo he dicho mil veces» es una.
+Lengua y refranes|¿Cómo se llama repetir la misma palabra al empezar varios versos?|Anáfora|Aliteración|Hipérbaton|Elipsis|4||«Érase un hombre a una nariz pegado, érase una nariz superlativa…» usa una.
+Lengua y refranes|¿Cuántas sílabas tiene cada verso de un soneto clásico?|Once|Ocho|Catorce|Doce|3||Son catorce versos endecasílabos.
+Lengua y refranes|¿Qué es un oxímoron?|Unir dos ideas opuestas|Repetir un sonido|Cambiar el orden|Comparar con «como»|4||Por ejemplo, «silencio atronador».
+Lengua y refranes|¿Qué es la onicofagia?|Morderse las uñas|Comer muy deprisa|Hablar en sueños|Arrancarse el pelo|3||Viene del griego: «ónix» es uña.
+Lengua y refranes|¿Qué es un «ósculo»?|Un beso|Un hueso|Un anteojo|Un agujero|3||Viene del latín «osculum».
+Lengua y refranes|¿Qué es un «quevedos»?|Unas gafas sin patillas|Un sombrero|Una capa corta|Un poema de burla|3||Se llaman así por el escritor Francisco de Quevedo.
+Lengua y refranes|¿Qué significa «pírrico», como en «victoria pírrica»?|Que costó más de lo que valía|Que fue muy fácil|Que fue por sorpresa|Que fue con trampas|3||Por el rey Pirro, que ganaba perdiendo casi a todo su ejército.
+Lengua y refranes|¿Cómo se llama a los habitantes de Calatayud?|Bilbilitanos|Calatayudenses|Turolenses|Calagurritanos|5||Por la ciudad romana de Bílbilis.
+Lengua y refranes|¿Cómo se llama a los habitantes de Ciudad Rodrigo?|Mirobrigenses|Rodriguenses|Salmantinos|Complutenses|5||Por el nombre romano, Miróbriga.
+Lengua y refranes|¿Cómo se llama a los habitantes de Alcalá de Henares?|Complutenses|Alcalaínos del Río|Matritenses|Arriacenses|3||Por la ciudad romana de Complutum.
+Lengua y refranes|¿Cómo se llama a los habitantes de Elche?|Ilicitanos|Elcheros|Alicantinos|Ilerdenses|2||Por la ciudad romana de Ilici.
+Lengua y refranes|¿Cómo se llama a los habitantes de Mónaco?|Monegascos|Monaquenses|Monaqueses|Nizardos|2||El monegasco es también su lengua.
+Lengua y refranes|¿Cómo se llama el miedo al número trece?|Triscaidecafobia|Hexafobia|Acrofobia|Nictofobia|4||En griego, «treiskaídeka» es trece.
+Lengua y refranes|¿Qué estudia la numismática?|Las monedas|Los sellos|Los números|Los escudos|3||La de los sellos es la filatelia.
+Mitología|¿Qué dios nórdico provocó la muerte de Balder con engaños?|Loki|Odín|Tyr|Heimdall|4||Usó una rama de muérdago.
+Mitología|¿Cómo se llama el caballo de ocho patas de Odín?|Sleipnir|Fenrir|Pegaso|Bucéfalo|4||Es hijo de Loki.
+Mitología|¿Cómo se llama el lobo que mata a Odín en el Ragnarök?|Fenrir|Sleipnir|Hati|Garm|3||También es hijo de Loki.
+Mitología|¿Cómo se llama el barquero que cruza las almas al Hades?|Caronte|Cerbero|Hermes|Morfeo|2||Cobraba una moneda.
+Mitología|¿Qué aguas cruzaban las almas para entrar en el Hades?|La laguna Estigia|El mar Egeo|El río Escamandro|El Helesponto|2||En ella bañó Tetis a Aquiles.
+Mitología|¿Quién era la madre de Aquiles?|Tetis|Leto|Hera|Deméter|4||Era una ninfa del mar.
+Mitología|¿Qué titán devoraba a sus hijos?|Cronos|Atlas|Prometeo|Hiperión|2||Los romanos lo llamaban Saturno; Goya lo pintó.
+Mitología|¿Quién es la madre de Perséfone?|Deméter|Hera|Atenea|Hestia|3||Cuando su hija está en el Hades llega el invierno.
+Mitología|¿Quién adivinó el enigma de la Esfinge?|Edipo|Teseo|Ulises|Perseo|2||La respuesta era «el ser humano».
+Mitología|¿Quién mató a Héctor?|Aquiles|Paris|Ulises|Áyax|3||Vengaba la muerte de Patroclo.
+Mitología|¿Cómo se llamaba el perro que reconoció a Ulises tras veinte años?|Argos|Cerbero|Telémaco|Lelaps|4||Lo esperó y murió al verlo.
+Mitología|¿Qué musa inspira la historia?|Clío|Talía|Terpsícore|Urania|5||Eran nueve, hijas de Zeus y Mnemósine.
+Mitología|¿Qué dios egipcio mató y descuartizó a Osiris?|Seth|Horus|Anubis|Thot|3||Era su hermano.
+Cuerpo humano|¿Cuál es el músculo más grande del cuerpo?|El glúteo mayor|El cuádriceps|El dorsal ancho|El bíceps|3||Sirve para ponerse de pie y subir escaleras.
+Cuerpo humano|¿Dónde está el hueso escafoides de la mano?|En la muñeca|En el pulgar|En el codo|En el meñique|3||Es de los que más se rompen al caer con la mano abierta.
+Cuerpo humano|¿Qué hueso del cuello no se une directamente a ningún otro?|El hioides|El atlas|El axis|La clavícula|4||Sujeta la lengua.
+Cuerpo humano|¿Cómo se llama la primera vértebra del cuello?|Atlas|Axis|Hioides|Sacro|4||Sostiene la cabeza, como el titán sostenía el cielo.
+Cuerpo humano|¿Cuántas vértebras cervicales tiene una persona?|Siete|Cinco|Doce|Nueve|3||Las mismas que casi todos los mamíferos, incluida la jirafa.
+Cuerpo humano|¿Dónde están las células que nos hacen ver en color?|En la retina|En la córnea|En el iris|En el cristalino|2||Se llaman conos.
+Cuerpo humano|¿Qué vitamina falta cuando aparece el escorbuto?|La C|La A|La D|La B12|2||Lo sufrían los marineros en los viajes largos.
+Cuerpo humano|¿Qué órgano se extirpa en una colecistectomía?|La vesícula biliar|El apéndice|El bazo|El colon|4||Se puede vivir sin ella.
+Cuerpo humano|¿Dónde está la glándula tiroides?|En el cuello|En el abdomen|En la cabeza|Sobre los riñones|2||Tiene forma de mariposa.
+Cuerpo humano|¿Dónde están las glándulas suprarrenales?|Sobre los riñones|En el cuello|Bajo el hígado|En la cabeza|3||Fabrican la adrenalina.
+Cuerpo humano|¿Qué parte del cuerpo estudia un nefrólogo?|Los riñones|Los nervios|Los pulmones|Los huesos|3||«Nefrós» es riñón en griego.
+Cuerpo humano|¿Qué nervio, si se inflama, duele desde la espalda hasta la pierna?|El ciático|El vago|El trigémino|El óptico|2||Es el más grueso y largo del cuerpo.
+Espacio|¿Qué planeta tarda más en dar una vuelta sobre sí mismo que alrededor del Sol?|Venus|Mercurio|Urano|Marte|4||Y además gira al revés que casi todos.
+Espacio|¿Cuál es el satélite más grande del sistema solar?|Ganimedes|Titán|La Luna|Calisto|4||Gira alrededor de Júpiter y es mayor que Mercurio.
+Espacio|¿Alrededor de qué planeta gira Tritón?|Neptuno|Saturno|Urano|Júpiter|4||Gira al revés que su planeta.
+Espacio|¿Cómo se llaman las dos lunas de Marte?|Fobos y Deimos|Ío y Europa|Titán y Rea|Caronte y Nix|3||En griego significan miedo y terror.
+Espacio|¿Cómo se llama el satélite más grande de Plutón?|Caronte|Tritón|Titania|Encélado|4||Mide la mitad que Plutón.
+Espacio|¿Entre qué planetas está el cinturón principal de asteroides?|Marte y Júpiter|La Tierra y Marte|Júpiter y Saturno|Venus y la Tierra|2||El cuerpo más grande es Ceres.
+Espacio|¿Quién fue la primera mujer en el espacio?|Valentina Tereshkova|Sally Ride|Svetlana Savítskaya|Mae Jemison|2|1963|Dio 48 vueltas a la Tierra.
+Espacio|¿Quién fue el último en despegar los pies de la Luna en 1972?|Eugene Cernan|Buzz Aldrin|Alan Shepard|James Lovell|5|1972|Fue en la misión Apolo 17.
+Espacio|¿Qué sonda aterrizó en un cometa con el módulo Philae?|Rosetta|Voyager 1|Cassini|Giotto|4|2014|El cometa se llama 67P.
+Espacio|¿Qué sonda envió la primera foto de cerca de Plutón?|New Horizons|Voyager 2|Cassini|Juno|4|2015|Había salido en 2006.
+Espacio|¿En qué constelación está la estrella Betelgeuse?|Orión|La Osa Mayor|Casiopea|El Escorpión|3||Es una supergigante roja.
+Espacio|¿Quién descubrió cuatro lunas de Júpiter con su telescopio?|Galileo Galilei|Johannes Kepler|Isaac Newton|Tycho Brahe|2|1610|Son Ío, Europa, Ganimedes y Calisto.
+Espacio|¿Qué astrónomo descubrió Urano?|William Herschel|Galileo Galilei|Clyde Tombaugh|Giovanni Cassini|4|1781|También era músico.
+Música|¿Qué compositor escribió «El amor brujo»?|Manuel de Falla|Isaac Albéniz|Enrique Granados|Joaquín Turina|3|1915|Ahí está la «Danza ritual del fuego».
+Música|¿Quién compuso la suite «Iberia» para piano?|Isaac Albéniz|Manuel de Falla|Enrique Granados|Joaquín Rodrigo|4|1906|Son doce piezas dificilísimas.
+Música|¿Quién compuso «Una pequeña serenata nocturna»?|Mozart|Haydn|Beethoven|Schubert|2|1787|Se escribió para cuerda.
+Música|¿Quién compuso «La consagración de la primavera»?|Ígor Stravinski|Serguéi Prokófiev|Claude Debussy|Maurice Ravel|4|1913|En su estreno en París hubo un escándalo.
+Música|¿Quién compuso «Los planetas»?|Gustav Holst|Edward Elgar|Richard Strauss|Gustav Mahler|4|1918|No incluye la Tierra. Plutón aún no se conocía.
+Música|¿Quién compuso «El barbero de Sevilla»?|Gioachino Rossini|Giuseppe Verdi|Giacomo Puccini|Gaetano Donizetti|3|1816|Ahí canta Fígaro.
+Música|¿Quién compuso «Madama Butterfly»?|Giacomo Puccini|Giuseppe Verdi|Gioachino Rossini|Vincenzo Bellini|3|1904|También es suya «La bohème».
+Música|¿Cuántas sinfonías terminó Beethoven?|Nueve|Cinco|Siete|Doce|2|1824|La última lleva un coro.
+Música|¿Qué significa «allegro» en una partitura?|Rápido|Lento|Suave|Fuerte|2||En italiano quiere decir «alegre».
+Música|¿Qué significa «pianissimo» en una partitura?|Muy suave|Muy lento|Solo con piano|Muy rápido|3||Se escribe con dos pes.
+Música|¿Cuántos sostenidos lleva la tonalidad de sol mayor?|Uno|Ninguno|Dos|Tres|4||Es el fa sostenido.
+Música|¿Cuántas cuerdas tiene un violín?|Cuatro|Seis|Cinco|Tres|2||Sol, re, la y mi.
+Arte|¿Qué movimiento artístico fundó André Breton con un manifiesto en 1924?|El surrealismo|El cubismo|El futurismo|El dadaísmo|3|1924|Dalí se unió unos años después.
+Arte|¿Qué estilo tienen las catedrales de Burgos y León?|Gótico|Románico|Barroco|Renacentista|2||Las dos se empezaron en el siglo XIII.
+Arte|¿Qué estilo tiene la fachada del Obradoiro de Santiago?|Barroco|Gótico|Neoclásico|Románico|4|1750|La hizo Fernando de Casas Novoa.
+Arte|¿Qué escultor hizo el Pórtico de la Gloria?|El maestro Mateo|Alonso Berruguete|Gregorio Fernández|El maestro Esteban|4|1188|Está en la catedral de Santiago.
+Arte|¿Qué arquitecta diseñó el pabellón puente de Zaragoza?|Zaha Hadid|Carme Pinós|Kazuyo Sejima|Lina Bo Bardi|4|2008|Se construyó para la Expo de 2008.
+Arte|¿Quién diseñó la Casa de la Cascada?|Frank Lloyd Wright|Le Corbusier|Mies van der Rohe|Alvar Aalto|3|1935|Está en Pensilvania, encima de un arroyo.
+Arte|¿Qué escuela alemana de diseño fundó Walter Gropius en 1919?|La Bauhaus|La Secesión|El Jinete Azul|De Stijl|3|1919|Los nazis forzaron su cierre en 1933.
+Arte|¿Qué columna griega lleva hojas de acanto en el capitel?|La corintia|La dórica|La jónica|La toscana|3||La jónica lleva dos volutas.
+Naturaleza|¿Qué animal tiene la sangre azul?|El pulpo|La rana|El tiburón|El erizo|3||Lleva cobre en lugar de hierro.
+Naturaleza|¿Cuál es el único felino que no puede esconder del todo las uñas y corre como nadie?|El guepardo|El puma|El lince|El leopardo|2||Las usa como si fueran tacos.
+Naturaleza|¿Qué primate es el más pariente nuestro, junto al chimpancé?|El bonobo|El gorila|El orangután|El gibón|3||Vive solo en la República Democrática del Congo.
+Naturaleza|¿Cómo se llama la cría del ciervo?|Cervato|Corzo|Lebrato|Gazapo|2||Nace con manchas blancas.
+Naturaleza|¿Cómo se llama la cría de la liebre?|Lebrato|Gazapo|Lechón|Cervato|3||A diferencia de los gazapos, nace con pelo y los ojos abiertos.
+Naturaleza|¿Qué animal «crotora»?|La cigüeña|El cuervo|El búho|La perdiz|4||Lo hace golpeando el pico.
+Naturaleza|¿Qué animal «himpla»?|La pantera|El elefante|La hiena|El jabalí|5||También se dice de la onza.
+Naturaleza|¿Qué ave pone sus huevos en nidos ajenos?|El cuco|El mirlo|La urraca|El vencejo|2||Los otros pájaros crían al polluelo sin darse cuenta.
+Naturaleza|¿Qué ave puede pasar meses volando sin posarse?|El vencejo|La gaviota|La cigüeña|El gorrión|3||Hasta duerme en el aire.
+Naturaleza|¿A qué grupo pertenece el delfín?|Los mamíferos|Los peces|Los anfibios|Los reptiles|1||Respira aire y da de mamar a sus crías.
+Naturaleza|¿De qué se alimenta el quebrantahuesos?|De huesos|De peces|De semillas|De serpientes|2||Los tira desde el aire para romperlos.
+Naturaleza|¿Cómo se llaman las plantas que tienen semilla pero no flor vistosa ni fruto, como el pino?|Gimnospermas|Angiospermas|Helechos|Briofitas|4||Significa «semilla desnuda».
+Naturaleza|¿Qué seta es la más mortal de Europa?|La oronja verde|La matamoscas|El rebozuelo|El níscalo|3||Su nombre científico es Amanita phalloides.
+Naturaleza|¿Qué roca se forma cuando la caliza sufre mucho calor y presión?|El mármol|El granito|El basalto|La pizarra|3||Es una roca metamórfica.
+Naturaleza|¿Qué estudia un ictiólogo?|Los peces|Las aves|Los reptiles|Los hongos|3||Las aves las estudia un ornitólogo.
+Cajón de sastre|¿Cuántas fichas tiene un juego de dominó clásico?|28|24|32|36|3||Van del blanco doble al seis doble.
+Cajón de sastre|¿Cuánto suman las caras opuestas de un dado?|Siete|Seis|Ocho|Cinco|2||Uno y seis, dos y cinco, tres y cuatro.
+Cajón de sastre|¿Qué carta es el «rey suicida» de la baraja francesa?|El rey de corazones|El rey de picas|El rey de tréboles|El rey de diamantes|4||Parece que se clava la espada en la cabeza.
+Cajón de sastre|¿Qué piedra preciosa es roja y del mismo mineral que el zafiro?|El rubí|El granate|La amatista|El ópalo|3||Los dos son corindón.
+Cajón de sastre|¿Qué se celebra a los 25 años de casados?|Bodas de plata|Bodas de oro|Bodas de papel|Bodas de platino|1||Las de oro son a los 50.
+Cajón de sastre|¿Qué se celebra a los 60 años de casados?|Bodas de diamante|Bodas de oro|Bodas de rubí|Bodas de perla|3||Las de rubí son a los 40.
+Cajón de sastre|¿Qué signo del zodiaco va justo después de Leo?|Virgo|Cáncer|Libra|Escorpio|2||Empieza hacia el 23 de agosto.
+Cajón de sastre|¿Qué nombre recibe la persona que toca las campanas?|Campanero|Monaguillo|Sacristán|Carillón|1||El toque manual de campana en España es Patrimonio de la Humanidad.
+Comida|¿De qué está hecho el tofu?|De soja|De arroz|De trigo|De garbanzos|2||Es leche de soja cuajada.
+Comida|¿De qué se hace el hummus?|De garbanzos|De lentejas|De berenjena|De alubias|1||Lleva también tahini, limón y ajo.
+Comida|¿Qué especia es la más cara del mundo?|El azafrán|La vainilla|El cardamomo|La canela|2||Hacen falta más de cien mil flores para un kilo.
+Comida|¿De qué planta sale el tequila?|Del agave azul|De la caña de azúcar|Del maíz|Del nopal|2||Lleva el nombre de una ciudad de Jalisco.
+Comida|¿Qué leche lleva el auténtico queso manchego?|De oveja|De vaca|De cabra|De búfala|2||De oveja manchega.
+Comida|¿Qué leche lleva la mozzarella tradicional de Campania?|De búfala|De oveja|De cabra|De yegua|2||La que no lo dice suele ser de vaca.
+Comida|¿Qué es el umami?|Un sabor|Un pescado|Una salsa|Un cuchillo|2|1908|Lo describió el químico japonés Kikunae Ikeda.
+Comida|¿Qué escala mide el picante?|La Scoville|La de Mohs|La Beaufort|La Richter|3|1912|Un pimiento dulce tiene cero.
+Comida|¿Qué hongo se busca con perros o cerdos?|La trufa|El níscalo|El boletus|El champiñón|2||Crece bajo tierra.
+Comida|¿Qué salsa lleva huevo, mantequilla y limón, y acompaña a los huevos Benedict?|La holandesa|La bechamel|La mayonesa|La boloñesa|3||Se hace al baño maría.
+Comida|¿De qué fruto sale el chocolate?|Del cacao|Del café|De la algarroba|Del coco|1||Cada mazorca tiene unas cuarenta semillas.
+Comida|¿Qué cereal lleva el auténtico risotto?|Arroz|Trigo|Cebada|Mijo|1||Suele ser de la variedad arborio o carnaroli.

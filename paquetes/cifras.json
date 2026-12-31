@@ -87,7 +87,8 @@
   "texto": "¿En qué año pisó la Luna una persona por primera vez?",
   "numero": 1969,
   "unidad": "año",
-  "explicacion": "Fue en mil novecientos sesenta y nueve, el veinte de julio."
+  "explicacion": "Fue en mil novecientos sesenta y nueve, el veinte de julio.",
+  "anio": 1969
  },
  {
   "tema": "Espacio",
@@ -114,7 +115,8 @@
   "texto": "¿En qué año se inauguró la torre Eiffel?",
   "numero": 1889,
   "unidad": "año",
-  "explicacion": "Fue en mil ochocientos ochenta y nueve, para la Exposición Universal de París."
+  "explicacion": "Fue en mil ochocientos ochenta y nueve, para la Exposición Universal de París.",
+  "anio": 1889
  },
  {
   "tema": "Historia",
@@ -123,7 +125,8 @@
   "texto": "¿En qué año se hundió el Titanic?",
   "numero": 1912,
   "unidad": "año",
-  "explicacion": "Se hundió en abril de mil novecientos doce, en su primer viaje."
+  "explicacion": "Se hundió en abril de mil novecientos doce, en su primer viaje.",
+  "anio": 1912
  },
  {
   "tema": "Historia",
@@ -132,7 +135,8 @@
   "texto": "¿En qué año empezó la Revolución francesa?",
   "numero": 1789,
   "unidad": "año",
-  "explicacion": "Empezó en mil setecientos ochenta y nueve, con la toma de la Bastilla."
+  "explicacion": "Empezó en mil setecientos ochenta y nueve, con la toma de la Bastilla.",
+  "anio": 1789
  },
  {
   "tema": "Historia",
@@ -141,7 +145,8 @@
   "texto": "¿En qué año cayó el Imperio romano de Occidente?",
   "numero": 476,
   "unidad": "año",
-  "explicacion": "Fue en el año cuatrocientos setenta y seis. El de Oriente duró casi mil años más."
+  "explicacion": "Fue en el año cuatrocientos setenta y seis. El de Oriente duró casi mil años más.",
+  "anio": 476
  },
  {
   "tema": "Historia",
@@ -150,7 +155,8 @@
   "texto": "¿Cuántos años duró la guerra de los Cien Años?",
   "numero": 116,
   "unidad": "años",
-  "explicacion": "Duró ciento dieciséis años, con treguas largas entre medias."
+  "explicacion": "Duró ciento dieciséis años, con treguas largas entre medias.",
+  "anio": "1337-1453"
  },
  {
   "tema": "Historia",
@@ -159,19 +165,21 @@
   "texto": "¿En qué año se inauguró el museo del Prado?",
   "numero": 1819,
   "unidad": "año",
-  "explicacion": "Abrió en mil ochocientos diecinueve, con unos trescientos cuadros."
+  "explicacion": "Abrió en mil ochocientos diecinueve, con unos trescientos cuadros.",
+  "anio": 1819
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 3,
   "edadMinima": 10,
   "texto": "¿En qué año se publicó la primera parte del Quijote?",
   "numero": 1605,
   "unidad": "año",
-  "explicacion": "Se publicó en mil seiscientos cinco. La segunda llegó diez años después."
+  "explicacion": "Se publicó en mil seiscientos cinco. La segunda llegó diez años después.",
+  "anio": 1605
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Música",
   "dificultad": 4,
   "edadMinima": 12,
   "texto": "¿Cuántos años tenía Mozart cuando murió?",
@@ -180,7 +188,7 @@
   "explicacion": "Tenía treinta y cinco años, y había escrito más de seiscientas obras."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Música",
   "dificultad": 3,
   "edadMinima": 10,
   "texto": "¿Cuántas sinfonías numeradas compuso Beethoven?",

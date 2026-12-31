@@ -1,0 +1,51 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cuántas caras tiene un dado normal?|Seis|Cuatro|Ocho|Doce|1||Las caras opuestas suman siempre siete.
+¿Cuántas cartas tiene una baraja española clásica con ochos y nueves?|48|40|52|50|2||La de cuarenta no lleva ochos ni nueves.
+¿Cuáles son los palos de la baraja española?|Oros, copas, espadas y bastos|Picas, tréboles, rombos y corazones|Oros, picas, copas y corazones|Copas, bastos, soles y espadas|1||Los otros son los de la francesa.
+¿Cuántas fichas tiene un dominó?|28|24|32|36|2||Del blanco doble al seis doble.
+¿Cuántas estaciones de tren hay en el Monopoly?|Cuatro|Dos|Tres|Seis|3||Están en el centro de cada lado.
+¿Con qué número se sale de casa en el parchís?|El cinco|El seis|El uno|El tres|1||Con el seis se repite tirada.
+¿Qué se dice en la oca al caer en una oca?|De oca a oca y tiro porque me toca|De puente a puente|Al pozo voy|Por la izquierda|1||En el laberinto se retrocede.
+¿Cuántos días tiene un año bisiesto?|366|365|364|360|1||Ocurre cada cuatro años, con excepciones.
+¿Qué meses tienen 28 días?|Todos|Solo febrero|Febrero y abril|Ninguno|2||Es una pregunta con trampa: todos tienen al menos 28.
+¿Cuántos meses tienen 31 días?|Siete|Seis|Cinco|Ocho|2||Enero, marzo, mayo, julio, agosto, octubre y diciembre.
+¿Qué signo del zodiaco es el de quien nace el 1 de enero?|Capricornio|Acuario|Sagitario|Piscis|2||Capricornio va del 22 de diciembre al 19 de enero.
+¿Cuál de estos no es un signo del zodiaco?|Orión|Aries|Libra|Piscis|1||Orión es una constelación, pero no del zodiaco.
+¿Qué animal chino da nombre al año 2024?|El dragón|El tigre|La serpiente|El conejo|2|2024|2025 fue el de la serpiente.
+¿Cuántos años son un lustro?|Cinco|Diez|Dos|Cien|1||Una década son diez.
+¿Cuántas unidades son una gruesa?|144|100|120|12|4||Es una docena de docenas.
+¿Qué piedra preciosa es verde?|Esmeralda|Rubí|Zafiro|Topacio|1||Las más famosas son de Colombia.
+¿Qué piedra preciosa es roja?|Rubí|Zafiro|Esmeralda|Aguamarina|1||El zafiro y el rubí son el mismo mineral, el corindón.
+¿Qué se celebra a los 25 años de casados?|Las bodas de plata|Las bodas de oro|Las bodas de papel|Las bodas de diamante|1||Las de oro son a los cincuenta.
+¿Qué número trae mala suerte en Italia, además del 13?|El 17|El 4|El 7|El 21|4||En Japón y China es el 4, porque suena como «muerte».
+¿Qué día trae mala suerte en España?|Martes 13|Viernes 13|Lunes 13|Domingo 13|1||En los países de habla inglesa es el viernes.
+¿Qué color sale en el semáforo para que crucen los peatones?|Verde|Rojo|Ámbar|Azul|1||El primer semáforo eléctrico de España se puso en Madrid en 1926.
+¿Qué teléfono de emergencias funciona en toda Europa?|112|061|091|016|1||El 016 atiende a víctimas de violencia de género y no sale en la factura.
+¿Qué quieren decir las siglas DNI?|Documento Nacional de Identidad|Dato Numérico Individual|Documento de Nombre e Imagen|Datos Nacionales de Identificación|1|1951|Franco se reservó el número 1.
+¿Cuántas teclas de número hay en el teclado de un teléfono?|Diez|Nueve|Doce|Ocho|1||Del cero al nueve; las otras dos son el asterisco y la almohadilla.
+¿Qué tela sale de un gusano?|La seda|El lino|El algodón|La lana|1||El gusano come hojas de morera.
+¿De qué planta sale la tela vaquera?|Del algodón|Del lino|Del cáñamo|Del yute|2||El azul venía del índigo.
+¿Qué letra del teclado está más a la izquierda en la fila de arriba?|La Q|La A|La Z|La W|1||Por eso se llama teclado QWERTY.
+¿Cuántas estrellas tiene la bandera de la Unión Europea?|Doce|Quince|Veintisiete|Diez|1|1955|No representan a los países, sino la unidad.
+¿Qué símbolo lleva la bandera de Canadá?|Una hoja de arce|Un alce|Un oso|Una estrella|1|1965|Se estrenó en 1965.
+¿Quién dibujaba a Mortadelo y Filemón?|Ibáñez|Escobar|Jan|Vázquez|1|1958|Escobar dibujaba a Zipi y Zape, y Jan, a Superlópez.
+¿Quién dibujaba a Zipi y Zape?|Escobar|Ibáñez|Vázquez|Forges|2|1948|Uno es rubio y el otro, moreno.
+¿De dónde sacan su fuerza Astérix y los galos?|De una poción mágica|De las espinacas|De un menhir|De un anillo|1|1959|Obélix se cayó en la marmita de pequeño.
+¿Cómo se llama el perro de Tintín?|Milú|Idéfix|Snoopy|Pluto|1|1929|Idéfix es el de Obélix.
+¿De qué país es Tintín?|Bélgica|Francia|Suiza|Países Bajos|2|1929|Lo creó Hergé.
+¿Cómo se llama el gato que odia los lunes y adora la lasaña?|Garfield|Isidoro|Silvestre|Tom|1|1978|Lo dibujaba Jim Davis.
+¿Qué come Popeye para ser fuerte?|Espinacas|Zanahorias|Brócoli|Sardinas|1|1929|Su novia se llama Olivia.
+¿De qué país es Mafalda?|Argentina|España|México|Uruguay|1|1964|La dibujó Quino. Odiaba la sopa.
+¿Qué superhéroe se cría en Smallville?|Superman|Batman|Flash|Linterna Verde|1|1938|Trabaja en el «Daily Planet».
+¿Qué superhéroe vive en Gotham?|Batman|Superman|Spider-Man|Iron Man|1|1939|Spider-Man vive en Nueva York.
+¿Qué dice el tío Ben a Spider-Man?|Un gran poder conlleva una gran responsabilidad|Hasta el infinito y más allá|Que la fuerza te acompañe|Yo soy tu padre|1|1962|Apareció en el primer tebeo, en 1962.
+¿Qué red social empezó con mensajes de 140 letras?|Twitter|Facebook|Instagram|TikTok|1|2006|Desde 2023 se llama X.
+¿Qué red social compró Facebook en 2012?|Instagram|WhatsApp|Snapchat|Twitter|2|2012|Pagó mil millones de dólares. WhatsApp fue en 2014.
+¿Qué buscador empezó llamándose BackRub?|Google|Yahoo|Bing|AltaVista|3|1996|«Google» viene de gúgol, un uno seguido de cien ceros.
+¿Qué enciclopedia de internet puede editar cualquiera?|Wikipedia|Encarta|Espasa|Britannica|1|2001|Empezó en enero de 2001.
+¿De qué país es la familia de los Windsor?|Reino Unido|Dinamarca|Suecia|Bélgica|1|1917|Cambiaron su apellido alemán en plena Primera Guerra Mundial.
+¿Qué animales tiran del trineo de Papá Noel?|Renos|Caballos|Perros|Alces|1||El de la nariz roja es Rudolph.
+¿Qué trajeron los Reyes Magos?|Oro, incienso y mirra|Oro, plata y bronce|Pan, vino y miel|Seda, sal y especias|1||Mirra es una resina olorosa.
+¿Qué dicen los niños al llamar a la puerta en Halloween?|Truco o trato|Pan y agua|Oro o plata|Dulce sueño|1||En inglés dicen «trick or treat».
+¿Quién se lleva los dientes de los niños en España?|El Ratoncito Pérez|El hada de los dientes|El hombre del saco|El Coco|1|1894|Lo inventó Luis Coloma para el niño Alfonso XIII.
+¿Qué hay en el centro de una rosquilla?|Un agujero|Crema|Mermelada|Una almendra|1||Aunque en las berlinas sí puede haber crema.

@@ -1,0 +1,61 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cuántos jugadores tiene un equipo de fútbol en el campo?|Once|Diez|Doce|Nueve|1||En fútbol sala son cinco.
+¿Cuántos jugadores tiene un equipo de baloncesto en la pista?|Cinco|Seis|Siete|Cuatro|1||En la modalidad olímpica 3x3 son tres.
+¿Cuántos jugadores tiene un equipo de balonmano en la pista?|Siete|Seis|Cinco|Ocho|2||Contando el portero.
+¿Cuántos jugadores tiene un equipo de rugby clásico?|Quince|Once|Trece|Siete|2||En los Juegos Olímpicos se juega con siete.
+¿Cuántos puntos vale un ensayo en rugby a quince?|Cinco|Tres|Siete|Seis|3||La transformación suma dos más.
+¿Cuántos hoyos tiene un campo de golf normal?|18|9|12|24|1||Hay campos pequeños de nueve.
+¿Cómo se llama hacer un hoyo con un golpe menos del par?|Birdie|Bogey|Eagle|Albatros|2||Eagle es con dos menos.
+¿Cuánto mide una maratón?|42,195 km|40 km|45,5 km|50 km|1||La distancia se fijó en los Juegos de Londres de 1908.
+¿Cada cuántos años se celebran los Juegos Olímpicos de verano?|Cuatro|Dos|Cinco|Tres|1||Los de invierno van dos años después.
+¿Cuántos anillos tiene la bandera olímpica?|Cinco|Cuatro|Seis|Siete|1||Uno por cada continente que participaba.
+¿Qué ciudad acogió los primeros Juegos modernos?|Atenas|París|Londres|Roma|1|1896|Fueron en 1896.
+¿Qué ciudad española organizó unos Juegos Olímpicos?|Barcelona|Madrid|Sevilla|Valencia|1|1992|La mascota se llamaba Cobi.
+¿Cómo se llamaba la mascota de Barcelona 92?|Cobi|Curro|Naranjito|Misha|1|1992|Curro era la de la Expo de Sevilla.
+¿Cómo se llamaba la mascota del Mundial de España 82?|Naranjito|Curro|Cobi|Footix|1|1982|Era una naranja con botas.
+¿Quién encendió el pebetero de Barcelona 92 con una flecha?|Antonio Rebollo|Fermín Cacho|Epi|Miguel Induráin|2|1992|Epi le pasó la llama.
+¿Quién ganó los 1.500 metros en Barcelona 92?|Fermín Cacho|José Manuel Abascal|Abel Antón|José Luis González|2|1992|Entró en la meta mirando hacia atrás.
+¿Qué país ganó el Mundial de fútbol de 2010?|España|Países Bajos|Alemania|Uruguay|1|2010|Ganó 1 a 0 en la prórroga.
+¿En qué país se jugó el Mundial de fútbol de 2010?|Sudáfrica|Brasil|Alemania|Rusia|1|2010|La final fue en Johannesburgo.
+¿Qué pulpo acertaba los resultados del Mundial de 2010?|Paul|Pepe|Otto|Oswald|1|2010|Vivía en un acuario alemán.
+¿Quién ganó el Mundial femenino de fútbol de 2023?|España|Inglaterra|Suecia|Estados Unidos|1|2023|Olga Carmona marcó el gol de la final.
+¿Quién marcó el gol de la final del Mundial femenino de 2023?|Olga Carmona|Alexia Putellas|Jenni Hermoso|Salma Paralluelo|2|2023|España ganó 1 a 0 a Inglaterra en Sídney.
+¿Quién ganó el Mundial de Catar?|Argentina|Francia|Croacia|Marruecos|1|2022|Ganó a Francia en los penaltis.
+¿Qué país ha ganado más Mundiales de fútbol masculino?|Brasil|Alemania|Italia|Argentina|1|2002|Tiene cinco.
+¿Quién marcó el gol de España en la final de la Eurocopa de 2008?|Fernando Torres|David Villa|Raúl|Xavi|1|2008|Fue contra Alemania, en Viena.
+¿Quién marcó el gol de la victoria de España en la final de la Eurocopa de 2024?|Mikel Oyarzabal|Lamine Yamal|Nico Williams|Dani Olmo|2|2024|Fue el 2 a 1 contra Inglaterra, en Berlín.
+¿Con cuántos goles ganó España a Malta en 1983?|Doce|Ocho|Diez|Siete|2|1983|Necesitaba once de diferencia y ganó 12 a 1.
+¿Qué equipo ha ganado más Copas de Europa de fútbol?|Real Madrid|Milan|Bayern de Múnich|Liverpool|1||Ganó las cinco primeras seguidas.
+¿Cómo se llama el estadio del Barcelona?|Camp Nou|Mestalla|San Mamés|Montjuïc|1||Se inauguró en 1957.
+¿Cómo se llama el estadio del Athletic de Bilbao?|San Mamés|Anoeta|El Sadar|Mendizorroza|1||Lo llaman la Catedral.
+¿Cómo se llama el estadio del Betis?|Benito Villamarín|Sánchez-Pizjuán|La Rosaleda|Carlos Tartiere|2||El Sánchez-Pizjuán es el del Sevilla.
+¿Qué equipo juega en Vallecas?|Rayo Vallecano|Getafe|Leganés|Alcorcón|1||En la camiseta lleva un rayo rojo.
+¿Qué equipo es conocido como «los colchoneros»?|Atlético de Madrid|Sporting de Gijón|Athletic Club|Granada|1||Los colchones de antes eran de rayas rojas y blancas.
+¿Qué color de maillot lleva el líder del Tour de Francia?|Amarillo|Rosa|Verde|Rojo|1||El rosa es del Giro y el rojo, de la Vuelta.
+¿Qué color de maillot lleva el líder del Giro de Italia?|Rosa|Amarillo|Rojo|Azul|2||Por el papel rosa de «La Gazzetta dello Sport».
+¿Quién fue el primer español en ganar el Tour?|Federico Martín Bahamontes|Luis Ocaña|Pedro Delgado|Miguel Induráin|3|1959|Lo llamaban el Águila de Toledo.
+¿Qué ciclista segoviano ganó el Tour de 1988?|Pedro Delgado|Miguel Induráin|Luis Ocaña|Álvaro Pino|2|1988|Lo llamaban Perico.
+¿En qué superficie se juega Roland Garros?|Tierra batida|Hierba|Cemento|Moqueta|1||Wimbledon se juega en hierba.
+¿En qué ciudad se juega Wimbledon?|Londres|Mánchester|París|Melbourne|1||Obliga a vestir de blanco.
+¿Qué viene después de 15 y 30 en el tenis?|40|45|35|50|1||Con empate a 40 se dice «iguales».
+¿En qué deporte se usan espada, florete y sable?|Esgrima|Hípica|Tiro|Judo|1||Cada arma tiene sus propias reglas.
+¿De qué color es el cinturón más alto que se ve en judo, tras el marrón?|Negro|Rojo|Azul|Verde|1||En grados altísimos hay cinturones rojos y blancos.
+¿Qué deporte se juega con piedras de granito sobre hielo?|Curling|Hockey|Luge|Bandy|1||Los barrenderos frotan el hielo para guiar la piedra.
+¿Qué estilo de natación es el más rápido?|Crol|Mariposa|Espalda|Braza|1||La braza es el más lento.
+¿Cuántos juegos hacen falta, como mínimo, para ganar un set de tenis?|Seis|Cinco|Siete|Ocho|1||Y con dos de ventaja.
+¿Qué país inventó el judo?|Japón|China|Corea|Tailandia|1|1882|Lo creó Jigoro Kano.
+¿De qué país es el taekwondo?|Corea|Japón|China|Vietnam|2||Es deporte olímpico oficial desde el año 2000.
+¿De qué país son los All Blacks de rugby?|Nueva Zelanda|Australia|Sudáfrica|Gales|1||Bailan la haka antes de cada partido.
+¿Qué equipo de la NBA es de Los Ángeles?|Lakers|Celtics|Bulls|Knicks|1||Los Clippers también.
+¿En qué ciudad juegan los Bulls?|Chicago|Boston|Detroit|Miami|1||En Detroit juegan los Pistons.
+¿Cuántos puntos vale un tiro libre en baloncesto?|Uno|Dos|Tres|Medio|1||Un triple vale tres.
+¿Qué deporte vasco se juega contra un frontón?|La pelota|El remo|La soka-tira|El aizkolari|1||Se juega a mano, con pala o con cesta.
+¿Cuántos puntos vale el centro exacto de la diana de dardos?|50|100|20|60|3||El triple veinte vale más: sesenta.
+¿Cuántas casillas tiene un tablero de ajedrez?|64|81|100|49|1||Ocho por ocho.
+¿Qué pieza del ajedrez salta sobre las demás?|El caballo|El alfil|La torre|La dama|1||Se mueve en forma de ele.
+¿Cuántos bolos se colocan en la bolera americana?|Diez|Nueve|Doce|Seis|1||Tirarlos todos de una vez es un pleno o «strike».
+¿En qué circuito se corre el Gran Premio de Fórmula 1 por las calles del Principado?|Mónaco|Monza|Spa|Silverstone|1||Monza está en Italia y Spa, en Bélgica.
+¿Qué bandera de carreras indica el final?|A cuadros|Roja|Amarilla|Azul|1||La roja para la carrera.
+¿Qué piloto español de rallies ganó dos Mundiales?|Carlos Sainz|Dani Sordo|Fernando Alonso|Marc Coma|1|1990|Ganó en 1990 y 1992. También ha ganado el Dakar.
+¿Quién lanzó una chilena famosa en la final de Champions de 2018?|Gareth Bale|Cristiano Ronaldo|Karim Benzema|Mohamed Salah|2|2018|El Real Madrid ganó 3 a 1 al Liverpool en Kiev.
+¿Qué portero ha ganado el Balón de Oro?|Lev Yashin|Rinat Dasáyev|Oliver Kahn|Dino Zoff|3|1963|Es el único portero que lo ha ganado. Lo llamaban la Araña Negra.

@@ -1,0 +1,66 @@
+# Cuando el artículo de la Wikipedia no se llama como la ficha. Ficha|título;otro título posible
+cine/Monstruos, S. A.|Monsters, Inc.
+cine/Star Wars: una nueva esperanza|Star Wars: Episodio IV - Una nueva esperanza
+cine/Misión: imposible|Misión imposible (película)
+cine/El precio del poder|Scarface (película de 1983)
+cine/Speed: Máxima potencia|Speed (película)
+cine/Men in Black (Hombres de negro)|Hombres de negro (película)
+cine/Billy Elliot (Quiero bailar)|Billy Elliot
+cine/Superman|Superman: la película;Superman (película de 1978)
+cine/La princesa prometida|The Princess Bride (película);La princesa prometida (película)
+cine/Rec|REC (película)
+series/Bola de Dragón|Dragon Ball (anime);Bola de Dragón (anime);Dragon Ball (serie de anime)
+series/Doraemon|Doraemon (serie de 1979);Doraemon (anime);Doraemon (serie de anime de 1979);Doraemon (serie de televisión de 1979)
+series/Shin Chan|Crayon Shin-chan (anime);Shin-chan (anime);Shin Chan (anime)
+series/Naruto|Naruto (anime);Naruto (serie de anime)
+series/Campeones|Captain Tsubasa;Capitán Tsubasa;Super Campeones;Captain Tsubasa (anime)
+series/Las chicas de oro|The Golden Girls;Las chicas de oro (serie de televisión de 1985);Los años dorados
+series/The Wire (Bajo escucha)|The Wire;The Wire (serie de televisión)
+series/Aquí no hay quien viva|Aquí no hay quien viva (serie de televisión de España);Aquí no hay quien viva (serie española)
+series/Isabel|Isabel (serie de televisión);Isabel (serie de televisión de 2012);Isabel (serie de televisión de España);Isabel (serie española)
+libros/Cuento de Navidad|Canción de Navidad;Un cuento de Navidad;Cuento de Navidad (Dickens)
+libros/El cuervo|El cuervo (poema);El cuervo (Poe)
+libros/Fausto|Fausto (Goethe);Fausto (obra de Goethe)
+libros/Sapiens: de animales a dioses|Sapiens: De animales a dioses
+arte/Los comedores de patatas|Los comedores de patatas
+arte/La lechera|La lechera;La lechera (Vermeer)
+arte/El nacimiento de Venus|El nacimiento de Venus (Botticelli)
+arte/La fragua de Vulcano|La fragua de Vulcano;La fragua de Vulcano (Velázquez)
+arte/El triunfo de Baco|El triunfo de Baco (Velázquez)
+arte/Retrato de Inocencio X|Inocencio X (Velázquez)
+arte/El triunfo de la Muerte|El triunfo de la Muerte;El triunfo de la muerte;El triunfo de la Muerte (Brueghel);El triunfo de la muerte (Brueghel);El triunfo de la Muerte (Brueghel el Viejo)
+arte/El beso|El beso (Klimt);El beso (Gustav Klimt);El beso (cuadro)
+arte/Un bar del Folies Bergère|El bar del Folies-Bergère;Un bar del Folies-Bergère;El bar del Folies Bergère;El bar de Folies-Bergère;Un bar en el Folies-Bergère
+arte/El descendimiento|El descendimiento de la cruz (Van der Weyden);El Descendimiento (Van der Weyden);El Descendimiento de la Cruz (Van der Weyden);El descendimiento de la cruz (Rogier van der Weyden);El Descendimiento de la cruz (Van der Weyden)
+arte/Autorretrato con pelliza|Autorretrato (Durero, Múnich);Autorretrato con traje de piel;Autorretrato (Durero, 1500);Autorretrato con abrigo de piel;Autorretrato (Durero)
+arte/El ángelus|El Ángelus (Millet);El ángelus (Millet);El Ángelus (cuadro)
+arte/El columpio|El columpio (Fragonard);El columpio (cuadro)
+esculturas/La Sirenita|La Sirenita (Copenhague);La Sirenita (escultura);La Sirenita (estatua);La Sirenita de Copenhague
+monumentos/Molinos de Kinderdijk|Kinderdijk;Red de molinos en Kinderdijk-Elshout;Red de molinos de Kinderdijk-Elshout
+espana/Playa de La Concha|Playa de La Concha;Playa de la Concha;Playa de la Concha (San Sebastián);Playa de La Concha (San Sebastián)
+espana/Basílica del Pilar|Catedral-basílica de Nuestra Señora del Pilar;Catedral-Basílica de Nuestra Señora del Pilar;Basílica de Nuestra Señora del Pilar;Basílica de Nuestra Señora del Pilar (Zaragoza);Catedral-basílica de Nuestra Señora del Pilar de Zaragoza
+espana/Casas Colgadas|Casas Colgadas de Cuenca;Casas colgadas;Casas Colgadas (Cuenca);Casas colgadas de Cuenca
+espana/El Capricho de Gaudí|El Capricho (Comillas);Villa Quijano;Capricho de Gaudí;El Capricho (Gaudí)
+platos/Bacalao al pilpil|Bacalao al pil-pil;Bacalao al pil pil;Pil-pil;Pilpil;Pil pil
+platos/Tayín|Tajín (gastronomía);Tayín (gastronomía);Tajine;Tagine;Tayín
+platos/Quiche lorraine|Quiche Lorraine;Quiche;Quiche lorena
+platos/Escargots|Escargot;Caracoles a la borgoñona;Escargots de Bourgogne
+platos/Quesadilla|Quesadilla (México);Quesadilla (gastronomía de México);Quesadilla mexicana
+platos/Alfajor|Alfajor (América);Alfajor (dulce);Alfajor argentino;Alfajor (Hispanoamérica)
+platos/Poke|Poke (plato);Poke (Hawái);Poke (comida);Poke (ensalada);Poké (plato)
+animales/Tarántula|Theraphosidae
+objetos/Edelweiss|Leontopodium alpinum;Leontopodium nivale
+videojuegos/Commandos|Commandos: Behind Enemy Lines
+videojuegos/Pokémon Rojo y Pokémon Azul|Pokémon rojo y Pokémon azul;Pokémon Rojo y Azul;Pokémon Rojo, Azul y Amarillo;Pokémon Rojo y Pokémon Verde;Pokémon Rojo, Verde, Azul y Amarillo
+musica/Africa|Africa (canción de Toto);Africa (canción)
+musica/Zombie|Zombie (canción de The Cranberries);Zombie (canción)
+musica/Back to Black|Back to Black (álbum);Back to Black (álbum de Amy Winehouse)
+musica/1989|1989 (álbum);1989 (álbum de Taylor Swift)
+musica/Libre|Libre (canción de Nino Bravo);Libre (canción)
+musica/Déjame|Déjame (canción de Los Secretos);Déjame (canción)
+marcas/Camper|Camper (empresa);Camper (calzado);Camper (marca);Camper (zapatos)
+marcas/Prada|Prada (empresa);Prada (marca);Prada (moda)
+marcas/Benetton|Benetton Group;Grupo Benetton;United Colors of Benetton
+marcas/Guinness|Cerveza Guinness;Guinness (cerveza);Guinness (cervecería)
+marcas/Dacia|Automobile Dacia;Dacia (empresa);Dacia (automóvil);Dacia (automóviles)
+paises/Corea del Norte|República Popular Democrática de Corea;Corea del Norte (país)

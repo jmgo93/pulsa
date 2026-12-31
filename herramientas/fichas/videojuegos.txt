@@ -1,0 +1,59 @@
+# título | año | quién lo hizo | nivel | pista
+Tetris|1985|Alekséi Pázhitnov|1|Caen piezas de cuatro cuadrados y hay que completar líneas.
+Pac-Man|1980|Namco|1|Un comecocos amarillo huye de cuatro fantasmas de colores.
+Space Invaders|1978|Taito|1|Filas de marcianos bajan cada vez más deprisa hacia un cañón.
+Pong|1972|Atari|1|Dos palas y una pelota cuadrada imitan el tenis de mesa.
+Donkey Kong|1981|Nintendo|1|Un gorila lanza barriles a un carpintero que sube por andamios.
+Super Mario Bros.|1985|Nintendo|1|Un fontanero salta sobre setas para rescatar a la princesa Peach.
+Super Mario Kart|1992|Nintendo|1|En estas carreras se lanzan plátanos y caparazones.
+Super Mario 64|1996|Nintendo|2|El fontanero entra en los cuadros de un castillo para buscar ciento veinte estrellas.
+The Legend of Zelda|1986|Nintendo|1|Link va vestido de verde y salva Hyrule.
+Street Fighter II|1991|Capcom|1|Ryu y Ken lanzan «hadokens» en peleas callejeras.
+Mortal Kombat|1992|Midway|2|Cada combate puede acabar en un «Fatality».
+Sonic the Hedgehog|1991|Sega|1|Un erizo azul corre recogiendo anillos dorados.
+Lemmings|1991|DMA Design|3|Decenas de criaturitas de pelo verde caminan hacia el precipicio si nadie lo evita.
+The Secret of Monkey Island|1990|Lucasfilm Games|2|Guybrush Threepwood quiere ser pirata y se bate con insultos.
+Doom|1993|id Software|2|Un marine espacial dispara a demonios en Marte.
+Prince of Persia|1989|Brøderbund|2|Un héroe de blanco tiene una hora para salir de unas mazmorras llenas de pinchos.
+Age of Empires II|1999|Ensemble Studios|1|Se empieza con unos aldeanos y se acaba asediando castillos medievales.
+Los Sims|2000|Maxis|1|Se manejan las vidas de unas personas que hablan simlish.
+SimCity|1989|Maxis|2|El jugador es alcalde y reparte zonas de casas, tiendas e industria.
+Commandos|1998|Pyro Studios|3|Este juego español infiltra a un boina verde y a otros soldados tras las líneas alemanas.
+Tomb Raider|1996|Core Design|1|Lara Croft explora ruinas con dos pistolas.
+Metal Gear Solid|1998|Konami|2|Solid Snake se esconde en cajas de cartón.
+Resident Evil|1996|Capcom|1|Un equipo de policías entra en una mansión llena de zombis.
+Final Fantasy VII|1997|Square|2|Cloud, con una espada gigantesca, se enfrenta a Sefirot.
+Half-Life|1998|Valve|2|El físico Gordon Freeman se defiende con una palanca.
+Portal|2007|Valve|2|Una voz promete tarta si superas pruebas con dos agujeros conectados.
+Pokémon Rojo y Pokémon Azul|1996|Game Freak|1|El profesor Oak te da a elegir entre Bulbasaur, Charmander y Squirtle.
+Grand Theft Auto: San Andreas|2004|Rockstar North|2|CJ vuelve a Los Santos por la muerte de su madre.
+Grand Theft Auto V|2013|Rockstar North|1|Michael, Franklin y Trevor preparan atracos.
+Red Dead Redemption 2|2018|Rockstar|2|Arthur Morgan cabalga con la banda de Dutch cuando el Oeste se acaba.
+World of Warcraft|2004|Blizzard|1|Millones de jugadores en línea eligen entre la Horda y la Alianza.
+Diablo II|2000|Blizzard|3|Unos héroes bajan a mazmorras a por botín y se enfrentan a Mefisto y a Baal.
+StarCraft|1998|Blizzard|3|Terran, zerg y protoss luchan por la galaxia.
+Guitar Hero|2005|Harmonix|1|Se toca con un mando en forma de instrumento y botones de colores.
+Wii Sports|2006|Nintendo|1|Toda la familia jugó a los bolos moviendo el mando.
+Nintendogs|2005|Nintendo|2|Hay que cuidar cachorros en una consola de dos pantallas.
+Brain Training|2005|Nintendo|2|El doctor Kawashima calcula la edad de tu cerebro.
+Angry Birds|2009|Rovio|1|Se disparan pájaros enfadados con un tirachinas contra unos cerdos verdes.
+Plantas contra zombis|2009|PopCap|1|Los girasoles dan soles y los lanzaguisantes defienden el jardín.
+Candy Crush Saga|2012|King|1|Se juntan caramelos de tres en tres en cientos de niveles.
+Minecraft|2011|Mojang|1|Un mundo de cubos donde se pica, se construye y se huye de los creepers.
+The Elder Scrolls V: Skyrim|2011|Bethesda|2|El Sangre de Dragón grita a los dragones en una tierra helada.
+The Witcher 3: Wild Hunt|2015|CD Projekt|2|Geralt de Rivia busca a Ciri y juega al gwynt.
+The Last of Us|2013|Naughty Dog|2|Joel acompaña a Ellie entre infectados por un hongo.
+Dark Souls|2011|FromSoftware|2|Cada muerte enseña «HAS MUERTO» y te devuelve a una hoguera.
+Fortnite|2017|Epic Games|1|Cien jugadores saltan de un autobús volador y construyen paredes para protegerse.
+Among Us|2018|InnerSloth|1|Hay un impostor en una nave y se vota a quién echar.
+League of Legends|2009|Riot Games|1|Dos equipos de cinco campeones intentan destruir el nexo rival.
+Overwatch|2016|Blizzard|3|Tracer, Winston y otros héroes luchan en equipos de colores vivos.
+Pokémon GO|2016|Niantic|1|La gente salió a la calle a capturar criaturas con el móvil.
+Animal Crossing: New Horizons|2020|Nintendo|1|Un mapache te vende una isla y te cobra la hipoteca.
+Fall Guys|2020|Mediatonic|2|Decenas de muñecos rechonchos se empujan en una carrera de obstáculos.
+Undertale|2015|Toby Fox|3|Un niño cae al mundo de los monstruos y puede terminar el juego sin matar a nadie.
+Stardew Valley|2016|ConcernedApe|2|Heredas la granja de tu abuelo y vas haciéndote amigo del pueblo.
+Cuphead|2017|Studio MDHR|2|Dos tazas con cara deben dinero al diablo en un dibujo de los años treinta.
+Elden Ring|2022|FromSoftware|3|Un Sinluz recorre las Tierras Intermedias, con ayuda de George R. R. Martin en la historia.
+God of War|2005|Santa Monica Studio|2|Kratos, espartano furioso, se venga de los dioses del Olimpo.
+Assassin's Creed|2007|Ubisoft|2|Altaïr salta desde las torres a carros de paja en Tierra Santa.

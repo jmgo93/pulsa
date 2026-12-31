@@ -1,0 +1,125 @@
+# país | capital | continente | nivel | moneda («-»: no se pregunta) | nivel de la bandera («-»: no se pregunta) | artículo si se llama de otra forma
+Francia|París|Europa|1|Euro|-
+Italia|Roma|Europa|1|Euro|-
+Portugal|Lisboa|Europa|1|Euro|1
+Alemania|Berlín|Europa|1|Euro|-
+Reino Unido|Londres|Europa|1|Libra esterlina|1
+Grecia|Atenas|Europa|1|Euro|1
+Rusia|Moscú|Europa|1|Rublo|2
+Suiza|Berna|Europa|2|Franco suizo|-
+Bélgica|Bruselas|Europa|1|Euro|-
+Austria|Viena|Europa|1|Euro|-
+Irlanda|Dublín|Europa|1|Euro|-
+Suecia|Estocolmo|Europa|1|Corona sueca|-
+Noruega|Oslo|Europa|1|Corona noruega|-
+Dinamarca|Copenhague|Europa|1|Corona danesa|-
+Finlandia|Helsinki|Europa|1|Euro|-
+Islandia|Reikiavik|Europa|2|Corona islandesa|-
+Polonia|Varsovia|Europa|1|Esloti|-
+República Checa|Praga|Europa|1|Corona checa|2
+Eslovaquia|Bratislava|Europa|2|Euro|3
+Hungría|Budapest|Europa|1|Forinto|-
+Rumanía|Bucarest|Europa|2|Leu|2
+Bulgaria|Sofía|Europa|2|-|3
+Croacia|Zagreb|Europa|2|Euro|2
+Eslovenia|Liubliana|Europa|3|Euro|4
+Serbia|Belgrado|Europa|2|Dinar|3
+Bosnia y Herzegovina|Sarajevo|Europa|2|-|3
+Albania|Tirana|Europa|3|Lek|2
+Montenegro|Podgorica|Europa|4|Euro|4
+Macedonia del Norte|Skopie|Europa|4|-|3
+Ucrania|Kiev|Europa|1|Grivna|-
+Bielorrusia|Minsk|Europa|3|-|4
+Estonia|Tallin|Europa|3|Euro|-
+Letonia|Riga|Europa|3|Euro|4
+Lituania|Vilna|Europa|3|Euro|4
+Malta|La Valeta|Europa|2|Euro|3
+Chipre|Nicosia|Europa|3|Euro|3
+Turquía|Ankara|Asia|2|Lira|1
+Marruecos|Rabat|África|1|Dírham|1
+Argelia|Argel|África|2|Dinar|2
+Egipto|El Cairo|África|1|Libra|2
+Senegal|Dakar|África|2|-|3
+Nigeria|Abuya|África|4|-|-
+Etiopía|Adís Abeba|África|3|-|3
+Kenia|Nairobi|África|2|Chelín|2
+Ghana|Acra|África|4|-|3
+Camerún|Yaundé|África|4|-|3
+Sudán|Jartum|África|3|-|4
+Angola|Luanda|África|4|-|4
+Mozambique|Maputo|África|4|-|3
+Madagascar|Antananarivo|África|4|-|4
+Uganda|Kampala|África|4|-|4
+Ruanda|Kigali|África|4|-|5
+Somalia|Mogadiscio|África|3|-|4
+Libia|Trípoli|África|3|-|4
+Namibia|Windhoek|África|4|-|5
+Zambia|Lusaka|África|5|-|5
+Burkina Faso|Uagadugú|África|5|-|5
+Malí|Bamako|África|4|-|4
+China|Pekín|Asia|1|Yuan|1|República Popular China
+Japón|Tokio|Asia|1|Yen|-
+India|Nueva Delhi|Asia|1|Rupia|1
+Corea del Sur|Seúl|Asia|1|Won|1
+Corea del Norte|Pionyang|Asia|2|Won|2
+Tailandia|Bangkok|Asia|1|Baht|-
+Vietnam|Hanói|Asia|2|Dong|1
+Camboya|Nom Pen|Asia|3|-|2
+Filipinas|Manila|Asia|1|Peso|2
+Indonesia|Yakarta|Asia|2|Rupia|3
+Malasia|Kuala Lumpur|Asia|2|-|3
+Nepal|Katmandú|Asia|2|Rupia|1
+Mongolia|Ulán Bator|Asia|3|-|3
+Pakistán|Islamabad|Asia|2|Rupia|2
+Afganistán|Kabul|Asia|2|-|-
+Irán|Teherán|Asia|1|-|3
+Irak|Bagdad|Asia|1|Dinar|3
+Arabia Saudí|Riad|Asia|2|Riyal|2
+Israel|-|Asia|2|Séquel|1
+Líbano|Beirut|Asia|2|Libra|1
+Siria|Damasco|Asia|2|-|-
+Jordania|Amán|Asia|3|Dinar|3
+Catar|Doha|Asia|2|Riyal|3
+Emiratos Árabes Unidos|Abu Dabi|Asia|2|Dírham|3
+Kazajistán|Astaná|Asia|3|-|3
+Uzbekistán|Taskent|Asia|4|-|5
+Georgia|Tiflis|Asia|3|-|2|Georgia
+Armenia|Ereván|Asia|3|-|4
+Azerbaiyán|Bakú|Asia|3|-|4
+Sri Lanka|-|Asia|3|-|3
+Bután|Timbu|Asia|4|-|3
+Maldivas|Malé|Asia|3|-|4
+Estados Unidos|Washington|América|1|Dólar|1
+Canadá|Ottawa|América|2|Dólar canadiense|1
+México|Ciudad de México|América|1|Peso|1
+Cuba|La Habana|América|1|Peso|1
+República Dominicana|Santo Domingo|América|1|Peso|3
+Jamaica|Kingston|América|2|Dólar jamaicano|2
+Guatemala|Ciudad de Guatemala|América|1|Quetzal|3
+Honduras|Tegucigalpa|América|2|Lempira|3
+El Salvador|San Salvador|América|1|Dólar|3
+Nicaragua|Managua|América|2|Córdoba|4
+Costa Rica|San José|América|2|Colón|3
+Panamá|Ciudad de Panamá|América|1|Balboa y dólar|2
+Haití|Puerto Príncipe|América|2|-|3
+Colombia|Bogotá|América|1|Peso|-
+Venezuela|Caracas|América|1|Bolívar|2
+Ecuador|Quito|América|1|Dólar|2
+Perú|Lima|América|1|Sol|-
+Bolivia|-|América|2|Boliviano|2
+Chile|Santiago|América|1|Peso|2
+Argentina|Buenos Aires|América|1|Peso|1
+Uruguay|Montevideo|América|1|Peso|1
+Paraguay|Asunción|América|2|Guaraní|3
+Brasil|Brasilia|América|1|Real|1
+Bahamas|Nasáu|América|3|Dólar|4
+Australia|Canberra|Oceanía|2|Dólar australiano|1
+Nueva Zelanda|Wellington|Oceanía|2|Dólar neozelandés|2
+Fiyi|Suva|Oceanía|4|-|4
+Papúa Nueva Guinea|Puerto Moresby|Oceanía|5|-|4
+Sudáfrica|-|África|2|Rand|1
+Seychelles|Victoria|África|5|-|4
+Kiribati|-|Oceanía|5|-|5
+Tanzania|Dodoma|África|4|Chelín|4
+Zimbabue|Harare|África|4|-|4
+Túnez|Túnez|África|1|Dinar|2

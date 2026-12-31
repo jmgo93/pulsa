@@ -1,0 +1,66 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+Completa el refrán: «A quien madruga…»|Dios le ayuda|le dan churros|le rinde el día|le duele la espalda|1||Hay quien responde que no por mucho madrugar amanece más temprano.
+Completa el refrán: «En casa del herrero…»|cuchillo de palo|martillo de oro|fuego seguro|nunca hay clavos|1||Se dice cuando falta algo justo donde debería sobrar.
+Completa el refrán: «Más vale pájaro en mano…»|que ciento volando|que loro en jaula|que gato en casa|que dos en el nido|1||En inglés son solo dos, y están en un arbusto.
+Completa el refrán: «Cuando el río suena…»|agua lleva|lluvia trae|piedras mueve|peces hay|1||Todo rumor tiene algo de verdad.
+Completa el refrán: «Hasta el cuarenta de mayo…»|no te quites el sayo|no salgas al campo|no guardes la manta|no siembres ajo|1||El cuarenta de mayo es el 9 de junio.
+Completa el refrán: «Ojos que no ven…»|corazón que no siente|gafas que hacen falta|manos que no tocan|boca que no miente|1||Lo que no se sabe no duele.
+Completa el refrán: «Quien a buen árbol se arrima…»|buena sombra le cobija|buena fruta recoge|nunca se cae|se llena de hormigas|1||Aparece en el «Quijote».
+Completa el refrán: «No por mucho madrugar…»|amanece más temprano|se llega antes|se vive más|se trabaja mejor|1||Es la respuesta a «a quien madruga, Dios le ayuda».
+Completa el refrán: «A caballo regalado…»|no le mires el diente|ponle buena silla|dale zanahorias|no le pidas trote|1||Por los dientes se sabía la edad del caballo.
+Completa el refrán: «Perro ladrador…»|poco mordedor|mal guardián|buen cazador|vecino enfadado|1||Quien amenaza mucho suele hacer poco.
+Completa el refrán: «Camarón que se duerme…»|se lo lleva la corriente|acaba en la paella|sueña con el mar|despierta en la red|1||Es muy popular también en América.
+Completa el refrán: «Cría cuervos…»|y te sacarán los ojos|y tendrás plumas|y volarán lejos|y tendrás muchos|1||«Y tendrás muchos» es la versión de broma.
+Completa el refrán: «En abril…»|aguas mil|flores mil|sol y viento|poco abrigo|1||Aunque en muchas zonas de España llueve más en noviembre.
+Completa el refrán: «Donde fueres…»|haz lo que vieres|come lo que quisieres|paga lo que debieres|lleva lo que pudieres|2||«Fueres» y «vieres» son futuros de subjuntivo.
+Completa el refrán: «El que se fue a Sevilla…»|perdió su silla|vio la Giralda|volvió en abril|no quiso volver|1||Dicen que nació de un pleito entre dos arzobispos.
+Completa el refrán: «Agua que no has de beber…»|déjala correr|no la has de tocar|guárdala en botijo|dásela a otro|1||Mejor no meterse en lo que no toca.
+Completa el refrán: «Dime con quién andas…»|y te diré quién eres|y te diré adónde vas|y me apunto|y sabré tu edad|1||También aparece en el «Quijote».
+Completa el refrán: «Zapatero…»|a tus zapatos|remendón, al rincón|sin suela, no vuela|prodigioso, dinero en el bolso|1||Se cuenta de un zapatero que criticó un cuadro del griego Apeles.
+¿Qué significa «dar gato por liebre»?|Engañar en una venta|Correr mucho|Regalar algo|Cazar mal|1||Viene de las posadas que guisaban lo que podían.
+¿Qué significa «estar en Babia»?|Estar distraído|Estar de viaje|Estar enfadado|Estar arruinado|1||Babia es una comarca de León a la que iban a descansar los reyes.
+¿Qué significa «irse de picos pardos»?|Irse de juerga|Irse sin pagar|Irse a dormir|Irse de caza|2||Se decía por las faldas acabadas en picos pardos.
+¿Qué significa «tomar las de Villadiego»?|Marcharse deprisa|Beber de más|Cobrar una deuda|Coger un catarro|2||Villadiego es un pueblo de Burgos.
+¿Qué significa «a buenas horas, mangas verdes»?|Llega demasiado tarde|Es hora de comer|Qué bien vestido vas|Vamos a trabajar|2||Las mangas verdes eran del uniforme de la Santa Hermandad.
+¿Qué significa «poner los cuernos»?|Ser infiel|Asustar|Disfrazarse|Torear|1||Es una expresión que existe en muchos idiomas.
+¿Qué significa «estar a dos velas»?|No tener dinero|Estar a oscuras|Estar enamorado|Tener sueño|2||Se dice también de quien no se entera o no liga.
+¿Qué significa «ser pan comido»?|Ser muy fácil|Estar muy rico|Ser muy caro|Estar pasado de moda|1||En inglés dicen que es «un trozo de pastel».
+¿Qué quiere decir «ojalá», que viene del árabe?|Si Dios quiere|Buenos días|Hasta mañana|Por la noche|2||El español tiene unas cuatro mil palabras de origen árabe.
+¿De qué idioma viene la palabra «almohada»?|Del árabe|Del griego|Del vasco|Del francés|1||Como muchas que empiezan por «al»: alcalde, aceite, algodón.
+¿De qué idioma viene la palabra «chocolate»?|Del náhuatl|Del quechua|Del árabe|Del maya|3||También «tomate», «aguacate» y «chicle».
+¿De qué idioma viene la palabra «robot»?|Del checo|Del inglés|Del alemán|Del ruso|3|1920|La usó el escritor Karel Čapek; significa trabajo forzado.
+¿De qué idioma viene la palabra «karaoke»?|Del japonés|Del chino|Del coreano|Del hawaiano|1||Significa algo así como «orquesta vacía».
+¿De qué lengua de España viene «izquierda»?|Del euskera|Del catalán|Del gallego|Del asturiano|3||Se parece a «ezkerra».
+¿Qué idioma tiene más hablantes nativos?|El chino mandarín|El inglés|El español|El hindi|1||El español es el segundo.
+¿Qué idioma se habla en Brasil?|Portugués|Español|Brasileño|Francés|1||Es el país con más hablantes de portugués.
+¿Qué idioma no se parece a ninguno de los que lo rodean?|El euskera|El catalán|El gallego|El francés|1||Se hablaba antes de que llegaran los romanos.
+¿Cómo se dice «gracias» en japonés?|Arigato|Sayonara|Konnichiwa|Xie xie|1||«Xie xie» es gracias en chino.
+¿Cómo se dice «gracias» en alemán?|Danke|Bitte|Tschüss|Guten Tag|1||«Bitte» es por favor y también de nada.
+¿Cómo se dice «gracias» en euskera?|Eskerrik asko|Agur|Kaixo|Egun on|2||«Kaixo» es hola y «agur», adiós.
+¿Cómo se dice «gracias» en portugués si habla una mujer?|Obrigada|Obrigado|Merci|De nada|2||Los hombres dicen «obrigado».
+¿Cómo se dice «perro» en catalán?|Gos|Can|Cadell|Cochorro|2||«Cadell» es cachorro.
+¿Cómo se dice «ventana» en gallego?|Xanela|Finestra|Porta|Leiho|3||También se dice «fiestra». «Leiho» es en euskera.
+¿Cómo se dice «rana» en inglés?|Frog|Toad|Fox|Duck|1||«Toad» es sapo.
+¿Cómo se dice «martes» en inglés?|Tuesday|Thursday|Monday|Sunday|1||Lleva el nombre del dios nórdico Tyr.
+¿Qué significa «Wi-Fi»?|En realidad, nada|Wireless Fidelity|Wire Finder|Wide Finder|4|1999|Es una marca inventada que recordaba a «Hi-Fi».
+¿Cómo se llama la palabra que se lee igual al derecho y al revés?|Palíndromo|Anagrama|Sinónimo|Acrónimo|1||«Reconocer» es uno.
+¿Cuál de estas palabras es un palíndromo?|Reconocer|Murciélago|Esternocleidomastoideo|Avión|1||Se lee igual de derecha a izquierda.
+¿Cuál de estas palabras lleva las cinco vocales?|Murciélago|Mariposa|Elefante|Cocodrilo|1||También «euforia», «Aurelio» y «ecuación».
+¿Cuál está bien escrita?|Hubiera|Huviera|Ubiera|Hubierra|1||Es del verbo haber.
+¿Cuál está bien escrita?|Exuberante|Exhuberante|Exuverante|Escuberante|2||Sin hache, aunque mucha gente se la pone.
+¿Cuál está bien escrita?|Espurio|Espúreo|Expurio|Espuerio|3||«Espúreo» se oye mucho, pero no es correcta.
+¿Cuál está bien escrita?|Absorber|Absorver|Adsorver|Obsorber|2||«Absolver» va con uve y es otra cosa.
+¿Cuál es el plural de «menú»?|Menús|Menuses|Menuces|Menudos|2||Igual que champús, tabús y sofás.
+¿Cómo se llama a los habitantes de Huesca?|Oscenses|Huesqueños|Hoscos|Oscuros|2||Viene de Osca, su nombre romano.
+¿Cómo se llama a los habitantes de Cádiz?|Gaditanos|Cadiceños|Cadizanos|Gadirienses|1||Viene de Gades, su nombre romano.
+¿Cómo se llama a los habitantes de Ávila?|Abulenses|Avileños|Avilenses|Avilanos|2||Avilés está en Asturias y sus vecinos son avilesinos.
+¿Cómo se llama a los habitantes de Badajoz?|Pacenses|Badajuecos|Bajadinos|Extremanos|3||Viene de Pax Augusta. También se dice badajocenses.
+¿Cómo se llama a los habitantes de Río de Janeiro?|Cariocas|Paulistas|Janeirenses|Riojanos|2||Los paulistas son de São Paulo.
+¿Cómo se llama a los habitantes de Buenos Aires?|Porteños|Bonaerinos|Airosos|Platenses|2||Por el puerto. Los bonaerenses son de la provincia.
+¿Qué letra tiene el español que no tiene el inglés?|La eñe|La uve|La ka|La jota|1||Nació de escribir una ene encima de otra.
+¿Qué letra se quitó del alfabeto español en 2010?|La che|La eñe|La uve doble|La hache|2|2010|También la elle. Ahora son dos letras juntas y nada más.
+¿Qué es un sinónimo de «alegre»?|Contento|Triste|Serio|Cansado|1||Triste es su antónimo.
+¿Qué es lo contrario de «efímero»?|Duradero|Breve|Ligero|Fugaz|2||Efímero es lo que dura muy poco.
+¿Qué es un «procrastinador»?|Quien deja todo para mañana|Quien come de más|Quien habla solo|Quien miente mucho|2||Viene del latín «cras», mañana.
+¿Qué es una «serendipia»?|Un hallazgo por casualidad|Una serpiente|Una canción de amor|Un tipo de nube|3||La penicilina se descubrió así.
+¿Qué es un «petricor»?|El olor de la lluvia en tierra seca|Una piedra de corazón|Un baile|Un ave marina|3||La palabra se inventó en 1964.

@@ -1,0 +1,44 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Quiénes proyectaron la primera película con público de pago, en 1895?|Los hermanos Lumière|Los hermanos Wright|Los hermanos Marx|Los hermanos Warner|2|1895|Fue en un café de París.
+¿Qué premio de cine entrega la Academia de Hollywood?|El Óscar|El Goya|El César|El Globo de Oro|1||El César es francés y el Goya, español.
+¿Qué premio entrega la Academia de Cine española?|El Goya|La Concha de Oro|El Óscar|El Ondas|1|1987|La Concha de Oro es del festival de San Sebastián.
+¿En qué ciudad se entrega la Palma de Oro?|Cannes|Venecia|Berlín|San Sebastián|2||En Venecia dan el León de Oro y en Berlín, el Oso.
+¿Cuáles de estas películas tienen once Óscar?|Ben-Hur, Titanic y El retorno del Rey|Avatar, Gladiator y Troya|El padrino, Rocky y Tiburón|West Side Story, Grease y Chicago|3|2003|Las tres están empatadas en el primer puesto.
+¿Qué director rodó «La ventana indiscreta», «Psicosis» y «Los pájaros»?|Alfred Hitchcock|Billy Wilder|Orson Welles|Stanley Kubrick|1|1960|Nunca ganó el Óscar al mejor director.
+¿Qué actor ha sido James Bond más veces en la serie oficial?|Roger Moore|Sean Connery|Daniel Craig|Pierce Brosnan|3|1985|Moore hizo siete, y Connery, seis de la serie oficial.
+¿Qué actor fue James Bond en «Skyfall»?|Daniel Craig|Pierce Brosnan|Timothy Dalton|Roger Moore|1|2012|La canción de la película es de Adele.
+¿Cómo le gusta el martini a James Bond?|Agitado, no mezclado|Con mucho hielo|Con dos aceitunas|Caliente|1|1964|Lo dice por primera vez en «Goldfinger».
+¿Qué animal es el logotipo que ruge antes de las películas de la Metro?|Un león|Un tigre|Un oso|Un águila|1||El primero se llamaba Slats.
+¿Qué coche conduce Doc en «Regreso al futuro»?|Un DeLorean|Un Mustang|Un Cadillac|Un Escarabajo|1|1985|Tiene que alcanzar unos 140 kilómetros por hora.
+¿Cómo se llama el malo de «El rey león»?|Scar|Mufasa|Rafiki|Zazú|1|1994|Es el tío de Simba.
+¿Cómo se llama el muñeco de nieve de «Frozen»?|Olaf|Sven|Kristoff|Hans|1|2013|Le encantan los abrazos calentitos.
+¿Cómo se llama el burro de «Shrek»?|Asno|Pepito|Platero|Rucio|1|2001|En España lo dobló José Mota.
+¿Qué color tiene la pastilla que toma Neo en «Matrix»?|Roja|Azul|Verde|Amarilla|1|1999|Con la azul habría seguido durmiendo.
+¿Quién compuso la música de «Tiburón», «Star Wars» y «Harry Potter»?|John Williams|Hans Zimmer|Ennio Morricone|James Horner|1|1977|Tiene cinco Óscar y más de cincuenta candidaturas.
+¿Quién compuso la música de «El bueno, el feo y el malo»?|Ennio Morricone|Nino Rota|John Barry|Hans Zimmer|2|1966|También es suya la de «La misión».
+¿Quién compuso la música de «Gladiator» y «El rey león»?|Hans Zimmer|John Williams|Danny Elfman|Howard Shore|2|2000|Ganó el Óscar por «El rey león».
+¿En qué desierto español se rodaron muchos wéstern?|Tabernas|Los Monegros|Las Bardenas|Gorafe|2|1966|Está en Almería. Allí rodó Sergio Leone.
+¿Qué saga de películas empezó con «A todo gas»?|Fast & Furious|Mad Max|Need for Speed|Taxi|1|2001|Vin Diesel es Dominic Toretto.
+¿Cómo se llama la espada de luz de los Jedi?|Sable láser|Espada de plasma|Bastón de fuego|Varita|1|1977|El de Darth Vader es rojo.
+¿De qué planeta es Superman?|Krypton|Vulcano|Asgard|Titán|1|1978|Allí se llamaba Kal-El.
+¿Cómo se llama el mayordomo de Batman?|Alfred|Jarvis|Hudson|Sebastián|1|1989|Jarvis es el de Iron Man.
+¿De qué metal es el escudo del Capitán América?|Vibranio|Adamantium|Titanio|Mithril|2|2011|El adamantium es el de las garras de Lobezno.
+¿Qué piedra o joya junta Thanos en su guante?|Las gemas del infinito|Los anillos de poder|Las bolas de dragón|Las reliquias|1|2018|Son seis: espacio, mente, realidad, poder, alma y tiempo.
+¿Cuál de estas películas se estrenó antes?|Tiburón|E.T., el extraterrestre|Parque Jurásico|La lista de Schindler|2||1975, 1982 y las dos últimas, 1993.
+¿Cuál de estas películas se estrenó antes?|Toy Story|Buscando a Nemo|Up|Shrek|1||Toy Story es de 1995, y fue la primera hecha entera por ordenador.
+¿Cuál de estas películas se estrenó antes?|Blancanieves y los siete enanitos|Bambi|Dumbo|La Cenicienta|2||Es de 1937, el primer largometraje de Disney.
+¿Cuál de estas películas se estrenó después?|Avatar|Titanic|Terminator|Aliens, el regreso|1||Es de 2009. Las cuatro son de James Cameron.
+¿Cuál de estas películas se estrenó antes?|La guerra de las galaxias|Alien|Blade Runner|Terminator|2||1977, 1979, 1982 y 1984.
+¿Qué actriz fue Mary Poppins en 1964?|Julie Andrews|Audrey Hepburn|Doris Day|Debbie Reynolds|2|1964|Ganó el Óscar en su primera película.
+¿Qué actriz protagonizó «Desayuno con diamantes»?|Audrey Hepburn|Marilyn Monroe|Grace Kelly|Sophia Loren|1|1961|Canta «Moon River» en una ventana.
+¿Quién hizo del Joker en «El caballero oscuro»?|Heath Ledger|Joaquin Phoenix|Jack Nicholson|Jared Leto|1|2008|Le dieron el Óscar cuando ya había muerto.
+¿Quién hizo de Gollum en «El Señor de los Anillos»?|Andy Serkis|Elijah Wood|Ian Holm|Sean Astin|2|2002|Actuó con sensores por todo el cuerpo.
+¿Quién hizo de Gandalf en «El Señor de los Anillos»?|Ian McKellen|Christopher Lee|Richard Harris|Michael Gambon|2|2001|Christopher Lee era Saruman.
+¿Qué actor ganó el Óscar por «Gladiator»?|Russell Crowe|Joaquin Phoenix|Mel Gibson|Brad Pitt|1|2000|Phoenix era el emperador Cómodo.
+¿Qué actriz era Sandy en «Grease»?|Olivia Newton-John|Stockard Channing|Jennifer Grey|Jamie Lee Curtis|1|1978|John Travolta era Danny.
+¿Qué actor gesticula en «La máscara» y «Ace Ventura»?|Jim Carrey|Robin Williams|Adam Sandler|Ben Stiller|1|1994|Las dos son de 1994.
+¿Qué actor puso voz en inglés al genio de «Aladdín»?|Robin Williams|Eddie Murphy|Jim Carrey|Billy Crystal|2|1992|En España lo dobló Josema Yuste.
+¿Qué película en blanco y negro y muda ganó el Óscar en 2012?|The Artist|Roma|Hugo|Blancanieves|2|2011|Es francesa, de Michel Hazanavicius.
+¿Qué película surcoreana ganó el Óscar a la mejor película?|Parásitos|Oldboy|Minari|Tren a Busan|1|2019|Fue la primera en otro idioma que lo ganó.
+¿Con qué película ganó Almodóvar el Óscar al mejor guion?|Hable con ella|Todo sobre mi madre|Volver|Dolor y gloria|3|2002|El de «Todo sobre mi madre» fue a mejor película extranjera.
+¿Quién gritó «¡Pedrooo!» al entregar un Óscar?|Penélope Cruz|Antonio Banderas|Victoria Abril|Salma Hayek|1|2000|Se lo daba a Almodóvar.

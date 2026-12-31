@@ -1,0 +1,73 @@
+# nombre | clase | nivel | edad | artículo
+# clases: instrumento, fruta, planta, objeto
+Acordeón|instrumento|1|6
+Arpa|instrumento|1|6
+Violonchelo|instrumento|1|7
+Oboe|instrumento|3|9
+Clarinete|instrumento|2|8
+Fagot|instrumento|3|10
+Trompa|instrumento|3|9|Trompa (instrumento musical)
+Trombón|instrumento|2|8
+Tuba|instrumento|2|8|Tuba
+Saxofón|instrumento|1|6
+Gaita gallega|instrumento|1|7|Gaita gallega
+Castañuelas|instrumento|1|5|Castañuelas
+Cajón flamenco|instrumento|2|8|Cajón (percusión)
+Laúd|instrumento|2|8|Laúd
+Bandurria|instrumento|2|9|Bandurria
+Balalaika|instrumento|2|9
+Banjo|instrumento|2|8
+Ukelele|instrumento|1|7
+Sitar|instrumento|3|10|Sitar
+Didyeridú|instrumento|3|9
+Xilófono|instrumento|1|6
+Zanfoña|instrumento|4|11
+Dulzaina|instrumento|3|10
+Theremín|instrumento|4|11|Theremin
+Clavecín|instrumento|3|10
+Bongó|instrumento|2|8|Bongó
+Txalaparta|instrumento|3|10
+Pandereta|instrumento|1|5
+Pitahaya|fruta|2|8|Pitahaya
+Chirimoya|fruta|2|8|Annona cherimola
+Rambután|fruta|3|9|Nephelium lappaceum
+Lichi|fruta|2|8|Litchi chinensis
+Carambola|fruta|2|8|Averrhoa carambola
+Granada|fruta|1|6|Punica granatum
+Caqui|fruta|1|7|Diospyros kaki
+Níspero|fruta|2|8|Eriobotrya japonica
+Kumquat|fruta|3|9|Kumquat
+Durián|fruta|3|9|Durio zibethinus
+Maracuyá|fruta|2|8|Passiflora edulis
+Papaya|fruta|1|7|Carica papaya
+Membrillo|fruta|2|8|Cydonia oblonga
+Chumbo|fruta|2|8|Opuntia ficus-indica
+Amapola|planta|1|6|Papaver rhoeas
+Lavanda|planta|1|7|Lavandula angustifolia
+Orquídea abejera|planta|3|9|Ophrys apifera
+Venus atrapamoscas|planta|1|6|Dionaea muscipula
+Drago canario|planta|2|8|Dracaena draco
+Baobab|planta|1|7|Adansonia digitata
+Secuoya gigante|planta|1|7|Sequoiadendron giganteum
+Flor de Pascua|planta|1|7|Euphorbia pulcherrima
+Muérdago|planta|2|8|Viscum album
+Acebo|planta|2|8|Ilex aquifolium
+Olivo|planta|1|7|Olea europaea
+Amanita matamoscas|planta|1|7|Amanita muscaria
+Diente de león|planta|1|6|Taraxacum officinale
+Edelweiss|planta|2|9|Leontopodium nivale
+Adelfa|planta|2|9|Nerium oleander
+Buganvilla|planta|1|8|Bougainvillea glabra
+Sextante|objeto|3|10
+Astrolabio|objeto|3|10
+Ábaco|objeto|1|7
+Gramófono|objeto|1|8|Gramófono
+Rueca|objeto|2|8|Rueca
+Botijo|objeto|1|6
+Máquina Enigma|objeto|2|10|Enigma (máquina)
+Metrónomo|objeto|2|9
+Péndulo de Newton|objeto|2|9|Cuna de Newton
+Diapasón|objeto|3|9
+Estetoscopio|objeto|1|7
+Sismógrafo|objeto|3|10|Sismógrafo
+Catalejo|objeto|1|7|Catalejo

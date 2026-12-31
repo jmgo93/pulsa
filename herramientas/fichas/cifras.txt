@@ -1,0 +1,48 @@
+# tema | pregunta | número | unidad | nivel | año o vacío | explicación
+España|¿Cuántos metros mide el Teide?|3715|metros|2||Es el pico más alto de España.
+España|¿Cuántos municipios tiene España, más o menos?|8132|municipios|4||Casi cinco mil tienen menos de mil vecinos.
+España|¿Cuántos metros mide de altura la Giralda, con el Giraldillo?|104|metros|3||Se sube por rampas, no por escaleras.
+Geografía|¿Cuántos metros mide el Everest?|8849|metros|2||Lo midieron de nuevo China y Nepal en 2020.
+Geografía|¿Cuántos kilómetros mide la Gran Muralla, contando todos sus tramos?|21196|kilómetros|4||Es la medida que dio China en 2012.
+Geografía|¿Cuántos países son miembros de las Naciones Unidas?|193|países|2||El último en entrar fue Sudán del Sur, en 2011.
+Geografía|¿Cuántos metros mide la torre Eiffel, con su antena?|330|metros|2||Ganó seis metros en 2022 con una antena nueva.
+Geografía|¿Cuántos metros mide el Burj Khalifa?|828|metros|2||Es el edificio más alto del mundo desde 2010.
+Geografía|¿Cuántos metros de caída tiene el Salto Ángel?|979|metros|3||Es la cascada más alta del mundo.
+Geografía|¿Cuántos kilómetros mide el Nilo?|6650|kilómetros|3||Se discute si el Amazonas es más largo.
+Ciencia e inventos|¿A cuántos kilómetros por segundo viaja la luz?|299792|kilómetros|3||Daría siete vueltas y media a la Tierra en un segundo.
+Ciencia e inventos|¿Cuántos elementos tiene la tabla periódica?|118|elementos|2||El último es el oganesón.
+Ciencia e inventos|¿A cuántos grados se funde el oro?|1064|grados|4||El hierro necesita 1.538.
+Espacio|¿A cuántos kilómetros está la Luna, de media?|384400|kilómetros|3||Cabrían en medio todos los demás planetas.
+Espacio|¿Cuántos días tarda Marte en dar la vuelta al Sol?|687|días|3||Casi dos años terrestres.
+Espacio|¿Cuántas personas han pisado la Luna?|12|personas|2|1972|Entre 1969 y 1972, todas del programa Apolo.
+Espacio|¿Cuántos kilómetros mide la Tierra por el ecuador?|40075|kilómetros|2||Eratóstenes casi lo clavó hace más de dos mil años.
+Cuerpo humano|¿Cuántos músculos tiene el cuerpo, más o menos?|650|músculos|3||Solo en la cara hay más de cuarenta.
+Cuerpo humano|¿Cuántos huesos hay en una mano, contando la muñeca?|27|huesos|3||Entre las dos manos suman más de la cuarta parte de los huesos.
+Naturaleza|¿Cuántos kilos pesa el corazón de una ballena azul, más o menos?|180|kilos|3||Late muy despacio: a veces, dos veces por minuto.
+Naturaleza|¿Cuántos meses dura el embarazo de una elefanta?|22|meses|2||Es el más largo de los mamíferos.
+Naturaleza|¿A cuántos kilómetros por hora corre un avestruz?|70|kilómetros por hora|2||Cada zancada puede medir más de tres metros.
+Naturaleza|¿Cuántos dientes tiene un perro adulto?|42|dientes|3||Un gato tiene treinta.
+Naturaleza|¿Cuántas horas al día duerme un koala, más o menos?|20|horas|2||Los eucaliptos dan muy poca energía.
+Deportes|¿Cuántos puntos metió Wilt Chamberlain en un solo partido de la NBA?|100|puntos|2|1962|Fue el 2 de marzo de 1962 y nadie lo ha igualado.
+Deportes|¿Cuántos metros mide de largo una piscina olímpica?|50|metros|1||Y tiene diez calles en los Juegos.
+Deportes|¿Cuántos centímetros de altura tiene la canasta de baloncesto?|305|centímetros|2||El aro mide cuarenta y cinco de ancho.
+Deportes|¿Cuántos goles marcó Messi en el año 2012?|91|goles|3|2012|Superó el récord de Gerd Müller, 85.
+Deportes|¿Cuántos kilómetros tiene, más o menos, el Tour de Francia actual?|3400|kilómetros|3||Se corre en veintiuna etapas.
+Historia|¿Cuántos años duró el reinado de Isabel II del Reino Unido?|70|años|2|2022|Empezó en 1952.
+Historia|¿Cuántos años duró la dictadura de Franco desde el final de la guerra?|36|años|2|1975|De 1939 a 1975.
+Historia|¿Cuántos días duró el primer viaje de Colón hasta ver tierra, desde Canarias?|36|días|3|1492|Salió de La Gomera el 6 de septiembre.
+Historia|¿Cuántos años tenía Tutankamón al morir, más o menos?|19|años|2||Había empezado a reinar siendo un niño.
+Historia|¿Cuántos marineros volvieron con Elcano en la nao Victoria?|18|marineros|3|1522|Habían salido unos doscientos cincuenta.
+Historia|¿Cuántos años duró la Segunda Guerra Mundial?|6|años|1|1945|De 1939 a 1945.
+Cine|¿Cuántos Óscar ganó «Titanic»?|11|premios|2|1997|Empató con «Ben-Hur».
+Cine|¿Cuántos minutos dura «Lo que el viento se llevó»?|238|minutos|3|1939|Casi cuatro horas, con descanso.
+Series|¿Cuántos episodios tiene «Friends»?|236|episodios|3|2004|Son diez temporadas.
+Series|¿Cuántos episodios tiene «Breaking Bad»?|62|episodios|3|2013|El elemento 62 es el samario, que se usa contra el cáncer de hueso.
+Libros|¿Cuántos capítulos tiene el «Quijote», sumando las dos partes?|126|capítulos|4|1615|Son 52 en la primera y 74 en la segunda.
+Libros|¿Cuántos sonetos publicó Shakespeare en 1609?|154|sonetos|4|1609|Muchos van dirigidos a un joven misterioso.
+Música|¿Cuántas sinfonías compuso Mozart, según la numeración clásica?|41|sinfonías|3||La última se conoce como «Júpiter».
+Música|¿Cuántas personas fueron al concierto de Queen en Live Aid, en Wembley?|72000|personas|3|1985|Tocaron unos veinte minutos.
+Comida|¿Cuántas uvas se comen en Nochevieja?|12|uvas|1||Una por campanada.
+Comida|¿Cuántas estrellas Michelin puede tener un restaurante como máximo?|3|estrellas|1||Tres significa que merece un viaje solo por comer allí.
+Videojuegos|¿Cuántos Pokémon había en la primera generación?|151|Pokémon|2|1996|El 151 es Mew y estaba escondido.
+Arte|¿Cuántos centímetros de alto mide la Gioconda?|77|centímetros|3||Mucha gente la imagina más grande.

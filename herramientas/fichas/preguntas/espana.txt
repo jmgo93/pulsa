@@ -1,0 +1,55 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cuál es el río más largo que nace y muere en España?|El Ebro|El Guadalquivir|El Júcar|El Segura|2||El Tajo es más largo, pero acaba en Portugal.
+¿Qué río pasa por Sevilla?|El Guadalquivir|El Guadiana|El Tajo|El Genil|1||El nombre viene del árabe y significa «río grande».
+¿Qué río pasa por Zaragoza?|El Ebro|El Duero|El Tajo|El Júcar|1||Desemboca en un delta en Tarragona.
+¿Qué río rodea Toledo?|El Tajo|El Duero|El Manzanares|El Guadiana|1||Hace una curva casi completa.
+¿Qué río pasa por Zamora y Oporto?|El Duero|El Miño|El Tajo|El Ebro|2||En Portugal se llama Douro.
+¿Qué río pasa por Bilbao?|El Nervión|El Bidasoa|El Urumea|El Oria|1||El Urumea pasa por San Sebastián.
+¿Cuál es la montaña más alta de España?|El Teide|El Mulhacén|El Aneto|El Naranjo de Bulnes|1||Mide 3.715 metros y es un volcán.
+¿Cuál es la montaña más alta de la Península?|El Mulhacén|El Aneto|El Veleta|El Teide|2||Está en Sierra Nevada y mide 3.479 metros.
+¿Cuál es la montaña más alta de los Pirineos?|El Aneto|El Posets|El Monte Perdido|El Mulhacén|2||Está en Huesca y mide 3.404 metros.
+¿Cuántas comunidades autónomas tiene España?|17|15|19|21|1||Y dos ciudades autónomas: Ceuta y Melilla.
+¿Cuántas provincias tiene España?|50|48|52|47|1||Castilla y León es la comunidad con más: nueve.
+¿Cuál es la comunidad autónoma más extensa?|Castilla y León|Andalucía|Castilla-La Mancha|Aragón|2||Es más grande que Portugal.
+¿Cuál es la comunidad autónoma con más habitantes?|Andalucía|Cataluña|Madrid|Comunidad Valenciana|2||Tiene más de ocho millones y medio.
+¿Cuál es la comunidad autónoma más pequeña?|Islas Baleares|La Rioja|Cantabria|Madrid|4||La Rioja tiene apenas cincuenta kilómetros cuadrados más.
+¿Qué provincia no tiene mar?|Sevilla|Granada|Lugo|Tarragona|2||Granada llega al mar por Motril.
+¿Cuál es la isla más grande de España?|Mallorca|Tenerife|Fuerteventura|Gran Canaria|1||Tenerife es la más grande de Canarias.
+¿Cuál es la más pequeña de estas islas canarias?|El Hierro|La Gomera|Lanzarote|La Palma|3||La Graciosa es más pequeña todavía, con unos setecientos vecinos.
+¿En qué isla entró en erupción un volcán en 2021?|La Palma|El Hierro|Lanzarote|Tenerife|1|2021|Estuvo activo ochenta y cinco días.
+¿Qué isla balear es famosa por sus discotecas?|Ibiza|Menorca|Formentera|Cabrera|1||Su barrio antiguo, Dalt Vila, es Patrimonio de la Humanidad.
+¿Qué mar baña Cádiz por el oeste?|El Atlántico|El Mediterráneo|El Cantábrico|El Egeo|1||El estrecho de Gibraltar separa los dos mares.
+¿En qué ciudad se celebran los sanfermines?|Pamplona|Logroño|Vitoria|Zaragoza|1||Empiezan con el chupinazo el 6 de julio.
+¿En qué ciudad se celebran las Fallas?|Valencia|Alicante|Castellón|Murcia|1||Se queman la noche del 19 de marzo, día de San José.
+¿En qué pueblo se celebra la Tomatina?|Buñol|Alcoy|Requena|Sagunto|1||Se lanzan más de cien toneladas de tomates.
+¿Qué ciudad es famosa por sus chirigotas de carnaval?|Cádiz|Sevilla|Málaga|Huelva|1||El concurso se celebra en el Teatro Falla.
+¿Qué capital celebra el carnaval más grande de España?|Santa Cruz de Tenerife|Cádiz|Badajoz|Las Palmas|2||Celia Cruz reunió allí a unas 250.000 personas en 1987.
+¿Qué día es la fiesta de la Hispanidad?|12 de octubre|6 de diciembre|1 de noviembre|15 de agosto|1||También es el día del Pilar.
+¿Qué ciudad celebra las fiestas del Pilar?|Zaragoza|Huesca|Teruel|Pamplona|1||La gente viste de flores a la Virgen.
+¿Qué fiesta sevillana llena de casetas un recinto cada primavera?|La Feria de Abril|El Rocío|La Semana Santa|El Corpus|1||Se bebe rebujito, manzanilla con refresco de lima.
+¿En qué provincia está la aldea de El Rocío?|Huelva|Sevilla|Cádiz|Córdoba|2||Llegan romeros a pie, a caballo y en carreta.
+¿Qué provincia se hizo oír con el lema «… existe»?|Teruel|Soria|Cuenca|Huesca|1|1999|Es famosa por sus amantes y su arte mudéjar.
+¿Quiénes eran los amantes de Teruel?|Diego e Isabel|Calisto y Melibea|Pedro e Inés|Juan y Juana|3||Dicen que ella murió al besarlo a él ya muerto.
+¿Qué universidad española es la más antigua en activo?|Salamanca|Alcalá de Henares|Valladolid|Santiago|2|1218|La fundó Alfonso IX en 1218.
+¿Qué animal hay que buscar en la fachada de la Universidad de Salamanca?|Una rana|Un lagarto|Un búho|Un ratón|1||Está encima de una calavera.
+¿Qué hay escondido en una puerta de la catedral de Salamanca?|Un astronauta|Un futbolista|Un robot|Un teléfono|2|1992|Lo tallaron en una restauración de 1992.
+¿Dónde nació Cervantes?|Alcalá de Henares|Toledo|Madrid|Argamasilla de Alba|1|1547|Se puede visitar su casa natal.
+¿En qué ciudad está enterrado Cristóbal Colón, según la catedral?|Sevilla|Granada|Valladolid|Cádiz|2||La República Dominicana dice que está en Santo Domingo.
+¿Qué animal está en el escudo de Madrid?|Un oso|Un león|Un toro|Un águila|1||Se apoya en un madroño.
+¿Dónde está el kilómetro cero de las carreteras españolas?|La Puerta del Sol|La Plaza Mayor|Cibeles|Atocha|1||De ahí salen las carreteras radiales.
+¿Qué animal de Osborne se ve en las carreteras?|Un toro|Un caballo|Un burro|Un lince|1|1956|Nació como anuncio de un brandy.
+¿Qué color no está en la bandera de Andalucía?|Rojo|Verde|Blanco|Todos están|1||Es verde, blanca y verde.
+¿Qué comunidad tiene en su escudo una encina con una cruz roja encima?|Aragón|Navarra|Galicia|Asturias|4||Es la cruz de Sobrarbe, sobre una encina.
+¿Qué se reparte en la lotería del 22 de diciembre como primer premio?|El Gordo|El Niño|El Reintegro|La Primitiva|1||Los números los cantan los niños de San Ildefonso.
+¿Cómo se llama el tren de alta velocidad español?|AVE|TGV|ICE|TALGO|1|1992|El primero unió Madrid y Sevilla.
+¿Qué calzado de esparto es típico del verano español?|Las alpargatas|Los zuecos|Las chirucas|Las abarcas de goma|1||Las abarcas menorquinas son de cuero.
+¿En qué ciudad está el Museo Nacional de Arte Romano?|Mérida|Tarragona|Itálica|Segovia|2|1986|El edificio es de Rafael Moneo.
+¿Qué ciudad se llamaba Tarraco?|Tarragona|Barcelona|Terrassa|Tarazona|1||Fue capital de media Hispania.
+¿Qué ciudad se llamaba Hispalis?|Sevilla|Córdoba|Cádiz|Cartagena|2||Por eso a los sevillanos también se les llama hispalenses.
+¿Qué ciudad se llamaba Caesaraugusta?|Zaragoza|Mérida|Astorga|Lugo|2||De ese nombre, dicho muchas veces, salió Zaragoza.
+¿Qué ciudad se llamaba Pompaelo?|Pamplona|Palencia|Pontevedra|Plasencia|3||La fundó Pompeyo.
+¿Con qué país tiene España la frontera más larga?|Portugal|Francia|Marruecos|Andorra|1||La llaman la Raya y mide más de 1.200 kilómetros.
+¿Qué baile sin letra es típico de Cataluña y se hace en corro?|La sardana|La jota|La muñeira|El fandango|1||La muñeira es gallega.
+¿Qué se levanta en Cataluña con personas subidas unas sobre otras?|Un castell|Un aurresku|Un paso|Una falla|1||Lo corona un niño con casco, el «enxaneta».
+¿Cómo se llama el silbo con el que se hablan en una isla canaria?|Silbo gomero|Silbo majorero|Silbo conejero|Chácaras|2||Se oye a varios kilómetros entre los barrancos.
+¿Qué valle de Cáceres se llena de cerezos en flor?|El valle del Jerte|Las Hurdes|La Vera|Monfragüe|1||Es a finales de marzo o principios de abril.

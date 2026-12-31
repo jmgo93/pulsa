@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { transform as swc } from '@swc/core';
 import { build, transform } from 'esbuild';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { preguntas, textos } from './textos.mjs';
+import { paginaCreditos } from './creditos.mjs';
+import { deEnciclopedia, preguntas, textos } from './textos.mjs';
 
 const f = 'node_modules/@fontsource/';
 /* El .woff es la misma letra en el formato de antes: Chromium 38 dice que entiende woff2, pero es un borrador anterior. Está convertida una vez, con fontTools. */
@@ -43,12 +44,14 @@ await Promise.all([
 for (const a of readdirSync('paginas')) copyFileSync(`paginas/${a}`, `sitio/${a}`);
 for (const a of readdirSync('publico').filter((x) => /\.(css|woff2?|mp4|webm|svg)$/.test(x))) copyFileSync(`publico/${a}`, `sitio/${a}`);
 writeFileSync('sitio/preguntas.json', JSON.stringify(preguntas()));
+for (const a of ['sitio', 'publico']) writeFileSync(`${a}/fotos.html`, paginaCreditos(preguntas()));
 writeFileSync('sitio/.nojekyll', '');
 
-/* Las voces van en un tomo por ritmo. Lo que no esté grabado lo lee el navegador, si puede. */
+/* Las voces van en un tomo por ritmo, y las de la enciclopedia, en uno por tema. Lo que no esté grabado lo lee el navegador, si puede. */
 const indice = existsSync('voz/indice.json') ? JSON.parse(readFileSync('voz/indice.json', 'utf8')) : {};
 for (const a of existsSync('voz') ? readdirSync('voz') : []) copyFileSync(`voz/${a}`, a === 'indice.json' ? 'sitio/voz.json' : `sitio/voz-${a}`);
-const faltan = (await textos()).filter((t) => !indice[t]);
+const mas = existsSync('voz/enciclopedia.json') ? JSON.parse(readFileSync('voz/enciclopedia.json', 'utf8')).textos : {};
+const faltan = [...(await textos()).filter((t) => !indice[t]), ...Object.values(await deEnciclopedia()).flat().filter((t) => !mas[t])];
 if (faltan.length) {
   console.warn(`Sin voz grabada: ${faltan.length} textos (por ejemplo, «${faltan[0]}»). Grábalos con herramientas/genera_voz.py`);
   if (process.argv.includes('--estricto')) process.exit(1);

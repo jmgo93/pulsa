@@ -1,0 +1,290 @@
+# título en España | año | dirección | grupo | nivel | pista
+# grupos: a animación, s superhéroes, f fantasía y ciencia ficción, t miedo e intriga, h comedia, d drama y amor, x acción y aventuras, e española
+Tiburón|1975|Steven Spielberg|x|1|Un enorme escualo siembra el pánico en las playas de la isla de Amity.
+E.T., el extraterrestre|1982|Steven Spielberg|f|1|Un niño esconde en su armario a un visitante que solo quiere llamar a su casa.
+Parque Jurásico|1993|Steven Spielberg|x|1|Un millonario clona dinosaurios para llenar una isla de turistas.
+La lista de Schindler|1993|Steven Spielberg|d|2|Un empresario alemán salva a más de mil judíos dándoles trabajo en su fábrica.
+Salvar al soldado Ryan|1998|Steven Spielberg|x|2|Tras el desembarco de Normandía, un pelotón busca al único hermano que queda vivo.
+En busca del arca perdida|1981|Steven Spielberg|x|2|Un arqueólogo con látigo y sombrero compite con los nazis por un cofre sagrado.
+Atrápame si puedes|2002|Steven Spielberg|h|2|Un joven estafador se hace pasar por piloto, médico y abogado mientras el FBI lo persigue.
+La terminal|2004|Steven Spielberg|h|3|Un viajero se queda a vivir en un aeropuerto porque su país ha dejado de existir.
+Titanic|1997|James Cameron|d|1|Un dibujante sin un céntimo y una joven rica se enamoran en un viaje que acaba en el hielo.
+Avatar|2009|James Cameron|f|1|Un exmarine paralítico maneja un cuerpo azul en la luna Pandora.
+Terminator|1984|James Cameron|f|1|Una máquina del futuro viaja a 1984 para matar a Sarah Connor.
+Aliens, el regreso|1986|James Cameron|f|3|La teniente Ripley vuelve con un grupo de marines a la colonia de las criaturas.
+Forrest Gump|1994|Robert Zemeckis|d|1|Un hombre cuenta su vida en el banco de una parada de autobús con una caja de bombones.
+Regreso al futuro|1985|Robert Zemeckis|f|1|Un chaval viaja a 1955 en un DeLorean y casi impide que sus padres se conozcan.
+Náufrago|2000|Robert Zemeckis|d|1|Un empleado de mensajería sobrevive años en una isla con un balón llamado Wilson.
+¿Quién engañó a Roger Rabbit?|1988|Robert Zemeckis|h|2|Un detective que odia a los dibujos animados investiga un crimen en el que acusan a un conejo.
+El padrino|1972|Francis Ford Coppola|d|1|Don Vito Corleone hace a sus rivales ofertas que no podrán rechazar.
+Apocalypse Now|1979|Francis Ford Coppola|d|3|Un capitán remonta un río en plena guerra de Vietnam para acabar con el coronel Kurtz.
+Pulp Fiction|1994|Quentin Tarantino|x|2|Dos matones hablan de hamburguesas y un gánster les encarga cuidar de su mujer, Mia.
+Reservoir Dogs|1992|Quentin Tarantino|x|3|Unos ladrones con nombres de colores sospechan que hay un policía entre ellos.
+Malditos bastardos|2009|Quentin Tarantino|x|3|Un comando de soldados judíos caza nazis en la Francia ocupada.
+Django desencadenado|2012|Quentin Tarantino|x|3|Un esclavo liberado se hace cazarrecompensas para rescatar a su mujer.
+Kill Bill: Volumen 1|2003|Quentin Tarantino|x|2|Una novia con mono amarillo y catana se venga de quienes la dejaron en coma.
+Gladiator|2000|Ridley Scott|x|1|Un general romano traicionado busca venganza en la arena del Coliseo.
+Alien, el octavo pasajero|1979|Ridley Scott|f|2|La tripulación de la nave Nostromo descubre que algo ha subido a bordo.
+Blade Runner|1982|Ridley Scott|f|2|Un policía persigue replicantes en una ciudad donde nunca deja de llover.
+Marte|2015|Ridley Scott|f|2|Un astronauta abandonado cultiva patatas a millones de kilómetros de la Tierra.
+Thelma & Louise|1991|Ridley Scott|d|3|Dos amigas salen de fin de semana en un descapotable y acaban huyendo de la policía.
+Matrix|1999|Lana Wachowski|f|1|Un pirata informático elige entre una pastilla roja y una azul.
+El caballero oscuro|2008|Christopher Nolan|s|2|El Joker quiere demostrar que toda Gotham puede volverse tan loca como él.
+Origen|2010|Christopher Nolan|f|2|Un equipo de ladrones entra en los sueños ajenos para plantar una idea.
+Interstellar|2014|Christopher Nolan|f|2|Un piloto deja a sus hijos para buscar un nuevo hogar a través de un agujero de gusano.
+Memento|2000|Christopher Nolan|t|4|Un hombre sin memoria reciente se tatúa pistas para encontrar al asesino de su mujer.
+Dunkerque|2017|Christopher Nolan|x|3|Miles de soldados aliados esperan en una playa a que alguien los saque de allí.
+Oppenheimer|2023|Christopher Nolan|d|2|Un físico dirige el proyecto que fabricó la primera bomba atómica.
+El silencio de los corderos|1991|Jonathan Demme|t|2|Una alumna del FBI pide ayuda a un psiquiatra caníbal para cazar a un asesino.
+Seven|1995|David Fincher|t|2|Dos policías siguen a un asesino que castiga los pecados capitales.
+El club de la lucha|1999|David Fincher|d|2|La primera regla es no hablar de ello. La segunda, tampoco.
+La red social|2010|David Fincher|d|2|Un estudiante de Harvard crea una web que acaba con millones de amigos y varios pleitos.
+Cadena perpetua|1994|Frank Darabont|d|2|Un banquero inocente excava durante años detrás de un póster en la cárcel de Shawshank.
+La milla verde|1999|Frank Darabont|d|2|Un preso gigantesco condenado a muerte tiene el don de curar.
+El rey león|1994|Rob Minkoff|a|1|Un cachorro huye tras la muerte de su padre y aprende a vivir sin preocupaciones.
+La sirenita|1989|Ron Clements|a|1|Una princesa del mar cambia su voz por un par de piernas.
+Aladdín|1992|Ron Clements|a|1|Un ladronzuelo encuentra una lámpara y pide ser príncipe.
+Hércules|1997|Ron Clements|a|1|Un muchacho fortísimo entrena con un sátiro para volver al Olimpo.
+Vaiana|2016|Ron Clements|a|1|La hija del jefe de una isla cruza el océano para devolver un corazón de piedra verde.
+La bella y la bestia|1991|Gary Trousdale|a|1|Una joven lectora ocupa el lugar de su padre en un castillo con muebles que hablan.
+Mulán|1998|Tony Bancroft|a|1|Una chica se hace pasar por hombre para ir a la guerra en lugar de su padre.
+Pocahontas|1995|Mike Gabriel|a|1|La hija de un jefe indio se enamora de un colono inglés llamado John Smith.
+Tarzán|1999|Kevin Lima|a|1|Un niño criado por gorilas descubre que hay otros como él.
+Lilo y Stitch|2002|Chris Sanders|a|1|Una niña hawaiana adopta un perro azul que en realidad es un experimento extraterrestre.
+Enredados|2010|Byron Howard|a|1|Una chica con veinte metros de melena mágica sale por fin de su torre.
+Zootrópolis|2016|Byron Howard|a|1|Una coneja policía y un zorro timador investigan desapariciones en una ciudad de animales.
+Frozen|2013|Jennifer Lee|a|1|Una reina congela su país sin querer y su hermana va a buscarla.
+Encanto|2021|Byron Howard|a|1|En una familia colombiana con poderes, solo Mirabel no tiene ninguno.
+Dumbo|1941|Ben Sharpsteen|a|1|Un pequeño elefante del que todos se ríen descubre que puede volar.
+Bambi|1942|David Hand|a|1|Un cervatillo aprende a vivir en el bosque con un conejo llamado Tambor.
+Peter Pan|1953|Hamilton Luske|a|1|Wendy y sus hermanos vuelan a un país donde los niños no crecen.
+La dama y el vagabundo|1955|Hamilton Luske|a|1|Dos perros de mundos distintos comparten un plato de espaguetis.
+101 dálmatas|1961|Wolfgang Reitherman|a|1|Una mujer malvada quiere hacerse un abrigo con un montón de cachorros.
+El libro de la selva|1967|Wolfgang Reitherman|a|1|Un niño criado por lobos hace amistad con un oso y una pantera.
+Los Aristogatos|1970|Wolfgang Reitherman|a|1|Un mayordomo abandona a una gata y a sus crías para quedarse con una herencia en París.
+Toy Story|1995|John Lasseter|a|1|Un vaquero de trapo se pone celoso del nuevo muñeco espacial.
+Bichos: Una aventura en miniatura|1998|John Lasseter|a|2|Una hormiga busca guerreros para defenderse de los saltamontes y vuelve con un circo.
+Cars|2006|John Lasseter|a|1|Un coche de carreras presumido acaba perdido en Radiador Springs.
+Monstruos, S. A.|2001|Pete Docter|a|1|Dos trabajadores que asustan niños para producir energía se encuentran con una niña.
+Buscando a Nemo|2003|Andrew Stanton|a|1|Un pez payaso cruza el océano con una pez azul muy despistada.
+Los Increíbles|2004|Brad Bird|a|1|Una familia de superhéroes jubilados intenta llevar una vida normal.
+Ratatouille|2007|Brad Bird|a|1|Una rata cocina escondida bajo el gorro de un pinche en París.
+WALL·E|2008|Andrew Stanton|a|1|Un robot que compacta basura se enamora de otra robot blanca y brillante.
+Up|2009|Pete Docter|a|1|Un viudo gruñón viaja a Sudamérica con su casa colgada de miles de globos.
+Del revés|2015|Pete Docter|a|1|Alegría, Tristeza, Ira, Asco y Miedo viven en la cabeza de una niña.
+Coco|2017|Lee Unkrich|a|1|Un niño mexicano que quiere ser músico acaba en la Tierra de los Muertos.
+Soul|2020|Pete Docter|a|2|Un profesor de música cae por una alcantarilla el día de su gran concierto.
+Shrek|2001|Andrew Adamson|a|1|Un ogro va a rescatar a una princesa para que le devuelvan su ciénaga.
+Madagascar|2005|Eric Darnell|a|1|Cuatro animales del zoo de Nueva York naufragan en una isla llena de lémures.
+Kung Fu Panda|2008|Mark Osborne|a|1|Un oso torpe que vende fideos resulta ser el Guerrero Dragón.
+Cómo entrenar a tu dragón|2010|Dean DeBlois|a|1|Un joven vikingo se hace amigo de la bestia que debía matar.
+Ice Age: La edad de hielo|2002|Chris Wedge|a|1|Un mamut, un perezoso y un tigre dientes de sable cuidan de un bebé humano.
+Gru, mi villano favorito|2010|Pierre Coffin|a|1|Un malvado que quiere robar la Luna adopta a tres niñas.
+El viaje de Chihiro|2001|Hayao Miyazaki|a|2|Una niña trabaja en una casa de baños para espíritus después de que sus padres se conviertan en cerdos.
+Mi vecino Totoro|1988|Hayao Miyazaki|a|2|Dos hermanas se mudan al campo y conocen a un espíritu del bosque enorme y peludo.
+La princesa Mononoke|1997|Hayao Miyazaki|a|3|Un joven maldito encuentra a una chica criada por lobos que defiende el bosque.
+La tumba de las luciérnagas|1988|Isao Takahata|a|4|Dos hermanos japoneses intentan sobrevivir solos al final de la Segunda Guerra Mundial.
+Pesadilla antes de Navidad|1993|Henry Selick|a|2|El rey de Halloween decide organizar otra fiesta y secuestra a Papá Noel.
+Los mundos de Coraline|2009|Henry Selick|a|3|Una niña encuentra tras una puerta otra casa donde su madre tiene botones por ojos.
+Chicken Run: Evasión en la granja|2000|Nick Park|a|2|Unas gallinas planean fugarse antes de acabar en una empanada.
+El príncipe de Egipto|1998|Simon Wells|a|2|Un musical de dibujos cuenta cómo Moisés sacó a su pueblo de la esclavitud.
+Los Simpson: la película|2007|David Silverman|a|1|Encierran Springfield bajo una cúpula de cristal por culpa de un cerdo.
+Star Wars: una nueva esperanza|1977|George Lucas|f|1|Un granjero, un contrabandista y una princesa destruyen la Estrella de la Muerte.
+El Imperio contraataca|1980|Irvin Kershner|f|2|Un villano de casco negro le confiesa al héroe que es su padre.
+El Señor de los Anillos: la Comunidad del Anillo|2001|Peter Jackson|f|1|Nueve compañeros salen de Rivendel para destruir una joya en un volcán.
+King Kong|2005|Peter Jackson|x|2|Un gorila gigante sube al Empire State con una actriz en la mano.
+Harry Potter y la piedra filosofal|2001|Chris Columbus|f|1|Un huérfano recibe una carta y se sube a un tren en el andén nueve y tres cuartos.
+Solo en casa|1990|Chris Columbus|h|1|Un niño olvidado por su familia en Navidad llena la vivienda de trampas para ladrones.
+Señora Doubtfire|1993|Chris Columbus|h|2|Un padre divorciado se disfraza de niñera para ver a sus hijos.
+Piratas del Caribe: la maldición de la Perla Negra|2003|Gore Verbinski|x|1|El capitán Jack Sparrow quiere recuperar un barco lleno de esqueletos.
+Los Vengadores|2012|Joss Whedon|s|1|Nick Furia reúne a varios héroes para frenar a Loki en Nueva York.
+Iron Man|2008|Jon Favreau|s|1|Un fabricante de armas secuestrado se construye una armadura para escapar.
+Spider-Man|2002|Sam Raimi|s|1|A un estudiante tímido le pica una araña y acaba besando a una chica boca abajo.
+Black Panther|2018|Ryan Coogler|s|1|El rey T'Challa protege los secretos de Wakanda.
+Deadpool|2016|Tim Miller|s|2|Un mercenario de traje rojo habla con el público y no se calla ni debajo del agua.
+Guardianes de la Galaxia|2014|James Gunn|s|1|Un mapache, un árbol, una asesina, un bruto y un ladrón salvan el universo.
+Wonder Woman|2017|Patty Jenkins|s|1|Una princesa amazona deja su isla para acabar con la Primera Guerra Mundial.
+Joker|2019|Todd Phillips|s|2|Un payaso fracasado que ríe sin querer pierde la cabeza en Gotham.
+Batman|1989|Tim Burton|s|2|Michael Keaton se pone la capa para enfrentarse a Jack Nicholson.
+Eduardo Manostijeras|1990|Tim Burton|d|1|Un joven pálido con cuchillas por dedos se hace famoso cortando setos y melenas.
+Charlie y la fábrica de chocolate|2005|Tim Burton|h|1|Cinco niños encuentran un billete dorado y visitan a Willy Wonka.
+Casablanca|1942|Michael Curtiz|d|2|Rick regenta un café en Marruecos y vuelve a encontrarse con Ilsa.
+Lo que el viento se llevó|1939|Victor Fleming|d|2|Scarlett O'Hara jura que nunca volverá a pasar hambre.
+El mago de Oz|1939|Victor Fleming|f|1|Un tornado se lleva a Dorothy a un país con un camino de baldosas amarillas.
+Ciudadano Kane|1941|Orson Welles|d|3|Un periodista intenta averiguar qué quiso decir un magnate al morir: «Rosebud».
+¡Qué bello es vivir!|1946|Frank Capra|d|3|Un ángel enseña a un hombre desesperado cómo sería el mundo sin él, en plena Nochebuena.
+Cantando bajo la lluvia|1952|Stanley Donen|h|2|Unas estrellas del cine mudo se enfrentan a la llegada del sonoro.
+Con faldas y a lo loco|1959|Billy Wilder|h|2|Dos músicos huyen de la mafia vestidos de mujer en una orquesta de señoritas.
+El apartamento|1960|Billy Wilder|h|4|Un oficinista presta su piso a los jefes para sus aventuras y así va ascendiendo.
+Psicosis|1960|Alfred Hitchcock|t|1|Una mujer se da la peor ducha de su vida en el motel Bates.
+Los pájaros|1963|Alfred Hitchcock|t|1|Gaviotas y cuervos atacan sin motivo un pueblo de la costa.
+La ventana indiscreta|1954|Alfred Hitchcock|t|3|Un fotógrafo con la pierna escayolada cree que un vecino ha matado a su mujer.
+Vértigo|1958|Alfred Hitchcock|t|3|Un detective con miedo a las alturas se obsesiona con una mujer en San Francisco.
+Con la muerte en los talones|1959|Alfred Hitchcock|t|3|Confunden a un publicista con un espía y lo persigue una avioneta por el campo.
+Ben-Hur|1959|William Wyler|x|2|Un noble judío condenado a galeras se venga en una carrera de cuadrigas.
+Vacaciones en Roma|1953|William Wyler|h|3|Una princesa se escapa de sus obligaciones y recorre la ciudad en Vespa con un periodista.
+Desayuno con diamantes|1961|Blake Edwards|d|2|Holly Golightly mira escaparates de joyas con un cruasán en la mano.
+West Side Story|1961|Robert Wise|d|2|Los Jets y los Sharks se pelean por las calles de Nueva York mientras Tony y María se enamoran.
+Sonrisas y lágrimas|1965|Robert Wise|d|2|Una novicia enseña a cantar a los siete hijos del capitán Von Trapp.
+Mary Poppins|1964|Robert Stevenson|h|1|Una niñera llega volando con un paraguas y un bolso sin fondo.
+Doctor Zhivago|1965|David Lean|d|3|Un médico y poeta ama a Lara en medio de la Revolución rusa.
+Lawrence de Arabia|1962|David Lean|x|3|Un oficial británico une a las tribus del desierto contra los turcos.
+El puente sobre el río Kwai|1957|David Lean|x|3|Unos prisioneros británicos construyen una vía para los japoneses mientras silban.
+El bueno, el feo y el malo|1966|Sergio Leone|x|2|Tres pistoleros buscan un tesoro enterrado en un cementerio que se rodó en Burgos.
+Por un puñado de dólares|1964|Sergio Leone|x|3|Un pistolero sin nombre se pone al servicio de dos bandas rivales para enfrentarlas.
+2001: Una odisea del espacio|1968|Stanley Kubrick|f|2|El ordenador HAL 9000 se rebela contra los astronautas de su nave.
+La naranja mecánica|1971|Stanley Kubrick|d|3|Un joven violento que adora a Beethoven se somete a una terapia para odiar la violencia.
+El resplandor|1980|Stanley Kubrick|t|1|Un escritor cuida de un hotel vacío en invierno y se vuelve loco con un hacha.
+La chaqueta metálica|1987|Stanley Kubrick|d|3|Un sargento grita sin parar a los reclutas antes de que los manden a Vietnam.
+Tiempos modernos|1936|Charles Chaplin|h|2|Un obrero aprieta tuercas tan deprisa que acaba dentro de los engranajes.
+El gran dictador|1940|Charles Chaplin|h|2|Un barbero judío se parece demasiado al tirano de Tomania.
+Nosferatu|1922|Friedrich Wilhelm Murnau|t|4|Un vampiro calvo y de uñas larguísimas llega en barco en una película muda alemana.
+Metrópolis|1927|Fritz Lang|f|4|En una película muda, una mujer robot revoluciona a los obreros que viven bajo la ciudad.
+Viaje a la Luna|1902|Georges Méliès|f|3|Unos astrónomos disparan una nave que se clava en un ojo de nuestro satélite.
+Taxi Driver|1976|Martin Scorsese|d|2|Un conductor insomne se mira al espejo y pregunta: «¿Hablas conmigo?».
+Toro salvaje|1980|Martin Scorsese|d|3|Robert De Niro engordó casi treinta kilos para ser el boxeador Jake LaMotta.
+Uno de los nuestros|1990|Martin Scorsese|d|3|Henry Hill cuenta cómo pasó de chico de los recados a gánster.
+El lobo de Wall Street|2013|Martin Scorsese|h|2|Un corredor de bolsa se hace rico estafando y vive entre fiestas y yates.
+Shutter Island|2010|Martin Scorsese|t|3|Dos agentes buscan a una paciente desaparecida en un manicomio rodeado de mar.
+Rocky|1976|John G. Avildsen|d|1|Un boxeador de barrio de Filadelfia sube corriendo unas escaleras muy famosas.
+Karate Kid|1984|John G. Avildsen|x|1|Un chico aprende a defenderse dando cera y puliendo cera.
+Alguien voló sobre el nido del cuco|1975|Miloš Forman|d|3|Un preso se finge loco y planta cara a la enfermera Ratched.
+Amadeus|1984|Miloš Forman|d|3|Salieri confiesa que la envidia le hizo odiar al músico más brillante de Viena.
+El exorcista|1973|William Friedkin|t|1|Dos sacerdotes intentan ayudar a una niña a la que le gira la cabeza.
+Poltergeist|1982|Tobe Hooper|t|2|Una niña habla con la tele y anuncia: «Ya están aquí».
+Halloween|1978|John Carpenter|t|2|Michael Myers se escapa del psiquiátrico y vuelve a su pueblo con una máscara blanca.
+Pesadilla en Elm Street|1984|Wes Craven|t|2|Un hombre quemado con cuchillas en el guante mata a los jóvenes mientras duermen.
+Scream|1996|Wes Craven|t|2|Un asesino con careta de fantasma llama por teléfono y pregunta por películas de miedo.
+Saw|2004|James Wan|t|2|Dos hombres despiertan encadenados en un baño y alguien les propone un juego.
+El sexto sentido|1999|M. Night Shyamalan|t|1|Un niño le confiesa a su psicólogo que a veces ve muertos.
+El proyecto de la bruja de Blair|1999|Daniel Myrick|t|3|Tres estudiantes desaparecen en un bosque y alguien encuentra sus cintas de vídeo.
+Los cazafantasmas|1984|Ivan Reitman|h|1|Tres científicos en paro montan un negocio para atrapar espectros en Nueva York.
+Gremlins|1984|Joe Dante|h|1|No hay que mojarlo, ni darle luz, ni dejarle comer después de medianoche.
+Atrapado en el tiempo|1993|Harold Ramis|h|2|Un hombre del tiempo vive una y otra vez el día de la marmota.
+La máscara|1994|Chuck Russell|h|1|Un empleado de banca tímido encuentra una careta que lo vuelve verde y gamberro.
+El show de Truman|1998|Peter Weir|d|2|Un hombre descubre que su vida es un programa de televisión y su pueblo, un plató.
+El club de los poetas muertos|1989|Peter Weir|d|2|Un profesor de literatura anima a sus alumnos a subirse a las mesas y aprovechar el momento.
+La vida es bella|1997|Roberto Benigni|d|1|Un padre convence a su hijo de que el campo de concentración es un juego.
+Cinema Paradiso|1988|Giuseppe Tornatore|d|3|Un niño siciliano aprende el oficio de proyeccionista con su amigo Alfredo.
+Amélie|2001|Jean-Pierre Jeunet|d|2|Una camarera de Montmartre se dedica a arreglar en secreto la vida de los demás.
+Intocable|2011|Olivier Nakache|h|2|Un millonario tetrapléjico contrata de cuidador a un joven de barrio.
+Parásitos|2019|Bong Joon-ho|t|2|Una familia que vive en un semisótano se va colocando en la casa de unos ricos.
+Los siete samuráis|1954|Akira Kurosawa|x|4|Unos campesinos japoneses contratan guerreros para defenderse de los bandidos.
+Tigre y dragón|2000|Ang Lee|x|3|Unos guerreros chinos saltan sobre los tejados tras una espada robada.
+Brokeback Mountain|2005|Ang Lee|d|2|Dos vaqueros que cuidan ovejas en la montaña se enamoran.
+La vida de Pi|2012|Ang Lee|x|2|Un chico naufraga y comparte el bote con un tigre de Bengala.
+Pretty Woman|1990|Garry Marshall|d|1|Un ricachón contrata a una prostituta de Hollywood Boulevard y la lleva de compras.
+Ghost|1990|Jerry Zucker|d|1|Un hombre asesinado protege a su novia, ceramista, con ayuda de una vidente.
+Dirty Dancing|1987|Emile Ardolino|d|1|Un profesor de baile asegura que nadie arrincona a Baby.
+Grease|1978|Randal Kleiser|d|1|Danny y Sandy tuvieron un amor de verano y se reencuentran en el instituto Rydell.
+Fiebre del sábado noche|1977|John Badham|d|2|Tony Manero vive para la pista de la discoteca con su traje blanco.
+Notting Hill|1999|Roger Michell|d|2|Una estrella de cine entra en la librería de un inglés tímido.
+Love Actually|2003|Richard Curtis|d|2|Varias historias de amor se cruzan en Londres en Navidad, con carteles en la puerta.
+Mamma Mia!|2008|Phyllida Lloyd|h|1|Una novia invita a su boda en una isla griega a sus tres posibles padres.
+El diablo viste de Prada|2006|David Frankel|h|1|Una periodista novata sufre a la temible directora de una revista de moda.
+La La Land|2016|Damien Chazelle|d|2|Una aspirante a actriz y un pianista de jazz bailan sobre las colinas de Los Ángeles.
+Whiplash|2014|Damien Chazelle|d|3|Un joven batería sangra por los dedos bajo los gritos de su profesor.
+El guardaespaldas|1992|Mick Jackson|d|1|Kevin Costner protege a una cantante de las amenazas de un admirador.
+Bailando con lobos|1990|Kevin Costner|x|2|Un teniente se queda solo en la frontera y acaba viviendo con los sioux.
+Braveheart|1995|Mel Gibson|x|2|William Wallace lleva la cara pintada de azul en su guerra contra los ingleses.
+Rain Man|1988|Barry Levinson|d|2|Un vendedor de coches descubre que tiene un hermano autista que cuenta cartas en el casino.
+Top Gun|1986|Tony Scott|x|1|Maverick compite por ser el mejor piloto de caza de su promoción.
+Misión: imposible|1996|Brian De Palma|x|1|Ethan Hunt baja colgado de un cable a una sala con sensores en el suelo.
+El precio del poder|1983|Brian De Palma|x|2|Tony Montana pasa de refugiado cubano a rey de la droga en Miami.
+La jungla de cristal|1988|John McTiernan|x|1|El policía John McClane se enfrenta descalzo a unos terroristas en un rascacielos.
+Depredador|1987|John McTiernan|x|2|Un cazador invisible persigue a unos soldados por la selva.
+RoboCop|1987|Paul Verhoeven|x|2|Un policía de Detroit muere y vuelve al trabajo con cuerpo de metal.
+Instinto básico|1992|Paul Verhoeven|t|2|Una escritora sospechosa de asesinato cruza las piernas en un interrogatorio.
+Speed: Máxima potencia|1994|Jan de Bont|x|2|Un autobús estallará si baja de ochenta kilómetros por hora.
+Men in Black (Hombres de negro)|1997|Barry Sonnenfeld|h|1|Dos agentes trajeados vigilan a los extraterrestres y borran la memoria a los testigos.
+Independence Day|1996|Roland Emmerich|f|2|Naves enormes destruyen la Casa Blanca y el presidente se sube a un caza.
+Armageddon|1998|Michael Bay|f|2|Unos perforadores de petróleo viajan a un asteroide para volarlo.
+El quinto elemento|1997|Luc Besson|f|2|Un taxista del futuro recoge a una joven de pelo naranja con un multipase.
+El profesional (Léon)|1994|Luc Besson|x|3|Un asesino a sueldo que cuida una planta acoge a su vecina de doce años.
+Trainspotting|1996|Danny Boyle|d|3|Un grupo de amigos de Edimburgo se engancha a la heroína y Renton huye por Princes Street.
+Slumdog Millionaire|2008|Danny Boyle|d|2|Un chico de los suburbios de Bombay está a una pregunta de ganar un concurso.
+Billy Elliot (Quiero bailar)|2000|Stephen Daldry|d|1|El hijo de un minero cambia los guantes de boxeo por las zapatillas de ballet.
+The Full Monty|1997|Peter Cattaneo|h|2|Unos obreros en paro de Sheffield ensayan un estriptis.
+La vida de Brian|1979|Terry Jones|h|2|Confunden con el Mesías a un vecino que nació en el establo de al lado.
+Una mente maravillosa|2001|Ron Howard|d|2|El matemático John Nash oye voces y acaba ganando el Nobel.
+El código Da Vinci|2006|Ron Howard|t|1|Un profesor de simbología investiga un asesinato en el Louvre.
+Los juegos del hambre|2012|Gary Ross|f|1|Katniss se ofrece voluntaria en lugar de su hermana y tendrá que matar o morir.
+Crepúsculo|2008|Catherine Hardwicke|f|1|Bella se enamora de un compañero de clase que brilla al sol.
+300|2006|Zack Snyder|x|2|Unos pocos espartanos frenan al ejército persa en las Termópilas.
+Troya|2004|Wolfgang Petersen|x|2|Brad Pitt es Aquiles en una guerra con caballo de madera incluido.
+La historia interminable|1984|Wolfgang Petersen|f|1|Un niño lee en un desván las aventuras de Atreyu y del dragón Fújur.
+Dentro del laberinto|1986|Jim Henson|f|3|David Bowie es el rey de los goblins y se lleva a un bebé.
+Los Goonies|1985|Richard Donner|x|1|Una pandilla sigue el mapa de Willy el Tuerto por unas cuevas.
+Superman|1978|Richard Donner|s|1|Christopher Reeve trabaja de periodista y se cambia de ropa en una puerta giratoria.
+Cuenta conmigo|1986|Rob Reiner|d|3|Cuatro chicos caminan por la vía del tren para ver un cadáver.
+La princesa prometida|1987|Rob Reiner|f|2|Íñigo Montoya busca al hombre de seis dedos que mató a su padre.
+Desafío total|1990|Paul Verhoeven|f|2|Un obrero que sueña con Marte descubre que sus recuerdos son falsos.
+Jumanji|1995|Joe Johnston|x|1|Unos hermanos tiran los dados y la selva entera se mete en su casa.
+Mad Max: Furia en la carretera|2015|George Miller|x|2|Imperator Furiosa huye por el desierto en un camión enorme.
+Dune|2021|Denis Villeneuve|f|2|La familia Atreides llega a un planeta de arena lleno de gusanos gigantes.
+La llegada|2016|Denis Villeneuve|f|3|Una lingüista intenta entender los círculos de tinta de unos visitantes.
+Gravity|2013|Alfonso Cuarón|f|2|Una astronauta queda a la deriva tras una lluvia de basura espacial.
+Roma|2018|Alfonso Cuarón|d|3|Cleo trabaja como empleada en una casa de la capital de México, en blanco y negro.
+La forma del agua|2017|Guillermo del Toro|f|2|Una limpiadora muda se enamora de un ser anfibio encerrado en un laboratorio.
+El renacido|2015|Alejandro González Iñárritu|x|2|Un trampero sobrevive al ataque de una osa y sale en busca de venganza.
+12 años de esclavitud|2013|Steve McQueen|d|3|Un violinista negro y libre es secuestrado y vendido en el sur de Estados Unidos.
+El discurso del rey|2010|Tom Hooper|d|2|Un monarca tartamudo tiene que dirigirse por radio a su país.
+Bohemian Rhapsody|2018|Bryan Singer|d|1|La película cuenta la vida de Freddie Mercury hasta el concierto Live Aid.
+Sospechosos habituales|1995|Bryan Singer|t|3|Un tullido cuenta a la policía la leyenda de Keyser Söze.
+Barbie|2023|Greta Gerwig|h|1|Una muñeca perfecta empieza a pensar en la muerte y se va al mundo real.
+Todo a la vez en todas partes|2022|Daniel Kwan|f|3|La dueña de una lavandería salta entre universos para salvarlos a todos.
+El gran Lebowski|1998|Joel Coen|h|3|El Nota solo quiere que alguien le pague la alfombra.
+No es país para viejos|2007|Joel Coen|t|3|Javier Bardem decide quién vive a cara o cruz.
+Fargo|1996|Joel Coen|t|3|Una policía embarazada investiga un secuestro que sale fatal en plena nieve.
+El gran hotel Budapest|2014|Wes Anderson|h|3|Un conserje perfumado hereda un cuadro y huye con su botones.
+Annie Hall|1977|Woody Allen|h|3|Un cómico neurótico de Nueva York repasa por qué acabó su romance con una cantante.
+Midnight in Paris|2011|Woody Allen|h|3|Un escritor pasea de noche y aparece en los años veinte, con Hemingway y Picasso.
+Million Dollar Baby|2004|Clint Eastwood|d|2|Una camarera convence a un viejo entrenador para que la haga boxeadora.
+Gran Torino|2008|Clint Eastwood|d|3|Un viudo gruñón defiende su coche y acaba defendiendo a sus vecinos.
+Sin perdón|1992|Clint Eastwood|x|3|Un pistolero retirado que cría cerdos acepta un último encargo.
+Memorias de África|1985|Sydney Pollack|d|3|Una baronesa danesa cultiva café al pie de las colinas de Ngong.
+Carros de fuego|1981|Hugh Hudson|d|3|Dos atletas británicos corren por la playa antes de los Juegos de París de 1924.
+El último emperador|1987|Bernardo Bertolucci|d|3|Coronan a Pu Yi a los tres años y muere siendo jardinero.
+La misión|1986|Roland Joffé|d|3|Unos jesuitas defienden a los guaraníes junto a unas cataratas.
+Gandhi|1982|Richard Attenborough|d|2|Ben Kingsley ganó un Óscar por ser el líder de la independencia de la India.
+El pianista|2002|Roman Polanski|d|2|Un músico judío se esconde entre las ruinas de Varsovia.
+La vida de los otros|2006|Florian Henckel von Donnersmarck|d|4|Un agente de la Stasi escucha a un dramaturgo y acaba protegiéndolo.
+El hundimiento|2004|Oliver Hirschbiegel|d|3|Los últimos días de Hitler en el búnker, con un enfado mil veces parodiado en internet.
+Tú a Londres y yo a California|1998|Nancy Meyers|h|1|Dos gemelas que no se conocían coinciden en un campamento y se cambian la una por la otra.
+Super Mario Bros.: La película|2023|Aaron Horvath|a|1|Un fontanero de Brooklyn busca a su hermano en el Reino Champiñón.
+El laberinto del fauno|2006|Guillermo del Toro|e|2|En la posguerra, una niña llamada Ofelia debe superar tres pruebas.
+Todo sobre mi madre|1999|Pedro Almodóvar|e|2|Manuela pierde a su hijo y viaja a Barcelona a buscar al padre.
+Mujeres al borde de un ataque de nervios|1988|Pedro Almodóvar|e|2|Pepa prepara un gazpacho lleno de somníferos para el amante que la ha dejado.
+Volver|2006|Pedro Almodóvar|e|2|Raimunda, Sole y el fantasma de su madre se reencuentran entre La Mancha y Madrid.
+Hable con ella|2002|Pedro Almodóvar|e|3|Dos hombres se hacen amigos cuidando a dos mujeres en coma.
+Dolor y gloria|2019|Pedro Almodóvar|e|3|Antonio Banderas es un director de cine lleno de achaques y recuerdos.
+Los otros|2001|Alejandro Amenábar|e|2|Nicole Kidman cierra todas las cortinas de su mansión para proteger a sus hijos de la luz.
+Mar adentro|2004|Alejandro Amenábar|e|2|Ramón Sampedro lleva casi treinta años en una cama y pide morir.
+Tesis|1996|Alejandro Amenábar|e|2|Una estudiante descubre una cinta con un asesinato real en su facultad.
+Abre los ojos|1997|Alejandro Amenábar|e|3|Un joven guapo queda desfigurado y ya no distingue el sueño de la realidad.
+El orfanato|2007|Juan Antonio Bayona|e|2|Laura vuelve a la casa donde creció y su hijo Simón desaparece.
+Lo imposible|2012|Juan Antonio Bayona|e|1|Una familia de vacaciones en Tailandia sobrevive a un tsunami.
+La sociedad de la nieve|2023|Juan Antonio Bayona|e|1|Un equipo de rugby uruguayo se estrella en los Andes y resiste setenta y dos días.
+Ocho apellidos vascos|2014|Emilio Martínez-Lázaro|e|1|Un sevillano se hace pasar por euskaldún para conquistar a Amaia.
+Torrente, el brazo tonto de la ley|1998|Santiago Segura|e|1|Un expolicía machista y del Atleti patrulla Madrid por su cuenta.
+Campeones|2018|Javier Fesser|e|1|Condenan a un entrenador a dirigir un equipo de jugadores con discapacidad intelectual.
+El milagro de P. Tinto|1998|Javier Fesser|e|4|Un matrimonio que fabrica obleas lleva toda la vida esperando un hijo.
+Bienvenido, Mister Marshall|1953|Luis García Berlanga|e|2|Un pueblo castellano se disfraza de andaluz para recibir a los americanos.
+El verdugo|1963|Luis García Berlanga|e|3|Un empleado de funeraria hereda el oficio de su suegro para conseguir un piso.
+La vaquilla|1985|Luis García Berlanga|e|2|Unos soldados republicanos se cuelan en las filas enemigas para robar una res.
+Plácido|1961|Luis García Berlanga|e|4|Una campaña pide sentar a un pobre a la mesa por Navidad mientras un hombre tiene que pagar la letra del motocarro.
+Los santos inocentes|1984|Mario Camus|e|2|Azarías cuida de su «milana bonita» en un cortijo extremeño.
+Belle Époque|1992|Fernando Trueba|e|3|Un soldado desertor se enamora de cuatro hermanas en 1931.
+Volver a empezar|1982|José Luis Garci|e|4|Un profesor exiliado regresa a Gijón y a su primer amor en la primera película española con Óscar.
+Viridiana|1961|Luis Buñuel|e|4|Una novicia acoge a unos mendigos que terminan posando como en la Última Cena.
+El espíritu de la colmena|1973|Víctor Erice|e|4|Una niña de un pueblo castellano queda fascinada por Frankenstein.
+Amanece, que no es poco|1989|José Luis Cuerda|e|3|En un pueblo de la sierra crecen hombres en los bancales y adoran a Faulkner.
+La lengua de las mariposas|1999|José Luis Cuerda|e|3|Moncho aprende del maestro don Gregorio en la Galicia de 1936.
+El día de la bestia|1995|Álex de la Iglesia|e|2|Un cura vasco, un heavy y un vidente buscan al anticristo en Madrid.
+La comunidad|2000|Álex de la Iglesia|e|3|Una agente inmobiliaria encuentra trescientos millones y todos los vecinos los quieren.
+Celda 211|2009|Daniel Monzón|e|2|Un funcionario novato se hace pasar por preso en un motín dirigido por Malamadre.
+Rec|2007|Jaume Balagueró|e|2|Una reportera y su cámara quedan encerrados de noche en un edificio de Barcelona.
+Los lunes al sol|2002|Fernando León de Aranoa|e|3|Santa y sus amigos matan el tiempo tras cerrar el astillero.
+Te doy mis ojos|2003|Icíar Bollaín|e|3|Pilar huye de casa con su hijo en zapatillas para escapar de su marido.
+As bestas|2022|Rodrigo Sorogoyen|e|2|Una pareja francesa se enfrenta a sus vecinos en una aldea gallega por unos molinos.
+El hoyo|2019|Galder Gaztelu-Urrutia|e|2|En una cárcel vertical, los de arriba comen y los de abajo reciben las sobras.

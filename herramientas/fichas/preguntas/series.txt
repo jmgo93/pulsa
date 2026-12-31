@@ -1,0 +1,34 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cómo se llama el bar de Los Simpson?|La taberna de Moe|Cheers|Central Perk|El Drunken Clam|1|1989|Bart le gasta bromas por teléfono.
+¿Qué instrumento toca Lisa Simpson?|El saxofón|El violín|La trompeta|El piano|1|1989|Se lo compró Homer en lugar de un aire acondicionado.
+¿Cómo se llama el jefe de Homer Simpson?|Montgomery Burns|Waylon Smithers|Seymour Skinner|Ned Flanders|1|1989|Smithers es su ayudante.
+¿Cómo se llama el mejor amigo de Bob Esponja?|Patricio|Calamardo|Gary|Plancton|1|1999|Gary es su caracol.
+¿Cómo se llama la cafetería de «Friends»?|Central Perk|MacLaren's|Monk's|Café Nervosa|1|1994|El MacLaren's es de «Cómo conocí a vuestra madre».
+¿Qué casa es la del lobo en «Juego de tronos»?|Stark|Lannister|Targaryen|Baratheon|1|2011|Los Lannister llevan un león.
+¿Cómo se llama el lugar donde se sientan los reyes de Poniente?|Trono de Hierro|Silla de Plata|Trono del Dragón|Asiento de Piedra|1|2011|Está hecho con espadas fundidas.
+¿Cómo se hace llamar Walter White?|Heisenberg|Einstein|Oppenheimer|Mendeléyev|1|2008|Es el apellido de un físico alemán.
+¿Qué ciudad llevaba como apodo Úrsula Corberó en «La casa de papel»?|Tokio|Nairobi|Berlín|Lisboa|1|2017|Nairobi era Alba Flores.
+¿Qué canción italiana hizo famosa «La casa de papel»?|Bella ciao|Volare|O sole mio|Funiculì, funiculà|1|2017|Es un canto de la resistencia antifascista.
+¿Cómo se llama el mundo oscuro de «Stranger Things»?|El Mundo del Revés|El Otro Lado|La Zona Negativa|El Inframundo|1|2016|El primer monstruo se llama Demogorgon.
+¿Qué juego infantil abre «El juego del calamar»?|Luz roja, luz verde|El escondite|La comba|El pañuelo|1|2021|En España sería el escondite inglés.
+¿Qué actor hacía de Mr. Bean?|Rowan Atkinson|Hugh Laurie|John Cleese|Stephen Fry|1|1990|También hizo «La víbora negra».
+¿Qué actor británico era el doctor House?|Hugh Laurie|Rowan Atkinson|Benedict Cumberbatch|Martin Freeman|1|2004|Fingía el acento de Estados Unidos.
+¿En qué ciudad vive Carrie Bradshaw?|Nueva York|Los Ángeles|Chicago|Boston|1|1998|Le encantan los zapatos de Manolo Blahnik.
+¿Qué son Los Pitufos?|Unos duendes azules|Unos ositos|Unos robots|Unos marcianos|1|1981|Los creó el belga Peyo.
+¿Cómo se llama el gato de Gargamel?|Azrael|Silvestre|Garfield|Isidoro|1|1981|Quiere comerse a los pitufos.
+¿Quién vive en la basura en «Barrio Sésamo»?|Óscar el Gruñón|Coco|Epi|El Conde Draco|2|1979|El Monstruo de las Galletas come cualquier cosa.
+¿Qué dos amigos de «Barrio Sésamo» comparten habitación?|Epi y Blas|Zipi y Zape|Coco y Triki|Pin y Pon|1|1979|En inglés se llaman Ernie y Bert.
+¿Qué dice Goku al lanzar su ataque más famoso?|Kame Hame Ha|Hadoken|Rasengan|Pikachu|1|1986|En España también se oía «onda vital».
+¿Cuántas bolas de dragón hay que reunir?|Siete|Cinco|Nueve|Doce|1|1986|Entonces aparece el dragón Shenron.
+¿De qué país es la telenovela «Betty, la fea»?|Colombia|México|Venezuela|Argentina|2|1999|Tuvo versión española: «Yo soy Bea».
+¿En qué pueblo se rodó «Verano azul»?|Nerja|Marbella|Salobreña|Conil|1|1981|Está en Málaga.
+¿Cómo se llamaba el barco de Chanquete?|La Dorada|La Perla|La Sirena|El Marino|2|1981|Los chicos cantaban «No nos moverán».
+¿En qué calle vivían los vecinos de «Aquí no hay quien viva»?|Desengaño|Amargura|Alegría|Libertad|2|2003|En el número 21.
+¿Quién presentaba «Un, dos, tres» en los setenta?|Kiko Ledgard|Jesús Hermida|Joaquín Prat|José María Íñigo|3|1972|Después lo presentó Mayra Gómez Kemp.
+¿Qué mascota tenía «Un, dos, tres»?|La Ruperta|Naranjito|El Chollo|El Tacañón|1|1976|Era una calabaza.
+¿Quién presentaba «El hombre y la Tierra»?|Félix Rodríguez de la Fuente|Miguel de la Quadra-Salcedo|Jacques Cousteau|David Attenborough|1|1974|Murió en un accidente en Alaska en 1980.
+¿Qué concurso de la tele termina con el Rosco?|Pasapalabra|Cifras y letras|La ruleta de la suerte|Saber y ganar|1|2000|Se estrenó en España en el año 2000.
+¿Quién presenta «Saber y ganar» desde 1997?|Jordi Hurtado|Carlos Sobera|Roberto Leal|Christian Gálvez|1|1997|En internet bromean con que es inmortal.
+¿Cuál de estas series se estrenó antes?|Los Picapiedra|Los Simpson|South Park|Futurama|1||Es de 1960. Los Simpson llegaron en 1989.
+¿Cuál de estas series se estrenó antes?|Expediente X|Perdidos|Stranger Things|Black Mirror|2||1993, 2004, 2016 y 2011.
+¿Qué serie tiene más de setecientos capítulos?|Los Simpson|Friends|Breaking Bad|Perdidos|1|1989|Friends tiene 236.

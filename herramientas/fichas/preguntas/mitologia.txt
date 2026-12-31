@@ -1,0 +1,55 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Quién es el rey de los dioses griegos?|Zeus|Poseidón|Hades|Apolo|1||Los romanos lo llamaron Júpiter.
+¿Quién es el dios griego del mar?|Poseidón|Hades|Ares|Hermes|1||Los romanos lo llamaron Neptuno y lleva tridente.
+¿Quién reina en el inframundo griego?|Hades|Ares|Cronos|Hefesto|1||Los romanos lo llamaron Plutón.
+¿Quién es la diosa griega del amor?|Afrodita|Atenea|Hera|Artemisa|1||En Roma era Venus.
+¿Quién es la diosa griega de la sabiduría?|Atenea|Hera|Deméter|Afrodita|1||Nació, armada, de la cabeza de Zeus.
+¿Quién es el mensajero de los dioses griegos, con alas en los pies?|Hermes|Apolo|Dioniso|Eros|1||En Roma era Mercurio.
+¿Quién es el dios griego del vino?|Dioniso|Apolo|Hefesto|Pan|1||Los romanos lo llamaron Baco.
+¿Quién es el dios griego del fuego y la forja?|Hefesto|Ares|Helios|Prometeo|2||Los romanos lo llamaron Vulcano.
+¿Quién es la diosa griega de la caza?|Artemisa|Atenea|Hera|Perséfone|2||En Roma era Diana, y era hermana melliza de Apolo.
+¿Con qué nombre conocían los romanos a Ares?|Marte|Júpiter|Mercurio|Vulcano|1||Es el dios de la guerra y da nombre al martes.
+¿Con qué nombre conocían los romanos a Hera?|Juno|Minerva|Ceres|Vesta|2||De Juno viene el mes de junio.
+¿Con qué nombre conocían los romanos a Atenea?|Minerva|Diana|Juno|Venus|2||Su animal es el búho o la lechuza.
+¿Qué tenía Medusa en lugar de pelo?|Serpientes|Llamas|Algas|Espinas|1||Quien la miraba se volvía de piedra.
+¿Quién cortó la cabeza a Medusa?|Perseo|Teseo|Heracles|Aquiles|2||La miró reflejada en su escudo.
+¿Quién mató al Minotauro?|Teseo|Perseo|Jasón|Ulises|1||Salió del laberinto siguiendo un hilo.
+¿Quién le dio a Teseo el hilo para salir del laberinto?|Ariadna|Penélope|Helena|Circe|2||Él la abandonó después en la isla de Naxos.
+¿En qué isla estaba el laberinto del Minotauro?|Creta|Rodas|Ítaca|Lesbos|2||Lo construyó Dédalo para el rey Minos.
+¿A quién se le derritieron las alas por acercarse al sol?|Ícaro|Dédalo|Faetón|Pegaso|1||Las había hecho su padre con plumas y cera.
+¿Cuántos trabajos hizo Hércules?|Doce|Siete|Diez|Trece|1||El primero fue matar al león de Nemea.
+¿Qué punto débil tenía Aquiles?|El talón|La rodilla|El corazón|El ojo|1||Su madre lo sujetó por ahí al bañarlo en la laguna Estigia.
+¿Qué regalo escondía dentro a los griegos en Troya?|Un caballo de madera|Un barco|Una estatua de oro|Un toro de bronce|1||La idea fue de Ulises.
+¿Por qué mujer empezó la guerra de Troya?|Helena|Penélope|Casandra|Andrómaca|1||Paris se la llevó de Esparta.
+¿Quién tejía de día y destejía de noche?|Penélope|Helena|Aracne|Ariadna|1||Así daba largas a sus pretendientes esperando a Ulises.
+¿Qué criaturas atraían a los marineros con su canto?|Las sirenas|Las arpías|Las ninfas|Las gorgonas|1||Ulises se ató al mástil para poder oírlas.
+¿Cuántos ojos tenía Polifemo?|Uno|Dos|Tres|Cien|1||Era un cíclope. El de los cien ojos era Argos.
+¿Cuántas cabezas tenía Cerbero?|Tres|Dos|Siete|Nueve|1||Vigilaba la puerta del inframundo.
+¿Qué abrió Pandora?|Una caja o tinaja con todos los males|Un cofre de oro|Una puerta al infierno|Un libro de hechizos|1||Dentro quedó la esperanza.
+¿Quién robó el fuego a los dioses para dárselo a los humanos?|Prometeo|Sísifo|Tántalo|Atlas|2||De castigo, un águila le comía el hígado cada día.
+¿Quién fue condenado a subir una roca una y otra vez?|Sísifo|Tántalo|Atlas|Prometeo|2||La roca rodaba abajo cuando llegaba a la cima.
+¿Quién sostiene el cielo sobre los hombros?|Atlas|Heracles|Sísifo|Cronos|2||Por él se llaman atlas los libros de mapas.
+¿Quién se enamoró de su propio reflejo?|Narciso|Adonis|Orfeo|Jacinto|1||En el lugar donde murió nació una flor.
+¿Quién bajó al inframundo a buscar a Eurídice?|Orfeo|Perseo|Hermes|Jasón|3||La perdió por mirar atrás antes de tiempo.
+¿Quién buscó el vellocino de oro con los argonautas?|Jasón|Teseo|Ulises|Perseo|2||Medea lo ayudó y acabó muy mal con él.
+¿Quién convertía en oro todo lo que tocaba?|El rey Midas|El rey Creso|El rey Minos|El rey Príamo|1||Estuvo a punto de morir de hambre.
+¿Qué caballo de la mitología tiene alas?|Pegaso|Bucéfalo|Sleipnir|Babieca|1||Nació de la sangre de Medusa.
+¿Quién amamantó a Rómulo y Remo?|Una loba|Una cabra|Una osa|Una leona|1||Rómulo mató a Remo y fundó Roma.
+¿Quién es el dios nórdico del trueno?|Thor|Odín|Loki|Freyr|1||De él viene «Thursday», jueves en inglés.
+¿Cómo se llama el martillo de Thor?|Mjölnir|Excálibur|Gungnir|Gram|2||Gungnir es la lanza de Odín.
+¿Quién es el padre de Thor?|Odín|Loki|Balder|Tyr|1||Dio un ojo a cambio de sabiduría.
+¿Cómo se llama el salón donde van los guerreros vikingos caídos?|Valhalla|Asgard|Midgard|Ragnarök|1||Las valquirias los llevan hasta allí.
+¿Cómo se llama el fin del mundo de los vikingos?|Ragnarök|Valhalla|Armagedón|Yggdrasil|2||Yggdrasil es el árbol que une los mundos.
+¿Qué dios egipcio tiene cabeza de chacal?|Anubis|Horus|Thot|Sobek|1||Acompañaba a los muertos y cuidaba las momias.
+¿Qué dios egipcio tiene cabeza de halcón?|Horus|Anubis|Seth|Bes|2||Su ojo es un amuleto muy conocido.
+¿Quién era el dios egipcio del sol?|Ra|Osiris|Anubis|Seth|1||Cada noche cruzaba el inframundo en barca.
+¿Qué diosa egipcia tiene cabeza o forma de gata?|Bastet|Isis|Hathor|Nut|2||Matar un gato en Egipto podía costar la vida.
+¿Qué diosa reunió los trozos de su marido Osiris?|Isis|Bastet|Hathor|Neftis|3||Su hermano Seth lo había despedazado.
+¿Qué dios hindú tiene cabeza de elefante?|Ganesha|Visnú|Shiva|Hanuman|1||Aparta los obstáculos y le encantan los dulces.
+¿Cómo se llama la serpiente emplumada de los aztecas?|Quetzalcóatl|Huitzilopochtli|Tláloc|Xólotl|2||Los mayas la llamaban Kukulkán.
+¿Qué espada sacó Arturo de una piedra, según la leyenda?|Excálibur|Tizona|Durandarte|Colada|1||Tizona y Colada eran las del Cid.
+¿Qué mago aconsejaba al rey Arturo?|Merlín|Gandalf|Mordred|Lancelot|1||Lancelot era su mejor caballero y se enamoró de la reina.
+¿Qué ser del norte de España vive en los ríos y se peina con peine de oro?|La xana|El trasgo|El basajaun|La santa compaña|3||Es asturiana. En el País Vasco la llaman lamia.
+¿Qué procesión de ánimas recorre los caminos gallegos de noche?|La Santa Compaña|La Estantigua|El Coco|Las meigas|2||Quien la encuentra debe trazar un círculo y meterse dentro.
+¿Quién visita las casas de los niños vascos en Navidad?|El Olentzero|El Tió|El Apalpador|El Esteru|2||Es un carbonero. El Apalpador es gallego.
+¿Qué se golpea en Cataluña para que dé regalos en Navidad?|El tió|El caganer|El dimoni|El drac|1||Es un tronco con cara y barretina.

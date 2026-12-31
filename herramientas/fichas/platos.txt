@@ -1,0 +1,94 @@
+# plato | de dónde es | s si vale para foto, n si no | nivel | artículo si se llama de otra forma
+Paella|Comunidad Valenciana|s|1
+Gazpacho|Andalucía|s|1|Gazpacho andaluz
+Salmorejo|Andalucía|s|1
+Fabada asturiana|Asturias|s|1
+Cocido madrileño|Madrid|s|1
+Pulpo a la gallega|Galicia|s|1|Pulpo a la gallega
+Ensaimada|Mallorca|s|1
+Sobrasada|Islas Baleares|s|2
+Papas arrugadas|Canarias|s|1
+Marmitako|País Vasco|s|2
+Bacalao al pilpil|País Vasco|s|2|Bacalao al pilpil
+Calçots|Cataluña|s|2|Calçotada
+Crema catalana|Cataluña|s|1
+Pan con tomate|Cataluña|s|1
+Escalivada|Cataluña|s|2
+Fideuá|Comunidad Valenciana|s|1
+Horchata de chufa|Comunidad Valenciana|s|1|Horchata de chufa
+Cachopo|Asturias|s|1
+Quesada pasiega|Cantabria|s|2
+Sobaos|Cantabria|s|2|Sobao
+Migas|-|s|2|Migas
+Tortilla de patatas|-|s|1
+Croquetas|-|s|1|Croqueta
+Churros|-|s|1|Churro
+Torrijas|-|s|1|Torrija
+Turrón|-|s|1
+Roscón de Reyes|-|s|1
+Polvorones|-|s|2|Polvorón
+Jamón ibérico|-|s|1
+Callos|-|s|2|Callos a la madrileña
+Botillo|El Bierzo|s|3
+Tarta de Santiago|Galicia|s|1
+Empanada gallega|Galicia|s|1
+Percebes|-|s|2|Pollicipes pollicipes
+Pizza|Italia|s|1
+Lasaña|Italia|s|1
+Tiramisú|Italia|s|1
+Panna cotta|Italia|s|2
+Risotto|Italia|s|2
+Gnocchi|Italia|s|2|Ñoqui
+Carpaccio|Italia|s|3
+Sushi|Japón|s|1
+Ramen|Japón|s|1
+Tempura|Japón|s|2
+Mochi|Japón|s|2
+Takoyaki|Japón|s|3
+Kimchi|Corea|s|2
+Bibimbap|Corea|s|3
+Pad thai|Tailandia|s|2
+Pho|Vietnam|s|3|Phở
+Rollito de primavera|China|s|1
+Pato laqueado|China|s|2|Pato pekinés
+Tikka masala|-|s|3|Pollo tikka masala
+Samosa|India|s|3
+Naan|India|s|2
+Hummus|Oriente Próximo|s|1|Hummus
+Falafel|Oriente Próximo|s|1
+Tabulé|Líbano|s|2
+Kebab|Turquía|s|1|Döner kebab
+Baklava|Turquía|s|3
+Cuscús|Magreb|s|1
+Tayín|Marruecos|s|3|Tajín
+Musaca|Grecia|s|2
+Croissant|Francia|s|1|Cruasán
+Ratatouille|Francia|s|2
+Quiche lorraine|Francia|s|2|Quiche lorraine
+Escargots|Francia|n|2
+Crepe|Francia|s|1|Crepe
+Fondue|Suiza|s|1|Fondue
+Raclette|Suiza|s|3
+Gofre|Bélgica|s|1
+Pretzel|Alemania|s|1
+Chucrut|Alemania|s|2
+Fish and chips|Reino Unido|s|1|Fish and chips
+Haggis|Escocia|s|3
+Goulash|Hungría|s|2|Gulash
+Borsch|Ucrania|s|3
+Pastel de Belém|Portugal|s|2|Pastel de Belém
+Francesinha|Portugal|s|3|Francesinha
+Tacos|México|s|1|Taco
+Guacamole|México|s|1
+Quesadilla|México|s|1
+Mole poblano|México|s|2
+Ceviche|Perú|s|1
+Arepa|Venezuela y Colombia|s|1|Arepa
+Asado|Argentina|s|2|Asado
+Alfajor|Argentina|s|2
+Empanadas argentinas|Argentina|n|2|Empanada
+Feijoada|Brasil|s|2|Feijoada
+Poutine|Canadá|s|3
+Hamburguesa|Estados Unidos|s|1
+Brownie|Estados Unidos|s|1
+Poke|Hawái|s|2|Poke (plato)

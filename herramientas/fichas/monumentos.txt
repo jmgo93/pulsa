@@ -1,0 +1,94 @@
+# nombre | ciudad o lugar | país | nivel | artículo si se llama de otra forma
+Torre Eiffel|París|Francia|1
+Arco de Triunfo|París|Francia|1|Arco de Triunfo de París
+Museo del Louvre|París|Francia|1
+Basílica del Sagrado Corazón|París|Francia|2|Basílica del Sagrado Corazón (París)
+Palacio de Versalles|Versalles|Francia|2
+Monte Saint-Michel|Normandía|Francia|2
+Coliseo|Roma|Italia|1
+Fontana di Trevi|Roma|Italia|1
+Panteón de Agripa|Roma|Italia|2
+Torre de Pisa|Pisa|Italia|1|Torre inclinada de Pisa
+Puente de Rialto|Venecia|Italia|2
+Catedral de Milán|Milán|Italia|2
+Ponte Vecchio|Florencia|Italia|2
+Big Ben|Londres|Reino Unido|1
+Puente de la Torre|Londres|Reino Unido|1|Puente de la Torre
+Palacio de Buckingham|Londres|Reino Unido|2
+London Eye|Londres|Reino Unido|1
+Stonehenge|Wiltshire|Reino Unido|1
+Castillo de Edimburgo|Edimburgo|Reino Unido|3
+Puerta de Brandeburgo|Berlín|Alemania|1
+Castillo de Neuschwanstein|Baviera|Alemania|1
+Catedral de Colonia|Colonia|Alemania|3
+Atomium|Bruselas|Bélgica|1
+Partenón|Atenas|Grecia|1
+Torre de Belém|Lisboa|Portugal|2
+Palacio da Pena|Sintra|Portugal|2|Palacio da Pena
+Catedral de San Basilio|Moscú|Rusia|1
+Museo del Hermitage|San Petersburgo|Rusia|3
+Castillo de Praga|Praga|República Checa|3
+Puente de Carlos|Praga|República Checa|2
+Parlamento de Budapest|Budapest|Hungría|2|Parlamento de Budapest
+Castillo de Bran|Transilvania|Rumanía|3
+Santa Sofía|Estambul|Turquía|1
+Mezquita Azul|Estambul|Turquía|2
+Molinos de Kinderdijk|Kinderdijk|Países Bajos|2|Red de molinos de Kinderdijk-Elshout
+Hallgrímskirkja|Reikiavik|Islandia|4
+Ópera de Oslo|Oslo|Noruega|4|Ópera de Oslo
+Pirámide de Keops|Guiza|Egipto|1|Gran pirámide de Guiza
+Gran Esfinge de Guiza|Guiza|Egipto|1
+Abu Simbel|Asuán|Egipto|2
+Petra|Uadi Musa|Jordania|1
+Burj Khalifa|Dubái|Emiratos Árabes Unidos|1
+Burj Al Arab|Dubái|Emiratos Árabes Unidos|2
+Cúpula de la Roca|Jerusalén|-|2
+Mezquita Hassan II|Casablanca|Marruecos|3
+Mezquita Kutubía|Marrakech|Marruecos|3|Mezquita Kutubía
+Taj Mahal|Agra|India|1
+Templo Dorado|Amritsar|India|3|Harmandir Sahib
+Gran Muralla China|Pekín|China|1|Gran Muralla China
+Ciudad Prohibida|Pekín|China|2
+Guerreros de terracota|Xi'an|China|1|Guerreros de terracota
+Palacio de Potala|Lhasa|China|3|Palacio de Potala
+Angkor Wat|Siem Riep|Camboya|2
+Borobudur|Java|Indonesia|4
+Torres Petronas|Kuala Lumpur|Malasia|1
+Marina Bay Sands|Singapur|Singapur|2
+Taipei 101|Taipéi|Taiwán|3
+Torre de Tokio|Tokio|Japón|2
+Castillo Himeji|Himeji|Japón|3
+Santuario Itsukushima|Hatsukaichi|Japón|3
+Ópera de Sídney|Sídney|Australia|1
+Uluru|Territorio del Norte|Australia|2
+Estatua de la Libertad|Nueva York|Estados Unidos|1
+Empire State Building|Nueva York|Estados Unidos|1
+Puente de Brooklyn|Nueva York|Estados Unidos|1
+Puente Golden Gate|San Francisco|Estados Unidos|1
+Casa Blanca|Washington|Estados Unidos|1
+Monte Rushmore|Dakota del Sur|Estados Unidos|1
+Gateway Arch|San Luis|Estados Unidos|4
+Gran Cañón|Arizona|Estados Unidos|1|Gran Cañón
+Torre CN|Toronto|Canadá|2
+Cataratas del Niágara|Niágara|Canadá|1
+Chichén Itzá|Yucatán|México|1
+Pirámide del Sol|Teotihuacán|México|2
+Palacio de Bellas Artes|Ciudad de México|México|3|Palacio de Bellas Artes (México)
+Machu Picchu|Cuzco|Perú|1
+Líneas de Nazca|Nazca|Perú|2|Líneas de Nazca
+Cristo Redentor|Río de Janeiro|Brasil|1
+Pan de Azúcar|Río de Janeiro|Brasil|2|Pan de Azúcar (Río de Janeiro)
+Moáis de la Isla de Pascua|Isla de Pascua|Chile|1|Moái
+Obelisco de Buenos Aires|Buenos Aires|Argentina|2|Obelisco de Buenos Aires
+Glaciar Perito Moreno|Santa Cruz|Argentina|2
+Salar de Uyuni|Potosí|Bolivia|2
+Salto Ángel|Canaima|Venezuela|2
+Calzada del Gigante|Antrim|Reino Unido|3
+Capadocia|Anatolia|Turquía|2
+Pamukkale|Denizli|Turquía|3
+Cataratas Victoria|Livingstone|Zambia|2
+Monte Fuji|Honshu|Japón|1
+Kilimanjaro|Kilimanjaro|Tanzania|2
+Everest|Himalaya|Nepal|1
+Cervino|Alpes|Suiza|2
+Bahía de Ha Long|Quang Ninh|Vietnam|2|Bahía de Ha-Long

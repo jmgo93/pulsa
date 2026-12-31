@@ -1,0 +1,239 @@
+# nombre | tema | oficio | h o m | nivel | pista | artículo si se llama de otra forma
+# temas: C cine, M música, D deportes, H historia, I ciencia, L libros, A arte, F famosos
+Albert Einstein|I|ciencia|h|1|Formuló la teoría de la relatividad y sacó la lengua en su foto más famosa.
+Isaac Newton|I|ciencia|h|1|Explicó la gravedad y, según cuentan, le ayudó una manzana.
+Marie Curie|I|ciencia|m|1|Ganó dos premios Nobel, uno de Física y otro de Química.
+Charles Darwin|I|ciencia|h|1|Viajó en el Beagle y explicó la evolución de las especies.
+Galileo Galilei|I|ciencia|h|1|Vio con su telescopio cuatro lunas de Júpiter y la Iglesia lo condenó.
+Nikola Tesla|I|ciencia|h|1|Defendió la corriente alterna frente a Edison.
+Thomas Edison|I|ciencia|h|1|Patentó el fonógrafo y más de mil inventos.|Thomas Alva Edison
+Stephen Hawking|I|ciencia|h|1|Estudió los agujeros negros desde una silla de ruedas y hablaba con un ordenador.
+Louis Pasteur|I|ciencia|h|2|Creó la vacuna contra la rabia y dio nombre a una forma de tratar la leche.
+Alexander Fleming|I|ciencia|h|2|Descubrió la penicilina en una placa que se había llenado de moho.
+Santiago Ramón y Cajal|I|ciencia|h|2|Dibujó las neuronas y ganó el Nobel de Medicina en 1906.
+Severo Ochoa|I|ciencia|h|3|Este asturiano compartió el Nobel de Medicina en 1959.
+Sigmund Freud|I|ciencia|h|1|Tumbaba a sus pacientes en un diván de Viena.
+Ada Lovelace|I|ciencia|m|2|Hija de Lord Byron, escribió lo que se considera el primer programa informático.
+Alan Turing|I|ciencia|h|2|Ayudó a descifrar la máquina Enigma.
+Jane Goodall|I|ciencia|m|2|Vivió décadas entre los chimpancés de Gombe.
+Rosalind Franklin|I|ciencia|m|3|Su foto 51 fue clave para conocer la forma del ADN.
+Hipatia|I|ciencia|m|3|Enseñó matemáticas en Alejandría y murió a manos de una turba.
+Yuri Gagarin|I|espacio|h|1|Fue la primera persona en viajar al espacio, en 1961.
+Neil Armstrong|I|espacio|h|1|Fue la primera persona en pisar la Luna.
+Valentina Tereshkova|I|espacio|m|2|Fue la primera mujer en viajar al espacio, en 1963.
+Bill Gates|F|empresa|h|1|Fundó Microsoft con Paul Allen.
+Steve Jobs|F|empresa|h|1|Presentó el iPhone con su jersey negro de cuello alto.
+Mark Zuckerberg|F|empresa|h|1|Creó Facebook en su cuarto de la universidad.
+Elon Musk|F|empresa|h|1|Dirige Tesla y SpaceX.
+Jeff Bezos|F|empresa|h|2|Empezó vendiendo libros por internet en un garaje.
+Coco Chanel|F|moda|m|1|Revolucionó la moda con el traje de tweed y un perfume con el número 5.
+Cristóbal Balenciaga|F|moda|h|2|Este modisto de Guetaria triunfó en París.
+Karl Lagerfeld|F|moda|h|2|Llevaba coleta blanca, guantes sin dedos y gafas oscuras.
+Teresa de Calcuta|H|religión|m|1|Fundó las Misioneras de la Caridad en la India.
+Mahatma Gandhi|H|política|h|1|Lideró la independencia de la India sin violencia.
+Nelson Mandela|H|política|h|1|Pasó veintisiete años en la cárcel y luego presidió Sudáfrica.
+Martin Luther King|H|política|h|1|Tuvo un sueño y lo contó en Washington en 1963.
+Rosa Parks|H|política|m|2|Se negó a ceder su asiento en un autobús de Montgomery.
+Malala Yousafzai|H|política|m|2|Es la persona más joven que ha ganado un Nobel.
+John F. Kennedy|H|política|h|1|Lo asesinaron en Dallas en 1963.
+Abraham Lincoln|H|política|h|1|Abolió la esclavitud en Estados Unidos y lo mataron en un teatro.
+George Washington|H|política|h|2|Fue el primer presidente de Estados Unidos.
+Barack Obama|H|política|h|1|Fue el primer presidente negro de Estados Unidos.
+Ronald Reagan|H|política|h|2|Fue actor de cine antes de ser presidente de Estados Unidos.
+Winston Churchill|H|política|h|1|Prometió a los británicos sangre, sudor y lágrimas.
+Margaret Thatcher|H|política|m|1|La apodaron la Dama de Hierro.
+Angela Merkel|H|política|m|1|Fue canciller de Alemania durante dieciséis años.
+Mijaíl Gorbachov|H|política|h|2|Impulsó la perestroika y tenía una mancha en la frente.
+Vladímir Lenin|H|política|h|2|Lideró la Revolución de Octubre y está embalsamado en Moscú.|Lenin
+Iósif Stalin|H|política|h|1|Gobernó con mano de hierro la Unión Soviética durante la Segunda Guerra Mundial.
+Mao Zedong|H|política|h|2|Proclamó la República Popular China en 1949.
+Che Guevara|H|política|h|1|Médico argentino, su cara con boina aparece en miles de camisetas.
+Fidel Castro|H|política|h|1|Gobernó Cuba casi medio siglo.
+Eva Perón|H|política|m|2|Un musical le pidió a Argentina que no llorase por ella.
+Napoleón Bonaparte|H|política|h|1|Se coronó emperador y perdió en Waterloo.
+Julio César|H|política|h|1|Lo apuñalaron en los idus de marzo.
+Cleopatra|H|política|m|1|Última reina de Egipto, tuvo hijos con Julio César y con Marco Antonio.|Cleopatra
+Tutankamón|H|política|h|1|Howard Carter encontró su tumba casi intacta en 1922.|Tutankamón
+Alejandro Magno|H|política|h|1|Conquistó desde Grecia hasta la India montado en Bucéfalo.
+Juana de Arco|H|política|m|1|Dirigió tropas francesas siendo adolescente y murió en la hoguera.
+Cristóbal Colón|H|viajes|h|1|Buscaba las Indias y llegó a América.
+Fernando de Magallanes|H|viajes|h|2|Dio nombre al paso entre el Atlántico y el Pacífico, pero murió sin dar la vuelta al mundo.
+Juan Sebastián Elcano|H|viajes|h|2|Completó la primera vuelta al mundo en la nao Victoria.
+Amelia Earhart|H|viajes|m|2|Desapareció con su avión en el Pacífico en 1937.
+Hernán Cortés|H|viajes|h|2|Conquistó el Imperio azteca.
+Marco Polo|H|viajes|h|1|Contó en un libro su viaje a la corte de Kublai Kan.
+Isabel la Católica|H|política|m|1|Apoyó el viaje de Colón y se casó con Fernando de Aragón.|Isabel I de Castilla
+Felipe II|H|política|h|2|Mandó construir El Escorial.|Felipe II de España
+Carlos I de España|H|política|h|3|Fue también el quinto de su nombre en Alemania y se retiró a Yuste.|Carlos I de España
+Enrique VIII de Inglaterra|H|política|h|2|Tuvo seis esposas y rompió con el papa.
+Isabel II del Reino Unido|H|política|m|1|Reinó setenta años y le encantaban los perros corgi.
+Diana de Gales|F|política|m|1|Murió en un accidente de coche en París en 1997.
+María Antonieta|H|política|m|1|Era austríaca, fue reina de Francia y murió en la guillotina.
+Francisco Franco|H|política|h|1|Gobernó España como dictador de 1939 a 1975.
+Adolfo Suárez|H|política|h|2|Fue el primer presidente de la democracia española actual.
+Clara Campoamor|H|política|m|2|Defendió en las Cortes el voto femenino en 1931.
+Emiliano Zapata|H|política|h|3|Este revolucionario mexicano pedía tierra y libertad.
+Simón Bolívar|H|política|h|2|Lo llaman el Libertador en media Sudamérica.
+William Shakespeare|L|letras|h|1|Escribió «Hamlet» y «Romeo y Julieta».
+Miguel de Cervantes|L|letras|h|1|Perdió el uso de una mano en la batalla de Lepanto.
+Federico García Lorca|L|letras|h|1|Este poeta granadino fue fusilado en 1936.
+Gabriel García Márquez|L|letras|h|1|Lo llamaban Gabo y ganó el Nobel en 1982.
+Pablo Neruda|L|letras|h|2|Escribió veinte poemas de amor y una canción desesperada.
+Jorge Luis Borges|L|letras|h|2|Escribió «El Aleph» y murió sin el Nobel.
+Mario Vargas Llosa|L|letras|h|2|Este peruano ganó el Nobel y fue candidato a presidente.
+Isabel Allende|L|letras|m|2|Su familia tuvo que dejar Chile tras el golpe de 1973.
+Rosalía de Castro|L|letras|m|2|Escribió «Cantares gallegos».
+Lope de Vega|L|letras|h|2|Lo llamaban el Fénix de los Ingenios.
+Francisco de Quevedo|L|letras|h|2|Escribió un soneto a un hombre pegado a una nariz.
+Agatha Christie|L|letras|m|1|Creó a Hércules Poirot y a Miss Marple.
+Ernest Hemingway|L|letras|h|2|Este estadounidense era un enamorado de los sanfermines.
+Oscar Wilde|L|letras|h|2|Ingenioso y elegante, acabó preso en Reading.
+Edgar Allan Poe|L|letras|h|2|Maestro del cuento de terror, murió en circunstancias extrañas en Baltimore.
+Jules Verne|L|letras|h|1|Imaginó submarinos y viajes a la Luna.|Julio Verne
+Victor Hugo|L|letras|h|2|Unos dos millones de personas acudieron a su entierro en París.
+Virginia Woolf|L|letras|m|2|Pidió para las escritoras dinero y una habitación propia.
+Stephen King|L|letras|h|1|Vive en Maine y lleva medio siglo quitando el sueño a sus lectores.
+J. K. Rowling|L|letras|m|1|Escribió en cafeterías de Edimburgo las aventuras de un mago.
+Arthur Conan Doyle|L|letras|h|2|Mató a su detective y tuvo que resucitarlo por las protestas.
+León Tolstói|L|letras|h|2|Conde ruso de barba larguísima que murió en una estación de tren.
+Franz Kafka|L|letras|h|2|Pidió a su amigo Max Brod que quemara sus escritos.
+Pablo Picasso|A|arte|h|1|Este malagueño fundó el cubismo.
+Salvador Dalí|A|arte|h|1|Pintor de bigotes puntiagudos, nació y murió en Figueras.
+Frida Kahlo|A|arte|m|1|Pintora mexicana que se casó dos veces con Diego Rivera.
+Vincent van Gogh|A|arte|h|1|En vida apenas vendió cuadros y escribió cientos de cartas a su hermano Theo.
+Leonardo da Vinci|A|arte|h|1|Escribía de derecha a izquierda y diseñó máquinas para volar.
+Andy Warhol|A|arte|h|1|Llevaba una peluca plateada y prometió quince minutos de fama.
+Antoni Gaudí|A|arte|h|1|Sabía que no vería acabada su obra más famosa, la Sagrada Familia.
+Francisco de Goya|A|arte|h|1|Se quedó sordo y llenó de pinturas negras las paredes de su casa.
+Joan Miró|A|arte|h|2|Son suyos el sol del logotipo de Turespaña y el cartel del Mundial de España.
+Marilyn Monroe|C|cine|m|1|Se llamaba Norma Jeane y le cantó el cumpleaños feliz a un presidente.
+Audrey Hepburn|C|cine|m|1|Hizo de princesa en «Vacaciones en Roma» y trabajó para Unicef.
+Charles Chaplin|C|cine|h|1|Con bombín, bastón y bigotito hizo reír al mundo sin decir una palabra.
+Alfred Hitchcock|C|cine|h|1|Aparecía unos segundos en casi todas sus películas de suspense.
+Steven Spielberg|C|cine|h|1|Dirigió «Tiburón» con 28 años.
+Quentin Tarantino|C|cine|h|1|Trabajó en un videoclub antes de dirigir.
+Pedro Almodóvar|C|cine|h|1|Nació en Calzada de Calatrava y tiene dos Óscar.
+Penélope Cruz|C|cine|m|1|Fue la primera actriz española que ganó un Óscar.
+Javier Bardem|C|cine|h|1|Fue el primer actor español que ganó un Óscar.
+Antonio Banderas|C|cine|h|1|Le puso voz al Gato con Botas de Shrek.
+Leonardo DiCaprio|C|cine|h|1|Ganó por fin el Óscar tras pelearse con una osa.
+Tom Hanks|C|cine|h|1|Ganó dos Óscar seguidos, por «Philadelphia» y «Forrest Gump».
+Tom Cruise|C|cine|h|1|Rueda él mismo las escenas de riesgo de «Misión: imposible».
+Brad Pitt|C|cine|h|1|Fue pareja en la vida real de su compañera en «Sr. y Sra. Smith».
+Angelina Jolie|C|cine|m|1|Fue Lara Croft y Maléfica.
+Julia Roberts|C|cine|m|1|Ganó el Óscar por «Erin Brockovich».
+Meryl Streep|C|cine|m|1|Es la intérprete con más candidaturas al Óscar.
+Johnny Depp|C|cine|h|1|Se inspiró en Keith Richards para hacer de pirata.
+Arnold Schwarzenegger|C|cine|h|1|Fue Míster Universo, androide y gobernador de California.
+Sylvester Stallone|C|cine|h|1|Escribió él mismo el guion de «Rocky».
+Harrison Ford|C|cine|h|1|Fue Han Solo, Indiana Jones y carpintero.
+Morgan Freeman|C|cine|h|1|Con su voz grave hizo de Dios en «Como Dios».
+Will Smith|C|cine|h|1|Le dio una bofetada a Chris Rock en una gala de los Óscar.
+Robert De Niro|C|cine|h|2|Hizo de Vito Corleone joven.
+Al Pacino|C|cine|h|2|Fue Michael Corleone y Tony Montana.
+Jack Nicholson|C|cine|h|2|Su sonrisa asomó por una puerta rota a hachazos.
+Anthony Hopkins|C|cine|h|2|Ganó el Óscar por un psiquiatra que cenaba personas con un buen vino.
+Emma Watson|C|cine|m|1|Creció haciendo de Hermione Granger.
+Daniel Radcliffe|C|cine|h|1|Llevó gafas redondas y una cicatriz durante ocho películas.
+Scarlett Johansson|C|cine|m|1|Es la Viuda Negra de Marvel.
+Robert Downey Jr.|C|cine|h|1|Ha sido Tony Stark y Sherlock Holmes.
+Natalie Portman|C|cine|m|2|Se rapó para «V de Vendetta» y bailó en «Cisne negro».
+Clint Eastwood|C|cine|h|2|Fue el pistolero sin nombre y Harry el Sucio.
+Bruce Lee|C|cine|h|1|Fue una estrella de las artes marciales y murió a los 32 años.
+Grace Kelly|C|cine|m|2|Dejó Hollywood para ser princesa de Mónaco.
+Elizabeth Taylor|C|cine|m|2|Se casó ocho veces, dos de ellas con Richard Burton.
+Walt Disney|C|cine|h|1|Prestó su voz a un ratón y ganó más Óscar que nadie.
+Woody Allen|C|cine|h|2|Toca el clarinete y rodó «Vicky Cristina Barcelona».
+Sean Connery|C|cine|h|1|Fue el primer James Bond del cine.
+Keanu Reeves|C|cine|h|1|Fue Neo y John Wick.
+Michael Jackson|M|canción|h|1|Popularizó el paso «moonwalk» y grabó «Thriller».
+Madonna|M|canción|m|1|La reina del pop cantó «Like a Virgin» y «Vogue».|Madonna
+Elvis Presley|M|canción|h|1|El rey del rock vivía en Graceland.
+Freddie Mercury|M|canción|h|1|Nació en Zanzíbar y cantó con Montserrat Caballé.
+John Lennon|M|canción|h|1|Compuso «Imagine» y lo mataron junto al edificio Dakota.
+Paul McCartney|M|canción|h|1|Toca el bajo con la izquierda y compuso «Yesterday».
+Bob Dylan|M|canción|h|2|Este cantautor recibió el Nobel de Literatura en 2016 y tardó en contestar.
+Bob Marley|M|canción|h|1|Llevó el reggae y las rastas de Jamaica al mundo.
+David Bowie|M|canción|h|1|Se inventó a Ziggy Stardust y tenía una pupila más grande que la otra.
+Mick Jagger|M|canción|h|1|Canta con los Rolling Stones desde 1962.
+Jimi Hendrix|M|canción|h|2|Le prendió fuego a su guitarra en Monterey.
+Kurt Cobain|M|canción|h|1|Lideraba Nirvana y murió a los 27 años.
+Amy Winehouse|M|canción|m|1|Con moño altísimo y raya del ojo larga, cantó «Rehab».
+Whitney Houston|M|canción|m|1|Hizo suya «I Will Always Love You».
+Tina Turner|M|canción|m|1|Nació en Tennessee, cantó «The Best» y se hizo suiza.
+Beyoncé|M|canción|m|1|Empezó en Destiny's Child y está casada con Jay-Z.
+Rihanna|M|canción|m|1|Nació en Barbados y nos prestó su «Umbrella».
+Lady Gaga|M|canción|m|1|Fue a una gala con un vestido de carne cruda.
+Taylor Swift|M|canción|m|1|Su gira The Eras Tour batió todos los récords.
+Adele|M|canción|m|1|Titula sus discos con la edad que tenía al hacerlos.|Adele
+Shakira|M|canción|m|1|Esta colombiana puso banda sonora al Mundial de Sudáfrica.
+Britney Spears|M|canción|m|1|Se hizo famosa vestida de colegiala con «...Baby One More Time».
+Ed Sheeran|M|canción|h|1|Pelirrojo y con guitarra, cantó «Shape of You».
+Bad Bunny|M|canción|h|1|Este puertorriqueño se llama Benito Antonio.
+Rosalía|M|canción|m|1|Mezcló flamenco y ritmos urbanos en «El mal querer».|Rosalía (cantante)
+Julio Iglesias|M|canción|h|1|Fue portero juvenil del Real Madrid antes que cantante.
+Enrique Iglesias|M|canción|h|1|Cantó «Bailando» y es hijo de otro cantante famosísimo.
+Alejandro Sanz|M|canción|h|1|Con «Corazón partío» vendió millones de discos.
+Joaquín Sabina|M|canción|h|1|Tardó en aprender a olvidarla diecinueve días y quinientas noches.
+Joan Manuel Serrat|M|canción|h|1|Nació en el Poble-sec y cantó «Mediterráneo».
+Raphael|M|canción|h|1|Nació en Linares y canta «Mi gran noche».|Raphael (cantante)
+Rocío Jurado|M|canción|m|1|La llamaban la más grande y era de Chipiona.
+Lola Flores|M|canción|m|1|La Faraona pidió una peseta a cada español.
+Camarón de la Isla|M|canción|h|2|Este gaditano revolucionó el flamenco con «La leyenda del tiempo».
+Paco de Lucía|M|música|h|2|Este guitarrista de Algeciras tocaba «Entre dos aguas».
+Montserrat Caballé|M|música|m|2|Esta soprano grabó «Barcelona» con un roquero.
+Plácido Domingo|M|música|h|2|Uno de los tres tenores, nació en Madrid y creció en México.
+Luciano Pavarotti|M|música|h|1|Tenor de Módena con barba, pañuelo blanco y mucho «Nessun dorma».
+Wolfgang Amadeus Mozart|M|música|h|1|Tocaba para reyes siendo niño y dejó su Réquiem sin acabar.
+Ludwig van Beethoven|M|música|h|1|Compuso su Novena sinfonía ya sordo.
+Johann Sebastian Bach|M|música|h|2|Tuvo veinte hijos y compuso los «Conciertos de Brandeburgo».
+Antonio Vivaldi|M|música|h|1|Era cura, pelirrojo y compuso «Las cuatro estaciones».
+Frédéric Chopin|M|música|h|2|Pianista polaco que pasó un invierno en Valldemosa.
+Manuel de Falla|M|música|h|2|Este gaditano compuso «El amor brujo».
+Louis Armstrong|M|música|h|2|Tocaba la trompeta y cantó «What a Wonderful World».
+Édith Piaf|M|canción|m|1|Cantaba que no se arrepentía de nada y la llamaban gorrión.
+Frank Sinatra|M|canción|h|1|Cantaba «My Way» con ojos azules y sombrero.
+Rafa Nadal|D|tenis|h|1|Ganó catorce veces Roland Garros.|Rafael Nadal
+Roger Federer|D|tenis|h|1|Este suizo ganó ocho veces Wimbledon.
+Novak Djokovic|D|tenis|h|1|Este serbio es el hombre con más Grand Slams de la historia.
+Carlos Alcaraz|D|tenis|h|1|Este murciano fue número uno del mundo con 19 años.
+Serena Williams|D|tenis|m|1|Ganó veintitrés Grand Slams y jugaba dobles con su hermana Venus.
+Garbiñe Muguruza|D|tenis|m|2|Ganó Roland Garros y Wimbledon para España.
+Lionel Messi|D|fútbol|h|1|Es el futbolista con más Balones de Oro.
+Cristiano Ronaldo|D|fútbol|h|1|Nació en Madeira y celebra los goles gritando «¡siuuu!».
+Pelé|D|fútbol|h|1|Es el único futbolista con tres Mundiales.
+Diego Maradona|D|fútbol|h|1|Marcó un gol con la mano de Dios.
+Johan Cruyff|D|fútbol|h|2|Llevaba el 14 y entrenó al Dream Team del Barça.
+Zinedine Zidane|D|fútbol|h|1|Se despidió de los Mundiales con un cabezazo a Materazzi.
+David Beckham|D|fútbol|h|1|Está casado con una Spice Girl.
+Andrés Iniesta|D|fútbol|h|1|Marcó el gol que dio a España el Mundial de 2010.
+Iker Casillas|D|fútbol|h|1|Este portero levantó como capitán la Copa del Mundo de 2010.
+Alexia Putellas|D|fútbol|m|1|Fue la primera española que ganó el Balón de Oro.
+Aitana Bonmatí|D|fútbol|m|1|Fue la mejor jugadora del Mundial de 2023.
+Kylian Mbappé|D|fútbol|h|1|Marcó tres goles en la final de Catar y la perdió.
+Vicente del Bosque|D|fútbol|h|2|Este entrenador de bigote ganó un Mundial y una Eurocopa con España.
+Michael Jordan|D|baloncesto|h|1|Ganó seis anillos con los Chicago Bulls.
+Pau Gasol|D|baloncesto|h|1|Ganó dos anillos con los Lakers y iba para médico.
+LeBron James|D|baloncesto|h|1|Es el máximo anotador de la historia de la NBA.
+Kobe Bryant|D|baloncesto|h|1|Jugó veinte años en los Lakers y murió en un helicóptero.
+Usain Bolt|D|atletismo|h|1|Corrió los 100 metros en 9,58 segundos.
+Jesse Owens|D|atletismo|h|2|Ganó cuatro oros delante de Hitler en Berlín.
+Carolina Marín|D|bádminton|m|1|Esta onubense fue oro olímpico en Río con una raqueta y un volante.
+Mireia Belmonte|D|natación|m|2|Ganó el oro en 200 metros mariposa en Río de Janeiro.
+Michael Phelps|D|natación|h|1|Tiene veintiocho medallas olímpicas, más que nadie.
+Simone Biles|D|gimnasia|m|1|Varios saltos y acrobacias llevan su nombre.
+Nadia Comăneci|D|gimnasia|m|2|Consiguió el primer diez olímpico de la gimnasia con 14 años.|Nadia Comăneci
+Muhammad Ali|D|boxeo|h|1|Decía que flotaba como una mariposa y picaba como una abeja.
+Mike Tyson|D|boxeo|h|1|Le mordió la oreja a Evander Holyfield.
+Fernando Alonso|D|motor|h|1|Este asturiano ganó dos Mundiales de Fórmula 1.
+Ayrton Senna|D|motor|h|2|Este brasileño murió en el circuito de Imola en 1994.
+Michael Schumacher|D|motor|h|1|Ganó siete Mundiales de Fórmula 1, cinco de ellos con Ferrari.
+Lewis Hamilton|D|motor|h|1|Este británico igualó los siete títulos de Schumacher.
+Marc Márquez|D|motor|h|1|Este piloto de Cervera corre en moto con el 93.
+Ángel Nieto|D|motor|h|2|Ganó «doce más uno» campeonatos del mundo de motociclismo.
+Miguel Induráin|D|ciclismo|h|1|Este navarro ganó cinco Tours seguidos.
+Lance Armstrong|D|ciclismo|h|2|Le quitaron siete Tours por dopaje.
+Severiano Ballesteros|D|golf|h|2|Este cántabro ganó tres Abiertos Británicos.
+Tiger Woods|D|golf|h|1|Ganó su primer Masters de Augusta con 21 años y vestía de rojo los domingos.
+Garri Kaspárov|D|ajedrez|h|2|Perdió contra el ordenador Deep Blue en 1997.
+Magnus Carlsen|D|ajedrez|h|3|Este noruego renunció a defender su título mundial por falta de motivación.

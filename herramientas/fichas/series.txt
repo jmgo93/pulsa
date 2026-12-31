@@ -1,0 +1,120 @@
+# título en España | año de estreno | país | grupo | nivel | pista
+# grupos: a animación, d drama e intriga, f fantasía y ciencia ficción, h comedia, e española
+Los Simpson|1989|Estados Unidos|a|1|Una familia amarilla vive en Springfield, cerca de una central nuclear.
+Bob Esponja|1999|Estados Unidos|a|1|Un cocinero cuadrado y amarillo vive en una piña debajo del mar.
+South Park|1997|Estados Unidos|a|2|Cuatro niños malhablados de Colorado se pasean por la nieve.
+Padre de familia|1999|Estados Unidos|a|2|Peter Griffin comparte casa con un bebé diabólico y un perro que habla.
+Futurama|1999|Estados Unidos|a|2|Un repartidor de pizzas se congela en 1999 y despierta mil años después.
+Rick y Morty|2013|Estados Unidos|a|2|Un científico borracho arrastra a su nieto por otras dimensiones.
+Los Picapiedra|1960|Estados Unidos|a|1|Pedro y Pablo son vecinos en Piedradura y conducen con los pies.
+Scooby-Doo, ¿dónde estás?|1969|Estados Unidos|a|1|Cuatro jóvenes y un gran danés miedoso desenmascaran fantasmas en una furgoneta.
+Phineas y Ferb|2007|Estados Unidos|a|1|Dos hermanastros inventan algo enorme cada día de verano mientras su ornitorrinco es agente secreto.
+Hora de aventuras|2010|Estados Unidos|a|2|Un chico con gorro de oso y su perro amarillo viven en la Tierra de Ooo.
+Gravity Falls|2012|Estados Unidos|a|3|Dos gemelos pasan el verano con su tío abuelo en un pueblo lleno de misterios.
+Peppa Pig|2004|Reino Unido|a|1|Una cerdita rosa vive en una colina y le encanta saltar en los charcos.
+Pocoyó|2005|España|a|1|Un niño vestido de azul descubre el mundo con un pato y una elefanta sobre fondo blanco.
+La Patrulla Canina|2013|Canadá|a|1|Ryder y unos cachorros uniformados rescatan a quien haga falta.
+Bluey|2018|Australia|a|1|Una familia de perros azules y naranjas convierte cualquier rato en un juego.
+Dora, la exploradora|2000|Estados Unidos|a|1|Una niña con mochila pregunta el camino a un mapa que canta.
+Las Supernenas|1998|Estados Unidos|a|1|Tres niñas nacen de azúcar, especias, muchas cosas bonitas y la sustancia X.
+El laboratorio de Dexter|1996|Estados Unidos|a|2|Un niño genio esconde sus inventos de su hermana Dee Dee.
+Bola de Dragón|1986|Japón|a|1|Un niño con cola de mono busca siete esferas que conceden un deseo.
+Heidi|1974|Japón|a|1|Una huérfana vive en los Alpes con su abuelo, cabras y un amigo llamado Pedro.
+Marco|1976|Japón|a|1|Un niño genovés viaja a Argentina en busca de su madre con un mono.
+Doraemon|1979|Japón|a|1|Un gato cósmico azul saca inventos del bolsillo para ayudar a Nobita.
+Shin Chan|1992|Japón|a|1|Un niño de cinco años con cejas enormes enseña el culo a la primera de cambio.
+Campeones|1983|Japón|a|1|Oliver y Benji juegan en campos que no se acaban nunca.
+Pokémon|1997|Japón|a|1|Un chico de gorra viaja con su ratón eléctrico para ser el mejor.
+Naruto|2002|Japón|a|2|Un joven ninja lleva encerrado dentro un zorro de nueve colas.
+One Piece|1999|Japón|a|2|Un pirata que se estira como la goma busca el tesoro más grande del mar.
+Neon Genesis Evangelion|1995|Japón|a|4|Unos adolescentes pilotan robots gigantes contra unos seres llamados ángeles.
+Érase una vez... el hombre|1978|Francia|a|2|Un anciano de barba larguísima explica la historia de la humanidad.
+David, el gnomo|1985|España|a|2|Un médico de 399 años y gorro rojo cuida de los animales a lomos de un zorro.
+D'Artacan y los tres mosqueperros|1981|España|a|2|Unos perros espadachines defienden al rey de Francia.
+La vuelta al mundo de Willy Fog|1983|España|a|2|Un león inglés apuesta que dará la vuelta al planeta en ochenta días.
+Friends|1994|Estados Unidos|h|1|Seis amigos de Nueva York se pasan el día en la cafetería Central Perk.
+The Big Bang Theory|2007|Estados Unidos|h|1|Dos físicos tienen una vecina rubia que no entiende sus chistes.
+Cómo conocí a vuestra madre|2005|Estados Unidos|h|2|Un arquitecto les cuenta a sus hijos una historia de amor larguísima.
+Modern Family|2009|Estados Unidos|h|2|Tres hogares de los Pritchett cuentan sus líos mirando a la cámara.
+Dos hombres y medio|2003|Estados Unidos|h|2|Un compositor de anuncios mujeriego acoge a su hermano y a su sobrino en Malibú.
+Seinfeld|1989|Estados Unidos|h|3|Un cómico de Nueva York y sus tres amigos protagonizan «una serie sobre nada».
+Frasier|1993|Estados Unidos|h|3|Un psiquiatra de Seattle da consejos por la radio y vive con su padre y un perro.
+El príncipe de Bel-Air|1990|Estados Unidos|h|1|Un chico de Filadelfia se muda a la mansión de sus tíos ricos.
+Cosas de casa|1989|Estados Unidos|h|1|Steve Urkel visita a sus vecinos y pregunta: «¿He sido yo?».
+ALF|1986|Estados Unidos|h|1|Un extraterrestre peludo de Melmac vive con los Tanner y quiere comerse al gato.
+Mr. Bean|1990|Reino Unido|h|1|Un hombre con traje y un osito de peluche lo estropea todo casi sin hablar.
+The Office|2005|Estados Unidos|h|2|Un jefe insoportable dirige una empresa de papel en Scranton.
+Brooklyn Nine-Nine|2013|Estados Unidos|h|3|El detective Jake Peralta bromea en la comisaría del capitán Holt.
+Malcolm in the Middle|2000|Estados Unidos|h|2|Un niño superdotado sobrevive a sus hermanos y a una madre temible.
+Sexo en Nueva York|1998|Estados Unidos|h|1|Carrie escribe una columna sobre sus amigas y sus citas.
+Los problemas crecen|1985|Estados Unidos|h|3|Un psiquiatra pasa consulta en casa y cuida de sus hijos mientras su mujer vuelve al periodismo.
+Las chicas de oro|1985|Estados Unidos|h|2|Cuatro señoras mayores comparten casa en Miami y mucha tarta de queso.
+El Chavo del 8|1973|México|h|2|Un niño huérfano vive en un barril en el patio de una vecindad.
+Breaking Bad|2008|Estados Unidos|d|1|Un profesor de química con cáncer se pone a fabricar metanfetamina.
+Better Call Saul|2015|Estados Unidos|d|2|Un abogado con pocos escrúpulos cuenta cómo dejó de llamarse Jimmy McGill.
+Los Soprano|1999|Estados Unidos|d|2|Un jefe mafioso de Nueva Jersey va al psicólogo por sus ataques de ansiedad.
+The Wire (Bajo escucha)|2002|Estados Unidos|d|3|La policía de Baltimore pincha teléfonos para atrapar a unos traficantes.
+Mad Men|2007|Estados Unidos|d|3|Don Draper vende cualquier cosa en una agencia de publicidad de los años sesenta.
+Peaky Blinders|2013|Reino Unido|d|2|Los Shelby son una banda de Birmingham con cuchillas en las gorras.
+The Crown|2016|Reino Unido|d|2|La serie repasa el reinado de Isabel II década a década.
+Downton Abbey|2010|Reino Unido|d|2|Los Crawley y sus criados viven en una mansión inglesa tras el hundimiento del Titanic.
+Sherlock|2010|Reino Unido|d|2|Benedict Cumberbatch resuelve crímenes en el Londres actual con su amigo John.
+House|2004|Estados Unidos|d|1|Un médico cojo y antipático acierta diagnósticos imposibles.
+Anatomía de Grey|2005|Estados Unidos|d|1|Meredith es cirujana en un hospital de Seattle lleno de romances.
+Urgencias|1994|Estados Unidos|d|2|George Clooney se hizo famoso como pediatra en un hospital de Chicago.
+CSI: Las Vegas|2000|Estados Unidos|d|1|Unos forenses analizan huellas y restos en la ciudad de los casinos.
+El mentalista|2008|Estados Unidos|d|2|Un falso vidente ayuda a la policía mientras busca a John el Rojo.
+Dexter|2006|Estados Unidos|d|2|Un forense experto en sangre es también un asesino en serie.
+Prison Break|2005|Estados Unidos|d|2|Un ingeniero se tatúa los planos de la cárcel para sacar a su hermano.
+Mujeres desesperadas|2004|Estados Unidos|d|2|Cuatro vecinas de Wisteria Lane guardan demasiados secretos.
+Se ha escrito un crimen|1984|Estados Unidos|d|1|Donde va la escritora Jessica Fletcher aparece un muerto.
+Colombo|1968|Estados Unidos|d|2|Un teniente con gabardina arrugada siempre tiene una pregunta más.
+Los vigilantes de la playa|1989|Estados Unidos|d|1|Unos socorristas corren a cámara lenta con bañador rojo.
+El coche fantástico|1982|Estados Unidos|f|1|Michael Knight conduce un vehículo negro que habla.
+El equipo A|1983|Estados Unidos|d|1|Unos exmilitares fugitivos ayudan a la gente y a uno le da miedo volar.
+MacGyver|1985|Estados Unidos|d|1|Un agente sale de cualquier apuro con un clip y una navaja suiza.
+Corrupción en Miami|1984|Estados Unidos|d|2|Dos policías visten americana en tonos pastel y conducen un Ferrari.
+Twin Peaks|1990|Estados Unidos|d|3|Un agente del FBI investiga quién mató a Laura Palmer.
+True Detective|2014|Estados Unidos|d|3|Dos policías de Luisiana persiguen durante años a un asesino ritual.
+Chernobyl|2019|Estados Unidos|d|2|La serie reconstruye el accidente nuclear más grave de la historia.
+Gambito de dama|2020|Estados Unidos|d|2|Una huérfana prodigio del ajedrez juega con las piezas en el techo.
+Narcos|2015|Estados Unidos|d|2|Dos agentes de la DEA van detrás de Pablo Escobar.
+El juego del calamar|2021|Corea del Sur|d|1|Gente llena de deudas participa en juegos infantiles donde perder es morir.
+House of Cards|2013|Estados Unidos|d|3|Un congresista sin escrúpulos mira a la cámara mientras trepa hasta la Casa Blanca.
+El cuento de la criada|2017|Estados Unidos|d|2|En Gilead, unas mujeres de rojo son obligadas a tener hijos para otros.
+Por trece razones|2017|Estados Unidos|d|2|Una chica deja unas cintas grabadas para explicar por qué se quitó la vida.
+Juego de tronos|2011|Estados Unidos|f|1|Varias familias se matan por sentarse en una silla hecha de espadas.
+La casa del dragón|2022|Estados Unidos|f|2|Los Targaryen se pelean por la corona casi dos siglos antes de Daenerys.
+The Walking Dead|2010|Estados Unidos|f|1|Rick despierta en un hospital y el mundo está lleno de muertos vivientes.
+Stranger Things|2016|Estados Unidos|f|1|Desaparece un niño en Hawkins y aparece una chica con poderes y la cabeza rapada.
+Black Mirror|2011|Reino Unido|f|2|Cada capítulo cuenta una historia distinta sobre lo mal que puede ir la tecnología.
+Perdidos|2004|Estados Unidos|f|1|Los pasajeros del vuelo 815 caen en una isla con un oso polar.
+Expediente X|1993|Estados Unidos|f|1|Mulder y Scully investigan lo que nadie sabe explicar.
+Doctor Who|1963|Reino Unido|f|2|Un viajero del tiempo va de un lado a otro en una cabina azul de policía.
+Star Trek|1966|Estados Unidos|f|2|El capitán Kirk y el señor Spock viajan en la nave Enterprise.
+The Mandalorian|2019|Estados Unidos|f|2|Un cazarrecompensas con casco protege a una criatura verde de orejas enormes.
+The Last of Us|2023|Estados Unidos|f|2|Joel lleva a Ellie por un país arrasado por un hongo.
+Miércoles|2022|Estados Unidos|f|1|La hija de los Addams estudia en la academia Nunca Más.
+Buffy, cazavampiros|1997|Estados Unidos|f|2|Una estudiante rubia de Sunnydale clava estacas por las noches.
+Embrujadas|1998|Estados Unidos|f|2|Tres hermanas de San Francisco descubren que son brujas.
+Xena, la princesa guerrera|1995|Estados Unidos|f|2|Una luchadora con un disco afilado recorre la antigua Grecia con Gabrielle.
+Dark|2017|Alemania|f|3|Un niño desaparece en Winden y todo depende de una cueva y de los años.
+La casa de papel|2017|España|e|1|Unos atracadores con mono rojo y careta de Dalí entran en la Fábrica de Moneda.
+Cuéntame cómo pasó|2001|España|e|1|Los Alcántara cruzan la historia de España desde 1968.
+Aquí no hay quien viva|2003|España|e|1|Los vecinos de Desengaño 21 se pelean en cada junta.
+La que se avecina|2007|España|e|1|Los vecinos de Mirador de Montepinar aguantan a un mayorista de pescado.
+Los Serrano|2003|España|e|1|Un viudo con tres hijos se casa con su primer amor, que tiene dos hijas.
+Médico de familia|1995|España|e|1|Nacho Martín cuida de su casa y de su consulta tras quedarse viudo.
+Farmacia de guardia|1991|España|e|2|Lourdes Cano atiende el mostrador y a su exmarido, Adolfo.
+Verano azul|1981|España|e|1|Una pandilla en bici pasa las vacaciones en Nerja con Chanquete.
+Curro Jiménez|1976|España|e|2|Un bandolero de la serranía de Ronda se enfrenta a los franceses.
+Física o Química|2008|España|e|2|Los alumnos y profesores del instituto Zurbarán viven muy deprisa.
+Un paso adelante|2002|España|e|2|Unos jóvenes sueñan con triunfar en la escuela de baile de Carmen Arranz.
+El internado|2007|España|e|2|En la Laguna Negra, unos alumnos descubren lo que esconde el bosque.
+El Ministerio del Tiempo|2015|España|e|2|Unos funcionarios cruzan puertas para que nadie cambie el pasado.
+Élite|2018|España|e|2|Tres becados llegan a Las Encinas y pronto hay un asesinato.
+Isabel|2012|España|e|3|Michelle Jenner es la reina que unió Castilla y Aragón.
+El barco|2011|España|e|3|El Estrella Polar navega con unos estudiantes cuando el mundo se queda sin tierra firme.
+Vis a vis|2015|España|e|2|Macarena entra en la cárcel de Cruz del Sur y conoce a Zulema.
+Siete vidas|1999|España|e|2|David despierta de un coma de dieciocho años y empieza de nuevo entre amigos.
+Los hombres de Paco|2005|España|e|2|Tres policías bastante torpes intentan resolver casos en su comisaría.

@@ -1,0 +1,27 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Quién pintó el «Guernica»?|Pablo Picasso|Salvador Dalí|Joan Miró|Juan Gris|1||Picasso lo pintó en 1937 para el pabellón español de la Exposición de París.
+¿En qué museo está el «Guernica»?|Museo Reina Sofía|Museo del Prado|Museo Thyssen|Museo Picasso de Málaga|2||Llegó a España en 1981 y desde 1992 está en el Reina Sofía.
+¿Quién pintó los relojes blandos de «La persistencia de la memoria»?|Salvador Dalí|René Magritte|Joan Miró|Max Ernst|1||Dalí los pintó en 1931.
+¿Qué pintor escribió «Esto no es una pipa» debajo de una pipa?|René Magritte|Marcel Duchamp|Salvador Dalí|Andy Warhol|2||El cuadro se llama «La traición de las imágenes».
+¿Quién convirtió unas latas de sopa en arte?|Andy Warhol|Roy Lichtenstein|Keith Haring|Jackson Pollock|1||Warhol expuso sus latas de sopa Campbell en 1962.
+¿Quién presentó un urinario como obra de arte en 1917?|Marcel Duchamp|Man Ray|Piet Mondrian|Kazimir Malévich|3||Lo tituló «Fuente» y lo firmó como R. Mutt.
+¿Qué pintora mexicana se retrató con dos corazones unidos por una vena?|Frida Kahlo|Remedios Varo|María Izquierdo|Tamara de Lempicka|1||«Las dos Fridas» es de 1939.
+¿Quién pintó «Las señoritas de Avignon»?|Pablo Picasso|Henri Matisse|Juan Gris|Georges Braque|2||Es de 1907 y abrió la puerta al cubismo.
+¿Qué estilo se asocia con Picasso, Braque y Juan Gris?|Cubismo|Impresionismo|Fauvismo|Futurismo|1||El cubismo muestra varios puntos de vista a la vez.
+¿Quién pintaba cuadrículas negras con rojo, azul y amarillo?|Piet Mondrian|Vasili Kandinski|Paul Klee|Mark Rothko|2||Mondrian llamó neoplasticismo a ese estilo.
+¿Qué pintor goteaba la pintura sobre lienzos en el suelo?|Jackson Pollock|Mark Rothko|Willem de Kooning|Edward Hopper|2||Se conoce como «dripping».
+¿Quién pintó a unas personas solitarias en una cafetería de noche, «Nighthawks»?|Edward Hopper|Grant Wood|Norman Rockwell|David Hockney|3||Hopper lo pintó en 1942.
+¿Qué pintor se cortó parte de una oreja?|Vincent van Gogh|Paul Gauguin|Edvard Munch|Egon Schiele|1||Fue en Arlés, en diciembre de 1888.
+¿Qué artista callejero británico mantiene oculta su identidad?|Banksy|Invader|Shepard Fairey|Damien Hirst|1||Una de sus obras se trituró sola tras subastarse en 2018.
+¿Qué escultor es famoso por sus figuras voluminosas y redondas?|Fernando Botero|Alberto Giacometti|Henry Moore|Constantin Brâncuși|2||Botero, colombiano, también pintó una Mona Lisa rolliza.
+¿Quién hacía esculturas de personas larguísimas y finísimas?|Alberto Giacometti|Fernando Botero|Auguste Rodin|Eduardo Chillida|3||«El hombre que camina» es una de las más conocidas.
+¿De quién es el «Peine del Viento» de San Sebastián?|Eduardo Chillida|Jorge Oteiza|Agustín Ibarrola|Richard Serra|2||Son tres piezas de acero junto al mar, de 1977.
+¿Qué arquitecto diseñó la Casa Batlló y el Parque Güell?|Antoni Gaudí|Lluís Domènech i Montaner|Josep Puig i Cadafalch|Rafael Moneo|1||Gaudí murió atropellado por un tranvía en 1926.
+¿Quién diseñó el Museo Guggenheim de Bilbao?|Frank Gehry|Norman Foster|Santiago Calatrava|Zaha Hadid|2||Se inauguró en 1997 y lo cubren planchas de titanio.
+¿Quién pintó el techo de la Capilla Sixtina?|Miguel Ángel|Rafael|Leonardo da Vinci|Botticelli|1||Tardó unos cuatro años, de 1508 a 1512.
+¿Qué técnica se pinta sobre yeso húmedo?|El fresco|La acuarela|El óleo|El pastel|2||El color queda atrapado en la cal al secarse.
+¿Qué movimiento toma su nombre de un cuadro de Monet?|Impresionismo|Expresionismo|Surrealismo|Romanticismo|2||Un crítico se burló de «Impresión, sol naciente» y el nombre se quedó.
+¿Cómo se llama el arte japonés de doblar papel?|Origami|Ikebana|Kabuki|Haiku|1||En español también se llama papiroflexia.
+¿Qué pintor valenciano es famoso por la luz de sus playas?|Joaquín Sorolla|Mariano Fortuny|Ignacio Zuloaga|Santiago Rusiñol|1||Su casa de Madrid es hoy un museo.
+¿Qué pintor nació en Creta y trabajó en Toledo?|El Greco|José de Ribera|Zurbarán|El Bosco|1||Se llamaba Doménikos Theotokópoulos.
+¿A quién mató Caravaggio, por lo que tuvo que huir de Roma?|A un hombre en una pelea|A un cardenal|A su maestro|A su hermano|4||Fue en 1606; el muerto se llamaba Ranuccio Tomassoni.

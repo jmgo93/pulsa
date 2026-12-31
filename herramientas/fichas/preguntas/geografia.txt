@@ -1,0 +1,67 @@
+# pregunta | buena | mala | mala | mala | nivel | año o vacío | explicación
+¿Cuál es el río más largo de África?|El Nilo|El Congo|El Níger|El Zambeze|1||Mide unos 6.650 kilómetros.
+¿Cuál es el río más caudaloso del mundo?|El Amazonas|El Nilo|El Congo|El Misisipi|1||Lleva más agua que los siete siguientes juntos.
+¿Qué río pasa por Viena, Budapest y Belgrado?|El Danubio|El Rin|El Elba|El Vístula|1||También por Bratislava: cuatro capitales.
+¿Qué río pasa por París?|El Sena|El Loira|El Ródano|El Garona|1||Desemboca en El Havre.
+¿Qué río pasa por Londres?|El Támesis|El Severn|El Mersey|El Tyne|1||El Mersey es el de Liverpool.
+¿Qué río pasa por Roma?|El Tíber|El Po|El Arno|El Adigio|1||El Arno pasa por Florencia.
+¿Qué río atraviesa el Gran Cañón?|El Colorado|El Misuri|El Grande|El Columbia|2||Lo ha excavado durante unos seis millones de años.
+¿Qué río separa México de Estados Unidos?|El río Bravo|El Colorado|El Misisipi|El Pecos|2||En Estados Unidos lo llaman río Grande.
+¿Cuál es el desierto cálido más grande del mundo?|El Sáhara|El Gobi|El de Atacama|El Kalahari|1||Es casi tan grande como China.
+¿En qué país está casi todo el desierto de Atacama?|Chile|Perú|Bolivia|Argentina|1||Es el desierto no polar más seco del mundo.
+¿Cuál es el océano más grande?|El Pacífico|El Atlántico|El Índico|El Ártico|1||Cabrían dentro todos los continentes.
+¿Cuál es el país más grande del mundo?|Rusia|Canadá|China|Estados Unidos|1||Tiene once husos horarios.
+¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano|Mónaco|San Marino|Nauru|1||Mide menos de medio kilómetro cuadrado.
+¿Cuál es el país con más habitantes desde 2023?|India|China|Estados Unidos|Indonesia|1|2023|Adelantó a China.
+¿Cuál es la isla más grande del mundo?|Groenlandia|Madagascar|Borneo|Nueva Guinea|1||Pertenece a Dinamarca.
+¿Cuál es la capital más alta del mundo, contando la sede del gobierno?|La Paz|Quito|Bogotá|Katmandú|2||Está a unos 3.640 metros.
+¿Cuál es el lago más profundo del mundo?|El Baikal|El Tanganica|El Victoria|El Titicaca|2||Está en Siberia y guarda la quinta parte del agua dulce líquida.
+¿Qué lago comparten Perú y Bolivia?|El Titicaca|El Poopó|El Maracaibo|El Nicaragua|1||Hay islas flotantes hechas de juncos.
+¿Cuál es el punto más bajo de tierra firme?|La orilla del mar Muerto|El valle de la Muerte|El delta del Nilo|El mar Caspio|2||Está a más de 430 metros bajo el nivel del mar.
+¿Por qué se flota tan bien en el mar Muerto?|Porque tiene muchísima sal|Porque es muy hondo|Porque está frío|Porque tiene algas|1||Tiene unas diez veces más sal que el océano.
+¿Cuál es la cordillera más larga del mundo en tierra?|Los Andes|El Himalaya|Las Rocosas|Los Urales|1||Mide unos 7.000 kilómetros.
+¿Qué montes separan Europa de Asia?|Los Urales|El Cáucaso|Los Cárpatos|Los Alpes|2||Recorren Rusia de norte a sur.
+¿Cuál es la montaña más alta de África?|El Kilimanjaro|El monte Kenia|El Atlas|El Camerún|1||Está en Tanzania y mide 5.895 metros.
+¿Cuál es la montaña más alta de América?|El Aconcagua|El Denali|El Chimborazo|El Huascarán|2||Está en Argentina y mide 6.961 metros.
+¿Cuál es la montaña más alta de Europa occidental?|El Mont Blanc|El Cervino|El Aneto|El Eiger|1||Está entre Francia e Italia.
+¿Qué estrecho separa España de Marruecos?|El de Gibraltar|El de Ormuz|El de Mesina|El Bósforo|1||En su punto más corto mide catorce kilómetros.
+¿Qué estrecho divide la ciudad de Estambul?|El Bósforo|El de Mesina|El de los Dardanelos|El de Bering|2||A un lado está Europa y al otro, Asia.
+¿Qué estrecho separa Rusia de Alaska?|El de Bering|El de Magallanes|El de Davis|El de Malaca|1||Mide unos ochenta y cinco kilómetros.
+¿Qué canal une el Mediterráneo con el mar Rojo?|El de Suez|El de Panamá|El de Corinto|El de Kiel|1|1869|Se abrió en 1869.
+¿Qué canal une el Atlántico con el Pacífico?|El de Panamá|El de Suez|El de la Mancha|El de Beagle|1|1914|Se abrió en 1914.
+¿Qué país tiene forma de bota?|Italia|Grecia|Portugal|Croacia|1||Parece dar una patada a Sicilia.
+¿En qué país está Transilvania?|Rumanía|Hungría|Bulgaria|Serbia|1||Allí sitúan el castillo de Drácula.
+¿En qué país está Bali?|Indonesia|Tailandia|Filipinas|Malasia|1||Indonesia tiene más de 17.000 islas.
+¿En qué país está Marrakech?|Marruecos|Túnez|Egipto|Argelia|1||Su plaza más famosa es Yamaa el Fna.
+¿En qué país está Dubái?|Emiratos Árabes Unidos|Catar|Arabia Saudí|Baréin|1||La capital del país es Abu Dabi.
+¿En qué país está Kioto?|Japón|China|Corea del Sur|Taiwán|1||Fue capital más de mil años.
+¿En qué país está Cracovia?|Polonia|República Checa|Eslovaquia|Hungría|1||Cerca está Auschwitz.
+¿En qué país está Salzburgo?|Austria|Alemania|Suiza|Eslovenia|1||Allí nació Mozart.
+¿En qué país está Dubrovnik?|Croacia|Montenegro|Albania|Grecia|2||En «Juego de tronos» era Desembarco del Rey.
+¿En qué país está Tombuctú?|Malí|Níger|Chad|Mauritania|4||Fue una gran parada de caravanas en el desierto.
+¿En qué país está Ushuaia, la ciudad del fin del mundo?|Argentina|Chile|Uruguay|Sudáfrica|2||Está en Tierra del Fuego.
+¿Qué país rodea por completo a San Marino?|Italia|Francia|Suiza|Austria|1||También rodea a Ciudad del Vaticano.
+¿Qué país está metido por completo dentro de Sudáfrica?|Lesoto|Esuatini|Botsuana|Namibia|4||Es una montaña entera: todo está por encima de 1.400 metros.
+¿Qué dos países comparten la isla de La Española?|Haití y República Dominicana|Cuba y Haití|Jamaica y Cuba|Bahamas y Haití|2||Allí se instalaron los primeros españoles de América.
+¿Cómo se llamaba antes Estambul?|Constantinopla|Cartago|Alejandría|Antioquía|1||Y antes aún, Bizancio.
+¿Cómo se llamaba antes Sri Lanka?|Ceilán|Siam|Birmania|Formosa|3|1972|Por eso hay té de Ceilán.
+¿Cómo se llamaba antes Tailandia?|Siam|Ceilán|Birmania|Persia|2|1939|De ahí el gato siamés.
+¿Cómo se llamaba antes Irán?|Persia|Mesopotamia|Siam|Anatolia|1|1935|De ahí el gato persa y las alfombras.
+¿Cómo se llamaba Ho Chi Minh hasta 1976?|Saigón|Hanói|Hue|Da Nang|3|1976|Muchos vecinos la siguen llamando así.
+¿Cuál no es una capital de país?|Sídney|Canberra|Wellington|Ottawa|1||La capital de Australia es Canberra.
+¿Cuál no es una capital de país?|Estambul|Ankara|Atenas|Sofía|2||La capital de Turquía es Ankara.
+¿Cuál no es una capital de país?|Río de Janeiro|Brasilia|Lima|Bogotá|1||Lo fue hasta 1960, cuando se inauguró Brasilia.
+¿Cuál no es una capital de país?|Nueva York|Washington|La Habana|Kingston|1||Lo fue muy poco tiempo, hasta 1790.
+¿Cuál no es una capital de país?|Zúrich|Berna|Viena|Bruselas|2||La de Suiza es Berna.
+¿Cuál de estos países no está en África?|Yemen|Yibuti|Eritrea|Somalia|3||Yemen está en Asia, al otro lado del mar Rojo.
+¿Cuál de estos países no tiene mar?|Bolivia|Ecuador|Uruguay|Perú|1||Lo perdió frente a Chile en el siglo XIX.
+¿Cuál de estos países no tiene mar?|Suiza|Bélgica|Albania|Eslovenia|1||Eslovenia tiene unos cuarenta y seis kilómetros de costa.
+¿Cuál de estos países no está en la Unión Europea?|Noruega|Suecia|Finlandia|Dinamarca|1||Votó que no en 1972 y en 1994.
+¿Cuál de estos países usa el euro?|Finlandia|Suecia|Dinamarca|Noruega|2||Es el único país nórdico que lo tiene.
+¿Qué país ganó la carrera por llegar al Polo Sur en 1911?|Noruega|Reino Unido|Rusia|Suecia|3|1911|Amundsen llegó antes que Scott.
+¿Qué continente no tiene países?|La Antártida|Oceanía|África|América|1||Un tratado de 1959 la reserva para la ciencia.
+¿Qué línea divide la Tierra en hemisferio norte y sur?|El ecuador|El meridiano de Greenwich|El trópico de Cáncer|El círculo polar|1||Greenwich separa el este del oeste.
+¿Cuántos husos horarios usa China?|Uno|Tres|Cinco|Siete|4||En el oeste del país puede amanecer a las diez.
+¿Qué ciudad es conocida como la Gran Manzana?|Nueva York|Los Ángeles|Chicago|Boston|1||La popularizó un cronista de carreras de caballos.
+¿Qué ciudad es conocida como la Ciudad Eterna?|Roma|Atenas|Jerusalén|El Cairo|1||Según la leyenda, la fundaron en el 753 antes de Cristo.
+¿Qué ciudad tiene góndolas y casi ningún coche?|Venecia|Ámsterdam|Brujas|Estocolmo|1||Tiene más de cuatrocientos puentes.

@@ -1,0 +1,20 @@
+# obra | autor («-» si no se sabe) | dónde está | nivel | artículo
+David|Miguel Ángel|Galería de la Academia, Florencia|1|David (Miguel Ángel)
+La Piedad|Miguel Ángel|Basílica de San Pedro, Vaticano|1|Piedad del Vaticano
+Moisés|Miguel Ángel|San Pietro in Vincoli, Roma|2|Moisés (Miguel Ángel)
+El pensador|Auguste Rodin|Museo Rodin, París|1
+Venus de Milo|-|Museo del Louvre|1
+Victoria de Samotracia|-|Museo del Louvre|2
+Discóbolo|Mirón|-|2
+Éxtasis de santa Teresa|Gian Lorenzo Bernini|Santa Maria della Vittoria, Roma|3
+Apolo y Dafne|Gian Lorenzo Bernini|Galería Borghese, Roma|3|Apolo y Dafne (Bernini)
+Perseo con la cabeza de Medusa|Benvenuto Cellini|Plaza de la Señoría, Florencia|3
+Busto de Nefertiti|-|Museo Nuevo de Berlín|1
+Dama de Elche|-|Museo Arqueológico Nacional, Madrid|1
+Dama de Baza|-|Museo Arqueológico Nacional, Madrid|3
+Laocoonte y sus hijos|-|Museos Vaticanos|3
+La Sirenita|Edvard Eriksen|Copenhague|1|La sirenita (Copenhague)
+Manneken Pis|-|Bruselas|1
+Estatua de la Libertad|Frédéric Auguste Bartholdi|Nueva York|1
+Venus de Willendorf|-|Museo de Historia Natural de Viena|2
+Loba capitolina|-|Museos Capitolinos, Roma|2

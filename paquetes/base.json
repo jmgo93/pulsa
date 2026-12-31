@@ -166,7 +166,8 @@
    "Yuri Gagarin",
    "Michael Collins"
   ],
-  "explicacion": "Fue en julio de mil novecientos sesenta y nueve. Aldrin bajó unos minutos después."
+  "explicacion": "Fue en julio de mil novecientos sesenta y nueve. Aldrin bajó unos minutos después.",
+  "anio": 1969
  },
  {
   "tema": "Espacio",
@@ -192,7 +193,8 @@
    "Svetlana Savítskaya",
    "Mae Jemison"
   ],
-  "explicacion": "Viajó en la nave Vostok seis, en mil novecientos sesenta y tres."
+  "explicacion": "Viajó en la nave Vostok seis, en mil novecientos sesenta y tres.",
+  "anio": 1963
  },
  {
   "tema": "Geografía",
@@ -481,7 +483,7 @@
   "explicacion": "Se sirve frío y no se cocina."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 1,
   "edadMinima": 6,
   "texto": "¿A quién le crecía la nariz al mentir?",
@@ -494,7 +496,7 @@
   "explicacion": "Lo escribió el italiano Carlo Collodi."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 2,
   "edadMinima": 8,
   "texto": "¿Quién escribió Don Quijote de la Mancha?",
@@ -504,10 +506,11 @@
    "Francisco de Quevedo",
    "Federico García Lorca"
   ],
-  "explicacion": "La primera parte se publicó en mil seiscientos cinco."
+  "explicacion": "La primera parte se publicó en mil seiscientos cinco.",
+  "anio": 1605
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Arte",
   "dificultad": 2,
   "edadMinima": 8,
   "texto": "¿Quién pintó la Mona Lisa?",
@@ -520,7 +523,7 @@
   "explicacion": "Se expone en el museo del Louvre, en París."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 2,
   "edadMinima": 8,
   "texto": "¿Contra qué lucha don Quijote creyendo que son gigantes?",
@@ -533,7 +536,7 @@
   "explicacion": "Sancho Panza le avisa, pero no le hace caso."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Arte",
   "dificultad": 3,
   "edadMinima": 10,
   "texto": "¿Quién pintó el Guernica?",
@@ -543,10 +546,11 @@
    "Joan Miró",
    "Francisco de Goya"
   ],
-  "explicacion": "Puede verse en el museo Reina Sofía de Madrid."
+  "explicacion": "Puede verse en el museo Reina Sofía de Madrid.",
+  "anio": 1937
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 3,
   "edadMinima": 10,
   "texto": "¿Quién escribió Romeo y Julieta?",
@@ -556,10 +560,11 @@
    "Oscar Wilde",
    "Jane Austen"
   ],
-  "explicacion": "La historia ocurre en Verona, en Italia."
+  "explicacion": "La historia ocurre en Verona, en Italia.",
+  "anio": 1597
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Arte",
   "dificultad": 4,
   "edadMinima": 12,
   "texto": "¿Qué arquitecto diseñó el parque Güell?",
@@ -572,7 +577,7 @@
   "explicacion": "Está en Barcelona, igual que su Sagrada Familia."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Arte",
   "dificultad": 4,
   "edadMinima": 12,
   "texto": "¿En qué museo están Las meninas?",
@@ -946,7 +951,8 @@
    "Géminis cuatro",
    "Vostok uno"
   ],
-  "explicacion": "La Apolo trece tuvo que volver sin pisarla, por una avería."
+  "explicacion": "La Apolo trece tuvo que volver sin pisarla, por una avería.",
+  "anio": 1969
  },
  {
   "tema": "Espacio",
@@ -972,7 +978,8 @@
    "Voyager",
    "Hubble"
   ],
-  "explicacion": "Lo lanzó la Unión Soviética en mil novecientos cincuenta y siete."
+  "explicacion": "Lo lanzó la Unión Soviética en mil novecientos cincuenta y siete.",
+  "anio": 1957
  },
  {
   "tema": "Espacio",
@@ -1326,7 +1333,7 @@
   "explicacion": "Hoy también se hace mucha de vaca."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 1,
   "edadMinima": 6,
   "texto": "¿Quiénes construyeron tres casas para librarse del lobo?",
@@ -1339,7 +1346,7 @@
   "explicacion": "La de ladrillo fue la única que aguantó los soplidos."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 1,
   "edadMinima": 6,
   "texto": "¿Qué perdió Cenicienta al salir del baile?",
@@ -1352,7 +1359,7 @@
   "explicacion": "Tenía que volver antes de la medianoche."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Arte",
   "dificultad": 3,
   "edadMinima": 10,
   "texto": "¿Quién pintó La noche estrellada?",
@@ -1365,7 +1372,7 @@
   "explicacion": "La pintó en mil ochocientos ochenta y nueve."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 3,
   "edadMinima": 10,
   "texto": "¿Quién escribió La vuelta al mundo en ochenta días?",
@@ -1375,10 +1382,11 @@
    "Víctor Hugo",
    "Emilio Salgari"
   ],
-  "explicacion": "Su protagonista se llama Phileas Fogg."
+  "explicacion": "Su protagonista se llama Phileas Fogg.",
+  "anio": 1872
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Arte",
   "dificultad": 4,
   "edadMinima": 12,
   "texto": "¿Quién esculpió el David de más de cinco metros que está en Florencia?",
@@ -1391,7 +1399,7 @@
   "explicacion": "Lo sacó de un solo bloque de mármol."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 4,
   "edadMinima": 12,
   "texto": "¿Quién creó a la detective Miss Marple?",
@@ -1404,7 +1412,7 @@
   "explicacion": "También creó a Hércules Poirot."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 4,
   "edadMinima": 12,
   "texto": "¿Quién escribió Cien años de soledad?",
@@ -1414,10 +1422,11 @@
    "Julio Cortázar",
    "Isabel Allende"
   ],
-  "explicacion": "Cuenta la historia de la familia Buendía, en Macondo."
+  "explicacion": "Cuenta la historia de la familia Buendía, en Macondo.",
+  "anio": 1967
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Arte",
   "dificultad": 5,
   "edadMinima": 14,
   "texto": "¿Quién pintó El jardín de las delicias?",
@@ -1430,7 +1439,7 @@
   "explicacion": "Es un tríptico y está en el museo del Prado."
  },
  {
-  "tema": "Arte y libros",
+  "tema": "Libros",
   "dificultad": 5,
   "edadMinima": 14,
   "texto": "¿Qué poeta escribió Campos de Castilla?",
@@ -1440,7 +1449,8 @@
    "Rafael Alberti",
    "Gustavo Adolfo Bécquer"
   ],
-  "explicacion": "Se publicó en mil novecientos doce."
+  "explicacion": "Se publicó en mil novecientos doce.",
+  "anio": 1912
  },
  {
   "tema": "Números",
@@ -1687,7 +1697,8 @@
    "Mil quinientos noventa y dos",
    "Mil seiscientos doce"
   ],
-  "explicacion": "Desembarcó el doce de octubre."
+  "explicacion": "Desembarcó el doce de octubre.",
+  "anio": 1492
  },
  {
   "tema": "Historia",
@@ -1713,7 +1724,8 @@
    "Vasco de Gama",
    "Américo Vespucio"
   ],
-  "explicacion": "Volvió a Sanlúcar de Barrameda en mil quinientos veintidós."
+  "explicacion": "Volvió a Sanlúcar de Barrameda en mil quinientos veintidós.",
+  "anio": 1522
  },
  {
   "tema": "Historia",
@@ -1726,7 +1738,8 @@
    "La Trinidad",
    "La Concepción"
   ],
-  "explicacion": "Las otras tres fueron en la expedición de Magallanes."
+  "explicacion": "Las otras tres fueron en la expedición de Magallanes.",
+  "anio": 1492
  },
  {
   "tema": "Historia",
@@ -1752,7 +1765,8 @@
    "Fernando el Católico",
    "Felipe quinto"
   ],
-  "explicacion": "Las obras acabaron en mil quinientos ochenta y cuatro."
+  "explicacion": "Las obras acabaron en mil quinientos ochenta y cuatro.",
+  "anio": 1563
  },
  {
   "tema": "Historia",
@@ -1765,7 +1779,8 @@
    "El código de Hammurabi",
    "Los manuscritos del mar Muerto"
   ],
-  "explicacion": "Llevaba el mismo texto en tres escrituras."
+  "explicacion": "Llevaba el mismo texto en tres escrituras.",
+  "anio": 1799
  },
  {
   "tema": "Ciencia e inventos",
@@ -1817,7 +1832,8 @@
    "Nikola Tesla",
    "Galileo Galilei"
   ],
-  "explicacion": "Isaac Newton explicó la gravedad más de dos siglos antes."
+  "explicacion": "Isaac Newton explicó la gravedad más de dos siglos antes.",
+  "anio": 1905
  },
  {
   "tema": "Ciencia e inventos",
@@ -1843,7 +1859,8 @@
    "La vacuna de la rabia",
    "Los rayos equis"
   ],
-  "explicacion": "Fue en mil novecientos veintiocho, gracias a un moho."
+  "explicacion": "Fue en mil novecientos veintiocho, gracias a un moho.",
+  "anio": 1928
  },
  {
   "tema": "Ciencia e inventos",
@@ -1856,7 +1873,8 @@
    "Severo Ochoa",
    "Max Planck"
   ],
-  "explicacion": "Fue la primera persona en ganar dos."
+  "explicacion": "Fue la primera persona en ganar dos.",
+  "anio": 1911
  },
  {
   "tema": "Ciencia e inventos",
@@ -1869,7 +1887,8 @@
    "Galileo Galilei",
    "Benjamin Franklin"
   ],
-  "explicacion": "Su libro más famoso es una Biblia."
+  "explicacion": "Su libro más famoso es una Biblia.",
+  "anio": 1454
  },
  {
   "tema": "Ciencia e inventos",
@@ -1908,6 +1927,7 @@
    "Vera Rubin",
    "Ada Lovelace"
   ],
-  "explicacion": "Fue en mil novecientos sesenta y siete."
+  "explicacion": "Fue en mil novecientos sesenta y siete.",
+  "anio": 1967
  }
 ]

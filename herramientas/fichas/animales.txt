@@ -1,0 +1,131 @@
+# animal | grupo | nivel | edad mínima | artículo si se llama de otra forma
+# grupos: m mamíferos, a aves, r reptiles y anfibios, p mar, i insectos y otros
+León|m|1|5|Panthera leo
+Tigre|m|1|5|Panthera tigris
+Leopardo|m|2|8|Panthera pardus
+Guepardo|m|1|6|Acinonyx jubatus
+Lince ibérico|m|1|6|Lynx pardinus
+Puma|m|2|8|Puma concolor
+Jaguar|m|2|8|Panthera onca
+Hiena manchada|m|2|8|Crocuta crocuta
+Suricata|m|1|6|Suricata suricatta
+Mapache|m|1|6|Procyon lotor
+Panda gigante|m|1|5|Ailuropoda melanoleuca
+Panda rojo|m|1|7|Ailurus fulgens
+Oso polar|m|1|5|Ursus maritimus
+Koala|m|1|5|Phascolarctos cinereus
+Canguro rojo|m|1|5|Osphranter rufus
+Demonio de Tasmania|m|3|10|Sarcophilus harrisii
+Wómbat|m|3|10|Vombatus ursinus
+Ornitorrinco|m|1|6|Ornithorhynchus anatinus
+Equidna|m|3|10|Tachyglossus aculeatus
+Perezoso|m|1|6|Bradypus variegatus
+Armadillo|m|1|7|Dasypus novemcinctus
+Oso hormiguero|m|2|8|Myrmecophaga tridactyla
+Pangolín|m|3|9|Manis temminckii
+Capibara|m|1|6|Hydrochoerus hydrochaeris
+Puercoespín|m|1|6|Hystrix cristata
+Erizo|m|1|5|Erinaceus europaeus
+Tejón|m|2|8|Meles meles
+Nutria|m|1|6|Lutra lutra
+Castor|m|1|6|Castor fiber
+Gineta|m|3|10|Genetta genetta
+Comadreja|m|3|10|Mustela nivalis
+Lirón careto|m|3|10|Eliomys quercinus
+Corzo|m|2|8|Capreolus capreolus
+Ciervo|m|1|6|Cervus elaphus
+Gamo|m|3|9|Dama dama
+Alce|m|2|8|Alces alces
+Reno|m|1|6|Rangifer tarandus
+Cabra montés|m|2|8|Capra pyrenaica
+Jabalí|m|1|6|Sus scrofa
+Bisonte americano|m|1|7|Bison bison
+Ñu|m|2|8|Connochaetes taurinus
+Okapi|m|4|10|Okapia johnstoni
+Tapir|m|3|9|Tapirus indicus
+Hipopótamo|m|1|5|Hippopotamus amphibius
+Rinoceronte blanco|m|1|5|Ceratotherium simum
+Jirafa|m|1|5|Giraffa camelopardalis
+Elefante africano|m|1|5|Loxodonta africana
+Dromedario|m|1|6|Camelus dromedarius
+Llama|m|1|6|Lama glama
+Alpaca|m|2|8|Vicugna pacos
+Gorila|m|1|5|Gorilla gorilla
+Orangután|m|1|6|Pongo pygmaeus
+Chimpancé|m|1|5|Pan troglodytes
+Mandril|m|2|8|Mandrillus sphinx
+Lémur de cola anillada|m|1|6|Lemur catta
+Aye-aye|m|5|11|Daubentonia madagascariensis
+Zorro ártico|m|2|7|Vulpes lagopus
+Fénec|m|3|9|Vulpes zerda
+Licaón|m|4|10|Lycaon pictus
+Águila real|a|2|8|Aquila chrysaetos
+Buitre leonado|a|2|8|Gyps fulvus
+Quebrantahuesos|a|3|9|Gypaetus barbatus
+Búho real|a|1|6|Bubo bubo
+Lechuza|a|1|6|Tyto alba
+Cigüeña blanca|a|1|5|Ciconia ciconia
+Flamenco|a|1|5|Phoenicopterus roseus
+Pavo real|a|1|5|Pavo cristatus
+Avestruz|a|1|5|Struthio camelus
+Emú|a|2|8|Dromaius novaehollandiae
+Casuario|a|4|10|Casuarius casuarius
+Kiwi|a|2|8|Apteryx mantelli
+Tucán|a|1|6|Ramphastos toco
+Guacamayo rojo|a|1|7|Ara macao
+Frailecillo|a|2|8|Fratercula arctica
+Pingüino emperador|a|1|5|Aptenodytes forsteri
+Martín pescador|a|2|8|Alcedo atthis
+Abubilla|a|2|8|Upupa epops
+Abejaruco|a|3|9|Merops apiaster
+Petirrojo|a|1|7|Erithacus rubecula
+Jilguero|a|2|8|Carduelis carduelis
+Mirlo|a|2|8|Turdus merula
+Urraca|a|2|8|Pica pica
+Garza real|a|2|8|Ardea cinerea
+Cormorán|a|3|9|Phalacrocorax carbo
+Picozapato|a|4|10|Balaeniceps rex
+Marabú|a|3|10|Leptoptilos crumenifer
+Cocodrilo del Nilo|r|1|6|Crocodylus niloticus
+Gavial|r|4|10|Gavialis gangeticus
+Dragón de Komodo|r|1|7|Varanus komodoensis
+Iguana verde|r|1|7|Iguana iguana
+Camaleón|r|1|6|Chamaeleo chamaeleon
+Tortuga laúd|r|3|9|Dermochelys coriacea
+Cobra real|r|2|8|Ophiophagus hannah
+Boa constrictora|r|2|8|Boa constrictor
+Salamandra común|r|1|7|Salamandra salamandra
+Ajolote|r|1|7|Ambystoma mexicanum
+Tritón jaspeado|r|4|10|Triturus marmoratus
+Rana de ojos rojos|r|2|8|Agalychnis callidryas
+Tiburón blanco|p|1|6|Carcharodon carcharias
+Tiburón ballena|p|2|8|Rhincodon typus
+Pez martillo|p|1|6|Sphyrna lewini
+Orca|p|1|5|Orcinus orca
+Ballena jorobada|p|2|8|Megaptera novaeangliae
+Beluga|p|2|8|Delphinapterus leucas
+Narval|p|2|8|Monodon monoceros
+Morsa|p|1|6|Odobenus rosmarus
+Manatí|p|2|8|Trichechus manatus
+Pez globo|p|1|6|Tetraodontidae
+Pez luna|p|2|8|Mola mola
+Pez payaso|p|1|5|Amphiprion ocellaris
+Pez león|p|3|9|Pterois volitans
+Raya jaspeada|p|4|10|Aetobatus narinari
+Caballito de mar|p|1|5|Hippocampus hippocampus
+Pulpo|p|1|5|Octopus vulgaris
+Sepia|p|2|8|Sepia officinalis
+Nautilo|p|3|9|Nautilus pompilius
+Cangrejo ermitaño|p|1|7|Pagurus bernhardus
+Medusa huevo frito|p|3|8|Cotylorhiza tuberculata
+Erizo de mar|p|1|6|Paracentrotus lividus
+Mantis religiosa|i|1|6|Mantis religiosa
+Escarabajo rinoceronte|i|2|8|Oryctes nasicornis
+Ciervo volante|i|3|9|Lucanus cervus
+Mariquita|i|1|5|Coccinella septempunctata
+Libélula|i|1|6|Anax imperator
+Mariposa monarca|i|2|7|Danaus plexippus
+Insecto palo|i|1|7|Phasmatodea
+Tarántula|i|1|7|Brachypelma hamorii
+Escorpión|i|1|6|Buthus occitanus
+Escolopendra|i|2|8|Scolopendra cingulata

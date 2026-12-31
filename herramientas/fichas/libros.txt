@@ -1,0 +1,165 @@
+# título | autor | año de la primera edición (vacío si no es seguro) | grupo | nivel | pista
+# grupos: c clásico, m moderno, i infantil y juvenil, p misterio y miedo, f fantasía y ciencia ficción, e en español
+Don Quijote de la Mancha|Miguel de Cervantes|1605|e|1|Un hidalgo pierde el juicio de tanto leer y ataca unos molinos.
+Cien años de soledad|Gabriel García Márquez|1967|e|1|Siete generaciones de los Buendía viven y mueren en Macondo.
+El amor en los tiempos del cólera|Gabriel García Márquez|1985|e|2|Florentino Ariza espera a Fermina Daza más de cincuenta años.
+Crónica de una muerte anunciada|Gabriel García Márquez|1981|e|2|Todo el pueblo sabe que van a matar a Santiago Nasar, menos él.
+La casa de los espíritus|Isabel Allende|1982|e|2|Clara mueve saleros con la mente en la familia Trueba.
+Rayuela|Julio Cortázar|1963|e|3|Se puede leer saltando capítulos, siguiendo a Oliveira y a la Maga.
+La ciudad y los perros|Mario Vargas Llosa|1963|e|3|Unos cadetes roban un examen en un colegio militar de Lima.
+Pedro Páramo|Juan Rulfo|1955|e|3|Un hijo busca a su padre en Comala, donde todos están muertos.
+La casa de Bernarda Alba|Federico García Lorca|1945|e|2|Una madre impone ocho años de luto a sus cinco hijas.
+Bodas de sangre|Federico García Lorca|1933|e|2|La novia huye a caballo con Leonardo el día de la ceremonia.
+Luces de bohemia|Ramón María del Valle-Inclán|1920|e|3|Max Estrella, un poeta ciego, pasa su última noche por Madrid.
+La Regenta|Leopoldo Alas «Clarín»|1884|e|2|Ana Ozores se aburre en Vetusta entre un cura y un donjuán.
+Fortunata y Jacinta|Benito Pérez Galdós|1887|e|2|Dos madrileñas de distinta clase quieren al mismo Juanito Santa Cruz.
+Don Juan Tenorio|José Zorrilla|1844|e|2|Un seductor invita a cenar a la estatua de un muerto y se representa por Todos los Santos.
+La vida es sueño|Pedro Calderón de la Barca|1635|e|2|Segismundo vive encerrado en una torre porque su padre teme a los astros.
+Fuenteovejuna|Lope de Vega|1619|e|2|Un pueblo entero se declara culpable de matar al comendador.
+La Celestina|Fernando de Rojas|1499|e|2|Una vieja alcahueta une a Calisto y Melibea.
+La colmena|Camilo José Cela|1951|e|2|Unos trescientos personajes pasan hambre y frío en el Madrid de posguerra.
+La familia de Pascual Duarte|Camilo José Cela|1942|e|2|Un campesino extremeño condenado a muerte cuenta sus crímenes.
+Nada|Carmen Laforet|1945|e|3|Andrea llega a Barcelona a estudiar y vive en la calle Aribau.
+El camino|Miguel Delibes|1950|e|3|Daniel el Mochuelo recuerda su aldea la noche antes de irse a estudiar.
+Cinco horas con Mario|Miguel Delibes|1966|e|3|Carmen vela a su marido y le echa en cara toda una vida.
+Los santos inocentes|Miguel Delibes|1981|e|3|La vida de unos criados en un cortijo extremeño, con una grajilla querida.
+San Manuel Bueno, mártir|Miguel de Unamuno|1931|e|4|Un cura que ha perdido la fe se la calla para no hacer daño a su pueblo.
+El árbol de la ciencia|Pío Baroja|1911|e|3|Andrés Hurtado estudia Medicina y no le encuentra sentido a la vida.
+Platero y yo|Juan Ramón Jiménez|1914|e|1|Un poeta pasea por Moguer con un burro peludo y suave.
+La sombra del viento|Carlos Ruiz Zafón|2001|e|1|Daniel elige una novela de Julián Carax en el Cementerio de los Libros Olvidados.
+El capitán Alatriste|Arturo Pérez-Reverte|1996|e|1|Un soldado de los tercios se gana la vida con la espada en el Madrid de Felipe IV.
+La tabla de Flandes|Arturo Pérez-Reverte|1990|e|3|Una restauradora encuentra bajo la pintura una pregunta sobre un caballero muerto.
+Soldados de Salamina|Javier Cercas|2001|e|3|Un periodista busca al miliciano que perdonó la vida a Sánchez Mazas.
+Patria|Fernando Aramburu|2016|e|1|Bittori y Miren eran amigas hasta que ETA mató al Txato.
+Los pilares de la Tierra|Ken Follett|1989|m|1|Tom Builder sueña con levantar una catedral en Kingsbridge.
+La catedral del mar|Ildefonso Falcones|2006|e|1|Arnau Estanyol carga piedras para Santa María, en la Barcelona medieval.
+El tiempo entre costuras|María Dueñas|2009|e|1|La modista Sira Quiroga abre un taller en Tetuán.
+Como agua para chocolate|Laura Esquivel|1989|e|2|Tita cocina lo que siente porque no la dejan casarse.
+Martín Fierro|José Hernández|1872|e|3|Un gaucho argentino canta sus desgracias al compás de la guitarra.
+Romeo y Julieta|William Shakespeare|1597|c|1|Dos jóvenes de familias enemigas se casan en secreto en Verona.
+Hamlet|William Shakespeare|1603|c|1|El fantasma de un rey pide venganza a su hijo, príncipe de Dinamarca.
+Macbeth|William Shakespeare|1623|c|2|Tres brujas anuncian a un noble escocés que será rey.
+Otelo|William Shakespeare|1622|c|2|Yago convence a un general de que Desdémona lo engaña con un pañuelo como prueba.
+Odisea|Homero||c|1|Ulises tarda diez años en volver a su casa de Ítaca.
+Ilíada|Homero||c|2|Canta la cólera de Aquiles durante la guerra de Troya.
+Eneida|Virgilio||c|3|Un troyano huye con su padre a cuestas y acaba en el Lacio.
+Divina comedia|Dante Alighieri||c|2|Un poeta baja a los nueve círculos del infierno guiado por otro.
+Decamerón|Giovanni Boccaccio||c|3|Diez jóvenes escapan de la peste y se cuentan cien historias.
+Edipo rey|Sófocles||c|2|Un hombre descubre que ha matado a su padre y se ha casado con su madre.
+Orgullo y prejuicio|Jane Austen|1813|c|1|Elizabeth Bennet no soporta al señor Darcy. Al principio.
+Emma|Jane Austen|1815|c|3|Una joven rica se dedica a buscar pareja a los demás y siempre se equivoca.
+Cumbres borrascosas|Emily Brontë|1847|c|2|Heathcliff y Catherine se quieren y se destrozan en los páramos.
+Jane Eyre|Charlotte Brontë|1847|c|2|Una institutriz descubre quién vive en el desván del señor Rochester.
+Frankenstein|Mary Shelley|1818|p|1|Un estudiante suizo da vida a una criatura hecha con trozos de cadáveres.
+Drácula|Bram Stoker|1897|p|1|Jonathan Harker viaja a Transilvania para vender una casa a un conde.
+El retrato de Dorian Gray|Oscar Wilde|1890|c|1|Un joven no envejece porque lo hace por él un cuadro.
+El extraño caso del doctor Jekyll y el señor Hyde|Robert Louis Stevenson|1886|p|1|Un médico bebe una poción y se vuelve otro, mucho peor.
+La isla del tesoro|Robert Louis Stevenson|1883|i|1|El joven Jim Hawkins embarca con un pirata de una sola pierna.
+Oliver Twist|Charles Dickens|1838|c|1|Un huérfano pide más gachas y termina con una banda de ladrones.
+Cuento de Navidad|Charles Dickens|1843|c|1|Tres espíritus visitan una noche al tacaño Scrooge.
+David Copperfield|Charles Dickens|1850|c|2|Un muchacho trabaja en una fábrica y conoce al siempre arruinado señor Micawber.
+Historia de dos ciudades|Charles Dickens|1859|c|3|Londres y París, en tiempos de la guillotina.
+Alicia en el país de las maravillas|Lewis Carroll|1865|i|1|Una niña cae por una madriguera detrás de un conejo con chaleco.
+Peter Pan y Wendy|James Matthew Barrie|1911|i|2|Un niño que no crece pierde su sombra en un cuarto de Londres.
+El libro de la selva|Rudyard Kipling|1894|i|1|Mowgli crece entre lobos bajo la mirada del tigre Shere Khan.
+Robinson Crusoe|Daniel Defoe|1719|c|1|Un náufrago pasa veintiocho años en una isla y llama Viernes a su compañero.
+Los viajes de Gulliver|Jonathan Swift|1726|c|1|Un cirujano despierta atado por gente de un palmo de alto.
+Moby Dick|Herman Melville|1851|c|1|El capitán Ahab persigue a una ballena blanca.
+Las aventuras de Tom Sawyer|Mark Twain|1876|i|1|Un niño de Misuri consigue que sus amigos le pinten la valla.
+La cabaña del tío Tom|Harriet Beecher Stowe|1852|c|3|Una novela sobre un esclavo encendió los ánimos antes de la guerra civil estadounidense.
+Mujercitas|Louisa May Alcott|1868|i|1|Meg, Jo, Beth y Amy crecen mientras su padre está en la guerra.
+El cuervo|Edgar Allan Poe|1845|p|2|Un pájaro negro repite «nunca más» a un hombre que llora a Leonora.
+Los miserables|Victor Hugo|1862|c|1|Jean Valjean robó pan y el inspector Javert no lo olvida.
+Nuestra Señora de París|Victor Hugo|1831|c|2|Quasimodo toca las campanas y protege a Esmeralda.
+Los tres mosqueteros|Alexandre Dumas|1844|c|1|D'Artagnan llega a París y se hace amigo de Athos, Porthos y Aramis.
+El conde de Montecristo|Alexandre Dumas|1845|c|1|Edmundo Dantés escapa de una prisión en el mar y se venga siendo rico.
+Madame Bovary|Gustave Flaubert|1857|c|2|Emma se casa con un médico de pueblo y se muere de aburrimiento.
+Las flores del mal|Charles Baudelaire|1857|c|3|Llevaron a juicio a su autor por estos poemas sobre el vicio y el hastío.
+Veinte mil leguas de viaje submarino|Jules Verne|1870|i|1|El capitán Nemo recorre el fondo del mar en el Nautilus.
+La vuelta al mundo en ochenta días|Jules Verne|1872|i|1|Phileas Fogg hace una apuesta en su club y sale con Passepartout.
+Viaje al centro de la Tierra|Jules Verne|1864|i|1|El profesor Lidenbrock baja por un volcán de Islandia.
+De la Tierra a la Luna|Jules Verne|1865|i|2|El Gun Club construye un cañón gigantesco en Florida.
+El principito|Antoine de Saint-Exupéry|1943|i|1|Un piloto perdido en el desierto conoce a un niño que cuida una rosa.
+El extranjero|Albert Camus|1942|m|2|Meursault no llora en el entierro de su madre y mata a un hombre en la playa.
+La peste|Albert Camus|1947|m|2|El doctor Rieux lucha contra una epidemia en Orán.
+En busca del tiempo perdido|Marcel Proust||m|2|Una magdalena mojada en té despierta los recuerdos del narrador.
+Crimen y castigo|Fiódor Dostoyevski|1866|c|2|Raskólnikov mata a una usurera y no puede con la culpa.
+Los hermanos Karamázov|Fiódor Dostoyevski|1880|c|3|Dimitri, Iván y Aliosha se enfrentan al asesinato de su padre.
+Guerra y paz|León Tolstói|1869|c|2|Varias familias rusas viven la invasión de Napoleón en más de mil páginas.
+Ana Karénina|León Tolstói|1877|c|2|Una mujer casada se enamora del conde Vronski y acaba en una estación de tren.
+Doctor Zhivago|Borís Pasternak|1957|m|3|Su autor tuvo que renunciar al Nobel por presiones del gobierno soviético.
+Lolita|Vladimir Nabokov|1955|m|2|Humbert Humbert se obsesiona con la hija de su casera.
+Fausto|Johann Wolfgang von Goethe|1808|c|2|Un sabio vende su alma a Mefistófeles.
+La metamorfosis|Franz Kafka|1915|m|1|Gregor Samsa amanece convertido en un bicho enorme.
+El proceso|Franz Kafka|1925|m|3|Detienen a Josef K. una mañana y nadie le dice de qué lo acusan.
+La montaña mágica|Thomas Mann|1924|m|3|Hans Castorp visita a su primo en un sanatorio y se queda siete años.
+Siddhartha|Hermann Hesse|1922|m|2|El hijo de un brahmán busca la sabiduría junto a un río.
+El lobo estepario|Hermann Hesse|1927|m|3|Harry Haller entra en un teatro mágico «solo para locos».
+Diario de Ana Frank|Ana Frank|1947|m|1|Una chica judía escribe a Kitty desde un escondite en Ámsterdam.
+El tambor de hojalata|Günter Grass|1959|m|4|Oskar decide dejar de crecer a los tres años.
+Ulises|James Joyce|1922|m|3|Leopold Bloom pasea por Dublín un 16 de junio.
+La señora Dalloway|Virginia Woolf|1925|m|3|Clarissa sale a comprar flores para la fiesta de esa noche.
+El gran Gatsby|F. Scott Fitzgerald|1925|m|2|Un millonario da fiestas para que Daisy cruce la bahía.
+El viejo y el mar|Ernest Hemingway|1952|m|1|Santiago lucha tres días contra un pez espada cerca de La Habana.
+Por quién doblan las campanas|Ernest Hemingway|1940|m|2|Un estadounidense debe volar un puente en la guerra civil española.
+Las uvas de la ira|John Steinbeck|1939|m|3|Los Joad dejan Oklahoma y buscan trabajo en California.
+Matar a un ruiseñor|Harper Lee|1960|m|2|Atticus Finch defiende a un hombre negro ante los ojos de su hija Scout.
+El guardián entre el centeno|J. D. Salinger|1951|m|2|Expulsan del colegio a Holden Caulfield y deambula por Nueva York.
+En el camino|Jack Kerouac|1957|m|3|Sal y Dean cruzan Estados Unidos en coche a ritmo de jazz.
+1984|George Orwell|1949|f|1|El Gran Hermano vigila a Winston Smith a todas horas.
+Rebelión en la granja|George Orwell|1945|f|1|Los cerdos dirigen una revolución contra el señor Jones.
+Un mundo feliz|Aldous Huxley|1932|f|2|Fabrican a la gente en frascos y la contentan con una droga llamada soma.
+Fahrenheit 451|Ray Bradbury|1953|f|2|El bombero Montag se dedica a quemar libros.
+El señor de las moscas|William Golding|1954|m|2|Unos niños se quedan solos en una isla y se vuelven salvajes.
+La naranja mecánica|Anthony Burgess|1962|f|2|Álex y sus drugos hablan una jerga inventada llena de palabras rusas.
+Yo, robot|Isaac Asimov|1950|f|2|Unos relatos presentan las tres leyes que deben cumplir las máquinas.
+Dune|Frank Herbert|1965|f|2|Paul Atreides llega a Arrakis, el único lugar con melange.
+La guerra de los mundos|H. G. Wells|1898|f|1|Los marcianos aterrizan en Inglaterra con trípodes de tres patas.
+La máquina del tiempo|H. G. Wells|1895|f|2|Un inventor viaja al futuro y encuentra a los eloi y a los morlocks.
+El hobbit|J. R. R. Tolkien|1937|f|1|Bilbo Bolsón sale de su agujero con trece enanos y un mago.
+El señor de los anillos|J. R. R. Tolkien|1954|f|1|Frodo debe tirar una joya al Monte del Destino.
+Harry Potter y la piedra filosofal|J. K. Rowling|1997|f|1|Hagrid le cuenta a un niño de once años que es mago.
+El león, la bruja y el ropero|C. S. Lewis|1950|f|1|Cuatro hermanos entran en Narnia desde un mueble.
+La historia interminable|Michael Ende|1979|f|1|Bastián Baltasar Bux lee sobre la Nada que se traga Fantasía.
+Momo|Michael Ende|1973|i|1|Una niña que sabe escuchar se enfrenta a los hombres grises.
+Juego de tronos|George R. R. Martin|1996|f|1|Ned Stark deja Invernalia para ser la Mano del Rey.
+Los juegos del hambre|Suzanne Collins|2008|f|1|Katniss Everdeen caza con arco en el Distrito 12.
+Crepúsculo|Stephenie Meyer|2005|f|1|Bella se muda a Forks y se enamora de un vampiro.
+Guía del autoestopista galáctico|Douglas Adams|1979|f|3|La respuesta al sentido de la vida es 42 y conviene llevar toalla.
+Estudio en escarlata|Arthur Conan Doyle|1887|p|2|En esta novela se conocen Sherlock Holmes y el doctor Watson.
+El sabueso de los Baskerville|Arthur Conan Doyle|1902|p|1|Holmes investiga a un perro infernal en un páramo.
+Asesinato en el Orient Express|Agatha Christie|1934|p|1|Poirot investiga un crimen en un tren detenido por la nieve.
+Diez negritos|Agatha Christie|1939|p|1|Unos invitados van muriendo en una isla al ritmo de una canción infantil.
+El nombre de la rosa|Umberto Eco|1980|p|2|Guillermo de Baskerville investiga muertes en una abadía con biblioteca secreta.
+El código Da Vinci|Dan Brown|2003|p|1|Robert Langdon sigue pistas escondidas en cuadros de Leonardo.
+El perfume|Patrick Süskind|1985|p|2|Grenouille no huele a nada y mata para crear el aroma perfecto.
+El silencio de los corderos|Thomas Harris|1988|p|2|Clarice Starling habla con Hannibal Lecter a través de un cristal.
+Los hombres que no amaban a las mujeres|Stieg Larsson|2005|p|1|Lisbeth Salander y Mikael Blomkvist buscan a Harriet Vanger.
+El padrino|Mario Puzo|1969|p|2|Los Corleone y las otras cuatro familias se reparten Nueva York.
+It|Stephen King|1986|p|1|Un payaso llamado Pennywise asusta a los niños de Derry.
+El resplandor|Stephen King|1977|p|1|Jack Torrance acepta cuidar en invierno del hotel Overlook.
+Carrie|Stephen King|1974|p|2|Una chica con telequinesis recibe un cubo de sangre en el baile.
+El alquimista|Paulo Coelho|1988|m|1|Santiago, un pastor andaluz, busca un tesoro en las pirámides.
+La insoportable levedad del ser|Milan Kundera|1984|m|3|Tomás y Teresa se quieren en la Praga de 1968.
+Memorias de una geisha|Arthur Golden|1997|m|2|Chiyo es vendida de niña y llega a ser Sayuri en Kioto.
+Cometas en el cielo|Khaled Hosseini|2003|m|2|Amir traiciona a su amigo Hassan en Kabul.
+El niño con el pijama de rayas|John Boyne|2006|i|1|Bruno se hace amigo de Shmuel a través de una alambrada.
+Bajo la misma estrella|John Green|2012|i|1|Hazel y Augustus se conocen en un grupo de apoyo para enfermos de cáncer.
+Charlie y la fábrica de chocolate|Roald Dahl|1964|i|1|Un niño pobre encuentra el último billete dorado.
+Matilda|Roald Dahl|1988|i|1|Una niña lectora mueve cosas con la mirada y planta cara a la señorita Trunchbull.
+Pippi Calzaslargas|Astrid Lindgren|1945|i|1|Una pelirroja con trenzas tiesas levanta a su caballo con una mano.
+Heidi|Johanna Spyri|1880|i|1|Una huérfana vive con su abuelo en los Alpes suizos.
+Las aventuras de Pinocho|Carlo Collodi|1883|i|1|Un carpintero talla un muñeco al que le crece la nariz.
+El maravilloso mago de Oz|L. Frank Baum|1900|i|1|Dorothy viaja con un espantapájaros, un hombre de hojalata y un león.
+Corazón|Edmondo De Amicis|1886|i|3|Un escolar de Turín lleva un diario donde aparece el viaje de Marco.
+La llamada de la selva|Jack London|1903|i|3|Roban al perro Buck y lo ponen a tirar de un trineo en Alaska.
+El diario de Greg|Jeff Kinney|2007|i|1|Un chaval de secundaria cuenta sus desastres con dibujos de palotes.
+Manolito Gafotas|Elvira Lindo|1994|i|1|Un niño de Carabanchel Alto vive con su abuelo Nicolás y el Imbécil.
+El origen de las especies|Charles Darwin|1859|c|1|Un naturalista explica la selección natural después de viajar en el Beagle.
+Breve historia del tiempo|Stephen Hawking|1988|m|2|Un físico cuenta el Big Bang y los agujeros negros con una sola fórmula.
+El capital|Karl Marx|1867|c|2|Un filósofo alemán analiza la plusvalía y la lucha de clases.
+El príncipe|Nicolás Maquiavelo|1532|c|2|Un florentino aconseja a los gobernantes que mejor ser temidos que amados.
+El arte de la guerra|Sun Tzu||c|2|Un general chino enseña a vencer sin combatir.
+Utopía|Tomás Moro|1516|c|2|Un político inglés describe una isla con una sociedad perfecta.
+Sapiens: de animales a dioses|Yuval Noah Harari|2011|m|2|Un historiador israelí resume el paso de nuestra especie por la Tierra.
+El segundo sexo|Simone de Beauvoir|1949|m|3|«No se nace mujer, se llega a serlo», dice este ensayo.
