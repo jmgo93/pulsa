@@ -7,6 +7,7 @@ import type { EstadoTodos } from './todos.ts';
 export const lluvia: Modo<EstadoTodos, { readonly opcion: number }> = {
   ...todos,
   id: 'lluvia',
+  trozo: 4,
   nombre: 'Lluvia rápida',
   explicacion: 'Preguntas a toda velocidad y sin descanso. Cada acierto suma. Si dudas, déjala pasar.',
   voz: 'Lluvia rápida. Preguntas a toda velocidad y sin descanso. Si dudáis, dejadla pasar.',

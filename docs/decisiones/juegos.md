@@ -27,5 +27,6 @@ Un juego implementa la interfaz `Modo` ([tipos.ts](../../src/dominio/tipos.ts)):
 - **En la apuesta se ve el tema, no la pregunta**, y solo se puede perder lo ganado en ese juego: nadie se arruina para el resto de la velada. Quien está a cero juega 100 de prestado.
 - **En último en pie, si iban a caer todos a la vez, no cae nadie.** Si no, podía acabar sin nadie en pie.
 - **La trola** rechaza la respuesta buena y los insultos sin decirlo en la tele, junta las trolas iguales y completa con respuestas falsas de la pregunta. No usa las que no se entienden sin opciones («¿Cuál de estos…?»).
+- **Una partida puede mezclar juegos:** un poco de cada uno, salteados ([cómo](preguntas-y-musica.md#mezclar-juegos)).
 - **Órdenes escritas con gramática cerrada**, sin IA: si no las entiende, lo dice. Dar puntos, anular y terminar piden confirmación, y solo da puntos quien presenta sin jugar.
 - **Duración de las veladas:** una prueba simula cuatro personas con las voces reales y falla si se aleja más de un 20 % de lo que dice el botón.

@@ -1,6 +1,6 @@
-import { compiten, contexto, equiposVivos, modoActual, numeroPregunta, preguntaActual, puestos, rondaActual, segundosDe, totalPreguntas } from './motor.ts';
+import { compiten, contexto, equiposVivos, modoActual, numeroPregunta, otraVez, preguntaActual, puestos, rondaActual, segundosDe, totalPreguntas } from './motor.ts';
 import { ENGANO, idEquipo, total } from './puntos.ts';
-import type { Ajustes, Apunte, Entorno, Fase, Id, LecturaViva, ModoId, MotivoPausa, Papel, Sala, VistaModo } from './tipos.ts';
+import type { Ajustes, Apunte, Entorno, Fase, Id, LecturaViva, ModoId, MotivoPausa, Papel, Pregunta, Sala, VistaModo } from './tipos.ts';
 import { aptas } from './veladas.ts';
 
 export type VistaJugador = {
@@ -23,12 +23,13 @@ export type Vista = {
   /** Pregunta dentro de la partida: identifica, no se enseña. */
   readonly numero: number;
   readonly total: number;
-  /** Lo que se enseña: por dónde va el juego actual y la velada. */
+  /** Lo que se enseña: por dónde va el juego actual y la velada. Con los juegos mezclados, la cuenta es la de toda la partida. */
   readonly paso: { readonly pregunta: number; readonly preguntas: number; readonly juego: number; readonly juegos: number };
-  readonly modo: { readonly id: ModoId; readonly nombre: string; readonly explicacion: string; readonly rafaga: boolean } | null;
+  /** `vuelve`: ya ha salido antes en esta partida. */
+  readonly modo: { readonly id: ModoId; readonly nombre: string; readonly explicacion: string; readonly rafaga: boolean; readonly vuelve: boolean } | null;
   /** Desempate final: solo juegan estas personas. */
   readonly oro: readonly Id[] | null;
-  readonly pregunta: { readonly texto: string; readonly tema: string; readonly opciones: readonly string[] | null; readonly unidad: string | null; readonly imagen: Id | null; readonly aclara: boolean } | null;
+  readonly pregunta: { readonly texto: string; readonly tema: string; readonly opciones: readonly string[] | null; readonly unidad: string | null; readonly imagen: Id | null; readonly aclara: boolean; /** De quién es la foto. Solo al revelar. */ readonly credito: string } | null;
   readonly abierto: number;
   readonly cierre: number;
   readonly segundos: number;
@@ -38,15 +39,21 @@ export type Vista = {
   readonly precarga: readonly Id[];
   readonly premios: readonly { readonly titulo: string; readonly quien: Id; readonly dato: string }[];
   /** Lo que necesita quien prepara la partida. Nunca incluye preguntas. */
-  readonly banco: { readonly aptas: number; readonly numeros: number; readonly propias: number; readonly cargadas: number; readonly temas: readonly string[] } | null;
+  readonly banco: { readonly aptas: number; readonly numeros: number; readonly propias: number; readonly cargadas: number;
+    /** Cuántas hay de cada tema con el resto de lo elegido. Salen todos, aunque se queden a cero. */
+    readonly temas: readonly { readonly tema: string; readonly n: number }[] } | null;
   readonly aviso: string | null;
   readonly yo: Id | null;
   readonly direcciones: readonly string[];
   readonly direccion: number;
   readonly haySonido: boolean;
   readonly hayPantalla: boolean;
+  /** Canciones propias que puede poner la tele. */
+  readonly canciones: number;
+  /** La música elegida no suena, y se ha vuelto a la del juego. */
+  readonly falloMusica: string | null;
 };
-export type Extras = Pick<Vista, 'direcciones' | 'direccion' | 'haySonido' | 'hayPantalla'>;
+export type Extras = Pick<Vista, 'direcciones' | 'direccion' | 'haySonido' | 'hayPantalla' | 'canciones' | 'falloMusica'>;
 
 /** Puestos ganados desde el peor momento de la partida hasta el final. */
 const remontadas = (s: Sala): Readonly<Record<Id, number>> => {
@@ -76,10 +83,23 @@ const premios = (s: Sala): Vista['premios'] => {
   ];
 };
 
+/** Son miles de preguntas y se piden en cada envío: solo se cuentan cuando cambia algo. */
+const contadas = new WeakMap<readonly Pregunta[], { readonly clave: string; readonly banco: NonNullable<Vista['banco']> }>();
 const bancoDe = (s: Sala, ent: Entorno): Vista['banco'] => {
+  const { temas, peques, fuente, nivel, fotos, epoca } = s.ajustes;
+  const clave = JSON.stringify([temas, peques, fuente, nivel, fotos, epoca, s.cargadas.length]);
+  const ya = contadas.get(ent.banco);
+  if (ya?.clave === clave) return ya.banco;
+  const cuenta = new Map<string, number>(ent.banco.map((p) => [p.tema, 0] as const));
+  aptas(ent.banco, s.ajustes, true).forEach((p) => cuenta.set(p.tema, (cuenta.get(p.tema) ?? 0) + 1));
   const sirven = aptas(ent.banco, s.ajustes);
   const numeros = sirven.filter((p) => p.numero !== null).length;
-  return { aptas: sirven.length - numeros, numeros, propias: ent.banco.filter((p) => p.propia).length, cargadas: s.cargadas.length, temas: [...new Set(ent.banco.map((p) => p.tema))].sort((a, b) => a.localeCompare(b, 'es')) };
+  const banco = {
+    aptas: sirven.length - numeros, numeros, propias: ent.banco.filter((p) => p.propia).length, cargadas: s.cargadas.length,
+    temas: [...cuenta].map(([tema, n]) => ({ tema, n })).sort((a, b) => a.tema.localeCompare(b.tema, 'es')),
+  };
+  contadas.set(ent.banco, { clave, banco });
+  return banco;
 };
 
 /**
@@ -109,7 +129,7 @@ export const vista = (s: Sala, papel: Papel, quien: Id | null, ent: Entorno, ext
   };
   /* La imagen solo la pide la tele; el móvil sabe que la hay para decir «mira la tele». */
   const imagen = p?.imagen ? (papel === 'pantalla' ? p.imagen : '') : null;
-  const deLaPregunta = p && { tema: p.tema, imagen, aclara: p.aclara, unidad: p.numero?.unidad ?? null };
+  const deLaPregunta = p && { tema: p.tema, imagen, credito: revelado && papel === 'pantalla' ? p.credito : '', aclara: p.aclara, unidad: p.numero?.unidad ?? null };
   return {
     papel,
     codigo: s.codigo,
@@ -127,8 +147,8 @@ export const vista = (s: Sala, papel: Papel, quien: Id | null, ent: Entorno, ext
     ajustes: s.ajustes,
     numero: n + 1,
     total: totalPreguntas(s),
-    paso: { pregunta: s.indice + 1, preguntas: r?.preguntas.length ?? 0, juego: s.ronda + 1, juegos: s.rondas.length },
-    modo: m && r ? { id: r.modo, nombre: r.oro ? 'Pregunta de oro' : m.nombre, explicacion: r.oro ? 'Empate en cabeza: gana quien acierte primero.' : m.explicacion, rafaga: m.rafaga } : null,
+    paso: r?.trozoDe ? { pregunta: n + 1, preguntas: totalPreguntas(s), juego: 1, juegos: 1 } : { pregunta: s.indice + 1, preguntas: r?.preguntas.length ?? 0, juego: s.ronda + 1, juegos: s.rondas.length },
+    modo: m && r ? { id: r.modo, nombre: r.oro ? 'Pregunta de oro' : m.nombre, explicacion: r.oro ? 'Empate en cabeza: gana quien acierte primero.' : m.explicacion, rafaga: m.rafaga, vuelve: otraVez(s) } : null,
     oro: r?.oro ?? null,
     pregunta: deLaPregunta && p && (enJuego || papel === 'presentador') ? { ...deLaPregunta, texto: p.texto, opciones: opcionesVisibles ? p.opciones : null } : deLaPregunta && s.fase === 'preparar' ? { ...deLaPregunta, texto: '', opciones: null } : null,
     abierto: s.abierto,

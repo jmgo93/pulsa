@@ -11,7 +11,7 @@ const PROPIA = { ...NINGUNO, todos: 4, cifras: 1, pulsador: 1, lluvia: 1, escale
 const { nav, pagina } = await abreNavegador();
 const tele = await pagina('tele', false);
 await tele.goto(U); await foto(tele, 'w0-inicio');
-await tele.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, velada: 'propia', propia: PROPIA, estilo: 'rapido', leeExplicacion: false, segundos: 45, temasFuera: ['Números', 'Cuerpo humano', 'Cajón de sastre', 'Comida', 'Naturaleza', 'Geografía'] } } }));
+await tele.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, velada: 'propia', propia: PROPIA, estilo: 'rapido', leeExplicacion: false, segundos: 45, temas: ['Banderas', 'Espacio', 'Historia', 'Cine', 'Arte'] } } }));
 await tele.click('#tele'); await tele.waitForSelector('.apagado'); await tele.keyboard.press('Enter'); await tele.waitForSelector('.codigo b', { timeout: 30_000 });
 const codigo = (await tele.textContent('.codigo b')) ?? ''; const nombres = ['Ana', 'Luis', 'Marta', 'Hugo'];
 const ms = await Promise.all(nombres.map((n) => pagina(n, true))); const [ana, luis, marta, hugo] = ms as [Page, Page, Page, Page];

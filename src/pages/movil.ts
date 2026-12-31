@@ -1,5 +1,6 @@
 import { leePreguntas } from '../dominio/validar.ts';
 import { creaInstalador, escuchaInstalacion } from '../web/instala.ts';
+import { enEsteAparato } from '../web/musica.ts';
 import { arrancaMovil } from '../web/principal.ts';
 import { registraApp } from './app.ts';
 import { leePropias } from './propias.ts';
@@ -18,6 +19,7 @@ const desvia = (n: number, dato: string): boolean => {
 if (CODIGO.test(codigo)) arrancaMovil({
   tubo: invitado(codigo, desvia).tubo, codigo, inicio: './', instalador: creaInstalador,
   propias: { lee: () => leePreguntas(leePropias(), 'sala', true).buenas, crear: 'editor.html#ia' },
+  canciones: enEsteAparato,
   alEntrar: (dentro) => recuerda(dentro ? codigo : null),
 });
 else location.replace('./');

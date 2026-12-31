@@ -8,6 +8,8 @@ export const FRASES = {
   ultima: 'Atención, que esta es la última pregunta.',
   oro: '¡Empate! Lo decide una pregunta de oro. Solo pulsan quienes van en cabeza.',
 } as const;
+/** Al mezclar juegos, la segunda vez que sale uno ya no hace falta explicarlo. */
+export const cambiamos = (juego: string): string => `Cambiamos a: ${juego}.`;
 
 const POR_ESTILO: Readonly<Record<EstiloLectura, { ritmo: Ritmo; pausa: number; opciones: boolean; voz: boolean; dramaMs: number }>> = {
   normal: { ritmo: 'normal', pausa: 320, opciones: true, voz: true, dramaMs: 1000 },
@@ -21,6 +23,8 @@ const POR_ESTILO: Readonly<Record<EstiloLectura, { ritmo: Ritmo; pausa: number; 
 export const estilo = (e: EstiloLectura): (typeof POR_ESTILO)[EstiloLectura] => POR_ESTILO[e];
 
 const VELOCIDAD: Readonly<Record<Ritmo, number>> = { lento: 0.82, normal: 1, rapido: 1.35, ametralladora: 1.7 };
+/** Cuánto se acelera o se frena lo que solo está grabado a ritmo normal. Es lo que cambian de verdad las frases grabadas a cada ritmo, para que suenen parejas; más deprisa se entiende peor. */
+export const ESTIRA: Readonly<Record<Ritmo, number>> = { lento: 0.91, normal: 1, rapido: 1.18, ametralladora: 1.41 };
 /** Sin grabación se calcula por longitud, para que la voz del navegador (o la vista) lleguen a tiempo. */
 const calcula = (texto: string, ritmo: Ritmo): number => Math.round((500 + texto.length * 68) / VELOCIDAD[ritmo]);
 
@@ -44,7 +48,7 @@ export const guion = (
     const clip = grabado ? (Object.keys(previos).find((k) => previos[k] === grabado.archivo) ?? id()) : null;
     if (grabado && clip) clips[clip] = grabado.archivo;
     const ms = grabado?.ms ?? (voz ? calcula(t.texto, ritmo) : Math.round(400 + t.texto.length * 35));
-    const pieza = { papel: t.papel, indice: t.indice ?? 0, texto: t.texto, clip, en, ms };
+    const pieza = { papel: t.papel, indice: t.indice ?? 0, texto: t.texto, clip, en, ms, ...(grabado?.estira ? { estira: grabado.estira } : {}) };
     en += ms + (t.pausa ?? pausa);
     return pieza;
   });

@@ -179,7 +179,7 @@ test('mando: más tiempo, lectura prestada, puntos a mano y temas apartados', ()
   assert.equal(M.falta(p.s, p.t), antes + 10_000);
   p.s = M.suma(p.s, 'a', 300); p.s = M.suma(p.s, 'nadie', 300); assert.equal(total(p.s.libro, 'a'), 300); assert.equal(p.s.libro.length, 1);
   p.hasta('leer'); assert.equal(p.s.lectura?.ritmo, 'normal', 'el préstamo se acaba');
-  const q = juega(conGente(['a'], { velada: 'todos', temasFuera: ['T0', 'T1', 'T2', 'T3'] }));
+  const q = juega(conGente(['a'], { velada: 'todos', temas: ['T4'] }));
   assert.ok(q.s.rondas[0]?.preguntas.every((x) => x.tema === 'T4'));
   const nada = M.empieza(conGente(['a'], { velada: 'todos', fuente: 'propias' }), entorno(1));
   assert.equal(nada.fase, 'sala'); assert.ok(nada.aviso?.includes('No hay preguntas'));

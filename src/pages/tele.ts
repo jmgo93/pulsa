@@ -12,6 +12,7 @@ import { qr } from '../pantalla/qr.ts';
 import type { Mensaje, Sitio, Tubo } from '../web/conexion.ts';
 import { h } from '../web/dom.ts';
 import { T } from '../web/textos.ts';
+import { cancionesDeAqui } from '../web/canciones.ts';
 import { creaTomos } from '../web/trae.ts';
 import { base, enlaceDe, rotuloDe } from './direccion.ts';
 import type { Nido } from './nido.ts';
@@ -19,7 +20,7 @@ import { CODIGO } from './reciente.ts';
 import { avisoDeRed, enEspera, invitado } from './remoto.ts';
 
 const X = T.tele;
-const comun = { enlace: enlaceDe, rotulo: rotuloDe, quienPuede: T.pantalla.cualquiera, editor: null };
+const comun = { enlace: enlaceDe, rotulo: rotuloDe, quienPuede: T.pantalla.cualquiera, editor: null, canciones: cancionesDeAqui, cancionesEnMovil: true };
 
 const dentroDelMovil = (nido: Nido): void => {
   arrancaPantalla({ ...comun, tubo: nido.tubo, voz: nido.voz, imagen: nido.imagen, aviso: () => null, ajena: { espera: () => h('section.apagado', {}, h('p', {}, T.movil.conectando)), recibe: () => undefined, perdida: T.pantalla.reconecta, perdidaSub: T.pantalla.reconectaSub } });

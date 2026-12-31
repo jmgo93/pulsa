@@ -37,6 +37,9 @@ export const bomba: Modo<Estado, { readonly opcion: number }, Ronda> = {
   leeOpciones: false,
   enLectura: true,
   rafaga: true,
+  /* Un trozo es una bomba entera: no se deja a medias. */
+  trozo: POR_BOMBA,
+  recuerda: false,
   desdeLectura: true,
   reloj: false,
   segundos: () => 60,

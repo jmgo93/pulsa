@@ -96,6 +96,7 @@ export const creaAsistente = (o: { readonly lista: () => readonly Pregunta[]; re
       barra('ia-numeros', 'De número, para «Aproxímate»', 'numeros', MAX_NUMEROS),
       aviso,
       casilla('ia-explicacion', 'Con una explicación para leer al final', pedido.explicacion, (explicacion) => cambia({ explicacion })),
+      casilla('ia-fotos', 'Que algunas lleven foto (la app las busca en la Wikipedia)', pedido.fotos, (fotos) => cambia({ fotos })),
       ya ? casilla('ia-repetir', ya === 1 ? 'Decirle que no repita la que ya tengo' : `Decirle que no repita las ${ya} que ya tengo`, sinRepetir, (x) => { sinRepetir = x; }) : null,
     ];
   };

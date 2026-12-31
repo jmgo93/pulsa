@@ -16,13 +16,13 @@ import { abreViejo, hasta } from './viejo.ts';
 import type { Viejo } from './viejo.ts';
 import { intermediario, sirve } from './web.ts';
 
-const AJUSTADA: Partial<Ajustes> = { velada: 'propia', propia: { ...NINGUNO, todos: 1, cifras: 1, pulsador: 1, lluvia: 2, escalera: 2 }, estilo: 'ametralladora', leeExplicacion: false, segundos: 45, temasFuera: ['Naturaleza', 'Historia', 'Comida', 'Números', 'Cuerpo humano'] };
+const AJUSTADA: Partial<Ajustes> = { velada: 'propia', propia: { ...NINGUNO, todos: 1, cifras: 1, pulsador: 1, lluvia: 2, escalera: 2 }, estilo: 'ametralladora', leeExplicacion: false, segundos: 45, temas: ['Banderas', 'Espacio', 'Geografía', 'Cine', 'Arte'] };
 const D = Number(process.env.PUERTOS ?? 0);
 const acaba = async (t: Viejo): Promise<void> => {
   await espera(3000); const e = String(await t.evalua('JSON.stringify(pulsaEstado())')); console.log(e);
   const ancho = (letra: string): Promise<unknown> => t.evalua(`(function(){var c=document.createElement('canvas').getContext('2d');c.font='40px ${letra}';return c.measureText('Pulsa').width})()`);
   for (const x of ['Bowlby', 'Figtree']) assert.notEqual(await ancho(`${x},monospace`), await ancho('monospace'), `la letra ${x} no ha cargado`);
-  assert.deepEqual(t.fallos, []); assert.match(e, /"suena":true/); assert.match(e, /"video":true/);
+  assert.deepEqual(t.fallos, []); assert.match(e, /"suena":true/); assert.ok(Number(/"frases":(\d+)/.exec(e)?.[1]) > 0 && Number(/"estiradas":(\d+)/.exec(e)?.[1]) > 0, 'habla, y a su ritmo'); assert.match(e, /"video":true/);
 };
 
 type Movil = { v: Vista | null; manda: (tipo: string, datos?: unknown) => void };
@@ -72,22 +72,22 @@ const conMovil = async (): Promise<void> => {
   await t.abre(`${U}tele`); await t.hay('.codigo b'); await espera(500); await t.foto('b1-espera');
   const letras = String(await t.evalua("document.querySelector('.codigo b').textContent"));
   const { nav, pagina } = await abreNavegador(); const [ana, luis] = [await pagina('Ana', true), await pagina('Luis', true)] as [Page, Page];
-  await ana.goto(U); await ana.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, ...AJUSTADA, propia: { ...NINGUNO, todos: 2, cifras: 1, pulsador: 1, lluvia: 1, escalera: 1 }, temasFuera: ['Naturaleza', 'Historia', 'Comida', 'Números', 'Cuerpo humano', 'Geografía', 'Espacio', 'Cajón de sastre', 'Ciencia e inventos'] } } }));
+  await ana.goto(U); await ana.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, ...AJUSTADA, propia: { ...NINGUNO, todos: 3, cifras: 1, pulsador: 1, lluvia: 1, escalera: 1 }, temas: ['Banderas', 'Arte', 'Cine', 'Naturaleza'] } } }));
   await ana.goto(`${U}movil.html#${letras}`); await ana.click('text=Llevarla en este móvil', { timeout: 25_000 }); await ana.waitForSelector('.entrada', { timeout: 20_000 }); await ana.fill('input', 'Ana'); await ana.click('button[type=submit]'); await ana.waitForSelector('text=La tele ya está conectada', { timeout: 25_000 });
   const sala = (): Promise<Sala> => ana.evaluate(() => (JSON.parse(localStorage.getItem('pulsa.partida') ?? '{}') as { sala: Sala }).sala);
   await entra(luis, `${U}movil.html#${(await sala()).codigo}`, 'Luis', 1); await t.intro(); await espera(900); await t.foto('b2-sala'); await ana.click('text=Empezar');
-  const sigue = (): Promise<void> => ana.click('text=Siguiente', { timeout: 800 }).catch(() => undefined); let fotos = 0;
+  const sigue = (): Promise<void> => ana.click('text=Siguiente', { timeout: 800 }).catch(() => undefined); let fotos = 0; let lejanas = 0;
   const cuenta = await recorre({
     sala, limiteMs: 120_000, alPresentar: sigue, alClasificar: sigue, alRevelar: async ({ modo }) => { if (modo !== 'lluvia') { await espera(500); await sigue(); } },
     alContestar: async ({ modo, n, buena, mala, sala: s }) => {
       const p = s.rondas[s.ronda]?.preguntas[n];
-      if (p?.imagen) { fotos += 1; await hasta(async () => (await t.evalua("(function(){var c=document.getElementById('foto');return !!c&&c.width>0&&c.getAttribute('data-paso')!==null})()")) === true, 'la foto llega a la tele', 5000); await espera(250); await t.foto('b3-foto'); }
+      if (p?.imagen) { fotos += 1; if (p.lejos) lejanas += 1; await hasta(async () => (await t.evalua("(function(){var c=document.getElementById('foto');return !!c&&c.width>0&&c.getAttribute('data-paso')!==null})()")) === true, 'la foto llega a la tele', 5000); await espera(250); await t.foto('b3-foto'); }
       if (modo === 'cifras') { await teclea(ana, p?.numero?.valor ?? 0); await teclea(luis, 1); return; }
       if (modo === 'pulsador') { await luis.waitForSelector('.pulsador:not(.pronto)'); await luis.dispatchEvent('#pulsador', 'pointerdown'); await luis.waitForSelector('.contesta'); await contesta(luis, buena); return; }
       for (const [m, i] of [[ana, buena], [luis, mala]] as const) { await contesta(m, i).catch((e: unknown) => { if (modo !== 'lluvia') throw e; }); if (modo === 'escalera') await m.click('text=Sí, definitiva', { timeout: 700 }).catch(() => undefined); }
     },
   });
-  await t.hay('.podio'); await espera(2500); await t.foto('b4-podio'); await acaba(t); assert.equal(cuenta.size, 5); assert.ok(fotos > 0, 'ha salido alguna foto'); await nav.close();
+  await t.hay('.podio'); await espera(2500); await t.foto('b4-podio'); await acaba(t); assert.equal(cuenta.size, 5); assert.ok(fotos > 0, 'ha salido alguna foto'); console.log(`fotos: ${fotos}, de internet: ${lejanas}; no han llegado: ${(await sala()).fotosMal}`); await nav.close();
 };
 
 /* Con SOLO se prueba una parte, y con PUERTOS=100, 200… se pueden lanzar varias a la vez. */

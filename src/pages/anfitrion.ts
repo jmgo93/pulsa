@@ -5,7 +5,7 @@ import { esObjeto, leePreguntas } from '../dominio/validar.ts';
 import { RED_INTERNET, creaMesa } from '../mesa/mesa.ts';
 import type { Almacen, Mesa } from '../mesa/mesa.ts';
 import { busca, fonotecaDe } from '../mesa/voces.ts';
-import type { Indice } from '../mesa/voces.ts';
+import type { Indices } from '../mesa/voces.ts';
 import type { TraeVoz } from '../pantalla/sonido.ts';
 import { creaTomos, traeJson } from '../web/trae.ts';
 import { base } from './direccion.ts';
@@ -27,7 +27,8 @@ export type Casa = { readonly mesa: Mesa; readonly voz: TraeVoz; readonly adelan
 const unica = (): void => { navigator.locks?.request('pulsa.lleva', { steal: true }, () => new Promise(() => undefined)).catch(() => location.replace('./')); };
 export const montaCasa = async (): Promise<Casa> => {
   unica();
-  const [preguntas, propias, indice] = await Promise.all([traeJson('preguntas.json'), traeJson('mis-preguntas.json').catch(() => []), traeJson('voz.json').catch(() => ({})) as Promise<Indice>]);
+  const [preguntas, propias, fijas, mas] = await Promise.all([traeJson('preguntas.json'), traeJson('mis-preguntas.json').catch(() => []), traeJson('voz.json').catch(() => ({})) as Promise<Indices['fijas']>, traeJson('voz-enciclopedia.json').catch(() => ({ tomos: [], textos: {} })) as Promise<Omit<Indices, 'fijas'>>]);
+  const indice: Indices = { fijas, ...mas };
   const { buenas, errores } = [leePreguntas(preguntas, 'preguntas'), leePreguntas(propias, 'mis-preguntas', true)].reduce((a, b) => ({ buenas: [...a.buenas, ...b.buenas], errores: [...a.errores, ...b.errores] }));
   errores.forEach((e) => console.warn(e));
 

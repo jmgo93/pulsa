@@ -18,6 +18,8 @@ export type Pedido = {
   readonly opciones: number;
   readonly numeros: number;
   readonly explicacion: boolean;
+  /** Que unas cuantas lleven foto. La IA dice de qué artículo de la Wikipedia, y la app la busca. */
+  readonly fotos: boolean;
   readonly evitar: string;
 };
 export const MAX_OPCIONES = 60;
@@ -25,7 +27,7 @@ export const MAX_NUMEROS = 15;
 export const MAX_TEMA = 400;
 export const MAX_DATOS = 12_000;
 export const MAX_EVITAR = 300;
-export const PEDIDO: Pedido = { tema: '', datos: '', soloDatos: true, publico: 'familia', nivel: 'mezcla', tono: 'curioso', opciones: 17, numeros: 3, explicacion: true, evitar: '' };
+export const PEDIDO: Pedido = { tema: '', datos: '', soloDatos: true, publico: 'familia', nivel: 'mezcla', tono: 'curioso', opciones: 17, numeros: 3, explicacion: true, fotos: false, evitar: '' };
 
 const PUBLICOS: Readonly<Record<Publico, { readonly quien: string; readonly edad: string }>> = {
   peques: { quien: 'Niños de 6 a 9 años, con sus familias. Palabras sencillas, frases cortas y cosas que ya conocen del colegio, los cuentos, los animales o la calle', edad: 'Pon "edadMinima": 6 en todas' },
@@ -75,7 +77,8 @@ export const creaPrompt = (p: Pedido, yaTengo: readonly string[] = []): string =
   const niveles = reparto(total, p.nivel).map((n, i) => (n ? `${n} de nivel ${i + 1}` : '')).filter((x) => x).join(', ');
   const ejemplos = [
     p.opciones ? { texto: '¿Qué planeta es el más grande del sistema solar?', opciones: ['Júpiter', 'Saturno', 'Neptuno', 'La Tierra'], tema: 'Espacio', dificultad: 1, edadMinima: 6, ...(p.explicacion ? { explicacion: 'Dentro de Júpiter cabrían más de mil planetas como la Tierra.' } : {}) } : null,
-    p.numeros ? { texto: '¿En qué año pisó la Luna el primer ser humano?', numero: 1969, unidad: 'año', tema: 'Historia', dificultad: 2, edadMinima: 10, ...(p.explicacion ? { explicacion: 'Fue en julio, durante la misión Apolo 11.' } : {}) } : null,
+    p.fotos && p.opciones ? { texto: '¿Qué monumento es este?', opciones: ['La Torre de Pisa', 'La Torre Eiffel', 'La Giralda', 'La Torre de Belém'], foto: 'Torre inclinada de Pisa', tema: 'Viajes', dificultad: 1, edadMinima: 6, ...(p.explicacion ? { explicacion: 'Empezó a inclinarse cuando todavía la estaban construyendo.' } : {}) } : null,
+    p.numeros ? { texto: '¿En qué año pisó la Luna el primer ser humano?', numero: 1969, unidad: 'año', tema: 'Historia', anio: 1969, dificultad: 2, edadMinima: 10, ...(p.explicacion ? { explicacion: 'Fue en julio, durante la misión Apolo 11.' } : {}) } : null,
   ].filter((x) => x !== null);
   const seccion = (titulo: string, lineas: readonly (string | false)[]): string => `# ${titulo}\n${lineas.filter((l) => l !== false).join('\n')}`;
   return [
@@ -117,6 +120,8 @@ export const creaPrompt = (p: Pedido, yaTengo: readonly string[] = []): string =
       `- "tema": el asunto en una o dos palabras, hasta 30 letras. Usa entre ${total < 8 ? '2 y 3' : '3 y 6'} temas distintos y repártelos.`,
       '- "dificultad": un entero del 1 al 5.',
       `- "edadMinima": un entero. ${PUBLICOS[p.publico].edad}.`,
+      '- "anio": opcional, solo si la pregunta es de una época concreta (una película, una canción, un hecho histórico). Un año, como 1994, o dos entre comillas, como "1971-1980".',
+      p.fotos && p.opciones > 0 && `- "foto": solo en las que se contestan mirando una imagen. Haz ${cuantas(Math.max(1, Math.round(p.opciones / 3)), 'así', 'así')}. Pon el título exacto de un artículo de la Wikipedia en español cuya foto principal enseñe lo que se pregunta, como "Torre inclinada de Pisa". No pongas direcciones de internet: la app busca la foto. Sirven monumentos, lugares, animales, cuadros antiguos, comidas, objetos y personajes públicos; no sirven carteles de cine, portadas, logotipos ni personajes de dibujos, porque no tienen foto libre. La pregunta tiene que apoyarse en la foto y no decir qué es.`,
       p.explicacion ? '- "explicacion": una frase que se lee al final y cuenta algo más, sin repetir solo la respuesta. Mejor hasta 140 letras; nunca más de 300.' : 'No pongas el campo "explicacion".',
       '',
       'Que sea JSON válido: comillas dobles rectas ("), sin comentarios y sin coma tras el último elemento. Dentro de los textos, si necesitas comillas, usa « ».',
@@ -143,8 +148,8 @@ export const leePedido = (x: unknown): Pedido => {
   const t = (k: string, max: number): string => { const v = x[k]; return typeof v === 'string' ? v.slice(0, max) : ''; };
   const n = (k: 'opciones' | 'numeros', max: number): number => (typeof x[k] === 'number' && Number.isInteger(x[k]) ? Math.min(max, Math.max(0, x[k])) : PEDIDO[k]);
   const de = <K extends string>(k: string, lista: Readonly<Record<K, unknown>>, si: K): K => (Object.keys(lista) as K[]).find((y) => y === x[k]) ?? si;
-  const b = (k: 'soloDatos' | 'explicacion'): boolean => (typeof x[k] === 'boolean' ? x[k] : PEDIDO[k]);
-  return { tema: t('tema', MAX_TEMA), datos: t('datos', MAX_DATOS), evitar: t('evitar', MAX_EVITAR), soloDatos: b('soloDatos'), explicacion: b('explicacion'), publico: de('publico', PUBLICOS, PEDIDO.publico), nivel: de('nivel', PESOS, PEDIDO.nivel), tono: de('tono', TONOS, PEDIDO.tono), opciones: n('opciones', MAX_OPCIONES), numeros: n('numeros', MAX_NUMEROS) };
+  const b = (k: 'soloDatos' | 'explicacion' | 'fotos'): boolean => (typeof x[k] === 'boolean' ? x[k] : PEDIDO[k]);
+  return { tema: t('tema', MAX_TEMA), datos: t('datos', MAX_DATOS), evitar: t('evitar', MAX_EVITAR), soloDatos: b('soloDatos'), explicacion: b('explicacion'), fotos: b('fotos'), publico: de('publico', PUBLICOS, PEDIDO.publico), nivel: de('nivel', PESOS, PEDIDO.nivel), tono: de('tono', TONOS, PEDIDO.tono), opciones: n('opciones', MAX_OPCIONES), numeros: n('numeros', MAX_NUMEROS) };
 };
 
 /* ---------- La respuesta ---------- */
@@ -200,6 +205,7 @@ const ALIAS: Readonly<Record<string, string>> = {
   correcta: 'correcta', respuestacorrecta: 'correcta', opcioncorrecta: 'correcta', respuesta: 'correcta', answer: 'correcta', correctanswer: 'correcta', correct: 'correcta',
   numero: 'numero', unidad: 'unidad', tema: 'tema', categoria: 'tema', dificultad: 'dificultad', nivel: 'dificultad',
   edadminima: 'edadMinima', edad: 'edadMinima', explicacion: 'explicacion', imagen: 'imagen', aclara: 'aclara',
+  anio: 'anio', ano: 'anio', year: 'anio', epoca: 'anio', credito: 'credito', foto: 'foto', articulo: 'foto', sobre: 'sobre',
 };
 const conNombres = (o: Record<string, unknown>): Record<string, unknown> => {
   const r: Record<string, unknown> = {};
@@ -262,7 +268,9 @@ const rebusca = (t: string): { readonly objetos: readonly unknown[]; readonly co
 };
 
 export type Mala = { readonly motivo: string; readonly crudo: string };
-export type Leida = { readonly buenas: readonly Pregunta[]; readonly malas: readonly Mala[]; readonly repetidas: number; /** La lista está a medias: faltan preguntas. */ readonly cortada: boolean };
+/** Una pregunta con foto por buscar: `articulo` es el título en la Wikipedia. */
+export type PorBuscar = { readonly pregunta: Pregunta; readonly articulo: string; readonly crudo: string };
+export type Leida = { readonly buenas: readonly Pregunta[]; readonly porBuscar: readonly PorBuscar[]; readonly malas: readonly Mala[]; readonly repetidas: number; /** La lista está a medias: faltan preguntas. */ readonly cortada: boolean };
 
 
 export const leeRespuesta = (texto: string, origen: Origen, ya: readonly Pregunta[] = []): Leida => {
@@ -272,6 +280,7 @@ export const leeRespuesta = (texto: string, origen: Origen, ya: readonly Pregunt
   const { objetos, cortada } = entero !== undefined ? { objetos: sueltas(entero), cortada: false } : t.length > MAX_ROTO ? { objetos: [], cortada: false } : rebusca(t);
   const vistas = new Set(ya.map(huella));
   const buenas: Pregunta[] = [];
+  const porBuscar: PorBuscar[] = [];
   const malas: Mala[] = [];
   let repetidas = 0;
   objetos.forEach((o) => {
@@ -280,9 +289,11 @@ export const leeRespuesta = (texto: string, origen: Origen, ya: readonly Pregunt
     const h = huella(p);
     if (vistas.has(h)) { repetidas += 1; return; }
     vistas.add(h);
-    buenas.push(p);
+    const articulo = esObjeto(o) && p.imagen === null ? conNombres(o).foto : null;
+    if (typeof articulo === 'string' && articulo.trim() !== '') porBuscar.push({ pregunta: p, articulo: articulo.trim().slice(0, 200), crudo: JSON.stringify(o) });
+    else buenas.push(p);
   });
-  return { buenas, malas, repetidas, cortada };
+  return { buenas, porBuscar, malas, repetidas, cortada };
 };
 
 /** Lo que hay que pegarle a la IA, en la misma conversación, para que arregle solo las que han fallado. */

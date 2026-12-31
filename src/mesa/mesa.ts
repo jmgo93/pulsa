@@ -1,7 +1,8 @@
 import * as M from '../dominio/motor.ts';
 import { acota, mediana, ventana } from '../dominio/reloj.ts';
-import type { Entorno, Fonoteca, Id, Mundo, Papel, Pregunta, Ritmo, Sala } from '../dominio/tipos.ts';
-import { esEstilo, esObjeto, leeOrden, leePreguntas, limpiaNombre, mezclaAjustes } from '../dominio/validar.ts';
+import type { Entorno, Fonoteca, Id, Mundo, Papel, Pregunta, Sala } from '../dominio/tipos.ts';
+import type { Sitio } from '../web/conexion.ts';
+import { esEstilo, esLejana, esObjeto, leeOrden, leePreguntas, limpiaNombre, mezclaAjustes } from '../dominio/validar.ts';
 import { vista } from '../dominio/vistas.ts';
 import { aleatorio, codigoNuevo, entero } from './azar.ts';
 
@@ -20,7 +21,7 @@ export const RED_LOCAL: Red = { letras: 4, topeIdaVuelta: 150, ventanaMax: 250 }
 /** Por internet los retrasos son mayores, así que el margen también. */
 export const RED_INTERNET: Red = { letras: 6, topeIdaVuelta: 500, ventanaMax: 500 };
 
-type Conexion = { readonly ws: Enchufe; papel: 'pantalla' | 'movil' | null; jugador: Id | null; rtts: number[]; ultima: string; fallos: number; cupo: number; sonido: boolean; gesto: number };
+type Conexion = { readonly ws: Enchufe; papel: 'pantalla' | 'movil' | null; jugador: Id | null; rtts: number[]; ultima: string; fallos: number; cupo: number; sonido: boolean; gesto: number; canciones: number; falloMusica: string | null };
 
 const id = (): Id => aleatorio(12);
 const mundo = (): Mundo => ({ ahora: Date.now(), azar: (n) => entero(Math.max(1, n)), id });
@@ -48,6 +49,8 @@ export type Mesa = {
   /** Imagen de la pregunta en curso, por su nombre al azar. */
   readonly imagen: (id: string) => string | null;
   readonly codigo: () => string;
+  /** Si ese testigo es el de quien lleva el mando: solo esa persona toca los archivos de música. */
+  readonly esMando: (testigo: string) => boolean;
   /** El aparato que lleva la partida deja de atender (pantalla bloqueada, otra aplicación) y vuelve. */
   readonly duerme: () => void;
   readonly despierta: () => void;
@@ -57,7 +60,7 @@ export type Mesa = {
 
 export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () => readonly Pregunta[]; readonly almacen: Almacen; readonly urls: () => readonly string[]; readonly red?: Red;
   /** Dónde está cada grabación, para la tele que se las baja por su cuenta. */
-  readonly donde?: (archivo: string) => { readonly ritmo: Ritmo; readonly desde: number; readonly hasta: number } | null }): Mesa => {
+  readonly donde?: (archivo: string) => Sitio | null }): Mesa => {
   const red = o.red ?? RED_LOCAL;
   const codigo = (): string => codigoNuevo(red.letras);
   const conexiones = new Set<Conexion>();
@@ -86,7 +89,14 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
 
   const pantallas = (): readonly Conexion[] => [...conexiones].filter((c) => c.papel === 'pantalla');
   const deJugador = (): readonly Conexion[] => [...conexiones].filter((c) => c.jugador !== null);
-  const banco = (): readonly Pregunta[] => (sala.cargadas.length ? [...o.banco(), ...sala.cargadas] : o.banco());
+  /* La misma lista mientras no cambie nada: quien la recorre se apoya en eso para no repetir cuentas. */
+  let junto: { readonly serie: readonly Pregunta[]; readonly cargadas: readonly Pregunta[]; readonly todo: readonly Pregunta[] } | null = null;
+  const banco = (): readonly Pregunta[] => {
+    const serie = o.banco();
+    if (sala.cargadas.length === 0) return serie;
+    if (junto?.serie !== serie || junto.cargadas !== sala.cargadas) junto = { serie, cargadas: sala.cargadas, todo: [...serie, ...sala.cargadas] };
+    return junto.todo;
+  };
   const entorno = (): Entorno => ({ mundo: mundo(), fonoteca: o.fonoteca, banco: banco(), ventanaMs: ventana(deJugador().map((c) => mediana(c.rtts)), red.ventanaMax) });
 
   const manda = (c: Conexion, x: unknown): void => {
@@ -97,7 +107,8 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
   const reparte = (): void => {
     envio = null;
     const ent = entorno();
-    const extras = { direcciones: o.urls(), direccion, haySonido: pantallas().some((p) => p.sonido), hayPantalla: pantallas().length > 0 };
+    const extras = { direcciones: o.urls(), direccion, haySonido: pantallas().some((p) => p.sonido), hayPantalla: pantallas().length > 0,
+      canciones: Math.max(0, ...pantallas().map((p) => p.canciones)), falloMusica: pantallas().map((p) => p.falloMusica).find((f) => f !== null) ?? null };
     for (const c of conexiones) {
       if (c.papel === null || (c.papel === 'movil' && c.jugador === null)) continue;
       const texto = JSON.stringify({ tipo: 'vista', vista: vista(sala, papelDe(c), c.jugador, ent, extras) });
@@ -187,13 +198,16 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
       case 'presentar': return cambia(vigila(M.presentador(sala, quien, dato.si === true)));
       case 'ceder': return cambia(sala.jugadores.some((x) => x.id === otro && x.conectado) ? { ...sala, anfitrion: otro } : sala);
       case 'expulsar': return otro === quien ? undefined : expulsa(otro);
+      /* Se han guardado o quitado canciones: la tele vuelve a mirar cuáles hay. */
+      case 'canciones': return pantallas().forEach((p) => manda(p, { tipo: 'canciones' }));
       case 'reserva': reserva = { quien, hasta: t + RESERVA_MS }; return;
       /* Llegan por tandas, porque los mensajes son cortos, y solo entre partidas. */
       case 'cargar': {
         if (sala.fase !== 'sala' && sala.fase !== 'podio') return;
         const { buenas } = leePreguntas(Array.isArray(dato.lista) ? dato.lista.slice(0, 40) : [], 'sala', true);
         const antes = sala.cargadas.length;
-        cambia(M.carga(sala, buenas.map((p) => ({ ...p, imagen: null, aclara: false })), o.banco()));
+        /* Una foto incrustada pesa demasiado para este camino; una dirección, no. */
+        cambia(M.carga(sala, buenas.map((p) => (esLejana(p.imagen) ? p : { ...p, imagen: null, credito: '', aclara: false })), o.banco()));
         return manda(c, { tipo: 'cargadas', tanda: Number(dato.tanda), nuevas: sala.cargadas.length - antes });
       }
       case 'descargar': return sala.fase === 'sala' || sala.fase === 'podio' ? cambia(M.descarga(sala)) : undefined;
@@ -285,8 +299,13 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
     if (orden.tipo === 'hola') return c.papel === null ? hola(c, d) : undefined;
     if (orden.tipo === 'entrar') return entra(c, d);
     if (c.papel === 'pantalla') {
-      if (orden.tipo === 'lista' && typeof d.numero === 'number') return cambia(M.pantallaLista(sala, d.numero - 1, entorno()));
+      if (orden.tipo === 'lista' && typeof d.numero === 'number') return cambia((d.sinFoto === true ? M.sinFoto : M.pantallaLista)(sala, d.numero - 1, entorno()));
       if (orden.tipo === 'sonido') { c.sonido = d.si === true; return cambia(sala); }
+      if (orden.tipo === 'musica') {
+        c.canciones = Number.isInteger(d.canciones) ? Math.min(999, Math.max(0, Number(d.canciones))) : 0;
+        c.falloMusica = ['mias', 'enlace', 'youtube'].find((f) => f === d.fallo) ?? null;
+        return cambia(sala);
+      }
       if (orden.tipo === 'direccion') { direccion = (direccion + 1) % Math.max(1, o.urls().length); return cambia(sala); }
       return surte(c, orden.tipo, d);
     }
@@ -294,7 +313,7 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
   };
 
   const conecta = (ws: Enchufe): Extremo => {
-    const c: Conexion = { ws, papel: null, jugador: null, rtts: [], ultima: '', fallos: 0, cupo: CUPO, sonido: false, gesto: 0 };
+    const c: Conexion = { ws, papel: null, jugador: null, rtts: [], ultima: '', fallos: 0, cupo: CUPO, sonido: false, gesto: 0, canciones: 0, falloMusica: null };
     conexiones.add(c);
     const mide = (): void => { if (ws.abierto()) ws.sonda(String(performance.now())); };
     for (let i = 0; i < 5; i++) setTimeout(mide, i * 160);
@@ -332,6 +351,7 @@ export const creaMesa = (o: { readonly fonoteca: Fonoteca; readonly banco: () =>
     clip,
     imagen,
     codigo: () => sala.codigo,
+    esMando: (t) => t !== '' && sala.jugadores.some((j) => j.testigo === t && (j.id === sala.anfitrion || j.presenta)),
     /* Se avisa en el acto: el móvil puede congelar la página un instante después. */
     duerme: () => { cambia(M.pausa(sala, 'dormido', Date.now())); if (envio) clearTimeout(envio); reparte(); },
     despierta: () => { if (sala.pausa?.motivo === 'dormido') cambia(vigila(M.sigue(sala, Date.now()))); },

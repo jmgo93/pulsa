@@ -8,6 +8,20 @@ import { WebSocket } from 'ws';
 import { CAP, espera } from './navegador.ts';
 
 const RUTA = process.env.CHROMIUM_VIEJO ?? '';
+/**
+ * Las versiones libres de Chromium no traen el lector de MP3, que las teles sí llevan. Se simula solo eso: si lo que llega es un MP3 de verdad,
+ * se cambia por un tono igual de largo. Lo demás (bajar el trozo, cambiar el ritmo y sonar a su hora) lo hace el navegador antiguo.
+ */
+const LECTOR = `(function(){
+  var A = window.AudioContext || window.webkitAudioContext; if (!A || new Audio().canPlayType('audio/mpeg')) return;
+  A.prototype.decodeAudioData = function (b, si, no) {
+    var u = new Uint8Array(b), id3 = u[0] === 73 && u[1] === 68 && u[2] === 51, mp3 = u[0] === 255 && (u[1] & 224) === 224;
+    if (u.length < 400 || !(id3 || mp3)) { setTimeout(no, 0); return; }
+    var a = this.createBuffer(1, Math.round(this.sampleRate * u.length * 8 / 24000), this.sampleRate), x = a.getChannelData(0);
+    for (var i = 0; i < x.length; i++) x[i] = 0.2 * Math.sin(i / 20);
+    setTimeout(function () { si(a); }, 0);
+  };
+})()`;
 export const hasta = async (f: () => Promise<boolean> | boolean, que: string, ms = 12_000): Promise<void> => { for (const fin = Date.now() + ms; Date.now() < fin;) { if (await f()) return; await espera(50); } assert.fail(que); };
 type Respuesta = Record<string, unknown>;
 export type Viejo = { readonly evalua: (js: string) => Promise<unknown>; readonly hay: (css: string, ms?: number) => Promise<void>; readonly foto: (n: string) => Promise<void>; readonly intro: () => Promise<void>; readonly abre: (url: string) => Promise<void>; readonly fallos: string[]; readonly version: number };
@@ -34,6 +48,8 @@ export const abreViejo = async (puerto: number, nombre: string): Promise<Viejo> 
   const pide = (method: string, params: object = {}): Promise<Respuesta> => new Promise((r) => { n += 1; esperan.set(n, r); cdp.send(JSON.stringify({ id: n, method, params })); });
   const evalua = async (expression: string): Promise<unknown> => ((await pide('Runtime.evaluate', { expression, returnByValue: true })).result as { value?: unknown } | undefined)?.value;
   await pide('Runtime.enable'); await pide('Page.enable'); await pide('Console.enable');
+  /* Según la versión, se llama de una manera o de otra. */
+  await pide('Page.addScriptToEvaluateOnLoad', { scriptSource: LECTOR }); await pide('Page.addScriptToEvaluateOnNewDocument', { source: LECTOR });
   await pide('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false, fitWindow: false });
   const ua = String(await evalua('navigator.userAgent')); console.log('Navegador:', ua);
   return {

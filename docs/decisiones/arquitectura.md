@@ -17,9 +17,9 @@
 - **Suspensión:** `SetThreadExecutionState` (Windows), `caffeinate` (Mac), `systemd-inhibit` (Linux). En la pantalla, Wake Lock (solo https o `localhost`, [MDN](https://developer.mozilla.org/docs/Web/API/Screen_Wake_Lock_API)) y vídeo a pantalla completa con pista de audio.
 - **Cortes breves:** quien se desconecta sigue contando como presente 3 s, y 8 s tras reiniciar el programa. Sin ese margen, la pregunta se cerraba antes de que volviera. El móvil reenvía al conectar lo último que tocó, con el mismo identificador, y la mesa descarta lo repetido.
 - **Una partida guardada caduca a las 4 horas.** Quedan los ajustes y las preguntas ya vistas, no la gente.
-- **Voces en cuatro tomos con índice por texto**, y no en un archivo por frase: 942 textos por 4 ritmos serían 3768 archivos.
+- **Voces en tomos con índice por texto**, y no en un archivo por frase: serían miles. Las 951 frases fijas y de los paquetes de siempre van en cuatro tomos, uno por ritmo; las de la enciclopedia, en uno por tema ([por qué](preguntas-y-musica.md#voces)).
 - **El editor solo se abre desde `localhost`** y comprueba el origen al guardar: enseña soluciones y escribe en disco.
-- **Imágenes incrustadas (`data:`)**, nunca direcciones de fuera: funcionan sin internet y nadie rastrea a quien juega. La tele las pide con un nombre al azar, así que el nombre no delata la respuesta.
+- **Las imágenes propias van incrustadas (`data:`)** y las de la enciclopedia se enseñan desde Wikimedia ([cómo](preguntas-y-musica.md#fotos-de-internet)). La tele las pide con un nombre al azar, así que el nombre no delata la respuesta.
 - **Colores y formas propios** (sol, gota, hoja, luna), distintos de los concursos conocidos.
 
 ## Procedencia
@@ -28,4 +28,6 @@
 | Voz: Piper `es_ES-davefx-medium`, sintética | Datos CC0 según su ficha, pero **afinada a partir de la voz inglesa «lessac»**. Comprueba esa licencia de origen antes de vender el juego |
 | Bowlby One, Figtree | SIL OFL 1.1 |
 | ws, qrcode-generator | MIT |
+| Datos de las preguntas | Contrastados con Wikidata, CC0 |
+| Fotos de internet | Wikimedia Commons, cada una con su licencia: [lista](https://jmgo93.github.io/pulsa/fotos.html) |
 | Música, efectos, dibujos y vídeo de fondo | Creados con código para el proyecto |

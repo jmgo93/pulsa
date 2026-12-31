@@ -1,5 +1,6 @@
 import type { LecturaViva } from '../dominio/tipos.ts';
 import { trae } from '../web/trae.ts';
+import { estira } from './estira.ts';
 
 export type Musica = 'sala' | 'pensar' | 'pulsador' | 'lluvia' | 'escalera' | 'bomba' | 'podio' | null;
 export type Efecto = 'acierto' | 'fallo' | 'pulso' | 'tiempo' | 'tic' | 'entra' | 'redoble' | 'sube' | 'estalla';
@@ -8,6 +9,8 @@ type VentanaAudio = Window & { webkitAudioContext?: typeof AudioContext };
 export type Sonido = {
   readonly enciende: () => void;
   readonly suena: () => boolean;
+  /** Lo que ha dicho la voz grabada, para comprobarlo en cada tele: frases, cuántas a otro ritmo y lo que más ha tardado en prepararse una. */
+  readonly dicho: () => { readonly frases: number; readonly estiradas: number; readonly peorMs: number };
   readonly volumen: (v: { voz: number; musica: number; efectos: number }) => void;
   readonly musica: (m: Musica) => void;
   readonly efecto: (e: Efecto) => void;
@@ -143,6 +146,22 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
       }));
   };
 
+  /** La misma grabación, más deprisa o más despacio. Se guarda: al repetir la pregunta ya está hecha. */
+  const estiradas: Record<string, AudioBuffer> = {};
+  const dicho = { frases: 0, estiradas: 0, peorMs: 0 };
+  const aRitmo = (id: string, b: AudioBuffer, velocidad: number): AudioBuffer => {
+    const ya = estiradas[id];
+    if (ya || !ctx) return ya ?? b;
+    const antes = Date.now();
+    const y = estira(b.getChannelData(0), velocidad, b.sampleRate);
+    dicho.estiradas += 1;
+    dicho.peorMs = Math.max(dicho.peorMs, Date.now() - antes);
+    const nueva = ctx.createBuffer(1, Math.max(1, y.length), b.sampleRate);
+    nueva.getChannelData(0).set(y);
+    return (estiradas[id] = nueva);
+  };
+
+  const ANTELACION_MS = 1500;
   const ESTILO_VOZ = { lento: 0.82, normal: 1, rapido: 1.3, ametralladora: 1.6 } as const;
   const lee = (l: LecturaViva, ahora: () => number): void => {
     calla();
@@ -167,9 +186,10 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
       if (p.en + p.ms <= ahora()) return;
       const clip = p.clip;
       if (clip) {
-        prepara(clip).then(() => {
-          const b = audios[clip];
-          if (hablando !== l.clave || !b) return;
+        const pon = (): void => {
+          const original = audios[clip];
+          if (hablando !== l.clave || !original) return;
+          const b = p.estira ? aRitmo(clip, original, p.estira) : original;
           const retraso = (p.en - ahora()) / 1000;
           const salto = Math.max(0, -retraso);
           if (salto >= b.duration) return;
@@ -177,7 +197,13 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
           s.buffer = b;
           s.connect(cVoz);
           s.start(ctx.currentTime + Math.max(0, retraso), salto);
+          dicho.frases += 1;
           fuentes[`${l.clave}${i}`] = s;
+        };
+        prepara(clip).then(() => {
+          /* Cambiar el ritmo cuesta trabajo: cada frase, poco antes de que le toque, y no todas de golpe. */
+          const falta = p.estira && !estiradas[clip] ? p.en - ahora() - ANTELACION_MS : 0;
+          if (falta > 0) temporizadores.push(window.setTimeout(pon, falta)); else pon();
         }, () => { if (hablando === l.clave && p.en + p.ms > ahora()) habla(p); });
         return;
       }
@@ -207,12 +233,13 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
   return {
     enciende: () => { if (ctx && !enMarcha()) void ctx.resume(); },
     suena: enMarcha,
+    dicho: () => dicho,
     volumen: (v) => { if (cVoz) cVoz.gain.value = v.voz; if (cMusica) cMusica.gain.value = v.musica * 0.8; if (cEfectos) cEfectos.gain.value = v.efectos; },
     musica: (m) => { if (m !== tema) { tema = m; paso = 0; proximo = 0; } },
     efecto,
     saludo: (n) => { if (ctx && enMarcha()) [0, 5].forEach((d, i) => nota(cEfectos, hz([0, 2, 4, 7, 9, 12, 14, 16][Math.max(0, n) % 8] as number + 5 + d), ctx.currentTime + i * 0.09, 0.22, 0.16, 'triangle')); },
     precarga: (ids, lista) => {
-      Object.keys(audios).forEach((k) => { if (ids.indexOf(k) < 0) delete audios[k]; });
+      Object.keys(audios).forEach((k) => { if (ids.indexOf(k) < 0) { delete audios[k]; delete estiradas[k]; } });
       void Promise.all(ids.map((i) => prepara(i).catch(() => undefined))).then(lista);
     },
     lee,

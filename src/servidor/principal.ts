@@ -5,11 +5,13 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
-import { MAX_IMAGEN } from '../dominio/validar.ts';
+import { MAX_IMAGEN, esLejana } from '../dominio/validar.ts';
 import { creaMesa } from '../mesa/mesa.ts';
 import { busca, fonotecaDe } from '../mesa/voces.ts';
 import { almacen, cargaPaquetes, cargaVoz, creaPropias } from './archivos.ts';
 import { mantenDespierto } from './despierto.ts';
+import { traeFoto } from './fotos.ts';
+import { creaMusica } from './musica.ts';
 import { direcciones, direccionesClaras } from './red.ts';
 
 const RAIZ = process.env.PULSA_RAIZ ?? join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,12 +20,13 @@ const TIPOS: Readonly<Record<string, string>> = { '.html': 'text/html; charset=u
 
 /** Solo se sirve lo que ya está en memoria: ninguna ruta de fuera llega al disco. */
 const estaticos = new Map(readdirSync(PUBLICO).filter((f) => TIPOS[extname(f)]).map((f): readonly [string, { cuerpo: Buffer; tipo: string }] => [`/${f}`, { cuerpo: readFileSync(join(PUBLICO, f)), tipo: TIPOS[extname(f)] ?? '' }]));
-const { indice, tomos } = cargaVoz(join(RAIZ, 'voz'));
+const { indice, lee: leeVoz } = cargaVoz(join(RAIZ, 'voz'));
 const DATOS = process.env.PULSA_DATOS ?? join(RAIZ, 'datos');
 
 const { buenas: deSerie, errores } = cargaPaquetes(join(RAIZ, 'paquetes'));
 errores.forEach((e) => console.warn('  Aviso ·', e));
 const propias = creaPropias(DATOS);
+const musica = creaMusica(DATOS);
 let banco = [...deSerie, ...propias.buenas()];
 
 let puerto = Number(process.env.PUERTO ?? 8080);
@@ -44,6 +47,8 @@ const envia = (req: IncomingMessage, res: ServerResponse, cuerpo: Buffer, tipo: 
 const texto = (res: ServerResponse, estado: number, cuerpo: string, tipo = 'text/plain; charset=utf-8'): void => void res.writeHead(estado, { 'content-type': tipo, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(cuerpo);
 
 const imagen = (req: IncomingMessage, res: ServerResponse, datos: string): void => {
+  /* Una foto de internet la baja este ordenador: la tele puede ser demasiado antigua para entenderse con esa web. */
+  if (esLejana(datos)) return void traeFoto(datos).then((f) => (f ? envia(req, res, f.cuerpo, f.tipo, 'no-store') : void res.writeHead(302, { location: datos, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }).end()));
   const m = /^data:(image\/[a-z+]+)[^,]*?(;base64)?,(.*)$/s.exec(datos);
   if (!m) return texto(res, 404, 'No existe');
   res.setHeader('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
@@ -69,15 +74,34 @@ const guardaPropias = (req: IncomingMessage, res: ServerResponse): void => {
   });
 };
 
+/** Solo quien lleva el mando añade o quita canciones. La cabecera propia impide que lo haga otra web abierta en el mismo navegador. */
+const tocaMusica = (req: IncomingMessage, res: ServerResponse, id: string): void => {
+  const testigo = req.headers['x-testigo'];
+  if (typeof testigo !== 'string' || !mesa.esMando(testigo)) { req.resume(); return texto(res, 403, 'Solo quien lleva el mando'); }
+  if (req.method === 'DELETE') return texto(res, musica.quita(id) ? 200 : 404, '');
+  const trozos: Buffer[] = [];
+  let bytes = 0;
+  req.on('data', (b: Buffer) => { bytes += b.length; if (bytes <= musica.maximo) trozos.push(b); else if (!res.writableEnded) { texto(res, 413, 'pesa demasiado'); req.destroy(); } });
+  req.on('end', () => { if (res.writableEnded) return; const r = musica.guarda(id, Buffer.concat(trozos)); if ('id' in r) texto(res, 200, r.id); else texto(res, 415, r.fallo); });
+};
+/** Lo que venga mal escrito en la dirección no puede tumbar el programa. */
+const descifra = (x: string): string => { try { return decodeURIComponent(x); } catch { return ''; } };
+
 const servidor = createServer((req, res) => {
   const ruta = (req.url ?? '/').split('?')[0] ?? '/';
   if (ruta === '/salud') return void res.writeHead(200, { 'content-type': 'text/plain' }).end('pulsa');
   const clip = /^\/voz\/([\w-]{12})$/.exec(ruta)?.[1];
   const donde = clip ? busca(indice, mesa.clip(clip) ?? '') : null;
-  const tomo = donde ? tomos[donde.ritmo] : undefined;
-  if (donde && tomo) return envia(req, res, tomo.subarray(donde.desde, donde.hasta), 'audio/mpeg', 'no-store');
+  const grabacion = donde ? leeVoz(donde) : null;
+  if (grabacion) return envia(req, res, grabacion, 'audio/mpeg', 'no-store');
   const foto = /^\/imagen\/([\w-]{12})$/.exec(ruta)?.[1];
   if (foto) return imagen(req, res, mesa.imagen(foto) ?? '');
+  if (ruta === '/musica.json') return texto(res, 200, JSON.stringify(musica.lista()), 'application/json');
+  if (ruta.startsWith('/musica/')) {
+    const id = descifra(ruta.slice(8));
+    if (req.method === 'PUT' || req.method === 'DELETE') return tocaMusica(req, res, id);
+    return musica.sirve(req, res, id) ? undefined : texto(res, 404, 'No existe');
+  }
   if (ruta === '/editor' || ruta === '/editor.html' || ruta === '/mis-preguntas') {
     if (!esDeCasa(req)) return texto(res, 403, 'El editor solo se abre en el ordenador donde está el juego: http://localhost');
     if (ruta === '/mis-preguntas') return req.method === 'PUT' ? guardaPropias(req, res) : texto(res, 200, propias.texto(), 'application/json');

@@ -101,10 +101,10 @@ test('la tele que solo enseña pide las voces y las fotos por su nombre', async 
   const foto = `data:image/svg+xml,${'x'.repeat(30_000)}`; const s = aMedias(); const id = s.rondas[0]?.preguntas[0]?.id ?? '';
   const conFoto: Sala = { ...s, clips: { azar: 'normal|Hola' }, rondas: s.rondas.map((r) => ({ ...r, preguntas: r.preguntas.map((p) => (p.id === id ? { ...p, imagen: 'nombre' } : p)) })) };
   const almacen: Almacen = { lee: () => ({ sala: conFoto, hora: Date.now() }), guarda: () => undefined };
-  const mesa = creaMesa({ fonoteca: () => null, banco: () => banco.map((p) => (p.id === id ? { ...p, imagen: foto } : p)), almacen, urls: () => [], donde: (x) => (x === 'normal|Hola' ? { ritmo: 'normal', desde: 5, hasta: 9 } : null) });
+  const mesa = creaMesa({ fonoteca: () => null, banco: () => banco.map((p) => (p.id === id ? { ...p, imagen: foto } : p)), almacen, urls: () => [], donde: (x) => (x === 'normal|Hola' ? { tomo: 'normal', desde: 5, hasta: 9 } : null) });
   const tele = enchufa(mesa, { papel: 'pantalla' }); const a = enchufa(mesa, { papel: 'movil', testigo: 'TESTIGO-a' }); await espera(40);
   const de = (c: Mando, tipo: string): Record<string, unknown>[] => c.textos.map((t) => JSON.parse(t) as Record<string, unknown>).filter((x) => x.tipo === tipo);
-  tele.manda('voces', { ids: ['azar', 'otra', 7] }); assert.deepEqual(de(tele, 'voces')[0]?.donde, { azar: { ritmo: 'normal', desde: 5, hasta: 9 }, otra: null });
+  tele.manda('voces', { ids: ['azar', 'otra', 7] }); assert.deepEqual(de(tele, 'voces')[0]?.donde, { azar: { tomo: 'normal', desde: 5, hasta: 9 }, otra: null });
   tele.manda('imagen', { id: 'nombre' }); const partes = de(tele, 'imagen'); assert.equal(partes.length, 3); assert.equal(partes.map((x) => x.datos).join(''), foto);
   tele.manda('imagen', { id: 'inventada' }); assert.equal(de(tele, 'imagen')[3]?.datos, '');
   a.manda('voces', { ids: ['azar'] }); a.manda('imagen', { id: 'nombre' }); assert.equal(de(a, 'voces').length + de(a, 'imagen').length, 0, 'un móvil no puede pedirlas'); mesa.cierra();

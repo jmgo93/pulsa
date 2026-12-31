@@ -1,6 +1,6 @@
 /** La partida la lleva un móvil y la tele solo la enseña, con intermediarios que pierden y retrasan. Uso: npm run lleva */
 import assert from 'node:assert/strict';
-import type { Page } from 'playwright-core';
+import type { Frame, Page } from 'playwright-core';
 import { AJUSTES, salaNueva } from '../src/dominio/motor.ts';
 import { NINGUNO } from '../src/dominio/veladas.ts';
 import type { Sala } from '../src/dominio/tipos.ts';
@@ -12,6 +12,8 @@ const D = { duplicando: 20, nuevos: 40 }[process.env.SOLO ?? ''] ?? 0;
 const U = process.env.SITIO ?? sirve(8321 + D, [`ws://localhost:${8331 + D}/mqtt`, `ws://localhost:${8332 + D}/mqtt`]);
 if (!process.env.SITIO) { await intermediario(8331 + D, 0.1); await intermediario(8332 + D, 0.1); }
 const { nav, pagina } = await abreNavegador();
+/** La imagen de la tele va dentro de la página del móvil, y tarda lo que tarde en abrirse. */
+const marcoTele = async (m: Page): Promise<Frame> => { for (let i = 0; i < 100; i++) { const f = m.frame({ url: /tele\.html/ }); if (f) return f; await espera(100); } return assert.fail('no se abre la imagen de la tele'); };
 const salaDe = (m: Page) => (): Promise<Sala> => m.evaluate(() => (JSON.parse(localStorage.getItem('pulsa.partida') ?? '{}') as { sala: Sala }).sala);
 const deAyer = (m: Page, propia: Sala['ajustes']['propia']): Promise<void> => m.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, velada: 'propia', propia, estilo: 'ametralladora', leeExplicacion: false, segundos: 45 } } }));
 /** Lo que Chrome hace al bloquear el móvil, visto desde la página. */
@@ -84,7 +86,7 @@ const duplicando = async (): Promise<void> => {
   await eva.click('text=Abrirla en el navegador'); await foto(eva, 'd2-navegador'); await eva.fill('#codigo-tele', 'ZZZ'); await eva.click('text=Conectar la tele'); await eva.waitForSelector('text=Son seis letras'); await eva.click('.panel-guia >> text=Duplicar este móvil'); await foto(eva, 'd3-duplicar');
   await eva.click('text=Poner la imagen de la tele'); await eva.waitForSelector('iframe'); await espera(1500); await foto(eva, 'd4-vertical');
   await eva.setViewportSize({ width: 844, height: 390 }); await espera(500); await foto(eva, 'd5-horizontal');
-  const tele = eva.frame({ url: /tele\.html/ }); assert.ok(tele); await tele.waitForSelector('.sala'); const sala = salaDe(eva);
+  const tele = await marcoTele(eva); await tele.waitForSelector('.sala'); const sala = salaDe(eva);
   const teo = await pagina('Teo', true); await entra(teo, `${U}movil.html#${(await sala()).codigo}`, 'Teo', 3);
   await eva.click('text=Empezar'); const sigue = (): Promise<void> => eva.click('text=Siguiente', { timeout: 800 }).catch(() => undefined);
   await recorre({
@@ -110,7 +112,7 @@ const nuevos = async (): Promise<void> => {
   const eva = await pagina('Eva', true); await eva.goto(U); await deAyer(eva, { ...NINGUNO, trola: 1, bomba: 5, apuesta: 1, vidas: 1 });
   await eva.click('text=Llevarla en este móvil'); await eva.waitForSelector('.entrada', { timeout: 20_000 }); await eva.fill('input', 'Eva'); await eva.click('button[type=submit]'); await eva.waitForSelector('text=¿Cómo ponemos la tele?');
   await eva.click('text=Duplicar este móvil'); await eva.click('text=Poner la imagen de la tele'); await eva.waitForSelector('iframe'); await eva.setViewportSize({ width: 844, height: 390 }); await espera(1000);
-  const tele = eva.frame({ url: /tele\.html/ }); assert.ok(tele); await tele.waitForSelector('.sala'); const sala = salaDe(eva);
+  const tele = await marcoTele(eva); await tele.waitForSelector('.sala'); const sala = salaDe(eva);
   const teo = await pagina('Teo', true); await entra(teo, `${U}movil.html#${(await sala()).codigo}`, 'Teo', 3);
   await eva.click('text=Empezar'); const sigue = (): Promise<void> => eva.click('text=Siguiente', { timeout: 800 }).catch(() => undefined);
   const disco = (s: string): Promise<string> => eva.$eval(s, (x) => getComputedStyle(x).getPropertyValue('-webkit-text-security'));

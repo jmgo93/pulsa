@@ -54,6 +54,7 @@ const tras = (g: Escalador, quien: Id, e: Estado, c: ContextoPregunta): Escalado
 export const escalera: Modo<Estado, Accion, Ronda> = {
   ...COMUN,
   id: 'escalera',
+  trozo: 3,
   nombre: 'La escalera',
   explicacion: 'Cada acierto sube un escalón. Plántate cuando quieras: si fallas, caes al último seguro.',
   voz: 'La escalera. Cada acierto sube un escalón, y cada vez es más difícil. Podéis plantaros o gastar un comodín. Quien falla, cae.',

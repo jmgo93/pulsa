@@ -22,7 +22,7 @@ h1{font-size:34px}
 .entrada{overflow:auto;padding-top:18px}
 .cabeza{display:flex;align-items:center;margin-bottom:18px}
 .cabeza .figura{width:84px;height:84px;margin:0 16px 0 0}
-input[type=text]{width:100%;background:var(--crema);color:var(--noche);border:0;border-radius:16px;padding:16px 18px;font-size:22px;font-weight:800;margin-bottom:12px;-webkit-user-select:text;user-select:text}
+input[type=text],input[type=url],input[type=number]{width:100%;background:var(--crema);color:var(--noche);border:0;border-radius:16px;padding:16px 18px;font-size:22px;font-weight:800;margin-bottom:12px;-webkit-user-select:text;user-select:text}
 input::placeholder{color:#5d6f6c;font-weight:600}
 input.codigo{text-transform:uppercase;letter-spacing:6px}input.codigo::placeholder{letter-spacing:0;text-transform:none}
 .rotulo{margin:6px 0 8px;font-size:17px}
@@ -139,3 +139,11 @@ a.lado{display:inline-flex;align-items:center;color:var(--crema);text-decoration
 .voto:disabled{opacity:.45}.elegida .voto.mia:disabled{opacity:1;box-shadow:inset 0 0 0 5px var(--tomate)}
 @media (orientation:landscape) and (max-height:500px){.votar{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;align-content:start}.voto{margin:0}.fichones{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.mecha h1{animation:none}}
+.fichita small{margin-left:7px;font-size:13px;opacity:.7}.fichita.vacia{opacity:.45}
+.entre{display:flex;align-items:center;font-size:16px;margin-top:12px}.entre .anio{width:92px;margin:0 10px;padding:10px 12px;font-size:17px;border-radius:12px;min-width:0}
+.nota.falta{font-size:16px}
+.renglon input[type=url]{margin:0 10px 0 0;font-size:17px;padding:12px 14px;min-width:0;border-radius:14px}
+.musica input[type=file]{position:absolute;width:1px;height:1px;opacity:0}.musica label.lado{display:inline-block;margin:4px 0}.musica label.lado:focus-within{outline:3px solid #ffd98a;outline-offset:3px}
+.musica .renglon{padding:0;margin:14px 0 0}
+.canciones ul{list-style:none;margin:10px 0;padding:0;max-height:320px;overflow-y:auto}.canciones li{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--verde);font-size:16px}.canciones li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px;min-width:0}.canciones li .lado{flex:none;padding:8px 14px;font-size:15px}
+.musica .renglon .lado{margin:0}

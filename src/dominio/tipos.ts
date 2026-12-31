@@ -12,12 +12,18 @@ export type Pregunta = {
   /** La primera es la correcta; se barajan al entrar en juego. Vacía en las preguntas de número. */
   readonly opciones: readonly string[];
   readonly numero: Numero | null;
-  /** Imagen como `data:`. No viaja con la pregunta: la tele la pide por un nombre al azar. */
+  /** Imagen como `data:` o en una dirección `https:`. No viaja con la pregunta: la tele la pide por un nombre al azar. */
   readonly imagen: string | null;
+  /** De quién es la imagen y con qué licencia. Se enseña al revelar: antes podría dar una pista. */
+  readonly credito: string;
   /** La imagen empieza pixelada y se aclara mientras corre el tiempo. */
   readonly aclara: boolean;
   readonly explicacion: string;
   readonly tema: string;
+  /** Años de los que trata, o null si no es de ninguna época en concreto. */
+  readonly epoca: readonly [number, number] | null;
+  /** De qué o de quién habla: en una partida no salen dos preguntas sobre lo mismo. */
+  readonly sobre: string;
   readonly dificultad: number;
   readonly edadMinima: number;
   readonly propia: boolean;
@@ -32,6 +38,9 @@ export type PreguntaViva = {
   readonly numero: Numero | null;
   /** Nombre al azar con el que la tele pide la imagen. */
   readonly imagen: Id | null;
+  /** La imagen está en internet: puede fallar, y entonces hay que cambiar de pregunta. */
+  readonly lejos: boolean;
+  readonly credito: string;
   readonly aclara: boolean;
   readonly explicacion: string;
   readonly tema: string;
@@ -175,6 +184,10 @@ export interface Modo<Estado, Accion, Ronda = null> {
   readonly enLectura: boolean;
   /** Preguntas encadenadas: a toda velocidad y sin clasificación entre medias. */
   readonly rafaga: boolean;
+  /** Preguntas seguidas de este juego cuando la partida los mezcla todos. */
+  readonly trozo: number;
+  /** Al mezclar juegos, si lo de un trozo (vidas, escalones, saldo) sigue en el siguiente. */
+  readonly recuerda: boolean;
   /** Si esta pregunta vale para este juego. */
   sirve(p: Pregunta): boolean;
   /** Tiempo para actuar viendo solo el tema, antes de leer la pregunta. 0: no se puede. */
@@ -217,6 +230,9 @@ export type ModoId = 'todos' | 'pulsador' | 'escalera' | 'lluvia' | 'cifras' | '
 export type Fase = 'sala' | 'presentacion' | 'preparar' | 'leer' | 'abrir' | 'cerrar' | 'revelar' | 'puntos' | 'podio';
 export type VeladaId = 'corta' | 'media' | 'larga' | 'maraton' | 'sorpresa' | ModoId | 'propia';
 export type Fuente = 'todas' | 'propias' | 'serie';
+export type Nivel = 'mezcla' | 'facil' | 'medio' | 'dificil';
+export type Fotos = 'si' | 'no' | 'solo';
+export type FuenteMusica = 'juego' | 'mias' | 'enlace' | 'ninguna';
 
 export type Ajustes = {
   readonly estilo: EstiloLectura;
@@ -236,7 +252,16 @@ export type Ajustes = {
   /** Preguntas de cada juego en la velada a medida. */
   readonly propia: Readonly<Record<ModoId, number>>;
   readonly fuente: Fuente;
-  readonly temasFuera: readonly string[];
+  /** Los temas elegidos. Vacío: todos. */
+  readonly temas: readonly string[];
+  /** Solo preguntas de estos años, o null para todas. */
+  readonly epoca: readonly [number, number] | null;
+  readonly nivel: Nivel;
+  readonly fotos: Fotos;
+  /** Los juegos no van uno detrás de otro, sino a trozos y salteados. */
+  readonly mezcla: boolean;
+  /** `enlace`: de YouTube o de un archivo de sonido. Se recuerda aunque suene otra cosa. */
+  readonly musica: { readonly fuente: FuenteMusica; readonly enlace: string };
 };
 
 export type Jugador = {
@@ -251,14 +276,14 @@ export type Jugador = {
   readonly presenta: boolean;
 };
 
-export type Pieza = { readonly papel: 'pregunta' | 'opcion' | 'solucion' | 'explicacion' | 'frase'; readonly indice: number; readonly texto: string; readonly clip: Id | null; readonly en: number; readonly ms: number };
+export type Pieza = { readonly papel: 'pregunta' | 'opcion' | 'solucion' | 'explicacion' | 'frase'; readonly indice: number; readonly texto: string; readonly clip: Id | null; readonly en: number; readonly ms: number; /** Cuánto hay que acelerar la grabación, si solo está a ritmo normal. */ readonly estira?: number };
 export type LecturaViva = { readonly clave: Id; readonly inicio: number; readonly fin: number; readonly piezas: readonly Pieza[]; readonly ritmo: Ritmo };
 
 export type Racha = { readonly actual: number; readonly mejor: number; readonly aciertos: number; readonly pulsos: number };
 /** `dormido`: el móvil que lleva la partida se ha bloqueado o está en otra aplicación. */
 export type MotivoPausa = 'manual' | 'sin-jugadores' | 'sin-pantalla' | 'dormido';
-/** `oro`: desempate final. Solo juegan esas personas. */
-export type Ronda = { readonly modo: ModoId; readonly preguntas: readonly PreguntaViva[]; readonly oro?: readonly Id[] };
+/** `oro`: desempate final. Solo juegan esas personas. `trozoDe`: es un trozo de un juego con tantas preguntas en total. */
+export type Ronda = { readonly modo: ModoId; readonly preguntas: readonly PreguntaViva[]; readonly oro?: readonly Id[]; readonly trozoDe?: number };
 
 export type Sala = {
   readonly codigo: string;
@@ -274,6 +299,12 @@ export type Sala = {
   readonly estadoModo: unknown;
   readonly estadoRonda: unknown;
   readonly estadoRondaAntes: unknown;
+  /** Al mezclar juegos, cómo se quedó cada uno la última vez que salió. */
+  readonly guardados: Readonly<Partial<Record<ModoId, unknown>>>;
+  /** Fotos de internet que no han llegado en esta partida. */
+  readonly fotosMal: number;
+  /** La tele ya tiene la foto de esta pregunta. */
+  readonly fotoVista: boolean;
   readonly abierto: number;
   /** Segundos que el presentador suma o quita a la pregunta en curso. */
   readonly extra: number;
@@ -295,7 +326,7 @@ export type Sala = {
 };
 
 /** Voces grabadas disponibles, por texto y ritmo. */
-export type Fonoteca = (texto: string, ritmo: Ritmo) => { readonly archivo: string; readonly ms: number } | null;
+export type Fonoteca = (texto: string, ritmo: Ritmo) => { readonly archivo: string; readonly ms: number; readonly estira?: number } | null;
 export type Entorno = { readonly mundo: Mundo; readonly fonoteca: Fonoteca; readonly banco: readonly Pregunta[]; readonly ventanaMs: number };
 
 export type Orden = { readonly id: Id; readonly tipo: string; readonly datos: unknown; readonly horaCliente?: number };

@@ -28,7 +28,10 @@ En el móvil, **Instalar la app** explica los pasos según el navegador. Se inst
 Sin conexión se abren la portada, el editor y el asistente. Para jugar hace falta internet.
 
 ## Preguntas desde el móvil
-Las que se crean en un móvil se quedan en ese móvil. Para jugarlas, entra en la sala, lleva tú el mando y toca **Preguntas > Cargar preguntas**.
+Las que se crean en un móvil se quedan en ese móvil. Para jugarlas, entra en la sala, lleva tú el mando y toca **Qué preguntamos > Cargar preguntas**.
+
+## Música
+En la sala, **Música**: la del juego, tus canciones, un vídeo de YouTube o ninguna. Las canciones se quedan en el aparato donde las añades y suenan en él: si es un móvil, conéctalo a un altavoz.
 
 ## Probar el salvapantallas
 Deja la tele en la sala, sin tocar nada, más tiempo del que suele tardar en saltar. Abajo pone **Pantalla protegida** y los minutos que lleva.
@@ -43,6 +46,8 @@ Si salta igualmente, desactívalo en los ajustes de la tele o conecta un ordenad
 
 ## Límites
 - Las teles de 2015 o anteriores pueden no abrir la página. Con ellas, duplica un móvil o usa un cable HDMI.
+- Las voces ocupan unos 70 MB en la carpeta, pero cada aparato descarga solo las frases que usa.
+- Las fotos se piden a Wikimedia: esa web ve la dirección de internet de la tele, como cualquier página con fotos suyas.
 - Los intermediarios son públicos y sin garantía. Los mensajes van cifrados con el código de la sala.
 - Las soluciones están en `preguntas.json`, visible para quien lo busque. Con servidor propio no pasa.
 - El pulsador es algo menos fino que en red local, porque cada pulsación viaja por internet.

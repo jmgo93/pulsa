@@ -1,32 +1,35 @@
 import { modos } from '../modos/indice.ts';
 import type { ModoOpaco } from '../modos/indice.ts';
-import { FRASES, estilo, guion } from './lectura.ts';
+import { FRASES, cambiamos, estilo, guion } from './lectura.ts';
 import type { Trozo } from './lectura.ts';
 import { anulaPregunta, apunta, deEquipos, idEquipo, reparte, total } from './puntos.ts';
-import type { Ajustes, ContextoPregunta, Entorno, EstiloLectura, Fase, Id, Jugador, MotivoPausa, Mundo, Pregunta, PreguntaViva, Ronda, Sala } from './tipos.ts';
-import { huella } from './validar.ts';
-import { NINGUNO, aptas, baraja, eligePreguntas, planDe } from './veladas.ts';
+import type { Ajustes, ContextoPregunta, Entorno, EstiloLectura, Fase, Id, Jugador, ModoId, MotivoPausa, Mundo, Pregunta, PreguntaViva, Ronda, Sala } from './tipos.ts';
+import { esLejana, huella } from './validar.ts';
+import { NINGUNO, aptas, baraja, eligePreguntas, planDe, saltea } from './veladas.ts';
 
 export const MAX_JUGADORES = 40;
 const PREPARAR_MIN_MS = 1800;
 const PREPARAR_RAFAGA_MS = 250;
 const PREPARAR_MAX_MS = 8000;
 const CERRAR_RAFAGA_MS = 150;
+/** Lo ya preguntado que se recuerda. Da para muchas noches, y no llena la memoria del navegador. */
+const MAX_VISTAS = 2500;
 
 export const AJUSTES: Ajustes = {
   estilo: 'normal', leeExplicacion: true, volumen: { voz: 1, musica: 0.5, efectos: 0.8 }, restar: false, peques: false, automatico: true, segundos: 15, velocidad: true, alcanza: true, equipos: 0,
-  velada: 'corta', propia: { ...NINGUNO, todos: 5, cifras: 2, pulsador: 3, lluvia: 10 }, fuente: 'todas', temasFuera: [],
+  velada: 'corta', propia: { ...NINGUNO, todos: 5, cifras: 2, pulsador: 3, lluvia: 10 }, fuente: 'todas', temas: [], epoca: null, nivel: 'mezcla', fotos: 'si', mezcla: false, musica: { fuente: 'juego', enlace: '' },
 };
 
 export const salaNueva = (codigo: string): Sala => ({
-  codigo, jugadores: [], anfitrion: null, ajustes: AJUSTES, fase: 'sala', desde: 0, hasta: null, rondas: [], ronda: 0, indice: 0, estadoModo: null, estadoRonda: null, estadoRondaAntes: null, abierto: 0, extra: 0, prestado: null,
+  codigo, jugadores: [], anfitrion: null, ajustes: AJUSTES, fase: 'sala', desde: 0, hasta: null, rondas: [], ronda: 0, indice: 0, estadoModo: null, estadoRonda: null, estadoRondaAntes: null, guardados: {}, fotosMal: 0, fotoVista: false, abierto: 0, extra: 0, prestado: null,
   lectura: null, clips: {}, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, pausa: null, pausado: 0, vistas: [], cargadas: [], aviso: null,
 });
 /** Una partida guardada por una versión anterior puede no traer todos los campos. */
 export const restaura = (x: Partial<Sala>): Sala => {
   const base = salaNueva('');
   const s = { ...base, ...x, ajustes: { ...base.ajustes, ...x.ajustes, propia: { ...base.ajustes.propia, ...x.ajustes?.propia } } };
-  return { ...s, jugadores: s.jugadores.map((j) => ({ ...j, equipo: j.equipo ?? 0 })) };
+  /* Lo que trae cada cosa manda sobre lo que se le supone. */
+  return { ...s, jugadores: s.jugadores.map((j) => ({ ...j, equipo: j.equipo ?? 0 })), cargadas: s.cargadas.map((p) => ({ ...{ credito: '', epoca: null, sobre: '' }, ...p })) };
 };
 
 /** La hora de juego se congela en pausa: por eso ningún plazo hay que corregirlo al seguir. */
@@ -64,7 +67,7 @@ export const contexto = (s: Sala, ent: Entorno): ContextoPregunta | null => {
 
 const aviva = (p: Pregunta, mundo: Mundo): PreguntaViva => {
   const opciones = baraja(p.opciones, mundo.azar);
-  return { id: p.id, texto: p.texto, opciones, correcta: p.numero ? -1 : opciones.indexOf(p.opciones[0] ?? ''), numero: p.numero, imagen: p.imagen ? mundo.id() : null, aclara: p.aclara, explicacion: p.explicacion, tema: p.tema };
+  return { id: p.id, texto: p.texto, opciones, correcta: p.numero ? -1 : opciones.indexOf(p.opciones[0] ?? ''), numero: p.numero, imagen: p.imagen ? mundo.id() : null, lejos: esLejana(p.imagen), credito: p.credito, aclara: p.aclara, explicacion: p.explicacion, tema: p.tema };
 };
 
 const a = (s: Sala, fase: Fase, ahora: number, dura: number | null): Sala => ({ ...s, fase, desde: ahora, hasta: dura === null ? null : ahora + dura, aviso: null });
@@ -80,15 +83,19 @@ const habla = (s: Sala, trozos: readonly Trozo[], inicio: number, ent: Entorno, 
   return { ...s, lectura: g.lectura, clips: suma ? { ...s.clips, ...g.clips } : g.clips };
 };
 
+/** Un trozo de un juego que ya ha salido en esta partida: se sigue donde se dejó y no se vuelve a explicar. */
+export const otraVez = (s: Sala): boolean => { const r = rondaActual(s); return r?.trozoDe !== undefined && s.rondas.slice(0, s.ronda).some((x) => x.modo === r.modo); };
+
 const presenta = (s: Sala, t: number, ent: Entorno): Sala => {
   const r = rondaActual(s);
   const m = modoActual(s);
   if (!m || !r) return s;
+  const vuelve = otraVez(s);
   /* La regla se explica sin prisa, aunque el juego sea a toda velocidad. */
-  const g = guion([{ papel: 'frase', texto: r.oro ? FRASES.oro : m.voz }], t + 900, s.ajustes.estilo, ent.fonoteca, ent.mundo.id, {});
-  const regalo = r.oro || !m.regalo ? [] : [...compiten(s).map((j) => j.id), ...equiposVivos(s).map(idEquipo)].map((para) => ({ pregunta: null, para, puntos: m.regalo, motivo: 'apuesta' as const }));
-  const lista: Sala = { ...s, libro: apunta(s.libro, regalo), estadoRonda: m.iniciaRonda(r.preguntas.length, ent.mundo.azar), estadoRondaAntes: null, lectura: g.lectura, clips: g.clips };
-  return a(lista, 'presentacion', t, Math.max(6000, g.lectura.fin - t + 800));
+  const g = guion([{ papel: 'frase', texto: r.oro ? FRASES.oro : vuelve ? cambiamos(m.nombre) : m.voz }], t + (vuelve ? 400 : 900), s.ajustes.estilo, ent.fonoteca, ent.mundo.id, {});
+  const regalo = r.oro || vuelve || !m.regalo ? [] : [...compiten(s).map((j) => j.id), ...equiposVivos(s).map(idEquipo)].map((para) => ({ pregunta: null, para, puntos: m.regalo, motivo: 'apuesta' as const }));
+  const lista: Sala = { ...s, libro: apunta(s.libro, regalo), estadoRonda: vuelve && m.recuerda ? (s.guardados[r.modo] ?? null) : m.iniciaRonda(m.recuerda ? (r.trozoDe ?? r.preguntas.length) : r.preguntas.length, ent.mundo.azar), estadoRondaAntes: null, lectura: g.lectura, clips: g.clips };
+  return a(lista, 'presentacion', t, Math.max(vuelve ? 3000 : 6000, g.lectura.fin - t + (vuelve ? 500 : 800)));
 };
 
 const guionPregunta = (s: Sala, inicio: number, ent: Entorno): Sala => {
@@ -112,7 +119,7 @@ const encadenada = (s: Sala): boolean => (modoActual(s)?.rafaga ?? false) && s.i
 const prepara = (s: Sala, t: number, ent: Entorno): Sala => {
   const ultima = numeroPregunta(s) === totalPreguntas(s) - 1 && totalPreguntas(s) > 1 && !encadenada(s) && !rondaActual(s)?.oro;
   const prestado = s.prestado && s.prestado.quedan > 0 ? { ...s.prestado, quedan: s.prestado.quedan - 1 } : null;
-  const h = guionPregunta({ ...s, prestado, extra: 0, estadoModo: modoActual(s)?.inicia(s.estadoRonda, presentes(s)) ?? null, abierto: 0, clips: {} }, t, ent);
+  const h = guionPregunta({ ...s, prestado, fotoVista: false, extra: 0, estadoModo: modoActual(s)?.inicia(s.estadoRonda, presentes(s)) ?? null, abierto: 0, clips: {} }, t, ent);
   const conFrase = ultima ? habla(h, [{ papel: 'frase', texto: FRASES.ultima }], t + 200, ent, true) : { ...h, lectura: null };
   /* Los clips de la pregunta viajan ya para precargarse; la pantalla avisa con `lista`. */
   return a(conFrase, 'preparar', t, modoActual(s)?.previo || PREPARAR_MAX_MS);
@@ -151,9 +158,11 @@ const revela = (s: Sala, t: number, ent: Entorno): Sala => {
   if (m.rafaga) return a({ ...anotada, lectura: null, clips: {} }, 'revelar', t, m.revelaMs(s.estadoModo, c));
   /* En las de número, la cifra se ve y la explicación la dice con palabras. */
   const solucion: readonly Trozo[] = p.numero ? [] : [{ papel: 'frase', texto: FRASES.correcta, pausa: estiloDe(s) === 'suspense' ? 1200 : 120 }, { papel: 'solucion', texto: p.opciones[p.correcta] ?? '', pausa: 500 }];
-  const explicacion: readonly Trozo[] = s.ajustes.leeExplicacion && p.explicacion ? [{ papel: 'explicacion', texto: p.explicacion }] : [];
+  /* Si la pregunta está grabada y su explicación no, se deja tiempo para leerla: cambiar de voz a mitad queda mal. */
+  const callada = p.explicacion !== '' && ent.fonoteca(p.texto, 'normal') !== null && ent.fonoteca(p.explicacion, 'normal') === null;
+  const explicacion: readonly Trozo[] = s.ajustes.leeExplicacion && p.explicacion && !callada ? [{ papel: 'explicacion', texto: p.explicacion }] : [];
   const h = habla(anotada, [...solucion, ...explicacion], t + (p.numero ? 1600 : 500), ent);
-  return a(h, 'revelar', t, Math.max(p.numero ? 7000 : 5500, (h.lectura?.fin ?? t) - t + 1200));
+  return a(h, 'revelar', t, Math.max(p.numero ? 7000 : 5500, (h.lectura?.fin ?? t) - t + 1200 + (callada ? 900 + p.explicacion.length * 38 : 0)));
 };
 
 const acabada = (s: Sala): boolean => {
@@ -170,18 +179,26 @@ const empatados = (s: Sala): readonly Id[] => {
   return lideres.length < 2 ? [] : s.ajustes.equipos ? gente.filter((j) => pos[idEquipo(j.equipo)] === 1).map((j) => j.id) : gente.filter((j) => pos[j.id] === 1).map((j) => j.id);
 };
 
+/** En los juegos encadenados no hay tiempo de esperar a que baje una foto. */
+const vale = (m: ModoId, p: Pregunta): boolean => modos[m].sirve(p) && !(modos[m].rafaga && esLejana(p.imagen));
+
 const oro = (s: Sala, ent: Entorno): Sala | null => {
   const quienes = empatados(s);
   if (quienes.length === 0) return null;
   const usadas = s.rondas.flatMap((r) => r.preguntas.map((p) => p.id));
-  const [ronda] = eligePreguntas([{ modo: 'pulsador', n: 1 }], aptas(ent.banco, s.ajustes).filter((p) => !usadas.includes(p.id)), s.vistas, ent.mundo.azar, (_m, q) => q.numero === null);
+  const [ronda] = eligePreguntas([{ modo: 'pulsador', n: 1 }], aptas(ent.banco, s.ajustes).filter((p) => !usadas.includes(p.id)), s.vistas, ent.mundo.azar, (m, q) => vale(m, q), s.ajustes.nivel);
   const p = ronda?.preguntas[0];
   return p ? { ...s, rondas: [...s.rondas, { modo: 'pulsador', preguntas: [aviva(p, ent.mundo)], oro: quienes }], ronda: s.rondas.length, indice: 0, vistas: [...s.vistas.filter((v) => v !== p.id), p.id] } : null;
 };
 
 const siguientePregunta = (s: Sala, t: number, ent: Entorno): Sala => {
   if (!acabada(s)) return prepara({ ...s, indice: s.indice + 1 }, t, ent);
-  if (s.ronda + 1 < s.rondas.length) return presenta({ ...s, ronda: s.ronda + 1, indice: 0 }, t, ent);
+  const r = rondaActual(s);
+  const guardados = r?.trozoDe ? { ...s.guardados, [r.modo]: s.estadoRonda } : s.guardados;
+  /* Al mezclar juegos, los trozos que faltan de uno que ya se ha decidido no se juegan. */
+  const sobra = (x: Ronda): boolean => x.trozoDe !== undefined && modos[x.modo].recuerda && x.modo in guardados && modos[x.modo].rondaAcabada(guardados[x.modo], presentes(s));
+  const toca = s.rondas.findIndex((x, i) => i > s.ronda && !sobra(x));
+  if (toca > 0) return presenta({ ...s, guardados, ronda: toca, indice: 0 }, t, ent);
   const desempate = oro(s, ent);
   return desempate ? presenta(desempate, t, ent) : podio(s, t, ent);
 };
@@ -210,7 +227,8 @@ const paso = (s: Sala, ent: Entorno, forzado: boolean): Sala => {
     case 'presentacion':
       return prepara(s, t, ent);
     case 'preparar':
-      return lee(s, t, ent);
+      /* «¿Qué monumento es este?» sin la foto no se puede preguntar. */
+      return preguntaActual(s)?.lejos && !s.fotoVista ? sinFoto(s, numeroPregunta(s), ent) : lee(s, t, ent);
     case 'leer':
       return asienta(abre(s, t, false), ent);
     case 'abrir':
@@ -241,20 +259,57 @@ export const siguiente = (s: Sala, ent: Entorno): Sala => (s.pausa ? s : paso(s,
 
 export const pantallaLista = (s: Sala, clave: number, ent: Entorno): Sala => {
   /* Donde se actúa antes de la pregunta, manda ese tiempo: las voces ya se bajan mientras tanto. */
-  if (s.fase !== 'preparar' || clave !== numeroPregunta(s) || s.hasta === null || modoActual(s)?.previo) return s;
+  if (s.fase !== 'preparar' || clave !== numeroPregunta(s) || s.hasta === null) return s;
+  if (modoActual(s)?.previo) return { ...s, fotoVista: true };
   const min = Math.max(s.desde + (encadenada(s) ? PREPARAR_RAFAGA_MS : PREPARAR_MIN_MS), s.lectura?.fin ?? 0);
-  return avanza({ ...s, hasta: Math.min(s.hasta, min) }, ent);
+  return avanza({ ...s, fotoVista: true, hasta: Math.min(s.hasta, min) }, ent);
+};
+
+/** Con dos fotos que no llegan, se da por hecho que no hay internet. */
+const FOTOS_MAL = 2;
+/** La tele no ha podido con la foto: esa pregunta se cambia por otra parecida que no dependa de internet. */
+export const sinFoto = (s: Sala, clave: number, ent: Entorno): Sala => {
+  if (s.fase !== 'preparar' || clave !== numeroPregunta(s) || s.fotoVista) return s;
+  /* Si la que falla es una foto incrustada, la pregunta sigue con el texto. */
+  if (!preguntaActual(s)?.lejos) return pantallaLista(s, clave, ent);
+  const fotosMal = s.fotosMal + 1;
+  const usadas = new Set(s.rondas.flatMap((r) => r.preguntas.map((p) => p.id)));
+  const libres = aptas(ent.banco, { ...s.ajustes, fotos: 'si' }).filter((p) => !esLejana(p.imagen) && !usadas.has(p.id));
+  const vistas = new Set(s.vistas);
+  const cambios = new Map<Id, Id>();
+  const suplente = (modo: ModoId, vieja: PreguntaViva): PreguntaViva | null => {
+    const nivel = ent.banco.find((p) => p.id === vieja.id)?.dificultad ?? 3;
+    const pena = (p: Pregunta): number => (p.tema === vieja.tema ? 0 : 10) + (vistas.has(p.id) ? 5 : 0) + Math.abs(p.dificultad - nivel);
+    const mejor = baraja(libres.filter((p) => !usadas.has(p.id) && vale(modo, p)), ent.mundo.azar).reduce<Pregunta | null>((m, p) => (m === null || pena(p) < pena(m) ? p : m), null);
+    if (!mejor) return null;
+    usadas.add(mejor.id);
+    cambios.set(vieja.id, mejor.id);
+    return aviva(mejor, ent.mundo);
+  };
+  const rondas = s.rondas.map((r, i) => ({ ...r, preguntas: r.preguntas.map((p, k) => {
+    const esta = i === s.ronda && k === s.indice;
+    const queda = i > s.ronda || (i === s.ronda && k > s.indice);
+    return p.lejos && (esta || (queda && fotosMal >= FOTOS_MAL)) ? (suplente(r.modo, p) ?? p) : p;
+  }) }));
+  const x: Sala = { ...s, rondas, fotosMal, vistas: s.vistas.map((v) => cambios.get(v) ?? v) };
+  const t = horaJuego(s, ent.mundo.ahora);
+  /* Si no queda ninguna para ponerla en su lugar, se pasa a la siguiente. */
+  if (preguntaActual(x)?.lejos) return siguientePregunta(x, t, ent);
+  const h = guionPregunta(x, t, ent);
+  /* Donde se apuesta antes de la pregunta, lo apostado sigue valiendo y el tiempo no cambia. */
+  return { ...h, clips: { ...s.clips, ...h.clips }, lectura: s.lectura, hasta: modoActual(s)?.previo ? s.hasta : t + PREPARAR_MAX_MS };
 };
 
 export const empieza = (s: Sala, ent: Entorno): Sala => {
   if ((s.fase !== 'sala' && s.fase !== 'podio') || presentes({ ...s, rondas: [] }).length === 0) return s;
   const plan = planDe(s.ajustes, presentes({ ...s, rondas: [] }).length, ent.mundo.azar);
-  const elegidas = eligePreguntas(plan, aptas(ent.banco, s.ajustes), s.vistas, ent.mundo.azar, (m, p) => modos[m].sirve(p));
-  if (elegidas.length === 0) return { ...s, aviso: 'No hay preguntas para esta partida. Cambia el juego, los temas o la procedencia.' };
-  const rondas = elegidas.map((r) => ({ modo: r.modo, preguntas: r.preguntas.map((p) => aviva(p, ent.mundo)) }));
+  const juegos = eligePreguntas(plan, aptas(ent.banco, s.ajustes), s.vistas, ent.mundo.azar, vale, s.ajustes.nivel);
+  const elegidas = s.ajustes.mezcla ? saltea(juegos, (m) => modos[m].trozo, ent.mundo.azar) : juegos;
+  if (elegidas.length === 0) return { ...s, aviso: 'No hay preguntas para esta partida. Cambia el juego, los temas, los años o la dificultad.' };
+  const rondas = elegidas.map((r): Ronda => ({ ...r, preguntas: r.preguntas.map((p) => aviva(p, ent.mundo)) }));
   const ids = elegidas.flatMap((r) => r.preguntas.map((p) => p.id));
   return presenta(
-    { ...s, rondas, ronda: 0, indice: 0, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, prestado: null, vistas: [...s.vistas.filter((v) => !ids.includes(v)), ...ids], pausa: null, pausado: 0 },
+    { ...s, rondas, ronda: 0, indice: 0, libro: [], rachas: {}, rachasAntes: {}, puestosAntes: {}, prestado: null, guardados: {}, fotosMal: 0, vistas: [...s.vistas.filter((v) => !ids.includes(v)), ...ids].slice(-MAX_VISTAS), pausa: null, pausado: 0 },
     ent.mundo.ahora,
     ent,
   );

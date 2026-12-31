@@ -3,6 +3,8 @@ import type { ContextoPregunta, Id, Pregunta } from '../dominio/tipos.ts';
 /** Lo que casi todos los modos comparten. */
 export const COMUN = {
   rafaga: false,
+  trozo: 2,
+  recuerda: true,
   sirve: (p: Pregunta): boolean => p.numero === null,
   previo: 0,
   regalo: 0,

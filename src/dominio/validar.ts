@@ -1,4 +1,5 @@
-import type { Ajustes, EstiloLectura, Fuente, ModoId, Orden, Pregunta, VeladaId } from './tipos.ts';
+import { leeEnlace } from './musica.ts';
+import type { Ajustes, EstiloLectura, Fotos, Fuente, FuenteMusica, ModoId, Nivel, Orden, Pregunta, VeladaId } from './tipos.ts';
 import { ORDEN } from './veladas.ts';
 
 export const esObjeto = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -12,10 +13,29 @@ export const leeOrden = (x: unknown): Orden | null =>
 const ESTILOS: readonly EstiloLectura[] = ['normal', 'rapido', 'ametralladora', 'lento', 'suspense', 'solo-pregunta', 'muda'];
 const VELADAS: readonly VeladaId[] = ['corta', 'media', 'larga', 'maraton', 'sorpresa', ...ORDEN, 'propia'];
 const FUENTES: readonly Fuente[] = ['todas', 'propias', 'serie'];
+const NIVELES: readonly Nivel[] = ['mezcla', 'facil', 'medio', 'dificil'];
+const FOTOS: readonly Fotos[] = ['si', 'no', 'solo'];
+const MUSICAS: readonly FuenteMusica[] = ['juego', 'mias', 'enlace', 'ninguna'];
 export const esEstilo = (x: unknown): EstiloLectura | null => ESTILOS.find((e) => e === x) ?? null;
 const entre = (x: unknown, min: number, max: number, si: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : si);
 const logico = (x: unknown, si: boolean): boolean => (typeof x === 'boolean' ? x : si);
 export const MAX_POR_JUEGO = 15;
+const ANIO_MIN = -5000;
+const ANIO_MAX = 2100;
+const esAnio = (x: unknown): x is number => Number.isInteger(x) && Number(x) >= ANIO_MIN && Number(x) <= ANIO_MAX;
+/** «1994», «1971-2009» o una pareja de años. */
+export const leeEpoca = (x: unknown): readonly [number, number] | null => {
+  if (esAnio(x)) return [x, x];
+  const [a, b]: readonly unknown[] = Array.isArray(x) && x.length === 2 ? x : typeof x === 'string' ? (/^\s*(-?\d{1,4})\s*(?:[-–]\s*(-?\d{1,4})\s*)?$/.exec(x) ?? []).slice(1).map((n: string | undefined) => (n === undefined ? n : Number(n))) : [];
+  return esAnio(a) ? (esAnio(b) ? [Math.min(a, b), Math.max(a, b)] : b === undefined ? [a, a] : null) : null;
+};
+
+const musicaDe = (a: Ajustes['musica'], x: Record<string, unknown>): Ajustes['musica'] => {
+  const nuevo = leeEnlace(x.enlace);
+  const enlace = 'enlace' in nuevo ? nuevo.enlace : a.enlace;
+  const fuente = MUSICAS.find((m) => m === x.fuente) ?? a.fuente;
+  return { enlace, fuente: fuente === 'enlace' && !enlace ? a.fuente : fuente };
+};
 
 /** Aplica solo los campos válidos; el resto se queda como estaba. */
 export const mezclaAjustes = (a: Ajustes, x: unknown): Ajustes => {
@@ -37,7 +57,12 @@ export const mezclaAjustes = (a: Ajustes, x: unknown): Ajustes => {
     equipos: equipos === 1 ? 0 : equipos,
     propia: Object.fromEntries(ORDEN.map((m) => [m, cuantas(m)])) as Record<ModoId, number>,
     fuente: FUENTES.find((f) => f === x.fuente) ?? a.fuente,
-    temasFuera: Array.isArray(x.temasFuera) ? [...new Set(x.temasFuera.filter((t): t is string => typeof t === 'string' && t.length <= 30))].slice(0, 60) : a.temasFuera,
+    temas: Array.isArray(x.temas) ? [...new Set(x.temas.filter((t): t is string => typeof t === 'string' && t.length <= 30))].slice(0, 40) : a.temas,
+    epoca: x.epoca === null ? null : leeEpoca(x.epoca) ?? a.epoca,
+    nivel: NIVELES.find((n) => n === x.nivel) ?? a.nivel,
+    fotos: FOTOS.find((f) => f === x.fotos) ?? a.fotos,
+    mezcla: logico(x.mezcla, a.mezcla),
+    musica: esObjeto(x.musica) ? musicaDe(a.musica, x.musica) : a.musica,
     volumen: { voz: entre(v.voz, 0, 1, a.volumen.voz), musica: entre(v.musica, 0, 1, a.volumen.musica), efectos: entre(v.efectos, 0, 1, a.volumen.efectos) },
   };
 };
@@ -66,8 +91,11 @@ export const limpiaNombre = (x: unknown): string | null => {
 
 const texto = (x: unknown, max: number): x is string => typeof x === 'string' && x.trim().length > 0 && x.length <= max;
 export const MAX_IMAGEN = 700_000;
-/** Solo imágenes incrustadas: sin direcciones de fuera, el juego funciona sin internet y nadie rastrea a quien juega. */
-const esImagen = (x: unknown): x is string => typeof x === 'string' && x.length <= MAX_IMAGEN && /^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(x);
+/** Una imagen de internet: la baja la tele. Si no llega, el juego cambia de pregunta. */
+export const esLejana = (x: string | null): boolean => x !== null && /^https:\/\//.test(x);
+/** Incrustada, o en una dirección segura y sin usuario ni caracteres raros. */
+const esImagen = (x: unknown): x is string =>
+  typeof x === 'string' && ((x.length <= MAX_IMAGEN && /^data:image\/(png|jpeg|webp|gif|svg\+xml)[;,]/.test(x)) || (x.length <= 600 && /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\/[^\s"'<>\\]*$/i.test(x)));
 
 export type Origen = { readonly nombre: string; readonly propia: boolean };
 
@@ -81,17 +109,22 @@ export const leePregunta = (p: unknown, origen: Origen): Pregunta | string => {
     if (!Array.isArray(p.opciones) || p.opciones.length !== 4 || opciones.length !== 4) return 'hacen falta 4 respuestas de hasta 60 letras (la primera, la buena) o un número';
     if (new Set(opciones.map((o) => llano(o))).size !== 4) return 'hay respuestas repetidas';
   } else if (!Number.isInteger(numero) || Number(numero) < 0 || Number(numero) > 999_999_999_999) return 'el número tiene que ser entero y no negativo';
-  if (p.imagen !== undefined && p.imagen !== null && p.imagen !== '' && !esImagen(p.imagen)) return 'la imagen no vale o pesa demasiado';
+  if (p.imagen !== undefined && p.imagen !== null && p.imagen !== '' && !esImagen(p.imagen)) return 'la imagen no vale: tiene que ser una dirección que empiece por https:// o una foto incrustada que no pese demasiado';
   const clave = numero === null ? opciones[0] : String(numero);
+  /* «¿Quién pintó este cuadro?» vale para muchos cuadros del mismo pintor: el asunto los distingue. */
+  const sobre = texto(p.sobre, 80) ? p.sobre.trim() : '';
   return {
-    id: `${origen.nombre}:${p.texto.trim()}|${clave ?? ''}`,
+    id: `${origen.nombre}:${p.texto.trim()}|${clave ?? ''}${sobre ? `|${sobre}` : ''}`,
     texto: p.texto.trim(),
     opciones: numero === null ? opciones : [],
     numero: numero === null ? null : { valor: Number(numero), unidad: texto(p.unidad, 20) ? p.unidad.trim() : '' },
     imagen: esImagen(p.imagen) ? p.imagen : null,
+    credito: esImagen(p.imagen) && texto(p.credito, 120) ? p.credito.trim() : '',
     aclara: p.aclara === true && esImagen(p.imagen),
     explicacion: texto(p.explicacion, 300) ? p.explicacion.trim() : '',
     tema: texto(p.tema, 30) ? p.tema.trim() : 'General',
+    epoca: leeEpoca(p.anio),
+    sobre,
     dificultad: Math.round(entre(p.dificultad, 1, 5, 2)),
     edadMinima: entre(p.edadMinima, 0, 99, 0),
     propia: origen.propia,
@@ -118,5 +151,5 @@ export const huella = (p: Pregunta): string => llano(p.id.slice(p.id.indexOf(':'
 export const enLimpio = (p: Pregunta): object => ({
   texto: p.texto,
   ...(p.numero ? { numero: p.numero.valor, ...(p.numero.unidad ? { unidad: p.numero.unidad } : {}) } : { opciones: p.opciones }),
-  tema: p.tema, dificultad: p.dificultad, ...(p.edadMinima ? { edadMinima: p.edadMinima } : {}), ...(p.explicacion ? { explicacion: p.explicacion } : {}), ...(p.imagen ? { imagen: p.imagen, ...(p.aclara ? { aclara: true } : {}) } : {}),
+  tema: p.tema, dificultad: p.dificultad, ...(p.epoca ? { anio: p.epoca[0] === p.epoca[1] ? p.epoca[0] : `${p.epoca[0]}-${p.epoca[1]}` } : {}), ...(p.sobre ? { sobre: p.sobre } : {}), ...(p.edadMinima ? { edadMinima: p.edadMinima } : {}), ...(p.explicacion ? { explicacion: p.explicacion } : {}), ...(p.imagen ? { imagen: p.imagen, ...(p.credito ? { credito: p.credito } : {}), ...(p.aclara ? { aclara: true } : {}) } : {}),
 });

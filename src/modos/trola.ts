@@ -51,6 +51,7 @@ const engana = (e: Estado, i: number): number => Object.values(e.votos).filter((
 export const trola: Modo<Estado, Accion> = {
   ...COMUN,
   id: 'trola',
+  trozo: 1,
   nombre: 'La trola',
   explicacion: 'Inventa una respuesta falsa que parezca buena. Luego, encuentra la verdad: ganas si aciertas y si alguien pica con la tuya.',
   voz: 'La trola. Cada uno inventa una respuesta falsa que parezca de verdad. Después, a encontrar la buena. Ganáis puntos si acertáis, y también si alguien pica con la vuestra.',

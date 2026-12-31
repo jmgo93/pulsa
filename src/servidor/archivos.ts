@@ -1,11 +1,12 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { restaura } from '../dominio/motor.ts';
-import type { Pregunta, Ritmo, Sala } from '../dominio/tipos.ts';
+import type { Pregunta, Sala } from '../dominio/tipos.ts';
 import { esObjeto, leePreguntas } from '../dominio/validar.ts';
 import type { Almacen } from '../mesa/mesa.ts';
-import { RITMOS } from '../mesa/voces.ts';
-import type { Indice } from '../mesa/voces.ts';
+import { RITMOS, SIN_VOCES } from '../mesa/voces.ts';
+import type { Indices } from '../mesa/voces.ts';
+import type { Sitio } from '../web/conexion.ts';
 
 const json = (ruta: string): unknown => JSON.parse(readFileSync(ruta, 'utf8').replace(/^\uFEFF/, '')) as unknown;
 /** Escribe aparte y renombra: un corte de luz no deja el archivo a medias. */
@@ -14,10 +15,20 @@ const escribe = (ruta: string, x: unknown): void => {
   renameSync(`${ruta}.tmp`, ruta);
 };
 
-export const cargaVoz = (carpeta: string): { readonly indice: Indice; readonly tomos: Readonly<Partial<Record<Ritmo, Buffer>>> } => {
-  const ruta = join(carpeta, 'indice.json');
-  if (!existsSync(ruta)) return { indice: {}, tomos: {} };
-  return { indice: json(ruta) as Indice, tomos: Object.fromEntries(RITMOS.filter((r) => existsSync(join(carpeta, `${r}.bin`))).map((r) => [r, readFileSync(join(carpeta, `${r}.bin`))])) };
+/** Los tomos se quedan en el disco: juntos pesan demasiado para tenerlos en memoria. De cada uno se lee solo la frase que toca. */
+export const cargaVoz = (carpeta: string): { readonly indice: Indices; readonly lee: (s: Sitio) => Buffer | null } => {
+  const lee1 = <T>(f: string, nada: T): T => (existsSync(join(carpeta, f)) ? json(join(carpeta, f)) as T : nada);
+  const indice: Indices = { fijas: lee1('indice.json', SIN_VOCES.fijas), ...lee1<Omit<Indices, 'fijas'>>('enciclopedia.json', { tomos: [], textos: {} }) };
+  const abiertos = new Map([...RITMOS.map((r) => [r, `${r}.bin`] as const), ...indice.tomos.map((t) => [t, `${t}.mp3`] as const)].filter(([, f]) => existsSync(join(carpeta, f))).map(([t, f]) => [t as string, openSync(join(carpeta, f), 'r')] as const));
+  return {
+    indice,
+    lee: (s) => {
+      const de = abiertos.get(s.tomo);
+      if (de === undefined) return null;
+      const b = Buffer.alloc(s.hasta - s.desde);
+      return readSync(de, b, 0, b.length, s.desde) === b.length ? b : null;
+    },
+  };
 };
 
 type Leidas = { readonly buenas: readonly Pregunta[]; readonly errores: readonly string[] };
@@ -29,7 +40,7 @@ const lee = (ruta: string, nombre: string, propia: boolean): Leidas => {
   }
 };
 /** Los paquetes que trae el juego; cualquier otro archivo de la carpeta es de la casa. */
-const DE_SERIE = ['base.json', 'banderas.json', 'cifras.json'];
+const DE_SERIE = ['base.json', 'banderas.json', 'cifras.json', 'enciclopedia.json'];
 export const cargaPaquetes = (carpeta: string): Leidas => {
   const leidos = readdirSync(carpeta).filter((f) => f.endsWith('.json')).map((f) => lee(join(carpeta, f), f, !DE_SERIE.includes(f)));
   return { buenas: leidos.flatMap((l) => l.buenas), errores: leidos.flatMap((l) => l.errores) };

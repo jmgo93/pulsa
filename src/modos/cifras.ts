@@ -22,6 +22,7 @@ const ordena = (e: Estado, c: ContextoPregunta): readonly { readonly quien: Id; 
 export const cifras: Modo<Estado, Accion> = {
   ...COMUN,
   id: 'cifras',
+  trozo: 1,
   nombre: 'Aproxímate',
   explicacion: 'La respuesta es un número. Escribe el tuyo: puntúan quienes más se acerquen.',
   voz: 'Aproxímate. La respuesta es un número. Puntúan quienes más se acerquen, y clavarlo tiene premio.',

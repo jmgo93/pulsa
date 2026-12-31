@@ -5,6 +5,8 @@ import { vigia } from '../web/despierto.ts';
 import { COLORES, LETRAS, corazones, figura, forma, h, pon } from '../web/dom.ts';
 import { PREMIOS, seguro } from '../modos/escalera.ts';
 import { T } from '../web/textos.ts';
+import { creaOtraMusica, nivelDe } from './musica.ts';
+import type { Cancion, FalloMusica } from './musica.ts';
 import { qr } from './qr.ts';
 import { creaSonido } from './sonido.ts';
 import type { Musica, TraeVoz } from './sonido.ts';
@@ -18,6 +20,12 @@ export type OpcionesPantalla = {
   readonly voz: TraeVoz;
   /** Dirección con la que pedir la imagen de la pregunta. */
   readonly imagen: (id: string) => string | Promise<string>;
+  /** Las canciones propias que hay a mano. */
+  readonly canciones: () => Promise<readonly Cancion[]>;
+  /** Las canciones también pueden sonar en el móvil que lleva el mando. */
+  readonly cancionesEnMovil: boolean;
+  /** Botón para guardar canciones en este mismo aparato, si se puede. */
+  readonly guardaCanciones?: (hecho: () => void) => HTMLElement;
   /** Página del editor, si este equipo puede abrirla. */
   readonly editor: string | null;
   readonly quienPuede: string;
@@ -38,6 +46,9 @@ const capa = document.getElementById('capa') as HTMLElement;
 const guirnalda = document.getElementById('guirnalda') as HTMLElement;
 const fondo = document.getElementById('fondo') as HTMLVideoElement;
 const sonido = creaSonido(o.voz);
+const hueco = document.createElement('div');
+hueco.id = 'tubo';
+document.body.appendChild(hueco);
 const despierta = vigia(fondo);
 const X = T.pantalla;
 
@@ -46,10 +57,18 @@ let unida = false;
 let encendido = false;
 let escena = '';
 let clave = '';
-let listaPara = -1;
+let listaPara = '';
 let ultimoSegundo = -1;
 
-const escala = (): void => { document.documentElement.style.fontSize = `${Math.min(window.innerWidth / 192, window.innerHeight / 108)}px`; };
+/** YouTube pide un reproductor a la vista de 200 × 200 píxeles por lo menos, sin nada encima: el juego se aparta y le deja sitio. */
+const anchoTubo = (): number => (hueco.className === 'visible' ? Math.max(200, Math.round(window.innerWidth / 8)) : 0);
+const escala = (): void => {
+  const tubo = anchoTubo();
+  const libre = window.innerWidth - (tubo ? tubo + 20 : 0);
+  document.documentElement.style.fontSize = `${Math.min(libre / 192, window.innerHeight / 108)}px`;
+  hueco.style.width = `${tubo}px`;
+  ['todo', 'capa'].forEach((id) => { const e = document.getElementById(id); if (e) e.style.width = tubo ? `${libre}px` : ''; });
+};
 window.addEventListener('resize', escala);
 escala();
 
@@ -73,15 +92,21 @@ const conexion = conecta({
   recibe: (m: Mensaje) => {
     if (m.tipo === 'vista') { const antes = v; v = m.vista; pinta(antes, m.vista); }
     else if (m.tipo === 'gesto') saluda(m.quien);
+    else if (m.tipo === 'canciones') miraCanciones();
     o.ajena?.recibe(m);
   },
   estado: (u) => {
     unida = u;
-    if (u) { listaPara = -1; avisaSonido(); }
+    if (u) { listaPara = ''; avisaSonido(); miraCanciones(); }
     else { sonido.calla(); sonido.musica(null); clave = ''; }
     pintaCapa();
   },
 });
+let canciones = 0;
+let falloMusica: FalloMusica | null = null;
+const avisaMusica = (): void => conexion.manda('musica', { canciones, fallo: falloMusica });
+const otra = creaOtraMusica({ hueco, callaSinCanciones: o.cancionesEnMovil, falla: (f) => { if (f === falloMusica) return; falloMusica = f; avisaMusica(); escala(); if (v) sonido.musica(musicaDe(v)); } });
+const miraCanciones = (): void => { o.canciones().then((cs) => { canciones = cs.length; otra.canciones(cs); avisaMusica(); }, () => avisaMusica()); };
 const avisaSonido = (): void => conexion.manda('sonido', { si: encendido && sonido.suena() });
 
 let agrandada = false;
@@ -122,7 +147,7 @@ const quien = (x: Vista, id: string | null): VistaJugador | undefined => x.jugad
 const ficha = (j: VistaJugador, clase = ''): HTMLElement => h(`div.ficha${clase}${j.conectado ? '' : '.ausente'}`, { 'data-id': j.id }, figura(j.figura, j.color), h('b', {}, j.nombre));
 const juegan = (x: Vista): readonly VistaJugador[] => x.jugadores.filter((j) => !j.presenta);
 
-const pApagado = (): HTMLElement => h('section.apagado', {}, h('h1.marca', {}, T.marca), h('button.boton', { type: 'button', autofocus: true }, X.encender), h('p', {}, X.encenderAyuda), o.editor ? h('a.enlace', { href: o.editor, click: (e) => e.stopPropagation(), keydown: (e) => e.stopPropagation() }, X.editor) : null, h('p.guardia', { id: 'guardia' }));
+const pApagado = (): HTMLElement => h('section.apagado', {}, h('h1.marca', {}, T.marca), h('button.boton', { type: 'button', autofocus: true }, X.encender), h('p', {}, X.encenderAyuda), o.editor ? h('a.enlace', { href: o.editor, click: (e) => e.stopPropagation(), keydown: (e) => e.stopPropagation() }, X.editor) : null, o.guardaCanciones?.(miraCanciones) ?? null, h('p.guardia', { id: 'guardia' }));
 
 const pEquipos = (x: Vista): HTMLElement =>
   h(`div.bandos${x.ajustes.equipos > 3 ? '.seis' : ''}`, {}, ...Array.from({ length: x.ajustes.equipos }, (_y, e) => {
@@ -151,7 +176,7 @@ const pSala = (x: Vista): HTMLElement => {
   );
 };
 
-const pPresenta = (x: Vista): HTMLElement => h('section.presenta', {}, x.paso.juegos > 1 && !x.oro ? h('p.chico', {}, X.juego(x.paso.juego, x.paso.juegos)) : null, h('h1', {}, x.modo?.nombre ?? ''), h('p', {}, x.modo?.explicacion ?? ''), x.oro ? h('div.fichas', {}, ...x.jugadores.filter((j) => (x.oro ?? []).indexOf(j.id) >= 0).map((j) => ficha(j))) : null);
+const pPresenta = (x: Vista): HTMLElement => h(`section.presenta${x.modo?.vuelve ? '.vuelve' : ''}`, {}, x.paso.juegos > 1 && !x.oro ? h('p.chico', {}, X.juego(x.paso.juego, x.paso.juegos)) : null, h('h1', {}, x.modo?.nombre ?? ''), h('p', {}, x.modo?.explicacion ?? ''), x.oro ? h('div.fichas', {}, ...x.jugadores.filter((j) => (x.oro ?? []).indexOf(j.id) >= 0).map((j) => ficha(j))) : null);
 const rotuloPregunta = (x: Vista): string => (x.juego?.tipo === 'bomba' ? X.bomba(x.juego.bomba, x.juego.bombas) : x.oro ? (x.modo?.nombre ?? '') : X.pregunta(x.paso.pregunta, x.paso.preguntas));
 const pPrepara = (x: Vista): HTMLElement =>
   x.juego?.tipo === 'apuesta'
@@ -160,18 +185,22 @@ const pPrepara = (x: Vista): HTMLElement =>
 
 /* ---- Imagen de la pregunta ---- */
 let foto: { readonly id: string; readonly img: HTMLImageElement; paso: number } | null = null;
-const traeFoto = (id: string, lista: () => void): void => {
-  if (foto?.id === id) return lista();
+/** Con mala conexión, mejor otra pregunta que hacer esperar a todos. */
+const ESPERA_FOTO_MS = 6500;
+const traeFoto = (id: string, lista: (hay: boolean) => void): void => {
+  if (foto?.id === id) return lista(foto.img.naturalWidth > 0);
   const img = new Image();
   foto = { id, img, paso: -1 };
   let hecho = false;
-  /* Si la imagen falla, la pregunta sigue con el texto. */
-  const fin = (): void => { if (!hecho) { hecho = true; lista(); } };
-  img.onload = fin;
-  img.onerror = fin;
+  const fin = (hay: boolean) => (): void => { if (!hecho) { hecho = true; lista(hay); } };
+  img.onload = fin(true);
+  img.onerror = fin(false);
+  setTimeout(fin(false), ESPERA_FOTO_MS);
+  /* A la web de la foto no le hace falta saber desde dónde se pide. */
+  (img as { referrerPolicy?: string }).referrerPolicy = 'no-referrer';
   const url = o.imagen(id);
   if (typeof url === 'string') img.src = url;
-  else url.then((u) => { img.src = u; }, fin);
+  else url.then((u) => { img.src = u; }, fin(false));
 };
 const PASOS = 14;
 /** Dibuja la imagen en un lienzo. `claro`, de 0 a 1: con menos, los cuadros son más grandes. */
@@ -214,7 +243,7 @@ const pPregunta = (x: Vista): HTMLElement => {
     h('p.cinta', {}, h('span', {}, rotuloPregunta(x)), h('b.reloj', { id: 'reloj' }), h('span', {}, p?.tema ?? '')),
     h(`h1.enunciado${largo}`, {}, p?.texto ?? ''),
     h('div.turno', { id: 'turno' }),
-    h('div.zona', {}, p?.imagen ? h('div.marco', {}, h('canvas', { id: 'foto', role: 'img', 'aria-label': 'Imagen de la pregunta' })) : null, x.modo?.id === 'cifras' ? h('div.cifra', { id: 'cifra' }) : x.modo?.id === 'trola' ? h('div.trolas', { id: 'trolas' }) : opciones),
+    h('div.zona', {}, p?.imagen ? h('div.marco', {}, h('canvas', { id: 'foto', role: 'img', 'aria-label': 'Imagen de la pregunta' }), h('small', { id: 'credito' })) : null, x.modo?.id === 'cifras' ? h('div.cifra', { id: 'cifra' }) : x.modo?.id === 'trola' ? h('div.trolas', { id: 'trolas' }) : opciones),
     h('p.explica', { id: 'explica' }),
     x.modo?.id === 'escalera' ? h('aside.escalones', { id: 'escalones' }) : h('div.presentes', { id: 'presentes' }, ...conFichas(x).map((j) => ficha(j))),
   );
@@ -394,6 +423,8 @@ const retoca = (x: Vista): void => {
     const c = e.querySelector('.cuenta');
     if (c) c.textContent = n === null || n === 0 ? '' : String(n);
   });
+  const credito = document.getElementById('credito');
+  if (credito) credito.textContent = sol && x.pregunta?.credito ? X.foto(x.pregunta.credito) : '';
   const explica = document.getElementById('explica');
   const enPie = j?.tipo === 'vidas' && j.fin ? j.vidas.filter((w) => w.vidas > 0) : [];
   if (explica) explica.textContent = !sol ? '' : enPie.length === 1 && j?.tipo === 'vidas' && j.vidas.length > 1 ? `${X.enPie(quien(x, enPie[0]?.quien ?? null)?.nombre ?? '')} ${sol.explicacion}` : sol.explicacion;
@@ -412,7 +443,7 @@ const retoca = (x: Vista): void => {
 };
 
 const musicaDe = (x: Vista): Musica => {
-  if (x.pausa || !encendido || !unida) return null;
+  if (x.pausa || !encendido || !unida || otra.manda()) return null;
   if (x.juego?.tipo === 'bomba') return x.juego.estalla ? null : 'bomba';
   if (x.modo?.rafaga && x.fase !== 'puntos' && x.fase !== 'podio' && x.fase !== 'sala' && x.fase !== 'presentacion') return 'lluvia';
   if (x.fase === 'sala' || x.fase === 'presentacion') return 'sala';
@@ -454,6 +485,7 @@ const pinta = (antes: Vista | null, x: Vista): void => {
   retoca(x);
   sonido.volumen(x.ajustes.volumen);
   if (encendido) efectos(antes, x);
+  if (encendido) { otra.pon(x.ajustes.musica, x.ajustes.volumen.musica, nivelDe(x)); escala(); }
   sonido.musica(musicaDe(x));
   const l = x.lectura;
   const nueva = `${l?.clave ?? ''}|${x.pausa ? 'p' : x.pausado}`;
@@ -462,14 +494,17 @@ const pinta = (antes: Vista | null, x: Vista): void => {
     if (l && !x.pausa && encendido) sonido.lee(l, () => (v ? conexion.horaJuego(v) : 0));
     else sonido.calla();
   }
-  if (x.fase === 'preparar' && listaPara !== x.numero) {
-    listaPara = x.numero;
+  /* Si la foto no llega, la pregunta se cambia por otra con el mismo número: hay que volver a prepararse. */
+  const prepara = `${x.numero}|${x.pregunta?.imagen ?? ''}|${x.precarga.join()}`;
+  if (x.fase === 'preparar' && listaPara !== prepara) {
+    listaPara = prepara;
     const n = x.numero;
     const img = x.pregunta?.imagen;
     let faltan = img ? 2 : 1;
-    const una = (): void => { faltan -= 1; if (faltan === 0) conexion.manda('lista', { numero: n }); };
+    let sinFoto = false;
+    const una = (): void => { faltan -= 1; if (faltan === 0 && listaPara === prepara) conexion.manda('lista', { numero: n, ...(sinFoto ? { sinFoto } : {}) }); };
     sonido.precarga(x.precarga, una);
-    if (img) traeFoto(img, una);
+    if (img) traeFoto(img, (hay) => { sinFoto = !hay; una(); });
   }
   /* La tele se ha recargado a mitad de pregunta: la imagen se vuelve a pedir. */
   const suelta = enPregunta(x) ? x.pregunta?.imagen : null;
@@ -527,7 +562,7 @@ setInterval(() => {
 
 /* Si la tele suspende el sonido, se avisa y se intenta recuperar. */
 setInterval(() => { if (encendido && !sonido.suena()) sonido.enciende(); }, 4000);
-(window as Window & { pulsaEstado?: () => unknown }).pulsaEstado = () => ({ encendido, suena: sonido.suena(), ...despierta.estado() });
+(window as Window & { pulsaEstado?: () => unknown }).pulsaEstado = () => ({ encendido, suena: sonido.suena(), voz: sonido.dicho(), cancion: otra.segundo(), falloMusica, ...despierta.estado() });
 
 /* A la vista, para comprobar en cada tele si la protección aguanta. */
 const guardia = (): void => {

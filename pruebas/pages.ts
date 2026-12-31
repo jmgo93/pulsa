@@ -29,7 +29,7 @@ await luis.goto(U); await luis.fill('#codigo', codigo.toLowerCase()); await luis
 await entra(marta, `${U}movil.html#${codigo}`, 'Marta', 2);
 /* Tres toques seguidos con la red lenta: tienen que contar los tres. */
 const mas = ana.locator('[aria-label="Añadir una de Pulsador"]'); await mas.click(); await mas.click(); await mas.click(); const menos = ana.locator('[aria-label="Quitar una de Pulsador"]'); await menos.click(); await menos.click(); await menos.click();
-await ana.locator('summary:has-text("Preguntas")').click(); await ana.waitForSelector('text=Solo las mías');
+await ana.locator('summary:has-text("Qué preguntamos")').click(); await ana.waitForSelector('text=Solo las mías');
 const sala = (): Promise<Sala> => tele.evaluate(() => (JSON.parse(localStorage.getItem('pulsa.partida') ?? '{}') as { sala: Sala }).sala);
 await espera(2200); assert.deepEqual((await sala()).ajustes.propia, PROPIA, 'no se pierde ningún toque'); await foto(tele, 'g1-sala');
 const malo = await abre('malo', true); const sinTele = malo.goto(`${U}movil.html#ZZZZZZ`).then(() => malo.waitForSelector('text=No encuentro esa tele', { timeout: 60_000 })).then(async () => { await malo.close(); return true; }, () => false);

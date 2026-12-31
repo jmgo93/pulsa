@@ -2,15 +2,15 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { PLANTILLA, escribeCsv, filas, leeCsv } from '../src/dominio/csv.ts';
-import { FRASES } from '../src/dominio/lectura.ts';
+import { FRASES, cambiamos } from '../src/dominio/lectura.ts';
 import * as M from '../src/dominio/motor.ts';
 import { interpreta } from '../src/dominio/ordenes.ts';
 import type { Dicho } from '../src/dominio/ordenes.ts';
 import type { Pregunta, VeladaId } from '../src/dominio/tipos.ts';
-import { leePreguntas, limpiaNombre } from '../src/dominio/validar.ts';
+import { esLejana, leePreguntas, limpiaNombre, llano } from '../src/dominio/validar.ts';
 import { creaMesa } from '../src/mesa/mesa.ts';
 import { RITMOS, busca, fonotecaDe } from '../src/mesa/voces.ts';
-import type { Indice } from '../src/mesa/voces.ts';
+import type { Indice, Indices } from '../src/mesa/voces.ts';
 import { modos } from '../src/modos/indice.ts';
 import { T } from '../src/web/textos.ts';
 import { conGente, entorno } from './comun.ts';
@@ -19,6 +19,9 @@ const json = (r: string): unknown => JSON.parse(readFileSync(r, 'utf8')) as unkn
 const paquetes = ['base', 'cifras', 'banderas'].map((p) => leePreguntas(json(`paquetes/${p}.json`), p));
 const banco: readonly Pregunta[] = paquetes.flatMap((p) => p.buenas);
 const indice = json('voz/indice.json') as Indice;
+const voces: Indices = { fijas: indice, ...(json('voz/enciclopedia.json') as Omit<Indices, 'fijas'>) };
+const enciclopedia = leePreguntas(json('paquetes/enciclopedia.json'), 'enciclopedia');
+const todas: readonly Pregunta[] = [...banco, ...enciclopedia.buenas];
 
 test('los paquetes de serie son válidos, sin repetir y con de todo', () => {
   assert.deepEqual(paquetes.flatMap((p) => p.errores), []);
@@ -30,21 +33,45 @@ test('los paquetes de serie son válidos, sin repetir y con de todo', () => {
   for (const p of banco) assert.ok(!/\d/.test(p.texto + p.opciones.join('') + p.explicacion), `la voz lee mejor los números con letras: ${p.texto}`);
 });
 
+test('la enciclopedia: muchas, variadas, de todos los niveles y sin pistas', () => {
+  const ps = enciclopedia.buenas; assert.deepEqual(enciclopedia.errores, []); assert.ok(ps.length > 4000, `${ps.length}`);
+  const temas = new Map<string, number>(); ps.forEach((p) => temas.set(p.tema, (temas.get(p.tema) ?? 0) + 1));
+  assert.ok(temas.size >= 18); for (const [t, n] of temas) assert.ok(n >= 25, `${t}: ${n}`);
+  for (const d of [1, 2, 3, 4, 5]) assert.ok(ps.filter((p) => p.dificultad === d).length >= 90, `dificultad ${d}`);
+  assert.ok(ps.filter((p) => p.epoca).length > 2500); for (const [a, b] of [[1950, 1959], [1960, 1969], [1970, 1979], [1980, 1989], [1990, 1999], [2000, 2009], [2010, 2019], [2020, 2100]] as const) assert.ok(ps.filter((p) => p.epoca && p.epoca[0] <= b && p.epoca[1] >= a && !p.numero).length >= 60, `años ${a}`);
+  /* La respuesta no está escrita en la pregunta, salvo cuando se pregunta precisamente por una palabra. */
+  const canta = ps.filter((p) => { const r = llano(p.opciones[0] ?? ''); return r.length > 4 && p.tema !== 'Lengua y refranes' && llano(p.texto).includes(r); }); assert.deepEqual(canta.map((p) => `${p.texto} → ${p.opciones[0]}`), []);
+});
+
+test('cada foto de internet es de Wikimedia, con su autoría y su licencia, y nadie la ve antes de tiempo', () => {
+  const fotos = enciclopedia.buenas.filter((p) => p.imagen); assert.ok(fotos.length > 600, `${fotos.length}`);
+  for (const p of fotos) {
+    assert.ok(esLejana(p.imagen)); assert.match(p.imagen ?? '', /^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/[^?#]+$/);
+    const ancho = /\/(\d+)px-/.exec(p.imagen ?? '')?.[1]; if (ancho) assert.ok(['250', '330', '500', '960'].includes(ancho), 'solo los anchos que Wikimedia tiene preparados');
+    assert.match(p.credito, /^.+ · (dominio público|CC0.*|CC BY(-SA)? .+|.*[Aa]ttribution.*|Copyrighted free use)$/, `${p.texto}: ${p.credito}`);
+  }
+});
+
 test('todo lo que se lee está grabado, y cada clip cae dentro de su tomo', () => {
-  const textos = [...Object.values(FRASES), ...Object.values(modos).map((m) => m.voz), ...banco.flatMap((p) => [p.texto, ...p.opciones, p.explicacion])];
+  const textos = [...Object.values(FRASES), ...Object.values(modos).flatMap((m) => [m.voz, cambiamos(m.nombre)]), ...banco.flatMap((p) => [p.texto, ...p.opciones, p.explicacion])];
   assert.deepEqual(textos.filter((t) => !indice[t]), []);
   for (const r of RITMOS) {
     const largo = statSync(`voz/${r}.bin`).size;
     assert.equal(Object.values(indice).reduce((s, e) => s + e[r][1], 0), largo);
     for (const [t, e] of Object.entries(indice)) assert.ok(e[r][0] + e[r][1] <= largo && e[r][2] > 150 && e[r][2] < 400 + t.length * 160, `${r}: ${t} (${e[r][2]} ms)`);
   }
-  assert.equal(busca(indice, 'normal|no existe'), null); assert.equal(busca(indice, 'constructor|x'), null); assert.equal(fonotecaDe(indice)('constructor', 'normal'), null);
+  assert.deepEqual([...new Set(enciclopedia.buenas.flatMap((p) => [p.texto, ...p.opciones]))].filter((t) => !indice[t] && !voces.textos[t]), []);
+  const largos = voces.tomos.map((t) => statSync(`voz/${t}.mp3`).size); assert.equal(Object.values(voces.textos).reduce((s, e) => s + e[2], 0), largos.reduce((a, b) => a + b, 0));
+  for (const [t, [n, desde, bytes, ms]] of Object.entries(voces.textos)) assert.ok(desde + bytes <= (largos[n] ?? 0) && ms > 120 && ms < 700 + t.replace(/\d/g, 'cifra').length * 190, `${t} (${ms} ms)`);
+  assert.equal(busca(voces, 'normal|no existe'), null); assert.equal(busca(voces, 'constructor|x'), null); assert.equal(fonotecaDe(voces)('constructor', 'normal'), null); assert.equal(fonotecaDe(voces)('toString', 'rapido'), null);
+  const [una] = Object.keys(voces.textos); assert.ok(una); const [n, desde, bytes, ms] = voces.textos[una] ?? [0, 0, 0, 0]; assert.deepEqual(busca(voces, `rapido|${una}`), { tomo: voces.tomos[n], desde, hasta: desde + bytes });
+  assert.deepEqual(fonotecaDe(voces)(una, 'normal'), { archivo: `normal|${una}`, ms }); assert.deepEqual(fonotecaDe(voces)(una, 'rapido'), { archivo: `rapido|${una}`, ms: Math.round(ms / 1.18), estira: 1.18 });
 });
 
 test('las veladas duran lo que prometen', () => {
   /* Cuatro personas que contestan, de media, a los 6 s; la escalera se sube entera. */
   const dura = (velada: VeladaId): number => {
-    const ent = (t: number): ReturnType<typeof entorno> => ({ ...entorno(t, banco), fonoteca: fonotecaDe(indice) });
+    const ent = (t: number): ReturnType<typeof entorno> => ({ ...entorno(t, todas), fonoteca: fonotecaDe(voces) });
     let s = M.empieza(conGente(['a', 'b', 'c', 'd'], { velada }), ent(0)); let t = 0;
     for (let i = 0; i < 20_000 && s.fase !== 'podio'; i++) {
       const q = M.preguntaActual(s); const m = M.rondaActual(s)?.modo;
@@ -97,7 +124,7 @@ test('CSV: comillas, separadores, errores por fila y viaje de ida y vuelta', () 
 
 test('preguntas de fuera: imágenes, números y nombres', () => {
   const lee = (x: object): number => leePreguntas([{ texto: '¿?', opciones: ['a', 'b', 'c', 'd'], ...x }], 'x').buenas.length;
-  assert.equal(lee({ imagen: 'data:image/png;base64,AA' }), 1); assert.equal(lee({ imagen: 'https://malo.example/x.png' }), 0); assert.equal(lee({ imagen: 'data:text/html,<b>' }), 0);
+  assert.equal(lee({ imagen: 'data:image/png;base64,AA' }), 1); assert.equal(lee({ imagen: 'https://fotos.example/x.png' }), 1); assert.equal(lee({ imagen: 'http://fotos.example/x.png' }), 0); assert.equal(lee({ imagen: 'https://ana:clave@fotos.example/x.png' }), 0); assert.equal(lee({ imagen: 'https://192.168.1.1/x.png' }), 0); assert.equal(lee({ imagen: 'data:text/html,<b>' }), 0);
   assert.equal(lee({ opciones: undefined, numero: 0 }), 1); assert.equal(lee({ numero: 1.5 }), 0); assert.equal(lee({ numero: '7' }), 0); assert.equal(lee({ opciones: ['Sí', 'si', 'b', 'c'] }), 0);
   assert.equal(limpiaNombre('Ignazio'), 'Ignazio'); assert.equal(limpiaNombre('Computadora'), 'Computadora');
 });

@@ -12,11 +12,14 @@
 - **La instalación en móviles de verdad.** Un navegador de ordenador da la app por instalable y las guías salen según el navegador, con los pasos de las ayudas de Apple y Google. Los de Samsung Internet, Firefox y Chrome para iPhone están escritos sin poder comprobarlos.
 - **El prompt con ChatGPT y Gemini de verdad.** Se ha probado con respuestas escritas a mano que imitan sus fallos habituales.
 - **`iniciar.command` e `iniciar.sh`** en Mac y Linux, y el cortafuegos de Windows en un equipo limpio.
+- **YouTube y las canciones propias en una tele de verdad.** Suenan en un navegador de ordenador. YouTube no abre en teles antiguas: ahí vuelve la música del juego.
+- **Los volúmenes al mezclar voz y música propia**, por alguien que los oiga: están puestos por cálculo.
 - **Sesiones de varias horas**, y si el salvapantallas de cada marca de tele respeta el vídeo.
 
 ## Por revisar
-- **Voces:** ninguna persona ha escuchado las 597 frases nuevas, entre ellas las explicaciones de los cuatro juegos nuevos. Un reconocedor las entiende igual que las originales. Donde más puede fallar es en nombres extranjeros sueltos. Una frase concreta se repite con `python herramientas/genera_voz.py <modelo> --otra "texto exacto"`.
-- **Contenido:** las preguntas están repasadas, pero sin fuente enlazada una a una.
+- **Voces:** ninguna persona las ha escuchado, ni las 951 de siempre ni las 8.650 de la enciclopedia. Un reconocedor ha oído una muestra. Donde más puede fallar es en nombres extranjeros: se corrigen en `herramientas/pronuncia.txt`. Una frase se repite con `python herramientas/genera_voz.py <modelo> --otra "texto exacto"`.
+- **Contenido:** los datos de las fichas cuadran con Wikidata, pero las pistas y unas 1.050 preguntas sueltas las ha escrito una IA y ninguna persona las ha repasado. Si ves un error, está en `herramientas/fichas`.
+- **Fichas que no cuadran con Wikidata** (25 de 1.741): no dan preguntas. La lista sale al ejecutar `herramientas/contrasta.mjs`.
 - **Licencia de la voz:** el modelo se afinó a partir de la voz inglesa «lessac». Hay que comprobarlo antes de vender el juego.
 - **Licencia del código:** no hay ninguna puesta. Sin ella, otras personas pueden verlo, pero no reutilizarlo.
 
@@ -27,5 +30,7 @@
 - Historial de veladas y temporadas.
 - Varias salas a la vez en un mismo servidor, y servidor propio para la versión web.
 - Dictar las órdenes con la voz.
-- Enviar desde el móvil preguntas con foto.
+- Enviar desde el móvil preguntas con fotos propias. Las que tienen la foto en internet sí se envían.
+- Pasar canciones del móvil a la tele en la versión web: no caben por los intermediarios. En casa sí se puede.
+- Leer en voz alta las explicaciones de la enciclopedia.
 - Leer el QR desde dentro de la app instalada.

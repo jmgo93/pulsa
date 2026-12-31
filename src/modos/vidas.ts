@@ -30,6 +30,7 @@ const acaba = (r: Ronda, jugadores: readonly Id[]): boolean => {
 export const vidas: Modo<Estado, { readonly opcion: number }, Ronda> = {
   ...todos,
   id: 'vidas',
+  trozo: 3,
   nombre: 'Último en pie',
   explicacion: 'Tres vidas por cabeza. Fallar o quedarse en blanco quita una. Las que te queden al final dan puntos.',
   voz: 'Último en pie. Tenéis tres vidas. Fallar, o quedarse en blanco, quita una. Quien aguante hasta el final se lleva el premio.',

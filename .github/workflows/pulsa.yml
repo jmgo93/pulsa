@@ -38,6 +38,7 @@ jobs:
           - { prueba: nuevos, solo: bomba }
           - { prueba: nuevos, solo: apuesta }
           - { prueba: nuevos, solo: vidas }
+          - { prueba: mezcla, solo: mezcla }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

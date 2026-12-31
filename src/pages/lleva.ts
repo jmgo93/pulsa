@@ -2,6 +2,7 @@
 import { h, pon } from '../web/dom.ts';
 import { creaHoja } from '../web/hoja.ts';
 import { casoDe, dibuja } from '../web/instala.ts';
+import { enEsteAparato } from '../web/musica.ts';
 import { botonCopiar } from '../web/piezas.ts';
 import { arrancaMovil } from '../web/principal.ts';
 import type { Tubo } from '../web/conexion.ts';
@@ -101,6 +102,7 @@ const lleva = async (tele: string | null): Promise<void> => {
   const movil = arrancaMovil({
     tubo: nuevoTubo, codigo: mesa.codigo(), inicio: './', instalador: null,
     propias: { lee: () => [], crear: 'editor.html#ia' },
+    canciones: enEsteAparato,
     alEntrar: (dentro) => recuerda(dentro ? mesa.codigo() : null, true),
     lleva: { tarjeta, boton: (cierra) => boton(marco ? L.quitar : L.poner, '.lado', () => { cierra(); if (marco) quita(); else pone(); }) },
   });

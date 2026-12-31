@@ -63,7 +63,7 @@ const deMovilATele = async (m: Page): Promise<void> => {
   await tele.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, velada: 'todos', estilo: 'ametralladora', segundos: 45 } } }));
   await tele.click('#tele'); await tele.waitForSelector('.apagado'); await tele.keyboard.press('Enter'); await tele.waitForSelector('.codigo b'); const codigo = (await tele.textContent('.codigo b')) ?? '';
   const sala = (): Promise<Sala> => tele.evaluate(() => (JSON.parse(localStorage.getItem('pulsa.partida') ?? '{}') as { sala: Sala }).sala);
-  await entra(m, `${U}movil.html#${codigo}`, 'Ana', 0); await m.locator('summary:has-text("Preguntas")').click(); await m.click('text=Cargar preguntas'); await m.waitForSelector('text=Usar las 13 de este móvil'); await foto(m, 'c0-cargar');
+  await entra(m, `${U}movil.html#${codigo}`, 'Ana', 0); await m.locator('summary:has-text("Qué preguntamos")').click(); await m.click('text=Cargar preguntas'); await m.waitForSelector('text=Usar las 13 de este móvil'); await foto(m, 'c0-cargar');
   await m.click('text=Usar las 13 de este móvil'); await m.waitForSelector('text=13 preguntas cargadas', { timeout: 15_000 }); await foto(m, 'c1-cargadas'); assert.equal((await sala()).cargadas.length, 13);
   /* Volver a mandarlas no duplica, y pegar otra la suma. */
   await m.click('text=Usar las 13 de este móvil'); await m.waitForSelector('text=Otras 13 ya estaban', { timeout: 15_000 });

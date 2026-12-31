@@ -1,7 +1,7 @@
 import { interpreta } from '../dominio/ordenes.ts';
 import type { Dicho } from '../dominio/ordenes.ts';
-import type { Ajustes, Comodin, EstiloLectura, Fuente, ModoId, Pregunta, VeladaId } from '../dominio/tipos.ts';
-import { MAX_POR_JUEGO, enLimpio, mezclaAjustes } from '../dominio/validar.ts';
+import type { Ajustes, Comodin, EstiloLectura, Fotos, Fuente, ModoId, Nivel, Pregunta, VeladaId } from '../dominio/tipos.ts';
+import { MAX_POR_JUEGO, enLimpio, esLejana, mezclaAjustes } from '../dominio/validar.ts';
 import type { Vista, VistaJugador } from '../dominio/vistas.ts';
 import { MODOS } from '../modos/indice.ts';
 import { PREMIOS } from '../modos/escalera.ts';
@@ -10,7 +10,10 @@ import { conecta } from './conexion.ts';
 import type { Mensaje, Tubo } from './conexion.ts';
 import { vigia } from './despierto.ts';
 import { COLORES, FIGURAS, LETRAS, corazones, figura, forma, h, pon } from './dom.ts';
+import { EPOCAS, dentroDe, nombreEpoca, tocaEpoca, tocaTema } from './filtros.ts';
 import type { Instalador, creaInstalador } from './instala.ts';
+import { creaPanelMusica } from './musica.ts';
+import type { Canciones } from './musica.ts';
 import { T } from './textos.ts';
 
 export type OpcionesMovil = {
@@ -21,6 +24,8 @@ export type OpcionesMovil = {
   readonly instalador: typeof creaInstalador | null;
   /** Preguntas guardadas en este móvil y página donde crearlas. En casa, el editor solo se abre en el ordenador. */
   readonly propias: { readonly lee: () => readonly Pregunta[]; readonly crear: string } | null;
+  /** Dónde se guardan las canciones propias. */
+  readonly canciones: Canciones;
   /** Avisa al entrar en la sala y al salir de ella. */
   readonly alEntrar: (dentro: boolean) => void;
   /** Solo si la partida la lleva este mismo móvil: cómo poner la tele, para la sala y para el panel «Más». */
@@ -151,6 +156,9 @@ const APRETADO_MS = 700;
 let apretado = 0;
 let atendido = false;
 let pendiente = false;
+const escribiendo = (): boolean => { const e = document.activeElement; return e instanceof HTMLInputElement && (e.type === 'url' || e.type === 'number'); };
+document.addEventListener('focusout', () => setTimeout(() => suelta(), 30));
+const repinta = (): void => { clave = ''; pinta(); };
 const suelta = (): void => { apretado = 0; if (pendiente) { pendiente = false; pinta(); } };
 document.addEventListener('pointerdown', () => {
   const en = performance.now();
@@ -161,6 +169,7 @@ document.addEventListener('pointerdown', () => {
 ['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => setTimeout(suelta, 30), { passive: true }));
 
 const instalador: Instalador | null = o.instalador?.({ codigo: o.codigo, sal: () => conexion.manda('salir'), cambia: () => { clave = ''; pinta(); } }) ?? null;
+const musica = creaPanelMusica({ canciones: o.canciones, testigo: () => testigo ?? '', manda: (tipo) => conexion.manda(tipo), ajusta, chips });
 const manda = (x: Vista): boolean => { const j = yo(x); return Boolean(j && (j.anfitrion || j.presenta)); };
 const pinta = (): void => {
   const x = v;
@@ -179,9 +188,10 @@ const pinta = (): void => {
   /* Rechazada: hay que dejarle escribir otra. */
   if (escribe && g.mio?.rechazo) trola.enviada = false;
   /* Mientras se escribe no se repinta porque otra persona acabe: el teclado se cerraría. */
-  const k = escribe ? JSON.stringify(['trola', x.numero, g.mio?.rechazo, trola.enviada, x.pregunta?.texto, x.aviso]) : JSON.stringify([x.fase, x.numero, x.pausa?.motivo, x.juego, x.ajustes, x.solucion, x.jugadores, x.haySonido, x.hayPantalla, x.aviso, x.banco, x.pregunta?.opciones, tocado, duda, cifra.enviada, x.hasta, Date.now() < pulsoEn]);
+  const k = escribe ? JSON.stringify(['trola', x.numero, g.mio?.rechazo, trola.enviada, x.pregunta?.texto, x.aviso]) : JSON.stringify([x.fase, x.numero, x.pausa?.motivo, x.juego, x.ajustes, x.solucion, x.jugadores, x.haySonido, x.hayPantalla, x.canciones, x.falloMusica, x.aviso, x.banco, x.pregunta?.opciones, tocado, duda, cifra.enviada, x.hasta, Date.now() < pulsoEn]);
   if (k === clave) return;
-  if (apretado > 0) { pendiente = true; return; }
+  /* Mientras se escribe un enlace o un año tampoco: se cerraría el teclado. */
+  if (apretado > 0 || escribiendo()) { pendiente = true; return; }
   clave = k;
   document.documentElement.style.setProperty('--mio', COLORES[j.color] ?? COLORES[0]);
   const alto = app.querySelector('.mando,.guion')?.scrollTop ?? 0;
@@ -189,6 +199,7 @@ const pinta = (): void => {
   const desliza = app.querySelector('.mando,.guion');
   if (desliza) desliza.scrollTop = alto;
   if (hojaAbierta) pintaHoja(x);
+  musica.suena(x, manda(x));
 };
 
 const centro = (titulo: string, sub = '', clase = ''): HTMLElement => h(`section.centro${clase}`, {}, h('h1', {}, titulo), sub ? h('p', {}, sub) : null);
@@ -206,28 +217,57 @@ const contador = (x: Vista, m: ModoId): HTMLElement => {
   return h('div.contador', {}, h('span', {}, T.juego[m]), h('button.suma', { type: 'button', 'aria-label': `Quitar una de ${T.juego[m]}`, disabled: n === 0, click: cambia(-1) }, '−'), h('b', {}, String(n)), h('button.suma', { type: 'button', 'aria-label': `Añadir una de ${T.juego[m]}`, disabled: n === MAX_POR_JUEGO, click: cambia(1) }, '+'));
 };
 
+/** Una ficha con cuántas hay detrás. Vacía se sigue pudiendo tocar: a lo mejor se quita luego otro filtro. */
+const ficha = (texto: string, n: number | null, si: boolean, f: () => void): HTMLElement =>
+  h(`button.fichita${si ? '.si' : ''}${n === 0 ? '.vacia' : ''}`, { type: 'button', 'aria-pressed': String(si), click: f }, texto, n === null ? null : h('small', {}, String(n)));
+const entreAnios = (e: Ajustes['epoca']): HTMLElement => {
+  const campo = (valor: number | null, nombre: string): HTMLInputElement => h('input.anio', { type: 'number', inputmode: 'numeric', min: -5000, max: 2100, placeholder: nombre, 'aria-label': nombre, value: valor === null ? '' : String(valor), change: () => {
+    const [d, t] = [desde.value, hasta.value];
+    if (d === '' && t === '') return ajusta({ epoca: null });
+    /* A medio escribir no se toca nada: se espera al otro año. */
+    if (d === '' || t === '') return;
+    const n = [Number(d), Number(t)].map((y) => Math.max(-5000, Math.min(2100, Math.round(y))));
+    ajusta({ epoca: [Math.min(...n), Math.max(...n)] });
+  } }) as HTMLInputElement;
+  const desde = campo(e && e[0] > -5000 ? e[0] : null, 'Desde');
+  const hasta = campo(e && e[1] < 2100 ? e[1] : null, 'Hasta');
+  return h('div.entre', {}, h('span', {}, T.sala.entre), desde, h('span', {}, T.sala.y), hasta);
+};
+
 const pSala = (x: Vista, j: VistaJugador): HTMLElement => {
   if (!j.anfitrion) return h('section.centro.larga', {}, personaje(j), h('h1', {}, M.dentro), h('p', {}, M.saluda), eligeEquipo(x, j), o.lleva?.tarjeta(x) ?? null, instalador?.tarjeta() ?? null);
   const S = T.sala;
   const a = x.ajustes;
   const falta = !x.hayPantalla ? (o.lleva ? '' : M.faltaTele) : !x.haySonido ? M.faltaSonido : (x.aviso ?? '');
   const ausentes = x.jugadores.some((p) => !p.conectado);
-  const quita = (t: string): void => { const ya = (v ?? x).ajustes.temasFuera; ajusta({ temasFuera: ya.indexOf(t) >= 0 ? ya.filter((y) => y !== t) : [...ya, t] }); };
+  const actual = (): Ajustes => (v ?? x).ajustes;
+  /* Un tema que ya no existe (de unas preguntas que se han quitado) no puede dejar la partida vacía. */
+  const elegidos = a.temas.filter((t) => !x.banco || x.banco.temas.some((y) => y.tema === t));
+  const filtrado = elegidos.length > 0 || a.epoca !== null || a.nivel !== 'mezcla' || a.fotos !== 'si' || a.peques || a.fuente !== 'todas';
+  const hay = x.banco ? x.banco.aptas + x.banco.numeros : 0;
   return h('section.mando', {},
     h('div.cabeza.chica', {}, personaje(j), h('h1', {}, M.mandas)),
     o.lleva?.tarjeta(x) ?? null,
     falta ? h('p.falta', { role: 'status' }, falta) : null,
-    grupo(S.partida, chips<VeladaId>(T.velada, (k) => k === a.velada, (velada) => ajusta({ velada })), a.velada === 'propia' ? h('div.medida', {}, ...MODOS.map((m) => contador(x, m))) : null),
+    grupo(S.partida, chips<VeladaId>(T.velada, (k) => k === a.velada, (velada) => ajusta({ velada })), a.velada === 'propia' ? h('div.medida', {}, ...MODOS.map((m) => contador(x, m))) : null,
+      MODOS.some((m) => m === a.velada) ? null : interruptor(S.mezcla, a.mezcla, (mezcla) => ajusta({ mezcla }))),
     grupo(S.unJuego, chips<VeladaId>(T.juego, (k) => k === a.velada, (velada) => ajusta({ velada }))),
     grupo(S.equipos, chips<string>({ 0: S.libre, 2: '2', 3: '3', 4: '4', 5: '5', 6: '6' }, (k) => k === String(a.equipos), (n) => ajusta({ equipos: Number(n) })), a.equipos ? boton(S.mezclar, '.lado', orden('mezclar')) : null),
     eligeEquipo(x, j),
     selector<EstiloLectura>(S.voz, T.estilo, a.estilo, (estilo) => ajusta({ estilo })),
-    plegable(S.preguntas, x.banco ? `${x.banco.aptas + x.banco.numeros}` : '',
+    plegable(S.preguntas, [elegidos.length === 1 ? (elegidos[0] ?? '') : elegidos.length ? `${elegidos.length} temas` : '', a.epoca ? nombreEpoca(a.epoca) : '', a.nivel === 'mezcla' ? '' : T.nivel[a.nivel], a.fotos === 'si' ? '' : T.fotos[a.fotos]].filter((t) => t).join(' · ') || S.todo,
+      x.banco ? grupo(S.temas, h('div.fichitas', {}, ficha(S.todosTemas, null, elegidos.length === 0, () => ajusta({ temas: [] })), ...x.banco.temas.map(({ tema, n }) => ficha(tema, n, elegidos.indexOf(tema) >= 0, () => ajusta({ temas: tocaTema(actual().temas, tema) }))))) : null,
+      grupo(S.epoca, h('div.fichitas', {}, ficha(S.todosAnios, null, a.epoca === null, () => ajusta({ epoca: null })), ...EPOCAS.map((e) => ficha(e.rotulo, null, dentroDe(e.tramo, a.epoca), () => ajusta({ epoca: tocaEpoca(actual().epoca, e.tramo) })))),
+        entreAnios(a.epoca), a.epoca ? h('p.nota', {}, S.epocaAyuda) : null),
+      selector<Nivel>(S.nivel, T.nivel, a.nivel, (nivel) => ajusta({ nivel })),
+      selector<Fotos>(S.fotos, T.fotos, a.fotos, (fotos) => ajusta({ fotos })),
+      a.fotos === 'no' ? null : h('p.nota', {}, S.fotosAyuda),
       x.banco && x.banco.propias > 0 ? selector<Fuente>(S.fuente, T.fuente, a.fuente, (fuente) => ajusta({ fuente })) : null,
       interruptor(S.peques, a.peques, (peques) => ajusta({ peques })),
-      x.banco ? grupo(S.temas, chips<string>(Object.fromEntries(x.banco.temas.map((t) => [t, t])), (t) => a.temasFuera.indexOf(t) < 0, quita)) : null,
-      x.banco ? h('p.nota', {}, S.hay(x.banco.aptas, x.banco.numeros)) : null,
+      x.banco ? h(`p.nota${hay < 30 ? '.falta' : ''}`, { role: 'status' }, hay === 0 ? S.sinNinguna : `${S.hay(x.banco.aptas, x.banco.numeros)}${hay < 30 ? ` ${S.pocas}` : ''}`) : null,
+      filtrado ? boton(S.quitaFiltros, '.lado', () => ajusta({ temas: [], epoca: null, nivel: 'mezcla', fotos: 'si', peques: false, fuente: 'todas' })) : null,
       h('div.fila', {}, boton(S.cargar, '.lado', abreCarga), x.banco && x.banco.cargadas > 0 ? boton(S.quitar(x.banco.cargadas), '.lado', orden('descargar')) : null)),
+    plegable(T.musica.titulo, T.musica.corta[a.musica.fuente], musica.nodo(x, repinta)),
     plegable(S.reglas, `${a.segundos} s`,
       selector<string>(S.tiempo, { 10: '10 s', 15: '15 s', 20: '20 s', 30: '30 s', 45: '45 s' }, String(a.segundos), (s) => ajusta({ segundos: Number(s) })),
       interruptor(S.rapidez, a.velocidad, (velocidad) => ajusta({ velocidad })),
@@ -571,13 +611,13 @@ const abreCarga = (): void => {
   const S = T.sala;
   conexion.manda('reserva');
   const acepta = async (ps: readonly Pregunta[], di: (t: string) => void): Promise<readonly HTMLElement[] | string> => {
-    const van = ps.filter((p) => !p.imagen);
+    const van = ps.filter((p) => !p.imagen || esLejana(p.imagen));
     const fotos = ps.length - van.length;
     if (van.length === 0) return S.conFoto(fotos);
     di(S.mandando);
     let nuevas: number;
     try { nuevas = await lleva(van); } catch { return S.noLlega; }
-    const elige = (fuente: Fuente) => (): void => { cierraHoja(); ajusta({ fuente }); };
+    const elige = (fuente: Fuente) => (): void => { cierraHoja(); ajusta(fuente === 'propias' ? { fuente, temas: [], epoca: null, nivel: 'mezcla', fotos: 'si', peques: false } : { fuente }); };
     return [h('p', {}, h('b', {}, S.llegan(nuevas, van.length - nuevas)), fotos ? ` ${S.conFoto(fotos)}` : ''), h('div.fila', {}, boton(S.soloEstas, '.lado.si', elige('propias')), boton(S.mezcladas, '.lado', elige('todas'))), h('p', {}, S.justo)];
   };
   const cargador = creaCargador({ origen: 'sala', ya: () => [], rotulo: S.cargarN, acepta });
@@ -596,7 +636,7 @@ const pintaHoja = (x: Vista): void => {
   const j = yo(x);
   if (!j || !manda(x)) return cierraHoja();
   /* Mientras se escribe una orden no se repinta: el teclado del móvil se cerraría. */
-  if (document.activeElement === caja && caja.value !== '') return;
+  if ((document.activeElement === caja && caja.value !== '') || escribiendo()) return;
   const jugando = x.fase !== 'sala' && x.fase !== 'podio';
   const y = hoja.scrollTop;
   const haz = (tipo: string, pregunta?: string) => (): void => { if (!pregunta || window.confirm(pregunta)) { conexion.manda(tipo); cierraHoja(); } };
@@ -608,7 +648,8 @@ const pintaHoja = (x: Vista): void => {
     jugando ? dictado : null,
     jugando ? h('div.acciones', {}, boton('Repetir pregunta', '.lado', haz('repetir')), boton('Siguiente', '.lado', haz('siguiente')), boton('Anular pregunta', '.lado', haz('anular', '¿Anular esta pregunta? Los puntos que haya dado se devuelven.')), boton('Terminar partida', '.lado', haz('terminar', '¿Terminar la partida y pasar al podio?'))) : null,
     selector<EstiloLectura>('Cómo lee la voz (desde la próxima lectura)', T.estilo, x.ajustes.estilo, (estilo) => ajusta({ estilo })),
-    h('fieldset', {}, h('legend', {}, 'Volumen en la tele'), deslizador('Voz', 'voz'), deslizador('Música', 'musica'), deslizador('Efectos', 'efectos')),
+    h('fieldset', {}, h('legend', {}, 'Volumen en la tele'), deslizador('Voz', 'voz'), jugando || x.fase === 'podio' ? null : deslizador('Música', 'musica'), deslizador('Efectos', 'efectos')),
+    jugando || x.fase === 'podio' ? grupo(T.musica.titulo, musica.nodo(x, repinta)) : null,
     interruptor('Leer la explicación', x.ajustes.leeExplicacion, (leeExplicacion) => ajusta({ leeExplicacion })),
     interruptor('Pasar de pregunta automáticamente', x.ajustes.automatico, (automatico) => ajusta({ automatico })),
     x.jugadores.length > 1 ? h('fieldset', {}, h('legend', {}, 'Jugadores'), ...x.jugadores.filter((p) => p.id !== j.id).map((p) => h('div.persona', {}, figura(p.figura, p.color), h('span', {}, `${p.nombre}${p.conectado ? '' : ' (sin conexión)'}`), boton('Dar mando', '.lado', orden('ceder', { quien: p.id })), boton('Sacar', '.lado', () => { if (window.confirm(`¿Sacar a ${p.nombre}?`)) conexion.manda('expulsar', { quien: p.id }); })))) : null,
@@ -623,5 +664,5 @@ document.addEventListener('pointerdown', () => despierta.arranca(), { passive: t
 document.addEventListener('contextmenu', (e) => { if (!(e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement)) e.preventDefault(); });
 
 pon(app, centro(M.conectando));
-return { repinta: () => { clave = ''; pinta(); }, vista: () => v };
+return { repinta, vista: () => v };
 };

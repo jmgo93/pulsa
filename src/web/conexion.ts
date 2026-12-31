@@ -1,8 +1,7 @@
-import type { Ritmo } from '../dominio/tipos.ts';
 import type { Vista } from '../dominio/vistas.ts';
 
-/** Trozo de `voz-<ritmo>.bin` que ocupa una grabación. */
-export type Sitio = { readonly ritmo: Ritmo; readonly desde: number; readonly hasta: number };
+/** Trozo del tomo `voz-<tomo>` que ocupa una grabación. */
+export type Sitio = { readonly tomo: string; readonly desde: number; readonly hasta: number };
 export type Mensaje =
   | { tipo: 'vista'; vista: Vista }
   | { tipo: 'reloj'; id: string; servidor: number }
@@ -11,6 +10,7 @@ export type Mensaje =
   | { tipo: 'fuera' }
   | { tipo: 'cargadas'; tanda: number; nuevas: number }
   | { tipo: 'gesto'; quien: string }
+  | { tipo: 'canciones' }
   | { tipo: 'voces'; donde: Readonly<Record<string, Sitio | null>> }
   | { tipo: 'imagen'; id: string; parte: number; partes: number; datos: string }
   | { tipo: 'error'; texto: string };

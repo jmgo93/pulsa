@@ -1,11 +1,12 @@
 /** Editor de preguntas propias. En casa guarda en el servidor; en la web, en este navegador. */
 import { PLANTILLA, escribeCsv, leeCsv } from '../dominio/csv.ts';
 import type { Pregunta } from '../dominio/tipos.ts';
-import { MAX_IMAGEN, enLimpio, huella, leePregunta, leePreguntas } from '../dominio/validar.ts';
+import { MAX_IMAGEN, enLimpio, huella, leeEpoca, leePregunta, leePreguntas } from '../dominio/validar.ts';
 import { creaCargador } from '../web/cargador.ts';
 import { LETRAS, forma, h, pon } from '../web/dom.ts';
 import { baja } from '../web/piezas.ts';
 import { T } from '../web/textos.ts';
+import { buscaFotos, reintenta } from '../web/wikimedia.ts';
 import { creaAsistente } from './asistente.ts';
 
 export type Archivo = { readonly lee: () => Promise<unknown>; readonly guarda: (x: unknown) => Promise<void>; readonly volver: string; readonly rotuloVolver?: string; /** Cómo llegan estas preguntas a la partida. */ readonly comoJugar: string };
@@ -46,6 +47,7 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
   let editando = -1;
   let tipo: 'opciones' | 'numero' = 'opciones';
   let imagen: string | null = null;
+  let credito = '';
 
   const aviso = h('p.aviso', { role: 'status' });
   const di = (t: string, mal = false): void => { aviso.textContent = t; aviso.className = `aviso${mal ? ' mal' : ''}`; };
@@ -60,29 +62,50 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
   const numero = campo('numero', 'Número exacto', { inputmode: 'numeric', maxlength: 15 });
   const unidad = campo('unidad', 'Unidad (metros, kilos, año…)', { maxlength: 20 });
   const tema = campo('tema', 'Tema', { maxlength: 30, list: 'temas' });
+  const anio = campo('anio', 'Año, si es de una época (1994 o 1971-1980)', { maxlength: 12 });
   const dificultad = h('select', { id: 'dificultad', 'aria-label': 'Dificultad' }, ...['Muy fácil', 'Fácil', 'Media', 'Difícil', 'Muy difícil'].map((d, i) => h('option', { value: i + 1 }, d))) as HTMLSelectElement;
   const peques = h('input', { type: 'checkbox', id: 'peques' }) as HTMLInputElement;
   const aclara = h('input', { type: 'checkbox', id: 'aclara', change: () => previa() }) as HTMLInputElement;
   const explicacion = h('textarea', { id: 'explicacion', maxlength: 300, rows: 2, placeholder: 'Explicación que se lee al final (opcional)', 'aria-label': 'Explicación' }) as HTMLTextAreaElement;
-  const fichero = h('input', { type: 'file', accept: 'image/*', id: 'imagen', change: () => { const f = fichero.files?.[0]; if (f) reduce(f).then((x) => { imagen = x; previa(); }, () => di('Esa imagen no se puede usar.', true)); fichero.value = ''; } }) as HTMLInputElement;
+  const fichero = h('input', { type: 'file', accept: 'image/*', id: 'imagen', change: () => { const f = fichero.files?.[0]; if (f) reduce(f).then((x) => { imagen = x; credito = ''; previa(); }, () => di('Esa imagen no se puede usar.', true)); fichero.value = ''; } }) as HTMLInputElement;
+
+  /* ---------- Una foto de internet ---------- */
+  const fotos = h('div.hallazgos');
+  /** Si se busca otra cosa antes de que llegue lo anterior, lo anterior ya no cuenta. */
+  let busqueda = 0;
+  const pide = h('input', { id: 'busca-foto', type: 'text', maxlength: 600, placeholder: 'Busca una foto libre o pega su dirección', 'aria-label': 'Buscar una foto', autocomplete: 'off', keydown: (e) => { if ((e as KeyboardEvent).key === 'Enter') { e.preventDefault(); void encuentra(); } } }) as HTMLInputElement;
+  const pone = (url: string, de: string): void => { busqueda += 1; imagen = url; credito = de; pon(fotos); pide.value = ''; previa(); };
+  const encuentra = async (): Promise<void> => {
+    const t = pide.value.trim();
+    if (t === '') return pide.focus();
+    if (/^https?:/i.test(t)) return /^https:/i.test(t) ? pone(t, '') : di('La dirección de la foto tiene que empezar por https://', true);
+    pon(fotos, h('p.vacio', {}, 'Buscando…'));
+    const mia = ++busqueda;
+    const hay = await buscaFotos(t).catch(() => null);
+    if (mia !== busqueda) return;
+    pon(fotos, ...(hay?.length ? [...hay.map((f) => { const b = h('button', { type: 'button', 'aria-label': `Usar esta foto. ${f.credito}`, click: () => pone(f.url, f.credito) }, h('img', { src: f.mini, alt: '', error: reintenta(() => b.remove()) })); return b; }), h('p.vacio', {}, 'Son de Wikimedia Commons y de uso libre. El autor sale en la tele al decir la respuesta.')]
+      : [h('p.vacio', {}, hay ? 'No encuentro ninguna. Prueba con otras palabras.' : 'El buscador de Wikimedia no contesta. Prueba dentro de un momento o comprueba la conexión.')]));
+  };
 
   const borrador = (): unknown => ({
-    texto: texto.value, tema: tema.value || 'De la casa', dificultad: Number(dificultad.value), edadMinima: peques.checked ? 0 : 9, explicacion: explicacion.value, ...(imagen ? { imagen, aclara: aclara.checked } : {}),
+    texto: texto.value, tema: tema.value || 'De la casa', dificultad: Number(dificultad.value), edadMinima: peques.checked ? 0 : 9, explicacion: explicacion.value, ...(anio.value.trim() ? { anio: anio.value } : {}), ...(imagen ? { imagen, credito, aclara: aclara.checked } : {}),
     ...(tipo === 'numero' ? { numero: numero.value.replace(/[.\s]/g, '') === '' ? NaN : Number(numero.value.replace(/[.\s]/g, '')), unidad: unidad.value } : { opciones: respuestas.map((r) => r.value) }),
   });
 
   const tele = h('div.tele', { 'aria-label': 'Así se verá en la tele' });
   const opcionales = h('div.opcionales');
   const previa = (): void => {
-    pon(tele, h('h3', {}, texto.value || 'Tu pregunta'), h('div.escena', {}, imagen ? h('img', { src: imagen, alt: '', class: aclara.checked ? 'borrosa' : '' }) : null,
+    pon(tele, h('h3', {}, texto.value || 'Tu pregunta'), h('div.escena', {}, imagen ? h('img', { src: imagen, alt: '', referrerpolicy: 'no-referrer', class: aclara.checked ? 'borrosa' : '', error: () => di('Esa foto no se puede ver. Prueba con otra.', true) }) : null,
       tipo === 'numero' ? h('p.exacto', {}, numero.value ? T.cifra(Number(numero.value.replace(/[.\s]/g, '')) || 0, unidad.value.trim()) : '¿…?') : h('ol', {}, ...respuestas.map((r, i) => h(`li.o${i}`, {}, forma(i), h('b', {}, LETRAS[i] ?? ''), h('span', {}, r.value || '…'))))));
-    pon(opcionales, imagen ? h('label.casilla', {}, aclara, 'Empieza borrosa y se va aclarando') : null, imagen ? h('button.lado', { type: 'button', click: () => { imagen = null; previa(); } }, 'Quitar imagen') : null);
+    pon(opcionales, imagen ? h('label.casilla', {}, aclara, 'Empieza borrosa y se va aclarando') : null, imagen ? h('button.lado', { type: 'button', click: () => { imagen = null; credito = ''; previa(); } }, 'Quitar imagen') : null, imagen && credito ? h('p.vacio', {}, `Foto: ${credito}`) : null);
   };
 
   const carga = (p: Pregunta | null, i: number): void => {
     editando = i;
     tipo = p?.numero ? 'numero' : 'opciones';
     imagen = p?.imagen ?? null;
+    credito = p?.credito ?? '';
+    anio.value = p?.epoca ? (p.epoca[0] === p.epoca[1] ? String(p.epoca[0]) : p.epoca.join('-')) : '';
     texto.value = p?.texto ?? '';
     respuestas.forEach((r, k) => { r.value = p?.opciones[k] ?? ''; });
     numero.value = p?.numero ? String(p.numero.valor) : '';
@@ -100,6 +123,7 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
     e.preventDefault();
     const p = leePregunta(borrador(), ORIGEN);
     if (typeof p === 'string') return di(`Falta algo: ${p}.`, true);
+    if (anio.value.trim() && !leeEpoca(anio.value)) return di('Ese año no lo entiendo. Escribe 1994, o 1971-1980.', true);
     if (lista.some((q, i) => huella(q) === huella(p) && i !== editando)) return di('Esa pregunta ya está en la lista.', true);
     if (await guarda(editando < 0 ? [...lista, p] : lista.map((q, i) => (i === editando ? p : q)), 'Pregunta guardada. Saldrá en la próxima partida.')) { carga(null, -1); texto.focus(); }
   };
@@ -155,17 +179,18 @@ export const arrancaEditor = async (archivo: Archivo): Promise<void> => {
           h('div.fichitas', {}, pestana('opciones', 'Cuatro respuestas'), pestana('numero', 'Un número (Aproxímate)')),
           texto,
           ...(tipo === 'numero' ? [h('div.dos', {}, numero, unidad)] : [h('div.dos.respuestas', {}, ...respuestas)]),
-          h('div.dos', {}, tema, dificultad), h('datalist', { id: 'temas' }, ...temas.map((t) => h('option', { value: t }))),
+          h('div.dos', {}, tema, dificultad), anio, h('datalist', { id: 'temas' }, ...temas.map((t) => h('option', { value: t }))),
           explicacion,
           h('label.casilla', {}, peques, 'Vale para peques'),
           h('div.dos.foto', {}, h('label.lado', { for: 'imagen' }, 'Poner una imagen', fichero), opcionales),
+          h('div.buscafoto', {}, pide, boton('Buscar', () => void encuentra())), fotos,
           h('div.acciones', {}, h('button.principal', { type: 'submit' }, editando < 0 ? 'Guardar' : 'Guardar cambios'), editando < 0 ? null : boton('Cancelar', () => { di(''); carga(null, -1); })),
           aviso),
         h('section', {}, h('h2', {}, 'En la tele'), tele,
           h('div.tira', {}, h('h2', {}, `Guardadas: ${lista.length}`), h('label.lado', { for: 'subida' }, 'Importar CSV o JSON', subida)),
           h('div.acciones', {}, boton('Plantilla CSV', () => baja('plantilla-pulsa.csv', PLANTILLA, 'text/csv')), lista.length ? boton('Descargar CSV', () => baja('mis-preguntas.csv', escribeCsv(lista), 'text/csv')) : null, lista.length ? boton('Descargar JSON', () => baja('mis-preguntas.json', JSON.stringify(lista.map(enLimpio), null, 1), 'application/json')) : null),
           lista.length === 0 ? h('p.vacio', {}, 'Escribe la primera, créalas con una IA o importa una hoja de cálculo con la plantilla. En la sala podrás elegir si salen solo estas o mezcladas con las del juego.') : h('ul.lista', {}, ...lista.map((p, i) => h('li', {},
-            p.imagen ? h('img', { src: p.imagen, alt: '' }) : null,
+            p.imagen ? h('img', { src: p.imagen, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : null,
             h('div', {}, h('b', {}, p.texto), h('span', {}, `${p.numero ? T.cifra(p.numero.valor, p.numero.unidad) : (p.opciones[0] ?? '')} · ${p.tema}`)),
             boton('Cambiar', () => { di(''); carga(p, i); window.scrollTo(0, 0); }), boton('Borrar', () => { if (window.confirm(`¿Borrar «${p.texto}»?`)) void guarda(lista.filter((_q, k) => k !== i), 'Borrada.').then((si) => { if (si) carga(null, -1); }); })))))));
     previa();

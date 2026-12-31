@@ -34,7 +34,7 @@ const ms = await Promise.all(nombres.map((n) => pagina(n, true))); const [ana, l
 for (const [i, m] of ms.entries()) { m.on('dialog', (d) => void d.accept()); await entra(m, `${c.red}/j/${codigo}`, nombres[i] ?? '', i); }
 await ana.click('fieldset:has(legend:text-is("Equipos")) .fichita:text-is("2")'); await luis.waitForSelector('.equipo');
 await luis.click('.equipo:text-is("Naranjas")'); await hugo.click('.equipo:text-is("Azules")'); await marta.click('.equipo:text-is("Azules")'); await espera(500);
-await ana.click('summary:has-text("Preguntas")'); await ana.click('text=Solo las mías'); await ana.waitForSelector('text=hay 2 preguntas de opciones y 1'); await ana.locator('summary:has-text("Preguntas")').scrollIntoViewIfNeeded();
+await ana.click('summary:has-text("Qué preguntamos")'); await ana.click('text=Solo las mías'); await ana.waitForSelector('text=hay 2 preguntas de opciones y 1'); await ana.locator('summary:has-text("Qué preguntamos")').scrollIntoViewIfNeeded();
 await Promise.all([foto(tele, 's1-equipos'), foto(ana, 'sm1-preguntas'), foto(luis, 'sm2-equipo')]);
 await ana.click('text=Solo presento'); await luis.waitForSelector('.equipo'); await ana.click('text=Empezar');
 
@@ -61,8 +61,8 @@ await ana.click('text=Volver a la sala'); await ana.click('text=Solo presento');
 /* En casa también se cargan preguntas desde el móvil que manda, aunque sin https no haya botón de pegar. */
 await ana.click('text=Cargar preguntas'); assert.equal(await ana.locator('text="Pegar"').count(), 0); await ana.fill('#pegado', 'Toma: [{"pregunta":"¿Quién ronca?","respuestas":["El tío","La tía","El gato","Nadie"],"correcta":"El gato",},]'); await ana.waitForSelector('.repaso .buena:text-is("El gato")');
 await ana.click('text=Cargar 1 pregunta en la tele'); await ana.waitForSelector('text=1 pregunta cargada'); await ana.click('text=Mezclarlas con las del juego'); await ana.waitForSelector('text=Quitar la que has cargado'); assert.equal(c.sala().cargadas[0]?.opciones[0], 'El gato'); await ana.click('text=Quitar la que has cargado'); await espera(400); assert.equal(c.sala().cargadas.length, 0);
-/* Banderas: la imagen de serie, sin aclarar. */
-await ana.click('text=Todas'); for (const t of await ana.$$eval('fieldset:has(legend:text-is("Temas (toca para quitar o poner)")) .fichita', (xs) => xs.map((x) => x.textContent ?? ''))) if (t !== 'Banderas') await ana.click(`fieldset:has(legend:text-is("Temas (toca para quitar o poner)")) .fichita:text-is("${t}")`);
+/* Banderas: se toca un tema y se queda solo ese. Las hay de serie y de internet. */
+await ana.click('.fichita:text-is("Todas")'); await ana.click('.fichita:has-text("Banderas")'); await espera(400); assert.deepEqual(c.sala().ajustes.temas, ['Banderas']);
 await ana.click('text=Empezar'); await tele.waitForSelector('.pregunta canvas[data-paso]', { timeout: 20_000 }); await tele.waitForSelector('.opciones'); await espera(900); await foto(tele, 's7-bandera');
 await ana.click('text=Pausa'); await tele.waitForSelector('#capa.visible'); await foto(tele, 's8-pausa');
 assert.deepEqual(errores, []); await nav.close(); c.mata(); console.log('SALA, EQUIPOS, EDITOR Y PRESENTADOR: BIEN'); process.exit(0);

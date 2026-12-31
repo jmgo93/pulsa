@@ -12,7 +12,7 @@ type Nuevo = keyof typeof CUANTAS;
 const SOLO = Object.keys(CUANTAS).indexOf(process.env.SOLO ?? '');
 const hay = (m: Nuevo): boolean => SOLO < 0 || m === process.env.SOLO;
 const propia = { ...NINGUNO, ...Object.fromEntries(Object.entries(CUANTAS).filter(([m]) => hay(m as Nuevo))) };
-const c = await casa(8411 + (SOLO + 1) * 10, { velada: 'propia', propia, estilo: 'ametralladora', leeExplicacion: false, segundos: 20, temasFuera: ['Números'] });
+const c = await casa(8411 + (SOLO + 1) * 10, { velada: 'propia', propia, estilo: 'ametralladora', leeExplicacion: false, segundos: 20, temas: ['Geografía', 'Naturaleza', 'Historia', 'Comida', 'Espacio', 'Cuerpo humano'], fotos: 'no' });
 await c.arranca();
 const { nav, pagina } = await abreNavegador();
 const tele = await pagina('tele', false); await tele.goto(`${c.local}/pantalla`); await tele.keyboard.press('Enter'); await tele.waitForSelector('.codigo b');

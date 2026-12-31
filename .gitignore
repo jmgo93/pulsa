@@ -7,3 +7,7 @@ sitio
 programa
 publico/*.js
 publico/*.css
+publico/fotos.html
+.cache-voces/
+.cache-fichas/
+__pycache__/

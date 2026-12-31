@@ -1,10 +1,11 @@
 /** Pegar o abrir el JSON de una IA, repasarlo pregunta a pregunta y quedarse con las que valen. Lo usan el editor y el móvil. */
 import { leeRespuesta, promptArreglo } from '../dominio/ia.ts';
-import type { Leida } from '../dominio/ia.ts';
+import type { Leida, PorBuscar } from '../dominio/ia.ts';
 import type { Pregunta } from '../dominio/tipos.ts';
 import { h, pon } from './dom.ts';
 import { botonCopiar } from './piezas.ts';
 import { T } from './textos.ts';
+import { fotosDe, reintenta } from './wikimedia.ts';
 
 const C = T.cargador;
 export type Cargador = { readonly nodo: HTMLElement; readonly mete: (texto: string) => void; readonly limpia: () => void };
@@ -17,7 +18,7 @@ export const creaCargador = (o: {
   /** Lo que se enseña al acabar. Si devuelve un texto, es el motivo del fallo, y no se pierde lo pegado. */
   readonly acepta: (ps: readonly Pregunta[], di: (t: string) => void) => Promise<readonly HTMLElement[] | string>;
 }): Cargador => {
-  let leida: Leida = { buenas: [], malas: [], repetidas: 0, cortada: false };
+  let leida: Leida = { buenas: [], porBuscar: [], malas: [], repetidas: 0, cortada: false };
   let fuera = new Set<string>();
   let espera: ReturnType<typeof setTimeout> | null = null;
   const resultado = h('div.resultado-carga');
@@ -42,7 +43,7 @@ export const creaCargador = (o: {
 
   const fila = (p: Pregunta): HTMLElement => h('li', {}, h('label', {},
     h('input', { type: 'checkbox', checked: !fuera.has(p.id), change: (e) => { if ((e.target as HTMLInputElement).checked) fuera.delete(p.id); else fuera.add(p.id); cuenta(); } }),
-    h('span', {}, h('b', {}, p.texto),
+    h('span', {}, p.imagen ? h('img', { src: p.imagen, alt: '', referrerpolicy: 'no-referrer', error: reintenta(() => undefined) }) : null, h('b', {}, p.texto),
       h('span.buena', {}, p.numero ? T.cifra(p.numero.valor, p.numero.unidad) : (p.opciones[0] ?? '')),
       p.numero ? null : h('span.falsas', {}, p.opciones.slice(1).join(' · ')),
       p.explicacion ? h('span.porque', {}, p.explicacion) : null)));
@@ -53,6 +54,26 @@ export const creaCargador = (o: {
     fuera = new Set();
     if (caja.value.trim() === '') { estado.textContent = ''; pon(resultado); return; }
     leida = leeRespuesta(caja.value, { nombre: o.origen, propia: true }, o.ya());
+    if (leida.porBuscar.length) return void busca(leida);
+    pinta();
+  };
+  /** Primero las fotos: sin ellas, «¿Qué monumento es este?» no se puede ni repasar. */
+  let vuelta = 0;
+  const busca = async (l: Leida): Promise<void> => {
+    const mia = ++vuelta;
+    pon(resultado);
+    estado.textContent = C.buscando(l.porBuscar.length);
+    const fotos = await fotosDe(l.porBuscar.map((x) => x.articulo)).catch(() => null);
+    if (mia !== vuelta || leida !== l) return;
+    const foto = (x: PorBuscar): ReturnType<ReadonlyMap<string, { url: string; credito: string }>['get']> => fotos?.get(x.articulo);
+    leida = {
+      ...l, porBuscar: [],
+      buenas: [...l.buenas, ...l.porBuscar.flatMap((x) => { const f = foto(x); return f ? [{ ...x.pregunta, imagen: f.url, credito: f.credito.slice(0, 120) }] : []; })],
+      malas: [...l.malas, ...l.porBuscar.filter((x) => !foto(x)).map((x) => ({ motivo: fotos ? C.sinFoto(x.articulo) : C.sinRed, crudo: x.crudo }))],
+    };
+    pinta();
+  };
+  const pinta = (): void => {
     const { buenas, malas, repetidas, cortada } = leida;
     estado.textContent = [buenas.length ? C.leidas(buenas.length) : malas.length ? C.ninguna : repetidas ? '' : C.nada, repetidas ? C.repetidas(repetidas) : ''].filter((x) => x).join(' ');
     pon(resultado,

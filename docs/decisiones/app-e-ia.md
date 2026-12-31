@@ -13,7 +13,8 @@
 - **La app no llama a ninguna IA.** No hay clave que proteger ni que pagar, y solo sale lo que la persona copia. El asistente (`src/editor/asistente.ts`) construye el texto y los enlaces a ChatGPT y Gemini van sin datos.
 - **El prompt sale de `src/dominio/ia.ts`**, puro y con pruebas: su propio ejemplo tiene que pasar la validación del juego.
 - **Lectura tolerante, validación estricta.** Se aceptan texto alrededor, comas de más, comillas sin escapar, varias listas y listas cortadas. Si no está claro cuál es la buena, la pregunta se rechaza: un índice puede empezar en 0 o en 1.
+- **La IA no da direcciones de fotos, porque se las inventa.** Da el título de un artículo de la Wikipedia y la app busca su foto libre, con autoría. Si no la hay, la pregunta vuelve con el motivo.
 - **Nada entra sin repasarlo.** Las que fallan vuelven a la IA con su motivo.
-- **Del móvil a la tele por la sala**, en tandas de menos de 4 KB con confirmación. Repetir el envío no duplica. Solo quien lleva el mando, entre partidas y sin fotos, que no caben.
+- **Del móvil a la tele por la sala**, en tandas de menos de 4 KB con confirmación. Repetir el envío no duplica. Solo quien lleva el mando y entre partidas. Las fotos incrustadas no caben; las de internet sí, porque solo viaja su dirección.
 - **Viven en la sala** (`cargadas`), no en las preguntas guardadas del aparato de la tele: quien viene de visita no escribe en casa ajena.
 - **El mando espera 3 minutos** a quien está cargando preguntas, en vez de 15 s: tiene que salir a otra aplicación a copiarlas.

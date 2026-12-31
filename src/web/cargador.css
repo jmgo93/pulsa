@@ -16,3 +16,4 @@
 .fallos p+.lado{margin-top:10px}
 .cargadas{background:var(--verde);border-radius:16px;padding:16px;line-height:1.45}.cargadas>*+*{margin-top:12px}.cargadas .fila{display:flex;flex-wrap:wrap;margin-top:2px}.cargadas .fila>*{margin:10px 10px 0 0}
 .cargador .principal{width:100%}
+.repaso img{display:block;width:132px;height:90px;object-fit:cover;border-radius:8px;margin-bottom:6px}

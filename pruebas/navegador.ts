@@ -86,5 +86,5 @@ export const recorre = async (o: { readonly sala: () => Sala | Promise<Sala>; re
     await espera(40);
   }
 };
-export type Estado = { readonly encendido: boolean; readonly suena: boolean; readonly cerrojo: boolean; readonly video: boolean };
-export const estado = (p: Page): Promise<Estado> => p.evaluate(() => (window as unknown as { pulsaEstado: () => { encendido: boolean; suena: boolean; cerrojo: boolean; video: boolean } }).pulsaEstado());
+export type Estado = { readonly encendido: boolean; readonly suena: boolean; /** Segundo por el que va la canción propia. */ readonly cancion: number; readonly falloMusica: string | null; readonly cerrojo: boolean; readonly video: boolean };
+export const estado = (p: Page): Promise<Estado> => p.evaluate(() => (window as unknown as { pulsaEstado: () => Estado }).pulsaEstado());
