@@ -67,7 +67,7 @@ export const teclea = async (m: Page, n: number): Promise<void> => { await m.wai
 
 export type Momento = { readonly sala: Sala; readonly modo: ModoId; readonly n: number; readonly buena: number; readonly mala: number };
 /** Recorre la partida hasta el podio y avisa una vez por pregunta, cuando ya se puede contestar, y otra al revelar. */
-export const recorre = async (o: { readonly sala: () => Sala | Promise<Sala>; readonly alContestar: (x: Momento) => Promise<void>; readonly alRevelar?: (x: Momento) => Promise<void>; readonly alPresentar?: (x: Momento) => Promise<void>; readonly alClasificar?: (x: Momento) => Promise<void>; readonly limiteMs: number }): Promise<Map<ModoId, number>> => {
+export const recorre = async (o: { readonly sala: () => Sala | Promise<Sala>; readonly alContestar: (x: Momento) => Promise<void>; readonly alRevelar?: (x: Momento) => Promise<void>; readonly alPresentar?: (x: Momento) => Promise<void>; readonly alPreparar?: (x: Momento) => Promise<void>; readonly alClasificar?: (x: Momento) => Promise<void>; readonly limiteMs: number }): Promise<Map<ModoId, number>> => {
   const hechas = new Set<string>(); const cuenta = new Map<ModoId, number>(); const fin = Date.now() + o.limiteMs;
   const t0 = Date.now();
   const una = async (k: string, f: () => Promise<void> | undefined): Promise<void> => { if (!hechas.has(k)) { hechas.add(k); const t = Date.now(); await f(); if (process.env.DIARIO) console.log(`${((t - t0) / 1000).toFixed(1)} s  ${k}  ${Date.now() - t} ms`); } };
@@ -78,7 +78,8 @@ export const recorre = async (o: { readonly sala: () => Sala | Promise<Sala>; re
     if (r && p) {
       const k = `${s.ronda}-${s.indice}`; const x: Momento = { sala: s, modo: r.modo, n: s.indice, buena: p.correcta, mala: (p.correcta + 1) % 4 };
       if (s.fase === 'presentacion') await una(`i${s.ronda}`, () => o.alPresentar?.(x));
-      if (s.fase === 'abrir' || (s.fase === 'leer' && (r.modo === 'pulsador' || r.modo === 'lluvia'))) await una(`c${k}`, async () => { cuenta.set(r.modo, (cuenta.get(r.modo) ?? 0) + 1); await o.alContestar(x); });
+      if (s.fase === 'preparar') await una(`e${k}`, () => o.alPreparar?.(x));
+      if (s.fase === 'abrir' || (s.fase === 'leer' && (r.modo === 'pulsador' || r.modo === 'lluvia' || r.modo === 'bomba'))) await una(`c${k}`, async () => { cuenta.set(r.modo, (cuenta.get(r.modo) ?? 0) + 1); await o.alContestar(x); });
       if (s.fase === 'revelar') await una(`r${k}`, () => o.alRevelar?.(x));
       if (s.fase === 'puntos') await una(`p${k}`, () => o.alClasificar?.(x));
     }

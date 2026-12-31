@@ -13,6 +13,14 @@ const GRADA = 200;
 export const NIVEL = 1000;
 const CERCANIA = [1000, 600, 300] as const;
 const EXACTA = 500;
+/** Último en pie: cada acierto con vida, y cada vida que queda al acabar. */
+const VIDA = 300;
+const EN_PIE = 500;
+/** Lo que ganan quienes se libran de cada bomba. */
+const LIBRE = 300;
+/** La trola: dar con la verdad, y cada persona que pica con la tuya. */
+const VERDAD = 1000;
+export const ENGANO = 500;
 
 export const RACHA_CERO: Racha = { actual: 0, mejor: 0, aciertos: 0, pulsos: 0 };
 export const porVelocidad = (gastado: number): number => Math.round(P * (1 - gastado / 2));
@@ -58,6 +66,18 @@ const apuntesDe = (r: Resultado, seguidos: number, pregunta: number, reglas: Reg
       return [{ ...base, puntos: (r.valor ?? 0) * NIVEL, motivo: 'nivel' }];
     case 'cercania':
       return [{ ...base, puntos: CERCANIA[(r.valor ?? 0) - 1] ?? 0, motivo: 'cercania' }, { ...base, puntos: r.acierto ? EXACTA : 0, motivo: 'acierto' }];
+    case 'vida':
+      return r.acierto ? [{ ...base, puntos: VIDA, motivo: 'vida' }] : [];
+    case 'pie':
+      return [{ ...base, puntos: (r.valor ?? 0) * EN_PIE, motivo: 'vida' }];
+    case 'apuesta':
+      return [{ ...base, puntos: r.valor ?? 0, motivo: 'apuesta' }];
+    case 'bomba':
+      return r.valor ? [{ ...base, puntos: LIBRE, motivo: 'bomba' }] : reglas.restar ? [{ ...base, puntos: -LIBRE, motivo: 'fallo' }] : [];
+    case 'verdad':
+      return r.acierto ? [{ ...base, puntos: VERDAD, motivo: 'verdad' }] : [];
+    case 'engano':
+      return [{ ...base, puntos: (r.valor ?? 0) * ENGANO, motivo: 'engano' }];
     case 'rebote':
     case 'pulsador':
       return r.acierto ? [r.motivo === 'rebote' ? { ...base, puntos: PULSADOR / 2, motivo: 'rebote' } : { ...base, puntos: PULSADOR, motivo: 'acierto' }] : reglas.restar ? [{ ...base, puntos: RESTA, motivo: 'fallo' }] : [];

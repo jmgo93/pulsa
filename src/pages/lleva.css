@@ -13,10 +13,13 @@ iframe{position:fixed;z-index:1;border:0;background:var(--noche);left:0;top:0}
 .espejo #app{zoom:var(--z);left:auto;right:0;width:calc(var(--lado)/var(--z));height:100%}
 /* Aquí todo se ve desde el sofá: ni qué se ha elegido, ni la cifra, ni la solución de quien presenta. */
 .espejo .mandoOpciones{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.espejo .op span:not(.forma){display:none}.espejo .elegida .op,.espejo .op:active{opacity:.45;transform:none;box-shadow:none;outline:0}
+.espejo .op span:not(.forma){display:none}.espejo .elegida .op,.espejo .mandoOpciones.elegida .op.mia:disabled,.espejo .op:active{opacity:.45;transform:none;box-shadow:none;outline:0}
 .espejo .op .forma{width:44px;height:44px}
 .espejo .contesta .guia,.espejo .solucion,.espejo .guion .nota{display:none}
-.espejo .visor:not(.vacio),.espejo .secreta p{-webkit-text-security:disc}
+.espejo .visor:not(.vacio),.espejo .secreta p,.espejo .secreta b,.espejo .cuela input{-webkit-text-security:disc}
+/* Lo que se elige se ve desde el sofá: aquí ni la propia ni la votada se distinguen. */
+.espejo .votar{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;align-content:start}.espejo .voto{margin:0;justify-content:center;min-height:84px}.espejo .voto span,.espejo .voto i{display:none}.espejo .voto,.espejo .voto:disabled{opacity:1}.espejo .votar.elegida .voto,.espejo .votar.elegida .voto.mia:disabled{opacity:.45;box-shadow:none}.espejo .voto b{margin:0;font-size:24px}
+.espejo .fichones{grid-template-columns:1fr 1fr}.espejo .fichon,.espejo .fichon:active{width:110px;height:110px;transform:none}
 .espejo .pulsador{width:200px;height:200px;font-size:28px}
 .espejo .acciones,.espejo .comodines{grid-template-columns:1fr}
 .espejo .fino .lado{padding:10px}

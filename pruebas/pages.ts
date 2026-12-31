@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { AJUSTES, salaNueva } from '../src/dominio/motor.ts';
+import { NINGUNO } from '../src/dominio/veladas.ts';
 import type { Sala } from '../src/dominio/tipos.ts';
 import { abreNavegador, contesta, entra, errores, espera, estado, foto, recorre, teclea } from './navegador.ts';
 import { intermediario, sirve, trafico } from './web.ts';
@@ -13,7 +14,7 @@ const { pagina: abre } = await abreNavegador();
 const tele = await abre('tele', false);
 await tele.goto(U); await espera(300); await foto(tele, 'g0-inicio');
 /* Ajustes de la partida de ayer y una pregunta propia guardada en este navegador. */
-const PROPIA = { todos: 3, cifras: 1, pulsador: 1, lluvia: 1, escalera: 1 };
+const PROPIA = { ...NINGUNO, todos: 3, cifras: 1, pulsador: 1, lluvia: 1, escalera: 1 };
 await tele.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, velada: 'propia', propia: PROPIA, estilo: 'ametralladora', leeExplicacion: false, segundos: 45 } } }));
 const editor = await tele.context().newPage(); await editor.goto(`${U}editor.html`); await editor.waitForSelector('#texto');
 await editor.fill('#texto', '¿Quién cocina mejor?'); for (const i of [0, 1, 2, 3]) await editor.fill(`#r${i}`, `Persona ${i}`); await editor.click('button[type=submit]'); await editor.waitForSelector('text=Guardadas: 1'); await editor.close();

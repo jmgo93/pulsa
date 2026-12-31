@@ -2,7 +2,7 @@ import type { Vista, VistaJugador } from '../dominio/vistas.ts';
 import { conecta } from '../web/conexion.ts';
 import type { Mensaje, Tubo } from '../web/conexion.ts';
 import { vigia } from '../web/despierto.ts';
-import { COLORES, LETRAS, figura, forma, h, pon } from '../web/dom.ts';
+import { COLORES, LETRAS, corazones, figura, forma, h, pon } from '../web/dom.ts';
 import { PREMIOS, seguro } from '../modos/escalera.ts';
 import { T } from '../web/textos.ts';
 import { qr } from './qr.ts';
@@ -152,8 +152,11 @@ const pSala = (x: Vista): HTMLElement => {
 };
 
 const pPresenta = (x: Vista): HTMLElement => h('section.presenta', {}, x.paso.juegos > 1 && !x.oro ? h('p.chico', {}, X.juego(x.paso.juego, x.paso.juegos)) : null, h('h1', {}, x.modo?.nombre ?? ''), h('p', {}, x.modo?.explicacion ?? ''), x.oro ? h('div.fichas', {}, ...x.jugadores.filter((j) => (x.oro ?? []).indexOf(j.id) >= 0).map((j) => ficha(j))) : null);
-const rotuloPregunta = (x: Vista): string => (x.oro ? (x.modo?.nombre ?? '') : X.pregunta(x.paso.pregunta, x.paso.preguntas));
-const pPrepara = (x: Vista): HTMLElement => h('section.prepara', {}, h('p', {}, rotuloPregunta(x)), h('h1', {}, x.pregunta?.tema ?? ''), x.modo?.id === 'pulsador' ? h('p.chico', {}, X.atento) : null);
+const rotuloPregunta = (x: Vista): string => (x.juego?.tipo === 'bomba' ? X.bomba(x.juego.bomba, x.juego.bombas) : x.oro ? (x.modo?.nombre ?? '') : X.pregunta(x.paso.pregunta, x.paso.preguntas));
+const pPrepara = (x: Vista): HTMLElement =>
+  x.juego?.tipo === 'apuesta'
+    ? h('section.prepara.apuestan', {}, h('p.cinta', {}, h('span', {}, rotuloPregunta(x)), h('b.reloj', { id: 'reloj' }), h('span', {}, x.modo?.nombre ?? '')), h('h1', {}, x.pregunta?.tema ?? ''), h('h2', {}, X.apostad), h('p.chico', {}, X.apostadSub), h('div.presentes', { id: 'presentes' }, ...conFichas(x).map((j) => ficha(j))))
+    : h('section.prepara', {}, h('p', {}, rotuloPregunta(x)), h('h1', {}, x.pregunta?.tema ?? ''), x.modo?.id === 'pulsador' ? h('p.chico', {}, X.atento) : null);
 
 /* ---- Imagen de la pregunta ---- */
 let foto: { readonly id: string; readonly img: HTMLImageElement; paso: number } | null = null;
@@ -211,7 +214,7 @@ const pPregunta = (x: Vista): HTMLElement => {
     h('p.cinta', {}, h('span', {}, rotuloPregunta(x)), h('b.reloj', { id: 'reloj' }), h('span', {}, p?.tema ?? '')),
     h(`h1.enunciado${largo}`, {}, p?.texto ?? ''),
     h('div.turno', { id: 'turno' }),
-    h('div.zona', {}, p?.imagen ? h('div.marco', {}, h('canvas', { id: 'foto', role: 'img', 'aria-label': 'Imagen de la pregunta' })) : null, x.modo?.id === 'cifras' ? h('div.cifra', { id: 'cifra' }) : opciones),
+    h('div.zona', {}, p?.imagen ? h('div.marco', {}, h('canvas', { id: 'foto', role: 'img', 'aria-label': 'Imagen de la pregunta' })) : null, x.modo?.id === 'cifras' ? h('div.cifra', { id: 'cifra' }) : x.modo?.id === 'trola' ? h('div.trolas', { id: 'trolas' }) : opciones),
     h('p.explica', { id: 'explica' }),
     x.modo?.id === 'escalera' ? h('aside.escalones', { id: 'escalones' }) : h('div.presentes', { id: 'presentes' }, ...conFichas(x).map((j) => ficha(j))),
   );
@@ -251,6 +254,26 @@ const pintaCifra = (x: Vista): void => {
       const j = quien(x, l.quien);
       return h(`li${l.puesto > 0 ? '.gana' : ''}`, { style: `animation-delay:${500 + i * 160}ms` }, j ? figura(j.figura, j.color) : null, h('span', {}, j?.nombre ?? ''), h('b', {}, T.cifra(l.valor, unidad === 'año' ? 'año' : '')));
     })));
+};
+
+/* ---- La trola ---- */
+const nombres = (x: Vista, ids: readonly string[]): string => { const ns = ids.map((id) => quien(x, id)?.nombre ?? '').filter((n) => n); return ns.length > 3 ? `${ns.slice(0, 2).join(', ')} y ${ns.length - 2} más` : ns.length > 1 ? `${ns.slice(0, -1).join(', ')} y ${ns[ns.length - 1] ?? ''}` : (ns[0] ?? ''); };
+const pintaTrolas = (x: Vista): void => {
+  const lugar = document.getElementById('trolas');
+  const g = x.juego;
+  if (!lugar || g?.tipo !== 'trola') return;
+  const k = g.quien ? 'quien' : g.textos ? 'vota' : 'escribe';
+  if (lugar.getAttribute('data-k') === k) return;
+  lugar.setAttribute('data-k', k);
+  const { textos } = g;
+  if (!textos) return pon(lugar, h('h2', {}, X.inventad), h('p.pide', {}, X.inventadSub));
+  lugar.className = `trolas${textos.length > 6 ? ' muchas' : ''}`;
+  pon(lugar, h('h2', {}, X.buscad), h('ul', {}, ...textos.map((t, i) => {
+    const q = g.quien?.[i];
+    const pie = q ? h('small', {}, q.verdad ? X.verdad : q.autores.length ? X.deQuien(nombres(x, q.autores)) : X.delJuego) : null;
+    return h(`li${q ? (q.verdad ? '.cierta' : '.falsa') : ''}`, {}, h('b', {}, String(i + 1)), h('div', {}, h('span', {}, t), pie),
+      q ? h('div.pican', {}, ...q.votos.slice(0, 6).map((id) => { const j = quien(x, id); return j ? figura(j.figura, j.color) : null; }), q.votos.length > 6 ? h('i', {}, `+${q.votos.length - 6}`) : null) : null);
+  })));
 };
 
 /* ---- Clasificación y podio ---- */
@@ -297,6 +320,7 @@ const claveEscena = (x: Vista): string => {
 };
 const claveViva = (x: Vista): string => {
   if (x.fase === 'sala') return `sala|${x.jugadores.map((j) => `${j.id}${j.conectado}${j.anfitrion}${j.equipo}${j.presenta}`).join()}|${x.ajustes.equipos}|${x.direcciones.join()}|${x.direccion}|${x.codigo}`;
+  if (x.fase === 'preparar' && x.juego?.tipo === 'apuesta') return `apuesta|${x.numero}|${juegan(x).map((j) => j.id).join()}`;
   if (enPregunta(x)) return `pregunta|${x.numero}|${x.pregunta?.opciones ? 1 : 0}|${juegan(x).map((j) => j.id).join()}`;
   if (x.fase === 'puntos') return `puntos|${x.numero}|${filas(x).map((j) => j.puntos).join()}`;
   if (x.fase === 'podio') return `podio|${filas(x).map((j) => j.puntos).join()}`;
@@ -308,12 +332,54 @@ const claveViva = (x: Vista): string => {
 const dibuja = (x: Vista, k: string): HTMLElement =>
   k === 'apagado' ? pApagado() : x.fase === 'sala' ? pSala(x) : x.fase === 'presentacion' ? pPresenta(x) : x.fase === 'preparar' ? pPrepara(x) : x.fase === 'puntos' ? pPuntos(x) : x.fase === 'podio' ? pPodio(x) : pPregunta(x);
 
+const HECHO = ['todos', 'cifras', 'vidas', 'trola'];
+const signo = (n: number): string => (n > 0 ? `+${T.puntos(n)}` : T.puntos(n));
+/** La fila de abajo: quién ha contestado, quién acierta y lo propio de cada juego. */
+const retocaPresentes = (x: Vista): void => {
+  const j = x.juego;
+  const sol = x.solucion;
+  Array.prototype.forEach.call(cuerpo.querySelectorAll('#presentes .ficha'), (e: HTMLElement) => {
+    const id = e.getAttribute('data-id') ?? '';
+    const p = quien(x, id);
+    const lista = j?.tipo === 'apuesta' && j.fase === 'apuesta' ? j.apostaron : j && j.tipo !== 'pulsador' && (HECHO.indexOf(j.tipo) >= 0 || j.tipo === 'apuesta') ? j.respondieron : [];
+    const vidas = j?.tipo === 'vidas' ? (j.vidas.filter((w) => w.quien === id)[0]?.vidas ?? 0) : null;
+    const fuera = (j?.tipo === 'pulsador' && j.fuera.indexOf(id) >= 0) || vidas === 0;
+    const pierde = j?.tipo === 'vidas' && j.pierden.indexOf(id) >= 0;
+    e.className = `ficha${p?.conectado ? '' : ' ausente'}${lista.indexOf(id) >= 0 && !sol ? ' hecho' : ''}${fuera ? ' fuera' : ''}${pierde ? ' pierde' : ''}${sol && (p?.gana ?? 0) > 0 ? ' acierta' : ''}${j?.tipo === 'bomba' && j.lleva === id ? ' lleva' : ''}`;
+    const cambio = j?.tipo === 'apuesta' ? j.lista?.filter((w) => w.quien === id)[0]?.cambio : undefined;
+    const extra = vidas !== null ? `v${vidas}` : cambio !== undefined ? signo(cambio) : '';
+    if (e.getAttribute('data-e') === extra) return;
+    e.setAttribute('data-e', extra);
+    const viejo = e.querySelector('small');
+    if (viejo) e.removeChild(viejo);
+    if (extra) e.appendChild(h(`small${cambio !== undefined && cambio < 0 ? '.menos' : ''}`, {}, vidas !== null ? corazones(vidas, 3) : extra));
+  });
+};
+const dibujoBomba = (): HTMLElement => { const e = h('span.bombita'); e.innerHTML = '<svg viewBox="0 0 100 100"><path d="M62 30C64 16 74 10 88 14" fill="none" stroke="#ffd98a" stroke-width="6" stroke-linecap="round"/><path d="M88 14l9-6M89 15l10 3M87 13l0-11" stroke="#ff7a55" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="60" r="34" fill="#071819" stroke="#fff3dc" stroke-width="4"/><path d="M26 54a20 20 0 0 1 14-15" fill="none" stroke="#fff3dc" stroke-width="5" stroke-linecap="round"/></svg>'; return e; };
+/** Quién tiene la bomba, a quién se la pasaría y el estallido. */
+const pintaBomba = (x: Vista): void => {
+  const turno = document.getElementById('turno');
+  const g = x.juego;
+  if (!turno || g?.tipo !== 'bomba') return;
+  const k = `${g.lleva}${g.despues}${g.estalla}${g.suelta}${x.solucion ? 1 : 0}`;
+  if (turno.getAttribute('data-k') === k) return;
+  turno.setAttribute('data-k', k);
+  const l = quien(x, g.lleva);
+  const d = quien(x, g.despues);
+  const nombre = l?.nombre ?? '';
+  turno.className = `turno${g.estalla ? ' boom' : g.suelta ? ' suelta' : ''}`;
+  pon(turno, dibujoBomba(), l ? figura(l.figura, l.color) : null,
+    h('div', {}, h('b', {}, g.estalla ? X.boom : !x.solucion ? X.tiene(nombre) : d && d.id !== l?.id ? X.pasada(d.nombre) : X.sigueCon(nombre)), h('p.cola', {}, g.estalla ? X.boomA(nombre) : !x.solucion && d && d.id !== l?.id ? X.pasaA(d.nombre) : '')));
+};
+
 /** Cambios dentro de la misma pregunta, sin volver a dibujarla. */
 const retoca = (x: Vista): void => {
+  if (x.fase === 'preparar') retocaPresentes(x);
   if (!enPregunta(x)) return;
   pintaFoto(claridad(x, conexion.horaJuego(x)));
   pintaEscalones(x);
   pintaCifra(x);
+  pintaTrolas(x);
   const j = x.juego;
   const sol = x.solucion;
   const turno = document.getElementById('turno');
@@ -322,19 +388,17 @@ const retoca = (x: Vista): void => {
     const i = Number(e.getAttribute('data-i'));
     const mal = j?.tipo === 'pulsador' && j.descartadas.indexOf(i) >= 0;
     e.className = `opcion o${i}${sol ? (sol.correcta === i ? ' buena' : ' apagada') : ''}${mal ? ' descartada' : ''}`;
-    const n = (j?.tipo === 'todos' || j?.tipo === 'escalera') && j.reparto ? (j.reparto[i] ?? 0) : null;
+    const elegida = j?.tipo === 'bomba' && j.mia === i && sol !== null && sol.correcta !== i;
+    if (elegida) e.className += ' errada';
+    const n = (j?.tipo === 'todos' || j?.tipo === 'escalera' || j?.tipo === 'vidas' || j?.tipo === 'apuesta') && j.reparto ? (j.reparto[i] ?? 0) : null;
     const c = e.querySelector('.cuenta');
     if (c) c.textContent = n === null || n === 0 ? '' : String(n);
   });
   const explica = document.getElementById('explica');
-  if (explica) explica.textContent = sol ? sol.explicacion : '';
-  Array.prototype.forEach.call(cuerpo.querySelectorAll('#presentes .ficha'), (e: HTMLElement) => {
-    const id = e.getAttribute('data-id') ?? '';
-    const p = quien(x, id);
-    const hecho = (j?.tipo === 'todos' || j?.tipo === 'cifras') && j.respondieron.indexOf(id) >= 0;
-    const fuera = j?.tipo === 'pulsador' && j.fuera.indexOf(id) >= 0;
-    e.className = `ficha${p?.conectado ? '' : ' ausente'}${hecho && !sol ? ' hecho' : ''}${fuera ? ' fuera' : ''}${sol && (p?.gana ?? 0) > 0 ? ' acierta' : ''}`;
-  });
+  const enPie = j?.tipo === 'vidas' && j.fin ? j.vidas.filter((w) => w.vidas > 0) : [];
+  if (explica) explica.textContent = !sol ? '' : enPie.length === 1 && j?.tipo === 'vidas' && j.vidas.length > 1 ? `${X.enPie(quien(x, enPie[0]?.quien ?? null)?.nombre ?? '')} ${sol.explicacion}` : sol.explicacion;
+  retocaPresentes(x);
+  pintaBomba(x);
   if (!turno || j?.tipo !== 'pulsador') return;
   const t = quien(x, j.turno);
   const g = quien(x, j.ganador);
@@ -349,13 +413,15 @@ const retoca = (x: Vista): void => {
 
 const musicaDe = (x: Vista): Musica => {
   if (x.pausa || !encendido || !unida) return null;
+  if (x.juego?.tipo === 'bomba') return x.juego.estalla ? null : 'bomba';
   if (x.modo?.rafaga && x.fase !== 'puntos' && x.fase !== 'podio' && x.fase !== 'sala' && x.fase !== 'presentacion') return 'lluvia';
   if (x.fase === 'sala' || x.fase === 'presentacion') return 'sala';
   if (x.fase === 'podio') return 'podio';
   if (x.fase === 'cerrar' || x.fase === 'revelar') return null;
   if (x.fase === 'puntos' || x.fase === 'preparar') return 'sala';
+  if (x.juego?.tipo === 'trola') return 'sala';
   if (x.modo?.id === 'pulsador') return x.juego?.tipo === 'pulsador' && x.juego.turno ? null : 'pulsador';
-  return x.modo?.id === 'escalera' ? 'escalera' : 'pensar';
+  return x.modo?.id === 'escalera' || x.modo?.id === 'vidas' ? 'escalera' : 'pensar';
 };
 
 const efectos = (a: Vista | null, b: Vista): void => {
@@ -363,9 +429,11 @@ const efectos = (a: Vista | null, b: Vista): void => {
   if (b.fase === 'sala' && b.jugadores.length > a.jugadores.length) sonido.efecto('entra');
   if (a.fase !== b.fase) {
     if (b.fase === 'cerrar' && !b.modo?.rafaga) sonido.efecto(b.ajustes.estilo === 'suspense' ? 'redoble' : 'tiempo');
-    if (b.fase === 'revelar') sonido.efecto(b.jugadores.some((j) => j.gana > 0) ? 'acierto' : 'fallo');
+    if (b.fase === 'revelar' && b.juego?.tipo === 'bomba') sonido.efecto(b.juego.estalla ? 'estalla' : b.juego.suelta ? 'sube' : 'fallo');
+    else if (b.fase === 'revelar') sonido.efecto(b.jugadores.some((j) => j.gana > 0) ? 'acierto' : 'fallo');
     if (b.fase === 'puntos') sonido.efecto('sube');
   }
+  if (a.juego?.tipo === 'trola' && b.juego?.tipo === 'trola' && a.juego.fase !== b.juego.fase && b.juego.fase === 'vota') sonido.efecto('redoble');
   if (a.juego?.tipo === 'pulsador' && b.juego?.tipo === 'pulsador') {
     if (b.juego.turno && b.juego.turno !== a.juego.turno) sonido.efecto('pulso');
     if (b.juego.descartadas.length > a.juego.descartadas.length && b.fase === 'abrir') sonido.efecto('fallo');
@@ -427,12 +495,21 @@ setInterval(() => {
     Array.prototype.forEach.call(cuerpo.querySelectorAll('.opcion'), (e: HTMLElement) => e.classList[p?.papel === 'opcion' && p.indice === Number(e.getAttribute('data-i')) ? 'add' : 'remove']('suena'));
   } else Array.prototype.forEach.call(cuerpo.querySelectorAll('.suena'), (e: HTMLElement) => e.classList.remove('suena'));
   const reloj = document.getElementById('reloj');
-  if (v.fase !== 'abrir') { ultimoSegundo = -1; if (reloj) reloj.textContent = ''; return luces(v.fase === 'cerrar' ? 0 : BOMBILLAS, false); }
+  /* La bomba hace tictac, siempre al mismo paso: que no se note cuánto le queda. */
+  if (v.juego?.tipo === 'bomba') {
+    const s = Math.floor(t / 600);
+    const viva = (v.fase === 'leer' || v.fase === 'abrir') && !v.pausa;
+    if (viva && s !== ultimoSegundo && encendido) sonido.efecto('tic');
+    ultimoSegundo = s;
+    return luces(viva ? (s % 2 ? BOMBILLAS : 0) : v.juego.estalla ? 0 : BOMBILLAS, viva);
+  }
+  const apuestan = v.fase === 'preparar' && v.juego?.tipo === 'apuesta';
+  if (v.fase !== 'abrir' && !apuestan) { ultimoSegundo = -1; if (reloj) reloj.textContent = ''; return luces(v.fase === 'cerrar' ? 0 : BOMBILLAS, false); }
   if (v.pregunta?.aclara) pintaFoto(claridad(v, t));
   const j = v.juego;
   const enTurno = j?.tipo === 'pulsador' && j.turnoHasta !== null;
-  const fin = enTurno && j?.tipo === 'pulsador' ? (j.turnoHasta ?? 0) : v.cierre;
-  const todo = enTurno ? 7000 : v.segundos * 1000;
+  const fin = enTurno && j?.tipo === 'pulsador' ? (j.turnoHasta ?? 0) : apuestan ? (v.hasta ?? 0) : j?.tipo === 'trola' ? j.hasta : v.cierre;
+  const todo = enTurno ? 7000 : apuestan ? Math.max(1, (v.hasta ?? 0) - v.desde) : j?.tipo === 'trola' ? j.dura * 1000 : v.segundos * 1000;
   const queda = Math.max(0, fin - t);
   const s = Math.ceil(queda / 1000);
   luces(Math.ceil((queda / todo) * BOMBILLAS), s <= 5);

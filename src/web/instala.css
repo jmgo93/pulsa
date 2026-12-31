@@ -9,7 +9,7 @@
 .panel-guia .principal{display:block;width:100%;margin-top:6px;background:var(--tomate);color:#fff;font-family:Bowlby,"Arial Black",sans-serif;font-size:22px;border-radius:18px;padding:16px 20px 18px;box-shadow:0 5px 0 var(--granate)}
 .pasos-guia{counter-reset:p;margin-bottom:16px}
 .pasos-guia li{counter-increment:p;display:flex;align-items:center;padding:12px 0;border-top:1px solid var(--claro)}
-.pasos-guia li:before{content:counter(p);font-family:Bowlby;font-size:22px;width:28px;flex:none}
+.pasos-guia li:before{content:counter(p);font-family:Bowlby,"Arial Black",sans-serif;font-size:22px;width:28px;flex:none}
 .icono{width:46px;height:46px;flex:none;border-radius:12px;background:var(--crema);color:var(--noche);padding:10px;margin-right:14px}
-.relevo{border-top:1px solid var(--claro);padding-top:14px;margin-top:6px}.codigo-guia{display:block;font-family:Bowlby;font-weight:400;font-size:36px;letter-spacing:4px;margin-bottom:14px}
+.relevo{border-top:1px solid var(--claro);padding-top:14px;margin-top:6px}.codigo-guia{display:block;font-family:Bowlby,"Arial Black",sans-serif;font-weight:400;font-size:36px;letter-spacing:4px;margin-bottom:14px}
 @media (min-width:640px){.panel-guia{margin:auto;border-radius:26px}}

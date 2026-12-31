@@ -48,6 +48,8 @@ export const figura = (n: number, color: number): HTMLElement => {
   return e;
 };
 
+/** Dibujados y no escritos: muchas teles no tienen el corazón en sus letras. */
+export const corazones = (quedan: number, de: number): HTMLElement => svg('corazones', Array.from({ length: de }, (_x, i) => `<path transform="translate(${i * 34} 34) scale(.32)" d="M50 90C16 66 4 46 9 28 14 8 38 4 50 24 62 4 86 8 91 28c5 18-7 38-41 62Z" fill="${i < quedan ? '#ff6b57' : 'none'}" stroke="${i < quedan ? '#ff6b57' : 'currentColor'}" stroke-width="8"/>`).join(''));
 export const LETRAS = ['A', 'B', 'C', 'D'] as const;
 const FORMAS = [
   '<circle cx="50" cy="50" r="24"/><path d="M50 4v14M50 82v14M4 50h14M82 50h14M17 17l10 10M73 73l10 10M83 17 73 27M27 73 17 83" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>',

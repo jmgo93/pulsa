@@ -1,10 +1,11 @@
-/** Una velada con todos los juegos en un navegador real: una tele y tres móviles, con cortes a mitad. Uso: npm run partida */
+/** Una velada con los cinco primeros juegos en un navegador real: una tele y tres móviles, con cortes a mitad. Uso: npm run partida */
 import assert from 'node:assert/strict';
+import { NINGUNO } from '../src/dominio/veladas.ts';
 import type { Page } from 'playwright-core';
 import { total } from '../src/dominio/puntos.ts';
 import { abreNavegador, casa, contesta, entra, errores, espera, estado, foto, recorre, teclea } from './navegador.ts';
 
-const PROPIA = { todos: 3, cifras: 1, pulsador: 2, lluvia: 3, escalera: 3 };
+const PROPIA = { ...NINGUNO, todos: 3, cifras: 1, pulsador: 2, lluvia: 3, escalera: 3 };
 const c = await casa(8123, { velada: 'propia', propia: PROPIA, estilo: 'ametralladora', leeExplicacion: false, segundos: 45 });
 await c.arranca();
 const { nav, pagina } = await abreNavegador();
@@ -71,7 +72,7 @@ const cuenta = await recorre({
   alClasificar: async ({ modo, n }) => { if (modo === 'todos' && n === 1) { await espera(1100); await foto(tele, 't21-clasifica'); } await sigue(); },
 });
 await espera(4200); await Promise.all([foto(tele, 't22-podio'), foto(ana, 'm23-podio')]);
-assert.deepEqual(Object.fromEntries([...cuenta]), { ...PROPIA, pulsador: (cuenta.get('pulsador') ?? 0) }); assert.deepEqual(cortes, ['tele', 'programa', 'móvil']);
+assert.deepEqual({ ...NINGUNO, ...Object.fromEntries([...cuenta]) }, { ...PROPIA, pulsador: (cuenta.get('pulsador') ?? 0) }); assert.deepEqual(cortes, ['tele', 'programa', 'móvil']);
 const s = c.sala(); const puntos = Object.fromEntries(s.jugadores.map((j) => [j.nombre, total(s.libro, j.id)]));
 console.log(puntos); assert.ok((puntos.Ana ?? 0) > (puntos.Luis ?? 0));
-assert.deepEqual(errores, []); await nav.close(); c.mata(); console.log('PARTIDA CON TODOS LOS JUEGOS: BIEN'); process.exit(0);
+assert.deepEqual(errores, []); await nav.close(); c.mata(); console.log('PARTIDA CON LOS CINCO PRIMEROS JUEGOS: BIEN'); process.exit(0);

@@ -1,8 +1,8 @@
 import type { LecturaViva } from '../dominio/tipos.ts';
 import { trae } from '../web/trae.ts';
 
-export type Musica = 'sala' | 'pensar' | 'pulsador' | 'lluvia' | 'escalera' | 'podio' | null;
-export type Efecto = 'acierto' | 'fallo' | 'pulso' | 'tiempo' | 'tic' | 'entra' | 'redoble' | 'sube';
+export type Musica = 'sala' | 'pensar' | 'pulsador' | 'lluvia' | 'escalera' | 'bomba' | 'podio' | null;
+export type Efecto = 'acierto' | 'fallo' | 'pulso' | 'tiempo' | 'tic' | 'entra' | 'redoble' | 'sube' | 'estalla';
 type VentanaAudio = Window & { webkitAudioContext?: typeof AudioContext };
 
 export type Sonido = {
@@ -29,6 +29,7 @@ const TEMAS: Readonly<Record<Exclude<Musica, null>, Tema>> = {
     voz: [_, _, 21, _, _, 24, _, _, _, _, 21, _, _, 28, _, _, _, _, 21, _, _, 24, _, _, _, _, 19, _, _, 23, _, _], bombo: [0, 8, 16, 24], caja: [] },
   pulsador: { bpm: 126, onda: 'square', bajo: [-3, _, -3, _, -3, _, -3, 0, -3, _, -3, _, -3, _, -5, -4], voz: [_], bombo: [0, 4, 8, 12], caja: [] },
   lluvia: { bpm: 158, onda: 'triangle', bajo: [0, _, 0, _, 3, _, 5, _, 0, _, 0, _, 7, _, 5, 3], voz: [12, _, 15, 17, _, 19, _, 17, 12, _, 15, 17, _, 22, 19, _], bombo: [0, 4, 8, 12], caja: [4, 12] },
+  bomba: { bpm: 100, onda: 'square', bajo: [-12, _, _, _, -12, _, _, _, -11, _, _, _, -12, _, _, _], voz: [_, _, _, _, _, _, 12, _, _, _, _, _, _, _, 13, _], bombo: [0, 8], caja: [] },
   escalera: { bpm: 84, onda: 'sine', bajo: [-5, _, _, _, -5, _, _, _, -5, _, _, _, -5, _, _, -4, -5, _, _, _, -5, _, _, _, -8, _, _, _, -8, _, _, -7],
     voz: [_, _, _, _, 19, _, _, _, _, _, _, _, 20, _, _, _, _, _, _, _, 19, _, _, _, _, _, _, _, 15, _, _, _], bombo: [0, 2, 16, 18], caja: [] },
   podio: { bpm: 120, onda: 'sawtooth', bajo: [0, _, 0, 0, 7, _, 7, _, 5, _, 5, 5, 7, _, 11, _], voz: [12, 12, 12, _, 16, _, 19, _, 17, 17, 17, _, 23, _, 24, _], bombo: [0, 4, 8, 12], caja: [4, 12, 14] },
@@ -197,6 +198,7 @@ export const creaSonido = (traeVoz: TraeVoz): Sonido => {
       case 'tic': return nota(cEfectos, 1250, t, 0.06, 0.25, 'square');
       case 'entra': return toca([12, 19], 0.08, 0.3, 0.2, 'triangle');
       case 'sube': return toca([0, 4, 7, 12, 16], 0.05, 0.22, 0.14, 'triangle');
+      case 'estalla': nota(cEfectos, 160, t, 1.1, 0.6, 'sawtooth', 28); ruido(cEfectos, t, 0.9, 0.7, 60); return ruido(cEfectos, t + 0.12, 1.4, 0.35, 400);
       case 'redoble': for (let i = 0; i < 14; i++) ruido(cEfectos, t + i * 0.065, 0.07, 0.08 + i * 0.012, 900);
     }
   };

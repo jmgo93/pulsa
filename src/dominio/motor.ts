@@ -5,18 +5,17 @@ import type { Trozo } from './lectura.ts';
 import { anulaPregunta, apunta, deEquipos, idEquipo, reparte, total } from './puntos.ts';
 import type { Ajustes, ContextoPregunta, Entorno, EstiloLectura, Fase, Id, Jugador, MotivoPausa, Mundo, Pregunta, PreguntaViva, Ronda, Sala } from './tipos.ts';
 import { huella } from './validar.ts';
-import { aptas, baraja, eligePreguntas, planDe } from './veladas.ts';
+import { NINGUNO, aptas, baraja, eligePreguntas, planDe } from './veladas.ts';
 
 export const MAX_JUGADORES = 40;
 const PREPARAR_MIN_MS = 1800;
 const PREPARAR_RAFAGA_MS = 250;
 const PREPARAR_MAX_MS = 8000;
-const REVELAR_RAFAGA_MS = 1700;
 const CERRAR_RAFAGA_MS = 150;
 
 export const AJUSTES: Ajustes = {
   estilo: 'normal', leeExplicacion: true, volumen: { voz: 1, musica: 0.5, efectos: 0.8 }, restar: false, peques: false, automatico: true, segundos: 15, velocidad: true, alcanza: true, equipos: 0,
-  velada: 'corta', propia: { todos: 5, cifras: 2, pulsador: 3, lluvia: 10, escalera: 0 }, fuente: 'todas', temasFuera: [],
+  velada: 'corta', propia: { ...NINGUNO, todos: 5, cifras: 2, pulsador: 3, lluvia: 10 }, fuente: 'todas', temasFuera: [],
 };
 
 export const salaNueva = (codigo: string): Sala => ({
@@ -87,7 +86,8 @@ const presenta = (s: Sala, t: number, ent: Entorno): Sala => {
   if (!m || !r) return s;
   /* La regla se explica sin prisa, aunque el juego sea a toda velocidad. */
   const g = guion([{ papel: 'frase', texto: r.oro ? FRASES.oro : m.voz }], t + 900, s.ajustes.estilo, ent.fonoteca, ent.mundo.id, {});
-  const lista: Sala = { ...s, estadoRonda: m.iniciaRonda(r.preguntas.length), estadoRondaAntes: null, lectura: g.lectura, clips: g.clips };
+  const regalo = r.oro || !m.regalo ? [] : [...compiten(s).map((j) => j.id), ...equiposVivos(s).map(idEquipo)].map((para) => ({ pregunta: null, para, puntos: m.regalo, motivo: 'apuesta' as const }));
+  const lista: Sala = { ...s, libro: apunta(s.libro, regalo), estadoRonda: m.iniciaRonda(r.preguntas.length, ent.mundo.azar), estadoRondaAntes: null, lectura: g.lectura, clips: g.clips };
   return a(lista, 'presentacion', t, Math.max(6000, g.lectura.fin - t + 800));
 };
 
@@ -112,20 +112,24 @@ const encadenada = (s: Sala): boolean => (modoActual(s)?.rafaga ?? false) && s.i
 const prepara = (s: Sala, t: number, ent: Entorno): Sala => {
   const ultima = numeroPregunta(s) === totalPreguntas(s) - 1 && totalPreguntas(s) > 1 && !encadenada(s) && !rondaActual(s)?.oro;
   const prestado = s.prestado && s.prestado.quedan > 0 ? { ...s.prestado, quedan: s.prestado.quedan - 1 } : null;
-  const h = guionPregunta({ ...s, prestado, extra: 0, estadoModo: modoActual(s)?.inicia(s.estadoRonda) ?? null, abierto: 0, clips: {} }, t, ent);
+  const h = guionPregunta({ ...s, prestado, extra: 0, estadoModo: modoActual(s)?.inicia(s.estadoRonda, presentes(s)) ?? null, abierto: 0, clips: {} }, t, ent);
   const conFrase = ultima ? habla(h, [{ papel: 'frase', texto: FRASES.ultima }], t + 200, ent, true) : { ...h, lectura: null };
   /* Los clips de la pregunta viajan ya para precargarse; la pantalla avisa con `lista`. */
-  return a(conFrase, 'preparar', t, PREPARAR_MAX_MS);
+  return a(conFrase, 'preparar', t, modoActual(s)?.previo || PREPARAR_MAX_MS);
 };
 
 const lee = (s: Sala, t: number, ent: Entorno): Sala => {
   const espera = encadenada(s) ? 100 : 500;
   const h = guionPregunta(s, t + espera, ent);
   /* Si se puede actuar durante la lectura, vale desde que se ve la pregunta: con el botón activo, pulsar no puede ser «demasiado pronto». */
-  return a({ ...h, abierto: modoActual(s)?.enLectura ? t : t + espera }, 'leer', t, (h.lectura?.fin ?? t) - t);
+  const m = modoActual(s);
+  const x = { ...h, abierto: m?.enLectura ? t : t + espera };
+  const c = contexto(x, ent);
+  const dura = (h.lectura?.fin ?? t) - t;
+  return a(x, 'leer', t, m?.desdeLectura && c ? Math.min(dura, Math.max(0, m.plazo(x.estadoModo, { ...c, ahora: t }) - t)) : dura);
 };
 
-const abre = (s: Sala, t: number, corta: boolean): Sala => a({ ...s, abierto: corta ? s.abierto : t, lectura: null, clips: {} }, 'abrir', t, 0);
+const abre = (s: Sala, t: number, corta: boolean): Sala => a({ ...s, abierto: corta || modoActual(s)?.desdeLectura ? s.abierto : t, lectura: null, clips: {} }, 'abrir', t, 0);
 
 const revela = (s: Sala, t: number, ent: Entorno): Sala => {
   const p = preguntaActual(s);
@@ -144,7 +148,7 @@ const revela = (s: Sala, t: number, ent: Entorno): Sala => {
     estadoRondaAntes: s.estadoRonda,
     estadoRonda: m.trasPregunta(s.estadoRonda, s.estadoModo, c),
   };
-  if (m.rafaga) return a({ ...anotada, lectura: null, clips: {} }, 'revelar', t, REVELAR_RAFAGA_MS);
+  if (m.rafaga) return a({ ...anotada, lectura: null, clips: {} }, 'revelar', t, m.revelaMs(s.estadoModo, c));
   /* En las de número, la cifra se ve y la explicación la dice con palabras. */
   const solucion: readonly Trozo[] = p.numero ? [] : [{ papel: 'frase', texto: FRASES.correcta, pausa: estiloDe(s) === 'suspense' ? 1200 : 120 }, { papel: 'solucion', texto: p.opciones[p.correcta] ?? '', pausa: 500 }];
   const explicacion: readonly Trozo[] = s.ajustes.leeExplicacion && p.explicacion ? [{ papel: 'explicacion', texto: p.explicacion }] : [];
@@ -170,7 +174,7 @@ const oro = (s: Sala, ent: Entorno): Sala | null => {
   const quienes = empatados(s);
   if (quienes.length === 0) return null;
   const usadas = s.rondas.flatMap((r) => r.preguntas.map((p) => p.id));
-  const [ronda] = eligePreguntas([{ modo: 'pulsador', n: 1 }], aptas(ent.banco, s.ajustes).filter((p) => !usadas.includes(p.id)), s.vistas, ent.mundo.azar, () => 'opciones');
+  const [ronda] = eligePreguntas([{ modo: 'pulsador', n: 1 }], aptas(ent.banco, s.ajustes).filter((p) => !usadas.includes(p.id)), s.vistas, ent.mundo.azar, (_m, q) => q.numero === null);
   const p = ronda?.preguntas[0];
   return p ? { ...s, rondas: [...s.rondas, { modo: 'pulsador', preguntas: [aviva(p, ent.mundo)], oro: quienes }], ronda: s.rondas.length, indice: 0, vistas: [...s.vistas.filter((v) => v !== p.id), p.id] } : null;
 };
@@ -236,7 +240,8 @@ export const falta = (s: Sala, ahora: number): number | null => (s.pausa !== nul
 export const siguiente = (s: Sala, ent: Entorno): Sala => (s.pausa ? s : paso(s, ent, true));
 
 export const pantallaLista = (s: Sala, clave: number, ent: Entorno): Sala => {
-  if (s.fase !== 'preparar' || clave !== numeroPregunta(s) || s.hasta === null) return s;
+  /* Donde se actúa antes de la pregunta, manda ese tiempo: las voces ya se bajan mientras tanto. */
+  if (s.fase !== 'preparar' || clave !== numeroPregunta(s) || s.hasta === null || modoActual(s)?.previo) return s;
   const min = Math.max(s.desde + (encadenada(s) ? PREPARAR_RAFAGA_MS : PREPARAR_MIN_MS), s.lectura?.fin ?? 0);
   return avanza({ ...s, hasta: Math.min(s.hasta, min) }, ent);
 };
@@ -244,7 +249,7 @@ export const pantallaLista = (s: Sala, clave: number, ent: Entorno): Sala => {
 export const empieza = (s: Sala, ent: Entorno): Sala => {
   if ((s.fase !== 'sala' && s.fase !== 'podio') || presentes({ ...s, rondas: [] }).length === 0) return s;
   const plan = planDe(s.ajustes, presentes({ ...s, rondas: [] }).length, ent.mundo.azar);
-  const elegidas = eligePreguntas(plan, aptas(ent.banco, s.ajustes), s.vistas, ent.mundo.azar, (m) => modos[m].pide);
+  const elegidas = eligePreguntas(plan, aptas(ent.banco, s.ajustes), s.vistas, ent.mundo.azar, (m, p) => modos[m].sirve(p));
   if (elegidas.length === 0) return { ...s, aviso: 'No hay preguntas para esta partida. Cambia el juego, los temas o la procedencia.' };
   const rondas = elegidas.map((r) => ({ modo: r.modo, preguntas: r.preguntas.map((p) => aviva(p, ent.mundo)) }));
   const ids = elegidas.flatMap((r) => r.preguntas.map((p) => p.id));
@@ -264,6 +269,10 @@ export const actua = (s: Sala, quien: Id, accion: unknown, en: number, ent: Ento
   const leida = m.lee(accion);
   if (leida === null) return s;
   /* En ráfaga no hay salida falsa: quien toca entre dos preguntas llega tarde a la anterior. */
+  if (s.fase === 'preparar' && m.previo) {
+    const x = { ...s, estadoModo: m.aplica(s.estadoModo, leida, quien, en - s.pausado, c) };
+    return m.previoListo(x.estadoModo, c) ? avanza({ ...x, hasta: Math.max(c.ahora, s.desde + PREPARAR_MIN_MS, s.lectura?.fin ?? 0) }, ent) : x;
+  }
   if (s.fase === 'preparar') return m.enLectura && !m.rafaga ? { ...s, estadoModo: m.anticipa(s.estadoModo, quien, c) } : s;
   if (s.fase !== 'abrir' && !(s.fase === 'leer' && m.enLectura)) return s;
   const hora = en - s.pausado;

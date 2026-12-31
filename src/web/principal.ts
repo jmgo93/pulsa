@@ -9,7 +9,7 @@ import { creaCargador } from './cargador.ts';
 import { conecta } from './conexion.ts';
 import type { Mensaje, Tubo } from './conexion.ts';
 import { vigia } from './despierto.ts';
-import { COLORES, FIGURAS, LETRAS, figura, forma, h, pon } from './dom.ts';
+import { COLORES, FIGURAS, LETRAS, corazones, figura, forma, h, pon } from './dom.ts';
 import type { Instalador, creaInstalador } from './instala.ts';
 import { T } from './textos.ts';
 
@@ -55,6 +55,8 @@ let pulsoEn = 0;
 let duda: { pregunta: number; que: number | 'planta' } | null = null;
 let cifra: { pregunta: number; texto: string; enviada: boolean } = { pregunta: 0, texto: '', enviada: false };
 const abiertos: Record<string, boolean> = {};
+/** La trola a medio escribir. Vive fuera del dibujo: si se volviera a crear, el teclado se cerraría y se perdería el texto. */
+const trola = { pregunta: 0, enviada: false, plazo: 0 };
 
 const al = Math.floor(Math.random() * 64);
 const numeroDe = (k: string, si: number): number => { const n = Number(memoria.lee(k) ?? si); return n >= 0 && n < 8 ? Math.floor(n) : si; };
@@ -170,7 +172,14 @@ const pinta = (): void => {
   /* Lo que llega con la partida en pausa no cuenta. Al seguir manda lo que diga la tele: si no lo tiene, se puede volver a contestar. */
   if (x.pausa) { tocado = null; cifra = { ...cifra, enviada: false }; }
   if (cifra.pregunta !== x.numero || x.fase === 'preparar') cifra = { pregunta: x.numero, texto: '', enviada: false };
-  const k = JSON.stringify([x.fase, x.numero, x.pausa?.motivo, x.juego, x.ajustes, x.solucion, x.jugadores, x.haySonido, x.hayPantalla, x.aviso, x.banco, x.pregunta?.opciones, tocado, duda, cifra.enviada, x.hasta, Date.now() < pulsoEn]);
+  if (trola.pregunta !== x.numero || x.fase === 'preparar') { trola.pregunta = x.numero; trola.enviada = false; cajaTrola.value = ''; clearTimeout(trola.plazo); }
+  if (x.pausa) trola.enviada = false;
+  const g = x.juego;
+  const escribe = g?.tipo === 'trola' && g.fase === 'escribe' && x.fase === 'abrir' && !x.pausa && !j.presenta && g.mio?.texto == null;
+  /* Rechazada: hay que dejarle escribir otra. */
+  if (escribe && g.mio?.rechazo) trola.enviada = false;
+  /* Mientras se escribe no se repinta porque otra persona acabe: el teclado se cerraría. */
+  const k = escribe ? JSON.stringify(['trola', x.numero, g.mio?.rechazo, trola.enviada, x.pregunta?.texto, x.aviso]) : JSON.stringify([x.fase, x.numero, x.pausa?.motivo, x.juego, x.ajustes, x.solucion, x.jugadores, x.haySonido, x.hayPantalla, x.aviso, x.banco, x.pregunta?.opciones, tocado, duda, cifra.enviada, x.hasta, Date.now() < pulsoEn]);
   if (k === clave) return;
   if (apretado > 0) { pendiente = true; return; }
   clave = k;
@@ -282,6 +291,34 @@ const resumen = (x: Vista, j: VistaJugador): Resumen => {
     const mia = (g.lista ?? []).filter((l) => l.quien === j.id)[0];
     return !mia ? { titulo: M.nada, tono: '' } : mia.exacta ? { titulo: M.clavada, tono: 'bien' } : mia.puesto > 0 ? { titulo: M.cerca, tono: 'bien' } : { titulo: M.lejos, tono: 'mal' };
   }
+  if (g?.tipo === 'vidas') {
+    const v3 = g.vidas.filter((w) => w.quien === j.id)[0]?.vidas ?? 0;
+    const W = T.vidas;
+    const pierde = g.pierden.indexOf(j.id) >= 0;
+    const sub = pierde ? (v3 === 0 ? W.caes : W.quedan(v3)) : v3 === 0 ? W.grada : g.fin ? W.premio(v3) : W.quedan(v3);
+    return { titulo: pierde ? (g.mia === null ? M.nada : W.pierdes) : g.mia === null ? M.nada : j.gana > 0 && g.fin && v3 > 0 ? W.enPie : j.gana > 0 ? M.acierto : M.fallo, tono: pierde ? 'mal' : j.gana > 0 ? 'bien' : '', sub };
+  }
+  if (g?.tipo === 'apuesta') {
+    const mia = g.lista?.filter((l) => l.quien === j.id)[0];
+    const bien = g.mia !== null && g.mia === x.solucion?.correcta;
+    return { titulo: bien ? T.apuesta.ganas : g.mia === null ? M.nada : T.apuesta.pierdes, tono: bien ? 'bien' : 'mal', sub: mia ? T.apuesta.tienes(mia.saldo) : '' };
+  }
+  if (g?.tipo === 'bomba') {
+    if (g.estalla) return g.lleva === j.id ? { titulo: T.bomba.boom, tono: 'mal' } : { titulo: T.bomba.libre, tono: 'bien' };
+    if (g.lleva === j.id) return g.suelta ? { titulo: T.bomba.fuera, tono: 'bien' } : { titulo: T.bomba.sigues, tono: 'mal' };
+    return { titulo: g.despues === j.id ? T.bomba.tuya : '…', tono: '' };
+  }
+  if (g?.tipo === 'trola') {
+    const mio = g.mio;
+    const voto = mio?.voto ?? null;
+    const q = voto === null ? undefined : g.quien?.[voto];
+    const pican = mio && mio.propia >= 0 ? (g.quien?.[mio.propia]?.votos ?? []) : [];
+    const ns = pican.map((id) => otro(x, id));
+    const engano = ns.length === 1 ? T.trola.pican(ns[0] ?? '') : ns.length > 1 ? T.trola.picanVarios(`${ns.slice(0, -1).join(', ')} y ${ns[ns.length - 1] ?? ''}`) : '';
+    if (!q) return { titulo: M.nada, tono: engano ? 'bien' : '', sub: engano };
+    if (q.verdad) return { titulo: T.trola.acierto, tono: 'bien', sub: engano };
+    return { titulo: T.trola.fallo, tono: engano ? '' : 'mal', sub: `${q.autores.length ? T.trola.dela(q.autores.map((id) => otro(x, id)).join(' y ')) : T.trola.juego}. ${engano}`.trim() };
+  }
   const participo = g?.tipo === 'todos' ? g.mia !== null : g?.tipo === 'escalera' ? g.mio?.opcion != null : g?.tipo === 'pulsador' && (g.ganador === j.id || g.fuera.indexOf(j.id) >= 0);
   if (j.gana > 0) return { titulo: M.acierto, tono: 'bien' };
   return participo ? { titulo: M.fallo, tono: 'mal' } : { titulo: g?.tipo === 'pulsador' ? M.libre : M.nada, tono: '' };
@@ -293,7 +330,8 @@ const pResultado = (x: Vista, j: VistaJugador): HTMLElement => {
     h('h1', {}, r.titulo),
     j.gana !== 0 ? h('strong', {}, `${j.gana > 0 ? '+' : ''}${T.puntos(j.gana)}`) : null,
     r.sub ? h('p', {}, r.sub) : null,
-    s && s.numero !== null ? h('p.era', {}, M.era(T.cifra(s.numero, x.pregunta?.unidad ?? ''))) : s && r.tono !== 'bien' ? h('p.era', {}, forma(s.correcta), h('span', {}, x.pregunta?.opciones?.[s.correcta] ?? '')) : null,
+    x.juego?.tipo === 'vidas' ? h('p.vidas', {}, corazones(x.juego.vidas.filter((w) => w.quien === j.id)[0]?.vidas ?? 0, 3)) : null,
+    x.juego?.tipo === 'trola' ? (r.tono === 'bien' && x.juego.mio?.voto != null && x.juego.quien?.[x.juego.mio.voto]?.verdad ? null : h('p.era', {}, M.era(x.juego.textos?.[(x.juego.quien ?? []).map((q) => q.verdad).indexOf(true)] ?? ''))) : x.juego?.tipo === 'bomba' && x.juego.lleva !== j.id ? null : s && s.numero !== null ? h('p.era', {}, M.era(T.cifra(s.numero, x.pregunta?.unidad ?? ''))) : s && r.tono !== 'bien' ? h('p.era', {}, forma(s.correcta), h('span', {}, x.pregunta?.opciones?.[s.correcta] ?? '')) : null,
     r.tono === 'bien' && j.racha > 1 && x.modo?.id === 'todos' ? h('p', {}, `${j.racha} seguidas`) : null,
     x.modo?.rafaga && x.fase === 'revelar' ? null : lugar(x, j));
 };
@@ -355,6 +393,70 @@ const pPulsador = (x: Vista, j: VistaJugador): HTMLElement => {
   return h('section.centro', {}, botonPulsador(x.fase === 'preparar' ? M.ojo : M.pulsa, x.fase === 'preparar' ? '.pronto' : veto ? '.vetado' : ''), h('p', {}, veto ? M.pronto : g.rebote ? '¡Rebote!' : ' '));
 };
 
+/* ---- La apuesta: se decide viendo solo el tema ---- */
+const pApuesta = (x: Vista): HTMLElement => {
+  const g = x.juego;
+  const A = T.apuesta;
+  if (g?.tipo !== 'apuesta' || !g.mio) return centro('…');
+  const { mio } = g;
+  /* La cifra va aparte para poder taparla cuando este móvil se está viendo en la tele. */
+  if (mio.fichas !== null) return h('section.centro', {}, h('h1', {}, A.hecha), h('p.jugada.secreta', {}, h('b', {}, T.puntos(mio.fichas))), h('p', {}, A.espera));
+  return h('section.contesta.apuesta', {}, h('p.guia', {}, A.tema), h('h1', {}, x.pregunta?.tema ?? ''), h('p.guia', {}, h('b', {}, A.cuanto)),
+    h('div.fichones', {}, ...[100, 300, 600, 1000].map((f) => h('button.fichon', { type: 'button', disabled: mio.puede.indexOf(f) < 0, ...toca(() => { if (mio.puede.indexOf(f) >= 0) actua(x, { apuesta: f }); }) }, T.puntos(f)))),
+    h('p.guia', {}, mio.saldo > 0 ? A.tienes(mio.saldo) : A.fiado));
+};
+
+/* ---- La bomba ---- */
+const pBomba = (x: Vista, j: VistaJugador): HTMLElement => {
+  const g = x.juego;
+  const B = T.bomba;
+  if (g?.tipo !== 'bomba') return centro('…');
+  if (g.lleva !== j.id) return centro(B.otro(otro(x, g.lleva)), g.despues === j.id ? B.despues : B.tranqui);
+  const mia = g.mia ?? tocado?.opcion ?? null;
+  const abierta = x.fase === 'leer' || x.fase === 'abrir';
+  return h('section.contesta.mecha', {}, h('h1', {}, B.tuya), h('p.guia', {}, x.pregunta?.texto || B.acierta), mandoOpciones({ textos: x.pregunta?.opciones ?? null, elegida: mia, activas: abierta }));
+};
+
+/* ---- La trola ---- */
+const cajaTrola = h('input', { type: 'text', maxlength: 30, placeholder: T.trola.caja, 'aria-label': T.trola.caja, autocomplete: 'off', autocorrect: 'off', enterkeyhint: 'send' }) as HTMLInputElement;
+const cuela = (): void => {
+  if (!v || trola.enviada || cajaTrola.value.trim() === '') return;
+  trola.enviada = true;
+  actua(v, { trola: cajaTrola.value });
+  cajaTrola.value = '';
+  /* Si la rechaza, llega una vista que lo dice; si no llega nada, se puede volver a intentar. */
+  setTimeout(() => { if (trola.enviada && v?.juego?.tipo === 'trola' && v.juego.mio?.texto == null) { trola.enviada = false; pinta(); } }, 1500);
+};
+const formaTrola = h('form.cuela', { submit: (e) => { e.preventDefault(); cuela(); } }, cajaTrola, h('button.principal', { type: 'submit' }, T.trola.manda));
+/** Lo que se está escribiendo se cuela solo en el último segundo. */
+const COLCHON_MS = 1200;
+const apura = (): void => {
+  clearTimeout(trola.plazo);
+  const x = v;
+  const g = x?.juego;
+  if (!x || x.pausa || g?.tipo !== 'trola' || g.fase !== 'escribe') return;
+  const queda = g.hasta - conexion.horaJuego(x) - COLCHON_MS;
+  if (queda > 50) trola.plazo = window.setTimeout(apura, queda); else cuela();
+};
+const pTrola = (x: Vista): HTMLElement => {
+  const g = x.juego;
+  const R = T.trola;
+  if (g?.tipo !== 'trola' || !g.mio) return centro('…');
+  if (x.fase === 'leer') return centro(M.escucha);
+  if (g.fase === 'escribe') {
+    if (x.fase !== 'abrir') return centro(M.tarde);
+    if (g.mio.texto !== null) return h('section.centro.secreta', {}, h('h1', {}, R.colada), h('p', {}, `«${g.mio.texto}»`), h('p', {}, R.espera));
+    apura();
+    setTimeout(() => cajaTrola.focus({ preventScroll: true }), 0);
+    return h('section.contesta.escribe', {}, h('h1', {}, R.inventa), h('p.guia', {}, x.pregunta?.texto ?? ''), g.mio.rechazo ? h('p.falta', { role: 'alert' }, g.mio.rechazo === 'verdad' ? R.verdad : R.fea) : null, formaTrola);
+  }
+  const voto = g.mio.voto ?? (tocado ? tocado.opcion : null);
+  const { propia } = g.mio;
+  const vota = (i: number): void => { if (!v || tocado || i === propia) return; tocado = { pregunta: v.numero, opcion: i }; actua(v, { voto: i }); pinta(); };
+  return h('section.contesta', {}, h('p.guia', {}, voto !== null ? R.votada : x.fase === 'abrir' ? `${x.pregunta?.texto ?? ''} ${R.busca}` : M.tarde),
+    h(`div.votar${voto === null ? '' : '.elegida'}`, {}, ...(g.textos ?? []).map((t, i) => h(`button.voto${voto === i ? '.mia' : ''}${i === propia ? '.propia' : ''}`, { type: 'button', disabled: voto !== null || i === propia || x.fase !== 'abrir', click: () => vota(i) }, h('b', {}, String(i + 1)), h('span', {}, t), i === propia ? h('i', {}, R.tuya) : null))));
+};
+
 const pPodio = (x: Vista, j: VistaJugador): HTMLElement => {
   const e = x.equipos.filter((y) => y.equipo === j.equipo)[0];
   const puesto = e?.puesto ?? j.puesto;
@@ -371,12 +473,17 @@ const pJuego = (x: Vista, j: VistaJugador): HTMLElement => {
   if (x.fase === 'presentacion') return centro(x.modo?.nombre ?? '', x.modo?.explicacion ?? '');
   if (x.fase === 'revelar' || x.fase === 'puntos') return pResultado(x, j);
   if (g?.tipo === 'pulsador') return pPulsador(x, j);
+  if (g?.tipo === 'apuesta' && x.fase === 'preparar') return pApuesta(x);
   if (x.fase === 'preparar') return x.modo?.rafaga && x.paso.pregunta > 1 ? centro('…') : centro(T.pantalla.pregunta(x.paso.pregunta, x.paso.preguntas), x.pregunta?.tema ?? '');
   if (g?.tipo === 'escalera') return pEscalera(x);
   if (g?.tipo === 'cifras') return pCifras(x);
-  const mia = g?.tipo === 'todos' ? (g.mia ?? tocado?.opcion ?? null) : null;
+  if (g?.tipo === 'bomba') return pBomba(x, j);
+  if (g?.tipo === 'trola') return pTrola(x);
+  const mia = g?.tipo === 'todos' || g?.tipo === 'vidas' || g?.tipo === 'apuesta' ? (g.mia ?? tocado?.opcion ?? null) : null;
   const abierta = x.fase === 'abrir' || (x.modo?.rafaga === true && x.fase === 'leer');
-  return h('section.contesta', {}, h('p.guia', {}, mia !== null ? M.enviado : abierta ? (x.pregunta?.texto ?? '') : x.fase === 'leer' ? M.escucha : M.tarde), mandoOpciones({ textos: x.pregunta?.opciones ?? null, elegida: mia, activas: abierta }));
+  const quedan = g?.tipo === 'vidas' ? (g.vidas.filter((w) => w.quien === j.id)[0]?.vidas ?? 0) : null;
+  const franja = quedan !== null ? h('p.escalon', {}, h('b', {}, quedan ? T.vidas.quedan(quedan) : T.vidas.grada), quedan ? corazones(quedan, 3) : null) : g?.tipo === 'apuesta' && g.mio?.fichas ? h('p.escalon.secreta', {}, h('b', {}, T.apuesta.llevas(g.mio.fichas))) : null;
+  return h('section.contesta', {}, franja, h('p.guia', {}, mia !== null ? M.enviado : abierta ? (x.pregunta?.texto ?? '') : x.fase === 'leer' ? M.escucha : M.tarde), mandoOpciones({ textos: x.pregunta?.opciones ?? null, elegida: mia, activas: abierta }));
 };
 
 const pPresentador = (x: Vista): HTMLElement => {
@@ -385,7 +492,7 @@ const pPresentador = (x: Vista): HTMLElement => {
   const p = x.pregunta;
   const s = x.solucion;
   const juegan = x.jugadores.filter((j) => !j.presenta).sort((a, b) => b.puntos - a.puntos);
-  const respondieron = g && g.tipo !== 'pulsador' ? g.respondieron.length : null;
+  const respondieron = g && g.tipo !== 'pulsador' && g.tipo !== 'bomba' ? g.respondieron.length : null;
   const fila = (id: string, nombre: string, puntos: number, dibujo: HTMLElement, conBotones: boolean): HTMLElement =>
     h('li', {}, dibujo, h('span', {}, nombre), conBotones ? boton('−100', '.suma', orden('sumar', { quien: id, puntos: -100 })) : null, h('b', {}, T.puntos(puntos)), conBotones ? boton('+100', '.suma', orden('sumar', { quien: id, puntos: 100 })) : null);
   return h('section.guion', {},
@@ -395,6 +502,8 @@ const pPresentador = (x: Vista): HTMLElement => {
     s?.explicacion ? h('p.nota', {}, s.explicacion) : null,
     respondieron !== null && x.fase === 'abrir' ? h('p', {}, `Han contestado ${respondieron} de ${juegan.length}`) : null,
     g?.tipo === 'pulsador' && g.turno ? h('p', {}, T.pantalla.contesta(otro(x, g.turno))) : null,
+    g?.tipo === 'bomba' ? h('p', {}, T.pantalla.tiene(otro(x, g.lleva))) : null,
+    g?.tipo === 'trola' && g.textos ? h('p.nota', {}, g.textos.map((t, i) => `${i + 1}. ${t}`).join(' · ')) : null,
     x.equipos.length ? h('ul.marcador', {}, ...[...x.equipos].sort((a, b) => b.puntos - a.puntos).map((e) => fila(e.id, nombreEquipo(e.equipo), e.puntos, h('i.bola', { style: `background:${COLORES[e.equipo] ?? ''}` }), true))) : null,
     h('ul.marcador', {}, ...juegan.map((j) => fila(j.id, j.nombre, j.puntos, figura(j.figura, j.color), x.equipos.length === 0))));
 };

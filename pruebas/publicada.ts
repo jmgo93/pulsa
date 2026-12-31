@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { AJUSTES, salaNueva } from '../src/dominio/motor.ts';
+import { NINGUNO } from '../src/dominio/veladas.ts';
 import type { Sala } from '../src/dominio/tipos.ts';
 import { abreNavegador, contesta, entra, errores, espera, estado, foto, recorre, teclea } from './navegador.ts';
 
 const U = process.env.SITIO ?? 'https://jmgo93.github.io/pulsa/';
-const PROPIA = { todos: 4, cifras: 1, pulsador: 1, lluvia: 1, escalera: 5 };
+const PROPIA = { ...NINGUNO, todos: 4, cifras: 1, pulsador: 1, lluvia: 1, escalera: 5 };
 const { nav, pagina } = await abreNavegador();
 const tele = await pagina('tele', false);
 await tele.goto(U); await foto(tele, 'w0-inicio');

@@ -1,5 +1,5 @@
 import { compiten, contexto, equiposVivos, modoActual, numeroPregunta, preguntaActual, puestos, rondaActual, segundosDe, totalPreguntas } from './motor.ts';
-import { idEquipo, total } from './puntos.ts';
+import { ENGANO, idEquipo, total } from './puntos.ts';
 import type { Ajustes, Apunte, Entorno, Fase, Id, LecturaViva, ModoId, MotivoPausa, Papel, Sala, VistaModo } from './tipos.ts';
 import { aptas } from './veladas.ts';
 
@@ -71,6 +71,7 @@ const premios = (s: Sala): Vista['premios'] => {
     ...mejor('Mejor racha', (id) => s.rachas[id]?.mejor ?? 0, (n) => `${n} seguidas`, 2),
     ...mejor('Dedo rápido', (id) => s.rachas[id]?.pulsos ?? 0, (n) => (n === 1 ? '1 pulsador' : `${n} pulsadores`), 1),
     ...mejor('Más aciertos', (id) => s.rachas[id]?.aciertos ?? 0, (n) => `${n} aciertos`, 2),
+    ...mejor('Quien mejor miente', (id) => s.libro.filter((a) => a.para === id && a.motivo === 'engano').reduce((n, a) => n + a.puntos / ENGANO, 0), (n) => (n === 1 ? 'Alguien picó' : `Picaron ${n}`), 1),
     ...mejor('Remontada', (id) => sube[id] ?? 0, (n) => `${n} puestos`, 2),
   ];
 };
@@ -97,7 +98,7 @@ export const vista = (s: Sala, papel: Papel, quien: Id | null, ent: Entorno, ext
   const pos = puestos(s);
   const mostrarPuntos = s.fase !== 'revelar' || papel === 'jugador';
   const hayTurno = juego?.tipo === 'pulsador' && (juego.turno !== null || juego.rebote || s.fase === 'cerrar' || revelado);
-  const opcionesVisibles = p !== null && p.opciones.length > 0 && enJuego && (papel === 'presentador' || juego?.tipo !== 'pulsador' || hayTurno);
+  const opcionesVisibles = p !== null && p.opciones.length > 0 && enJuego && (papel === 'presentador' || (juego?.tipo !== 'trola' && (juego?.tipo !== 'pulsador' || hayTurno)));
   const segundos = segundosDe(s);
   const manda = quien !== null && (quien === s.anfitrion || papel === 'presentador');
   const marcador = (id: Id): { puntos: number; puesto: number; sube: number; gana: number } => {
@@ -114,7 +115,8 @@ export const vista = (s: Sala, papel: Papel, quien: Id | null, ent: Entorno, ext
     codigo: s.codigo,
     fase: s.fase,
     desde: s.desde,
-    hasta: s.hasta,
+    /* La bomba no dice cuándo estalla. */
+    hasta: m && !m.reloj && enJuego ? null : s.hasta,
     pausa: s.pausa,
     pausado: s.pausado,
     jugadores: s.jugadores.map((j) => ({

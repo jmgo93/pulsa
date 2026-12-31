@@ -11,11 +11,12 @@
     "start": "node programa/servidor.mjs",
     "compila": "node herramientas/compila.mjs",
     "tipos": "tsc -p .",
-    "test": "node herramientas/ejecuta.mjs pruebas/motor.test.ts pruebas/modos.test.ts pruebas/contenido.test.ts pruebas/guardado.test.ts pruebas/mesa.test.ts pruebas/red.test.ts pruebas/ia.test.ts pruebas/cifra.test.ts pruebas/instala.test.ts pruebas/carga.ts",
+    "test": "node herramientas/ejecuta.mjs pruebas/motor.test.ts pruebas/modos.test.ts pruebas/nuevos.test.ts pruebas/contenido.test.ts pruebas/guardado.test.ts pruebas/mesa.test.ts pruebas/red.test.ts pruebas/ia.test.ts pruebas/cifra.test.ts pruebas/instala.test.ts pruebas/carga.ts",
     "partida": "node herramientas/ejecuta.mjs pruebas/partida.ts",
     "sala": "node herramientas/ejecuta.mjs pruebas/sala.ts",
     "pages": "node herramientas/ejecuta.mjs pruebas/pages.ts",
     "lleva": "node herramientas/ejecuta.mjs pruebas/lleva.ts",
+    "nuevos": "node herramientas/ejecuta.mjs pruebas/nuevos.ts",
     "app": "node herramientas/ejecuta.mjs pruebas/app.ts",
     "antigua": "node herramientas/ejecuta.mjs pruebas/tele-antigua.ts",
     "publicada": "node herramientas/ejecuta.mjs pruebas/publicada.ts"

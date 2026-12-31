@@ -1,11 +1,17 @@
-import type { ContextoPregunta, Id } from '../dominio/tipos.ts';
+import type { ContextoPregunta, Id, Pregunta } from '../dominio/tipos.ts';
 
 /** Lo que casi todos los modos comparten. */
 export const COMUN = {
   rafaga: false,
-  pide: 'opciones',
+  sirve: (p: Pregunta): boolean => p.numero === null,
+  previo: 0,
+  regalo: 0,
+  desdeLectura: false,
+  reloj: true,
   segundos: (base: number): number => base,
   iniciaRonda: (): null => null,
+  previoListo: (): boolean => false,
+  revelaMs: (): number => 1700,
   trasPregunta: (): null => null,
   rondaAcabada: (): boolean => false,
 } as const;

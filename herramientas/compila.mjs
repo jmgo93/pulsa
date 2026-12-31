@@ -6,12 +6,13 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { preguntas, textos } from './textos.mjs';
 
 const f = 'node_modules/@fontsource/';
+/* El .woff es la misma letra en el formato de antes: Chromium 38 dice que entiende woff2, pero es un borrador anterior. Está convertida una vez, con fontTools. */
 copyFileSync(`${f}bowlby-one/files/bowlby-one-latin-400-normal.woff2`, 'publico/bowlby.woff2');
 for (const p of [600, 800]) copyFileSync(`${f}figtree/files/figtree-latin-${p}-normal.woff2`, `publico/figtree-${p}.woff2`);
 rmSync('sitio', { recursive: true, force: true });
 mkdirSync('sitio');
 
-const base = { bundle: true, minify: true, legalComments: 'none', external: ['*.woff2'], logLevel: 'warning' };
+const base = { bundle: true, minify: true, legalComments: 'none', external: ['*.woff2', '*.woff'], logLevel: 'warning' };
 /**
  * La tele puede ser de 2016. TypeScript y esbuild ya no escriben JavaScript tan antiguo: esbuild junta el código, SWC lo traduce a ES5
  * y esbuild lo encoge. En los estilos, las variables de `:root` nunca cambian, así que se ponen los valores.
@@ -40,7 +41,7 @@ await Promise.all([
   build({ ...base, external: [], minify: false, entryPoints: ['src/servidor/principal.ts'], outfile: 'programa/servidor.mjs', format: 'esm', platform: 'node', target: 'node20', banner: { js: "import{createRequire}from'node:module';const require=createRequire(import.meta.url);" } }),
 ]);
 for (const a of readdirSync('paginas')) copyFileSync(`paginas/${a}`, `sitio/${a}`);
-for (const a of readdirSync('publico').filter((x) => /\.(css|woff2|mp4|webm|svg)$/.test(x))) copyFileSync(`publico/${a}`, `sitio/${a}`);
+for (const a of readdirSync('publico').filter((x) => /\.(css|woff2?|mp4|webm|svg)$/.test(x))) copyFileSync(`publico/${a}`, `sitio/${a}`);
 writeFileSync('sitio/preguntas.json', JSON.stringify(preguntas()));
 writeFileSync('sitio/.nojekyll', '');
 

@@ -40,7 +40,7 @@ export type PreguntaViva = {
 /** Hora y azar inyectados: el dominio no toca el sistema. */
 export type Mundo = { readonly ahora: number; readonly azar: (max: number) => number; readonly id: () => Id };
 
-export type Motivo = 'acierto' | 'racha' | 'fallo' | 'rebote' | 'nivel' | 'cercania' | 'equipo' | 'entrada' | 'manual' | 'anulacion';
+export type Motivo = 'acierto' | 'racha' | 'fallo' | 'rebote' | 'nivel' | 'cercania' | 'vida' | 'apuesta' | 'bomba' | 'verdad' | 'engano' | 'equipo' | 'entrada' | 'manual' | 'anulacion';
 export type Apunte = {
   readonly n: number;
   readonly pregunta: number | null;
@@ -55,10 +55,10 @@ export type Apunte = {
 export type Resultado = {
   readonly quien: Id;
   readonly acierto: boolean;
-  readonly motivo: 'velocidad' | 'pulsador' | 'rebote' | 'fijo' | 'nivel' | 'grada' | 'cercania';
+  readonly motivo: 'velocidad' | 'pulsador' | 'rebote' | 'fijo' | 'nivel' | 'grada' | 'cercania' | 'vida' | 'pie' | 'apuesta' | 'bomba' | 'verdad' | 'engano';
   /** Parte del tiempo gastada, de 0 (al instante) a 1 (al límite). */
   readonly gastado: number;
-  /** `nivel`: escalones que sube o baja. `cercania`: puesto, 0 si no hay premio. */
+  /** `nivel`: escalones que sube o baja. `cercania`: puesto, 0 si no hay premio. `pie`: vidas que quedan. `apuesta`: puntos que gana o pierde. `bomba`: 1 si se libra. `engano`: a cuántas personas. */
   readonly valor?: number;
 };
 
@@ -119,6 +119,49 @@ export type VistaModo =
         readonly publico: readonly number[] | null;
         readonly gastados: readonly Comodin[];
       } | null;
+    }
+  | {
+      readonly tipo: 'vidas';
+      readonly respondieron: readonly Id[];
+      readonly mia: number | null;
+      readonly reparto: readonly number[] | null;
+      readonly vidas: readonly { readonly quien: Id; readonly vidas: number }[];
+      readonly pierden: readonly Id[];
+      /** Se ha decidido quién queda en pie. */
+      readonly fin: boolean;
+    }
+  | {
+      readonly tipo: 'apuesta';
+      readonly fase: 'apuesta' | 'contesta';
+      readonly apostaron: readonly Id[];
+      readonly respondieron: readonly Id[];
+      readonly mia: number | null;
+      readonly reparto: readonly number[] | null;
+      readonly mio: { readonly saldo: number; readonly fichas: number | null; readonly puede: readonly number[] } | null;
+      readonly lista: readonly { readonly quien: Id; readonly fichas: number; readonly cambio: number; readonly saldo: number }[] | null;
+    }
+  | {
+      readonly tipo: 'bomba';
+      readonly respondieron: readonly Id[];
+      readonly lleva: Id | null;
+      /** A quién le toca después: si aún no se ha contestado, a quién se le pasaría. */
+      readonly despues: Id | null;
+      readonly mia: number | null;
+      readonly bomba: number;
+      readonly bombas: number;
+      readonly estalla: boolean;
+      readonly suelta: boolean;
+    }
+  | {
+      readonly tipo: 'trola';
+      readonly fase: 'escribe' | 'vota';
+      readonly hasta: number;
+      readonly dura: number;
+      readonly respondieron: readonly Id[];
+      /** Mezcladas y sin decir cuál es la buena. */
+      readonly textos: readonly string[] | null;
+      readonly mio: { readonly texto: string | null; /** Lo último que escribió no vale: era la verdad, o no es para la tele. */ readonly rechazo: 'verdad' | 'fea' | null; readonly propia: number; readonly voto: number | null } | null;
+      readonly quien: readonly { readonly autores: readonly Id[]; readonly votos: readonly Id[]; readonly verdad: boolean }[] | null;
     };
 
 /** Un modo decide reglas. No conoce red, DOM ni audio, y sus estados son JSON puro para sobrevivir a un reinicio. */
@@ -132,18 +175,29 @@ export interface Modo<Estado, Accion, Ronda = null> {
   readonly enLectura: boolean;
   /** Preguntas encadenadas: a toda velocidad y sin clasificación entre medias. */
   readonly rafaga: boolean;
-  readonly pide: 'opciones' | 'numero';
+  /** Si esta pregunta vale para este juego. */
+  sirve(p: Pregunta): boolean;
+  /** Tiempo para actuar viendo solo el tema, antes de leer la pregunta. 0: no se puede. */
+  readonly previo: number;
+  /** Puntos que recibe cada cual al empezar el juego. */
+  readonly regalo: number;
+  /** El tiempo cuenta desde que se ve la pregunta, y no desde que se acaba de leer. */
+  readonly desdeLectura: boolean;
+  /** Si se puede decir cuánto tiempo queda. */
+  readonly reloj: boolean;
   /** Tiempo para contestar, a partir del que ha elegido la sala. */
   segundos(base: number): number;
   /** Memoria que dura toda la ronda: niveles, comodines. */
-  iniciaRonda(preguntas: number): Ronda;
-  inicia(r: Ronda): Estado;
+  iniciaRonda(preguntas: number, azar: (max: number) => number): Ronda;
+  inicia(r: Ronda, jugadores: readonly Id[]): Estado;
   /** Valida la acción venga de donde venga. */
   lee(accion: unknown): Accion | null;
   /** `en`: hora de juego ya acotada por el servidor. */
   aplica(e: Estado, a: Accion, quien: Id, en: number, c: ContextoPregunta): Estado;
   /** Pulsar antes de que empiece la pregunta. */
   anticipa(e: Estado, quien: Id, c: ContextoPregunta): Estado;
+  /** Ya han actuado todos antes de la pregunta: no hay que esperar más. */
+  previoListo(e: Estado, c: ContextoPregunta): boolean;
   vence(e: Estado, c: ContextoPregunta): Estado;
   plazo(e: Estado, c: ContextoPregunta): number;
   cortaLectura(e: Estado, c: ContextoPregunta): boolean;
@@ -153,11 +207,13 @@ export interface Modo<Estado, Accion, Ronda = null> {
   resultados(e: Estado, c: ContextoPregunta): readonly Resultado[];
   trasPregunta(r: Ronda, e: Estado, c: ContextoPregunta): Ronda;
   rondaAcabada(r: Ronda, jugadores: readonly Id[]): boolean;
+  /** Cuánto se enseña el resultado en los juegos encadenados. */
+  revelaMs(e: Estado, c: ContextoPregunta): number;
   /** Única salida hacia los dispositivos. `r` ya incluye el resultado de la pregunta si está revelada. */
   vista(e: Estado, r: Ronda, quien: Id | null, revelado: boolean, c: ContextoPregunta): VistaModo;
 }
 
-export type ModoId = 'todos' | 'pulsador' | 'escalera' | 'lluvia' | 'cifras';
+export type ModoId = 'todos' | 'pulsador' | 'escalera' | 'lluvia' | 'cifras' | 'vidas' | 'apuesta' | 'bomba' | 'trola';
 export type Fase = 'sala' | 'presentacion' | 'preparar' | 'leer' | 'abrir' | 'cerrar' | 'revelar' | 'puntos' | 'podio';
 export type VeladaId = 'corta' | 'media' | 'larga' | 'maraton' | 'sorpresa' | ModoId | 'propia';
 export type Fuente = 'todas' | 'propias' | 'serie';

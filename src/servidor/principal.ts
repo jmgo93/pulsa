@@ -14,7 +14,7 @@ import { direcciones, direccionesClaras } from './red.ts';
 
 const RAIZ = process.env.PULSA_RAIZ ?? join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLICO = join(RAIZ, 'publico');
-const TIPOS: Readonly<Record<string, string>> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml' };
+const TIPOS: Readonly<Record<string, string>> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml' };
 
 /** Solo se sirve lo que ya está en memoria: ninguna ruta de fuera llega al disco. */
 const estaticos = new Map(readdirSync(PUBLICO).filter((f) => TIPOS[extname(f)]).map((f): readonly [string, { cuerpo: Buffer; tipo: string }] => [`/${f}`, { cuerpo: readFileSync(join(PUBLICO, f)), tipo: TIPOS[extname(f)] ?? '' }]));

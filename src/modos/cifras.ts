@@ -27,7 +27,7 @@ export const cifras: Modo<Estado, Accion> = {
   voz: 'Aproxímate. La respuesta es un número. Puntúan quienes más se acerquen, y clavarlo tiene premio.',
   leeOpciones: false,
   enLectura: false,
-  pide: 'numero',
+  sirve: (p) => p.numero !== null,
   segundos: (base) => Math.max(25, base),
   inicia: () => ({ respuestas: {} }),
   lee: (a) => (esObjeto(a) && Number.isInteger(a.valor) && Number(a.valor) >= 0 && Number(a.valor) <= MAXIMO ? { valor: Number(a.valor) } : null),

@@ -50,6 +50,10 @@ test('las veladas duran lo que prometen', () => {
       const q = M.preguntaActual(s); const m = M.rondaActual(s)?.modo;
       if (s.fase === 'preparar') s = M.pantallaLista(s, M.numeroPregunta(s), ent(t));
       if (s.fase === 'abrir' && m === 'pulsador') { t += 2500; s = M.actua(s, 'a', { pulso: true }, t, ent(t)); t += 130; s = M.avanza(s, ent(t)); t += 1500; s = M.actua(s, 'a', { opcion: q?.correcta }, t, ent(t)); }
+      else if (s.fase === 'preparar' && m === 'apuesta') for (const j of ['a', 'b', 'c', 'd']) { t += 1200; s = M.actua(s, j, { apuesta: 100 }, t, ent(t)); }
+      else if (s.fase === 'abrir' && m === 'bomba') { t += 2500; for (const j of ['a', 'b', 'c', 'd']) s = M.actua(s, j, { opcion: q?.correcta }, t, ent(t)); }
+      /* Se tarda en inventar: medio minuto la última persona. */
+      else if (s.fase === 'abrir' && m === 'trola') { for (const j of ['a', 'b', 'c', 'd']) { t += 7500; s = M.actua(s, j, { trola: `inventada por ${j}` }, t, ent(t)); } for (const j of ['a', 'b', 'c', 'd']) { t += 2500; for (let v = 0; v < 5; v++) s = M.actua(s, j, { voto: v }, t, ent(t)); } }
       else if (s.fase === 'abrir') for (const [n, j] of ['a', 'b', 'c', 'd'].entries()) { t += m === 'lluvia' ? 700 : 2500; s = M.actua(s, j, m === 'cifras' ? { valor: n } : { opcion: q?.correcta }, t, ent(t)); }
       const f = M.falta(s, t); if (f === null) break;
       t += f; s = M.avanza(s, ent(t));

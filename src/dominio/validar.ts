@@ -1,4 +1,5 @@
 import type { Ajustes, EstiloLectura, Fuente, ModoId, Orden, Pregunta, VeladaId } from './tipos.ts';
+import { ORDEN } from './veladas.ts';
 
 export const esObjeto = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 export const esOpcion = (x: unknown): x is { opcion: number } => esObjeto(x) && Number.isInteger(x.opcion) && Number(x.opcion) >= 0 && Number(x.opcion) < 4;
@@ -9,7 +10,7 @@ export const leeOrden = (x: unknown): Orden | null =>
     : null;
 
 const ESTILOS: readonly EstiloLectura[] = ['normal', 'rapido', 'ametralladora', 'lento', 'suspense', 'solo-pregunta', 'muda'];
-const VELADAS: readonly VeladaId[] = ['corta', 'media', 'larga', 'maraton', 'sorpresa', 'todos', 'cifras', 'pulsador', 'lluvia', 'escalera', 'propia'];
+const VELADAS: readonly VeladaId[] = ['corta', 'media', 'larga', 'maraton', 'sorpresa', ...ORDEN, 'propia'];
 const FUENTES: readonly Fuente[] = ['todas', 'propias', 'serie'];
 export const esEstilo = (x: unknown): EstiloLectura | null => ESTILOS.find((e) => e === x) ?? null;
 const entre = (x: unknown, min: number, max: number, si: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : si);
@@ -34,7 +35,7 @@ export const mezclaAjustes = (a: Ajustes, x: unknown): Ajustes => {
     alcanza: logico(x.alcanza, a.alcanza),
     segundos: Math.round(entre(x.segundos, 8, 60, a.segundos)),
     equipos: equipos === 1 ? 0 : equipos,
-    propia: { todos: cuantas('todos'), cifras: cuantas('cifras'), pulsador: cuantas('pulsador'), lluvia: cuantas('lluvia'), escalera: cuantas('escalera') },
+    propia: Object.fromEntries(ORDEN.map((m) => [m, cuantas(m)])) as Record<ModoId, number>,
     fuente: FUENTES.find((f) => f === x.fuente) ?? a.fuente,
     temasFuera: Array.isArray(x.temasFuera) ? [...new Set(x.temasFuera.filter((t): t is string => typeof t === 'string' && t.length <= 30))].slice(0, 60) : a.temasFuera,
     volumen: { voz: entre(v.voz, 0, 1, a.volumen.voz), musica: entre(v.musica, 0, 1, a.volumen.musica), efectos: entre(v.efectos, 0, 1, a.volumen.efectos) },
@@ -53,11 +54,14 @@ const menos = (extra: string): RegExp => {
 };
 const NO_NOMBRE = menos(' ._-');
 const NO_LETRA = menos('|');
+const insultos = (t: string, lista: readonly string[]): boolean => { const l = llano(t).replace(/[^a-z]/g, '').replace(INOCENTES, ''); return lista.some((v) => l.includes(v)); };
+/** En una respuesta inventada sí pueden salir un animal o un personaje de la historia. */
+const FEAS = VETADOS.filter((v) => !['zorra', 'nazi', 'hitler'].includes(v));
+export const esFea = (t: string): boolean => insultos(t, FEAS);
 export const limpiaNombre = (x: unknown): string | null => {
   if (typeof x !== 'string') return null;
   const n = x.replace(NO_NOMBRE, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
-  const letras = llano(n).replace(/[^a-z]/g, '').replace(INOCENTES, '');
-  return n.length > 0 && !VETADOS.some((v) => letras.includes(v)) ? n : null;
+  return n.length > 0 && !insultos(n, VETADOS) ? n : null;
 };
 
 const texto = (x: unknown, max: number): x is string => typeof x === 'string' && x.trim().length > 0 && x.length <= max;

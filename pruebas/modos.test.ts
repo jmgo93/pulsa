@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as M from '../src/dominio/motor.ts';
 import { idEquipo, total } from '../src/dominio/puntos.ts';
-import type { ModoId, Sala, VistaModo } from '../src/dominio/tipos.ts';
+import type { Sala, VistaModo } from '../src/dominio/tipos.ts';
 import { mezclaAjustes } from '../src/dominio/validar.ts';
+import { NINGUNO, ORDEN } from '../src/dominio/veladas.ts';
 import { vista } from '../src/dominio/vistas.ts';
 import { banco, buena, conGente, deNumero, dePrueba, entorno, extras, juega, mala } from './comun.ts';
 
@@ -137,8 +138,8 @@ test('empate en cabeza: una pregunta de oro, solo para quienes empatan', () => {
 
 test('nada delata la solución antes de revelar, en ningún modo', () => {
   const conFoto = [...banco.map((q) => ({ ...q, imagen: 'data:image/png;base64,FOTOSECRETA', aclara: true }))];
-  for (const velada of ['todos', 'cifras', 'pulsador', 'lluvia', 'escalera'] as const satisfies readonly ModoId[]) {
-    const p = juega(conGente(['a', 'b'], { velada }), conFoto); let miradas = 0;
+  for (const velada of ORDEN) {
+    const p = juega(conGente(['a', 'b'], { velada: 'propia', propia: { ...NINGUNO, [velada]: velada === 'bomba' ? 10 : 6 } }), conFoto); let miradas = 0; let votando = 0;
     for (let i = 0; i < 3000 && p.s.fase !== 'podio'; i++) {
       const q = M.preguntaActual(p.s);
       for (const [papel, quien] of [['pantalla', null], ['jugador', 'a']] as const) {
@@ -149,11 +150,15 @@ test('nada delata la solución antes de revelar, en ningún modo', () => {
         assert.equal(x.solucion, null); assert.ok(!txt.includes('PORQUE') && !txt.includes('"correcta"'));
         if (velada === 'cifras') assert.ok(!txt.includes('76543'), 'ni la cifra');
         assert.ok(!Object.values(p.s.clips).some((a) => a.startsWith('PORQUE') || txt.includes(a)), 'ni la voz');
+        /* La verdad sale mezclada con las trolas, pero solo al votar y sin decir cuál es ni de quién es cada una. */
+        if (x.juego?.tipo === 'trola') { assert.equal(x.juego.quien, null); if (x.juego.fase === 'escribe') assert.ok(!txt.includes('SECRETO')); else votando++; }
+        if (velada === 'apuesta' && p.s.fase === 'preparar') assert.ok(!txt.includes(q?.texto ?? '?'), 'se apuesta sin ver la pregunta');
       }
-      if (p.s.fase === 'abrir' && velada !== 'pulsador') p.hace('a', velada === 'cifras' ? { valor: 5 } : { opcion: buena(p.s) });
+      if (p.s.fase === 'abrir' && velada === 'bomba') p.hace('b', { opcion: buena(p.s) });
+      if (p.s.fase === 'abrir' && velada !== 'pulsador') p.hace('a', velada === 'cifras' ? { valor: 5 } : velada === 'trola' ? { trola: `mentira ${i}` } : { opcion: buena(p.s) });
       const f = M.falta(p.s, p.t); assert.notEqual(f, null); p.t += f ?? 0; p.s = M.avanza(p.s, entorno(p.t, conFoto));
     }
-    assert.equal(p.s.fase, 'podio', velada); assert.ok(miradas > 10);
+    assert.equal(p.s.fase, 'podio', velada); assert.ok(miradas > 10, `${velada}: ${miradas} miradas`); assert.equal(votando > 0, velada === 'trola');
   }
 });
 

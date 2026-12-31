@@ -1,21 +1,27 @@
 import type { Ajustes, Id, ModoId, Mundo, Pregunta, VeladaId } from './tipos.ts';
 
 export type Plan = readonly { readonly modo: ModoId; readonly n: number }[];
-const ORDEN: readonly ModoId[] = ['todos', 'cifras', 'pulsador', 'lluvia', 'escalera'];
+/** Por este orden se juegan en la velada a medida: de menos a más tensión, y la escalera de cierre. */
+export const ORDEN: readonly ModoId[] = ['todos', 'cifras', 'trola', 'pulsador', 'bomba', 'apuesta', 'lluvia', 'vidas', 'escalera'];
+export const NINGUNO: Readonly<Record<ModoId, number>> = { todos: 0, cifras: 0, trola: 0, pulsador: 0, bomba: 0, apuesta: 0, lluvia: 0, vidas: 0, escalera: 0 };
 
 const FIJAS: Readonly<Record<Exclude<VeladaId, 'sorpresa' | 'propia'>, Plan>> = {
   corta: [{ modo: 'todos', n: 6 }, { modo: 'pulsador', n: 4 }],
   media: [{ modo: 'todos', n: 7 }, { modo: 'cifras', n: 3 }, { modo: 'pulsador', n: 5 }, { modo: 'lluvia', n: 12 }, { modo: 'escalera', n: 10 }],
-  larga: [{ modo: 'todos', n: 10 }, { modo: 'cifras', n: 5 }, { modo: 'pulsador', n: 8 }, { modo: 'lluvia', n: 12 }, { modo: 'todos', n: 8 }, { modo: 'pulsador', n: 6 }, { modo: 'escalera', n: 15 }],
+  larga: [{ modo: 'todos', n: 10 }, { modo: 'cifras', n: 5 }, { modo: 'trola', n: 4 }, { modo: 'pulsador', n: 8 }, { modo: 'bomba', n: 20 }, { modo: 'apuesta', n: 6 }, { modo: 'escalera', n: 12 }],
   maraton: [
-    { modo: 'todos', n: 14 }, { modo: 'cifras', n: 6 }, { modo: 'pulsador', n: 10 }, { modo: 'lluvia', n: 15 }, { modo: 'todos', n: 14 }, { modo: 'pulsador', n: 10 },
-    { modo: 'cifras', n: 6 }, { modo: 'lluvia', n: 15 }, { modo: 'todos', n: 14 }, { modo: 'pulsador', n: 10 }, { modo: 'escalera', n: 15 },
+    { modo: 'todos', n: 12 }, { modo: 'cifras', n: 6 }, { modo: 'pulsador', n: 10 }, { modo: 'trola', n: 6 }, { modo: 'lluvia', n: 15 }, { modo: 'vidas', n: 12 },
+    { modo: 'cifras', n: 6 }, { modo: 'bomba', n: 30 }, { modo: 'apuesta', n: 8 }, { modo: 'todos', n: 10 }, { modo: 'pulsador', n: 10 }, { modo: 'escalera', n: 15 },
   ],
   todos: [{ modo: 'todos', n: 10 }],
   cifras: [{ modo: 'cifras', n: 8 }],
   pulsador: [{ modo: 'pulsador', n: 10 }],
   lluvia: [{ modo: 'lluvia', n: 15 }],
   escalera: [{ modo: 'escalera', n: 15 }],
+  vidas: [{ modo: 'vidas', n: 15 }],
+  apuesta: [{ modo: 'apuesta', n: 8 }],
+  bomba: [{ modo: 'bomba', n: 30 }],
+  trola: [{ modo: 'trola', n: 6 }],
 };
 
 export const planFijo = (v: Exclude<VeladaId, 'sorpresa' | 'propia'>): Plan => FIJAS[v];
@@ -29,11 +35,11 @@ export const baraja = <T>(xs: readonly T[], azar: Mundo['azar']): readonly T[] =
   return r;
 };
 
-/** Con una sola persona, el pulsador y «Aproxímate» no tienen gracia: no hay a quién ganar. */
+/** Con una sola persona hay juegos sin gracia: no queda a quién ganar, engañar ni pasarle la bomba. */
 const sorpresa = (jugadores: number, azar: Mundo['azar']): Plan => {
-  const n: Readonly<Record<ModoId, number>> = { todos: 6, cifras: 3, pulsador: 5, lluvia: 10, escalera: 10 };
-  const primeros = baraja(jugadores > 1 ? (['todos', 'cifras', 'pulsador', 'lluvia'] as const) : (['todos', 'lluvia'] as const), azar).slice(0, 3);
-  return [...primeros, 'escalera' as const].map((modo) => ({ modo, n: n[modo] }));
+  const n: Readonly<Record<ModoId, number>> = { todos: 6, cifras: 3, trola: 3, pulsador: 5, bomba: 20, apuesta: 4, lluvia: 10, vidas: 8, escalera: 10 };
+  const valen: readonly ModoId[] = jugadores > 1 ? ORDEN.filter((m) => m !== 'escalera' && (m !== 'trola' || jugadores > 2)) : ['todos', 'lluvia', 'vidas', 'apuesta'];
+  return [...baraja(valen, azar).slice(0, 3), 'escalera' as const].map((modo) => ({ modo, n: n[modo] }));
 };
 
 export const planDe = (a: Ajustes, jugadores: number, azar: Mundo['azar']): Plan =>
@@ -73,17 +79,20 @@ const enEscalera = (turno: readonly Pregunta[], vistas: ReadonlySet<Id>, n: numb
   return orden.sort((a, b) => a.dificultad - b.dificultad);
 };
 
-/** Preguntas de cada ronda, sin repetir ninguna. La escalera elige antes: es la que necesita las difíciles. */
-export const eligePreguntas = (plan: Plan, banco: readonly Pregunta[], vistas: readonly Id[], azar: Mundo['azar'], pide: (m: ModoId) => 'opciones' | 'numero'): readonly { readonly modo: ModoId; readonly preguntas: readonly Pregunta[] }[] => {
+/** Preguntas de cada ronda, sin repetir ninguna. La escalera y la trola eligen antes: son las que necesitan las difíciles. */
+export const eligePreguntas = (plan: Plan, banco: readonly Pregunta[], vistas: readonly Id[], azar: Mundo['azar'], sirve: (m: ModoId, p: Pregunta) => boolean): readonly { readonly modo: ModoId; readonly preguntas: readonly Pregunta[] }[] => {
   const vista = new Set(vistas);
   let quedan = enTurno(banco, vistas, azar);
   const coge = (modo: ModoId, n: number): readonly Pregunta[] => {
-    const sirven = quedan.filter((p) => (p.numero !== null) === (pide(modo) === 'numero'));
-    const mias = modo === 'escalera' ? enEscalera(sirven, vista, n) : enOrden(sirven.slice(0, n));
+    const sirven = quedan.filter((p) => sirve(modo, p));
+    /* Para mentir bien hace falta que casi nadie sepa la verdad. */
+    const antes = modo === 'trola' ? [...sirven.filter((p) => p.dificultad >= 3), ...sirven.filter((p) => p.dificultad < 3)] : sirven;
+    const mias = modo === 'escalera' ? enEscalera(sirven, vista, n) : enOrden(antes.slice(0, n));
     quedan = quedan.filter((p) => !mias.includes(p));
     return mias;
   };
-  const turnos = plan.map((r, i) => ({ ...r, i })).sort((a, b) => Number(b.modo === 'escalera') - Number(a.modo === 'escalera'));
+  const exige = (m: ModoId): number => (m === 'escalera' ? 2 : m === 'trola' ? 1 : 0);
+  const turnos = plan.map((r, i) => ({ ...r, i })).sort((a, b) => exige(b.modo) - exige(a.modo));
   const hechas = turnos.map((r) => ({ i: r.i, modo: r.modo, preguntas: coge(r.modo, r.n) }));
   return hechas.sort((a, b) => a.i - b.i).filter((r) => r.preguntas.length > 0).map(({ modo, preguntas }) => ({ modo, preguntas }));
 };
