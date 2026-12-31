@@ -31,6 +31,10 @@ Cada persona escanea el QR, elige nombre y personaje, y entra. **Quien entra pri
 | **Pulsador** | Contesta quien pulsa primero, aunque la voz no haya acabado. Si falla, los demás pueden pulsar |
 | **Aproxímate** | La respuesta es un número. Puntúan quienes más se acercan, y clavarlo da 500 más |
 | **Lluvia rápida** | Preguntas encadenadas. 200 puntos por acierto |
+| **La trola** | Cada cual escribe una respuesta falsa. Luego se vota la buena: 1.000 puntos por acertar y 500 por cada persona que pica con la tuya |
+| **Pásale la bomba** | Solo contesta quien la tiene. Si acierta, la pasa. Nadie sabe cuándo estalla, y los demás ganan 300 |
+| **La apuesta** | Ves el tema y decides cuánto te juegas antes de ver la pregunta. Empiezas con 1.000 de regalo |
+| **Último en pie** | Tres vidas. Cada fallo cuesta una, y no contestar también |
 | **La escalera** | Cada acierto sube un escalón, 1.000 puntos. Si fallas, caes al último seguro (el 5 o el 10). Puedes plantarte, y tienes tres comodines. Quien cae o se planta sigue jugando desde la grada |
 
 Las veladas duran unos 5, 15, 30 o 60 minutos. **A medida** deja elegir cuántas preguntas hay de cada juego. Si dos empatan en cabeza, lo decide una pregunta de oro.
@@ -57,7 +61,7 @@ Los nombres cambian según la marca. Si algo se apaga, la partida se guarda: vue
 | Sigue sin abrir en Windows | Panel de control > Firewall > Permitir una aplicación > marca Node.js en **Privada** |
 | La dirección no es la buena | En la tele, pulsa **¿No conecta? Probar otra dirección** |
 | No hay sonido | Pulsa OK o haz clic en la pantalla. Mira también el volumen en **Más** |
-| La tele no abre la página | Su navegador es demasiado antiguo: usa el cable HDMI |
+| La tele no abre la página | Su navegador es demasiado antiguo: usa el cable HDMI, o juega en https://jmgo93.github.io/pulsa/ con un móvil y duplica su pantalla en la tele |
 | Quiero empezar de cero | Cierra el juego y borra `datos/partida.json`. Tus preguntas están en la misma carpeta: no la borres entera |
 
 ## Tus propias preguntas

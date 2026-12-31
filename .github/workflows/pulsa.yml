@@ -25,7 +25,19 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: { prueba: [partida, sala, pages, app] }
+      matrix:
+        include:
+          - { prueba: partida }
+          - { prueba: sala }
+          - { prueba: pages }
+          - { prueba: app }
+          - { prueba: lleva, solo: tele }
+          - { prueba: lleva, solo: duplicando }
+          - { prueba: lleva, solo: nuevos }
+          - { prueba: nuevos, solo: trola }
+          - { prueba: nuevos, solo: bomba }
+          - { prueba: nuevos, solo: apuesta }
+          - { prueba: nuevos, solo: vidas }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,7 +46,7 @@ jobs:
       - run: npm run compila
       - run: npm run ${{ matrix.prueba }}
         timeout-minutes: 8
-        env: { DIARIO: '1', SIN_FOTOS: '1' }
+        env: { DIARIO: '1', SIN_FOTOS: '1', SOLO: '${{ matrix.solo }}' }
   publica:
     needs: prueba
     if: github.ref == 'refs/heads/main'

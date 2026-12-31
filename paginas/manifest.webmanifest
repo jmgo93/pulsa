@@ -23,6 +23,7 @@
     { "src": "captura-tele.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "La pregunta, en la tele" }
   ],
   "shortcuts": [
+    { "name": "Llevar la partida en este móvil", "short_name": "Llevar la partida", "url": "lleva.html", "icons": [{ "src": "icono-192.png", "sizes": "192x192" }] },
     { "name": "Crear preguntas con IA", "short_name": "Crear con IA", "url": "editor.html#ia", "icons": [{ "src": "icono-192.png", "sizes": "192x192" }] },
     { "name": "Mis preguntas", "url": "editor.html", "icons": [{ "src": "icono-192.png", "sizes": "192x192" }] },
     { "name": "Ser la tele", "url": "pantalla.html", "icons": [{ "src": "icono-192.png", "sizes": "192x192" }] }

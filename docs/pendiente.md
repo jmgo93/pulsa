@@ -1,8 +1,12 @@
 # Pendiente
 
 ## Sin probar
-- **Teles y móviles físicos.** Todo se ha probado en navegadores de ordenador que imitan pantallas y toques. La pantalla de la tele se ha ejecutado además en Chromium 66, de 2018, con los cinco juegos.
-- **La web con datos móviles o varias redes a la vez.** La versión publicada se ha jugado entera (cinco juegos, cuatro móviles, intermediarios públicos reales) con `npm run publicada`, pero desde un solo ordenador y una sola conexión.
+- **Teles y móviles físicos.** Todo se ha probado en navegadores de ordenador que imitan pantallas y toques. La pantalla de la tele se ha jugado entera además en Chromium 38, 47, 53 y 66, de 2014 a 2018, que son los motores de muchas teles de 2016 a 2019. En los de verdad pueden cambiar la memoria, los códecs y el mando.
+- **Teles de 2015 o anteriores** (Samsung hasta 2016, LG hasta 2015): su navegador no se puede ejecutar en un ordenador. Con ellas, duplicar el móvil o usar un cable.
+- **Certificados caducados.** Una tele muy vieja puede no fiarse de la dirección de GitHub y no abrir la página.
+- **AirPlay, Smart View y Enviar pantalla.** Los pasos salen de las ayudas de Apple, Google y Samsung. Se ha probado la página que se duplica, no el envío a una tele. Puede haber retraso entre el sonido y la imagen.
+- **El móvil que lleva la partida, bloqueado de verdad.** Se ha simulado el aviso que da el navegador. Un iPhone puede cerrar la página si pasa mucho tiempo: al volver, la partida se recupera de lo guardado.
+- **La web con datos móviles o varias redes a la vez.** La versión publicada se ha jugado entera (cuatro móviles e intermediarios públicos reales) con `npm run publicada`, pero desde un solo ordenador y una sola conexión.
 - **Safari**, en iPhone y en Mac.
 - **La instalación en móviles de verdad.** Un navegador de ordenador da la app por instalable y las guías salen según el navegador, con los pasos de las ayudas de Apple y Google. Los de Samsung Internet, Firefox y Chrome para iPhone están escritos sin poder comprobarlos.
 - **El prompt con ChatGPT y Gemini de verdad.** Se ha probado con respuestas escritas a mano que imitan sus fallos habituales.
@@ -10,14 +14,14 @@
 - **Sesiones de varias horas**, y si el salvapantallas de cada marca de tele respeta el vídeo.
 
 ## Por revisar
-- **Voces:** ninguna persona ha escuchado las 593 frases nuevas. Un reconocedor las entiende igual que las originales. Donde más puede fallar es en nombres extranjeros sueltos. Una frase concreta se repite con `python herramientas/genera_voz.py <modelo> --otra "texto exacto"`.
+- **Voces:** ninguna persona ha escuchado las 597 frases nuevas, entre ellas las explicaciones de los cuatro juegos nuevos. Un reconocedor las entiende igual que las originales. Donde más puede fallar es en nombres extranjeros sueltos. Una frase concreta se repite con `python herramientas/genera_voz.py <modelo> --otra "texto exacto"`.
 - **Contenido:** las preguntas están repasadas, pero sin fuente enlazada una a una.
 - **Licencia de la voz:** el modelo se afinó a partir de la voz inglesa «lessac». Hay que comprobarlo antes de vender el juego.
 - **Licencia del código:** no hay ninguna puesta. Sin ella, otras personas pueden verlo, pero no reutilizarlo.
 
 ## Sin hacer
 - Audio y vídeo en las preguntas.
-- Más juegos: La trola, La bomba, dibujo y demás.
+- Más juegos: ¿Qué suena?, ¿Qué pasa ahora?, Panel de temas, Ordénalo, Robapuntos y dibujo. Los dos primeros necesitan audio y vídeo.
 - Calibrar el retraso de imagen de la tele.
 - Historial de veladas y temporadas.
 - Varias salas a la vez en un mismo servidor, y servidor propio para la versión web.

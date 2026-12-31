@@ -7,10 +7,10 @@ import type { Sala } from '../src/dominio/tipos.ts';
 import { abreNavegador, contesta, entra, errores, espera, estado, foto, recorre, teclea } from './navegador.ts';
 import { intermediario, sirve } from './web.ts';
 
-/* Con SOLO=tele, duplicando o nuevos se prueba una parte, y se pueden lanzar a la vez. */
+/* Con SOLO=tele, duplicando o nuevos se prueba una parte, y se pueden lanzar a la vez. Con SITIO=https://…/ se juega en la web publicada. */
 const D = { duplicando: 20, nuevos: 40 }[process.env.SOLO ?? ''] ?? 0;
-const U = sirve(8321 + D, [`ws://localhost:${8331 + D}/mqtt`, `ws://localhost:${8332 + D}/mqtt`]);
-await intermediario(8331 + D, 0.1); await intermediario(8332 + D, 0.1);
+const U = process.env.SITIO ?? sirve(8321 + D, [`ws://localhost:${8331 + D}/mqtt`, `ws://localhost:${8332 + D}/mqtt`]);
+if (!process.env.SITIO) { await intermediario(8331 + D, 0.1); await intermediario(8332 + D, 0.1); }
 const { nav, pagina } = await abreNavegador();
 const salaDe = (m: Page) => (): Promise<Sala> => m.evaluate(() => (JSON.parse(localStorage.getItem('pulsa.partida') ?? '{}') as { sala: Sala }).sala);
 const deAyer = (m: Page, propia: Sala['ajustes']['propia']): Promise<void> => m.evaluate((x) => { localStorage.setItem('pulsa.partida', x); }, JSON.stringify({ version: 1, hora: 0, sala: { ...salaNueva('AYERNO'), ajustes: { ...AJUSTES, velada: 'propia', propia, estilo: 'ametralladora', leeExplicacion: false, segundos: 45 } } }));

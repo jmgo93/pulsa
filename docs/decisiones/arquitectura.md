@@ -1,4 +1,4 @@
-# Decisiones · 30 de diciembre de 2026
+# Decisiones · 31 de diciembre de 2026
 
 | Regla | Cómo se cumple |
 |---|---|
@@ -17,7 +17,7 @@
 - **Suspensión:** `SetThreadExecutionState` (Windows), `caffeinate` (Mac), `systemd-inhibit` (Linux). En la pantalla, Wake Lock (solo https o `localhost`, [MDN](https://developer.mozilla.org/docs/Web/API/Screen_Wake_Lock_API)) y vídeo a pantalla completa con pista de audio.
 - **Cortes breves:** quien se desconecta sigue contando como presente 3 s, y 8 s tras reiniciar el programa. Sin ese margen, la pregunta se cerraba antes de que volviera. El móvil reenvía al conectar lo último que tocó, con el mismo identificador, y la mesa descarta lo repetido.
 - **Una partida guardada caduca a las 4 horas.** Quedan los ajustes y las preguntas ya vistas, no la gente.
-- **Voces en cuatro tomos con índice por texto**, y no en un archivo por frase: 938 textos por 4 ritmos serían 3752 archivos.
+- **Voces en cuatro tomos con índice por texto**, y no en un archivo por frase: 942 textos por 4 ritmos serían 3768 archivos.
 - **El editor solo se abre desde `localhost`** y comprueba el origen al guardar: enseña soluciones y escribe en disco.
 - **Imágenes incrustadas (`data:`)**, nunca direcciones de fuera: funcionan sin internet y nadie rastrea a quien juega. La tele las pide con un nombre al azar, así que el nombre no delata la respuesta.
 - **Colores y formas propios** (sol, gota, hoja, luna), distintos de los concursos conocidos.
