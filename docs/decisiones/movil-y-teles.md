@@ -10,6 +10,7 @@ La mesa (`src/mesa`) puede correr en tres sitios con el mismo código: el progra
 
 - **La tele enseña el código y el móvil lo escanea**, no al revés: escribir una dirección larga con el mando es lo peor de una tele. El código de espera solo sirve para emparejarse; al conectar, sale el de la sala.
 - **El mismo código vale en la portada, en el QR y en «Conectar la tele».** Si alguien que solo quiere jugar escanea una tele que aún espera, el móvil le pregunta si la lleva; si dice que no, entra solo en cuanto otro la lleve.
+- **Quien decide llevar la partida deja de escuchar a la tele como invitado.** Si no, una respuesta atrasada («ya estoy en una sala») lo mandaba a su propia sala como jugador y la partida se quedaba sin nadie. Una prueba retiene esa respuesta a propósito.
 - **Al bloquear el móvil, la partida se para sola** (pausa `dormido`) antes de que el sistema congele la página, y sigue al volver. Nadie pierde su turno. Es el precio de no tener servidor: con el móvil bloqueado no hay nada que haga avanzar el juego.
 - **Dos pestañas no llevan la misma partida:** se la queda la última que se abre.
 - **Con el móvil duplicado, lo que marca su dueño lo ve toda la sala.** Por eso en ese modo no se distingue la opción elegida, ni la trola votada, y las cifras, las apuestas y lo que se escribe salen con puntos. Una prueba compara el estilo de lo marcado con el de lo demás.

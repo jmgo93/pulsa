@@ -5,7 +5,7 @@ import { AJUSTES, salaNueva } from '../src/dominio/motor.ts';
 import { NINGUNO } from '../src/dominio/veladas.ts';
 import type { Sala } from '../src/dominio/tipos.ts';
 import { abreNavegador, contesta, entra, errores, espera, estado, foto, recorre, teclea } from './navegador.ts';
-import { intermediario, sirve } from './web.ts';
+import { intermediario, sirve, trafico } from './web.ts';
 
 /* Con SOLO=tele, duplicando o nuevos se prueba una parte, y se pueden lanzar a la vez. Con SITIO=https://…/ se juega en la web publicada. */
 const D = { duplicando: 20, nuevos: 40 }[process.env.SOLO ?? ''] ?? 0;
@@ -33,7 +33,10 @@ const conTele = async (): Promise<void> => {
   /* El código de la tele sirve en la portada, sin saber qué clase de código es. */
   await ana.fill('#codigo', letras); await Promise.all([ana.click('button[type=submit]'), luis.goto(`${U}movil.html#${letras}`)]);
   await Promise.all([ana, luis].map((m) => m.waitForSelector('text=¿Llevas tú la partida?', { timeout: 20_000 }))); await foto(ana, 'l1-pregunta');
-  await luis.click('text=La lleva otra persona'); await ana.click('text=Llevarla en este móvil');
+  await luis.click('text=La lleva otra persona');
+  /* La tele le contesta tarde a la pregunta que Ana hizo antes de decidirse. No puede sacarla de su propia partida. */
+  if (!process.env.SITIO) { trafico.tapon = true; await espera(2600); }
+  await ana.click('text=Llevarla en este móvil'); await tele.waitForFunction(() => location.hash.length === 7, null, { timeout: 20_000 }); trafico.tapon = false;
   await ana.waitForSelector('.entrada', { timeout: 20_000 }); await ana.fill('input', 'Ana'); await ana.click('button[type=submit]'); await ana.waitForSelector('header');
   await tele.waitForFunction((x) => { const c = document.querySelector('.codigo b')?.textContent; return Boolean(c && c !== x); }, letras, { timeout: 20_000 });
   const sala = salaDe(ana); const { codigo } = await sala(); assert.equal(await tele.textContent('.codigo b'), codigo); assert.notEqual(codigo, letras);

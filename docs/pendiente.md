@@ -2,6 +2,7 @@
 
 ## Sin probar
 - **Teles y móviles físicos.** Todo se ha probado en navegadores de ordenador que imitan pantallas y toques. La pantalla de la tele se ha jugado entera además en Chromium 38, 47, 53 y 66, de 2014 a 2018, que son los motores de muchas teles de 2016 a 2019. En los de verdad pueden cambiar la memoria, los códecs y el mando.
+- **Cuánto tarda en conectar una tele de 2016.** Chromium 38 calcula la clave de la sala con JavaScript: aquí es un segundo, pero el procesador de esas teles es mucho más lento.
 - **Teles de 2015 o anteriores** (Samsung hasta 2016, LG hasta 2015): su navegador no se puede ejecutar en un ordenador. Con ellas, duplicar el móvil o usar un cable.
 - **Certificados caducados.** Una tele muy vieja puede no fiarse de la dirección de GitHub y no abrir la página.
 - **AirPlay, Smart View y Enviar pantalla.** Los pasos salen de las ayudas de Apple, Google y Samsung. Se ha probado la página que se duplica, no el envío a una tele. Puede haber retraso entre el sonido y la imagen.

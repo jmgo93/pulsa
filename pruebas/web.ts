@@ -27,11 +27,12 @@ export const sirve = (puerto: number, reles: readonly string[]): string => {
   return `http://localhost:${puerto}/pulsa/`;
 };
 
-export const trafico = { canales: new Set<string>(), claros: 0, perdidos: 0, todos: 0 };
+/** Con `tapon`, a los móviles no les llega nada: sirve para que una respuesta llegue tarde justo cuando más molesta. */
+export const trafico = { canales: new Set<string>(), claros: 0, perdidos: 0, todos: 0, tapon: false };
 export const intermediario = async (puerto: number, pierde = 0.15): Promise<{ readonly http: Server; readonly corta: () => void }> => {
   const b = await Aedes.createBroker({
     authorizePublish: (_c, p, sigue) => { trafico.canales.add(p.topic); if (/Ana|pregunta|opcion|testigo/.test(String(p.payload))) trafico.claros++; setTimeout(() => sigue(null), 15 + Math.random() * 90); },
-    authorizeForward: (_c, p) => { trafico.todos++; if (Math.random() < pierde) { trafico.perdidos++; return null; } return p; },
+    authorizeForward: (_c, p) => { trafico.todos++; if (trafico.tapon && p.topic.includes('/m/')) return null; if (Math.random() < pierde) { trafico.perdidos++; return null; } return p; },
   });
   const http = createServer(); const ws = new WebSocketServer({ server: http });
   ws.on('connection', (s, q) => { const d = createWebSocketStream(s); d.on('error', () => undefined); b.handle(d, q); });

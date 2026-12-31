@@ -1,6 +1,7 @@
 /**
  * La pantalla en navegadores de tele de 2016 a 2018, de dos maneras: con el ordenador de casa (los juegos de siempre y los nuevos) y con un móvil llevando la partida.
  * Uso: CHROMIUM_VIEJO=ruta/a/chrome.exe npm run antigua   (con CON_VENTANA=1 si es anterior a la versión 59)
+ * Con SITIO=https://…/ y SOLO=movil se juega en la web publicada.
  * Versiones: chromium-browser-snapshots, carpeta Win. Revisiones: 290036 (Chromium 38), 352221 (47), 403380 (53) y 540270 (66).
  */
 import assert from 'node:assert/strict';
@@ -66,7 +67,7 @@ const enCasa = async (propia: Ajustes['propia'], E: number, f: string): Promise<
 
 /** Desde la portada, con el navegador antiguo y todo el camino por internet: cifrado, emparejado, voces y fotos. */
 const conMovil = async (): Promise<void> => {
-  const U = sirve(8161 + D, [`ws://localhost:${8171 + D}/mqtt`]); await intermediario(8171 + D, 0.05);
+  const U = process.env.SITIO ?? sirve(8161 + D, [`ws://localhost:${8171 + D}/mqtt`]); if (!process.env.SITIO) { await intermediario(8171 + D, 0.05); }
   const t = await abreViejo(9376 + D, 'con móvil'); await t.abre(U); await espera(600); await t.foto('b0-portada');
   await t.abre(`${U}tele`); await t.hay('.codigo b'); await espera(500); await t.foto('b1-espera');
   const letras = String(await t.evalua("document.querySelector('.codigo b').textContent"));

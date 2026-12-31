@@ -115,14 +115,16 @@ const lleva = async (tele: string | null): Promise<void> => {
 
 /** Se ha escaneado el código de una tele que espera. Puede que quien lo escanea solo quiera jugar. */
 const pregunta = (tele: string): void => {
-  const desvia = (n: number, dato: string): boolean => { if (n !== EN_SALA || !CODIGO.test(dato)) return false; aSala(dato); return true; };
-  const oye = invitado(tele, desvia);
   let decidido = false;
-  const vigila = (): void => { if (decidido) return; oye.tubo().onclose = () => { setTimeout(vigila, 1500); }; };
+  let hilo: Tubo | null = null;
+  /* Tras decidirse, una respuesta atrasada de la tele diría «ya estoy en una sala»: la de este mismo móvil, que se iría de su partida. */
+  const desvia = (n: number, dato: string): boolean => { if (decidido) return true; if (n !== EN_SALA || !CODIGO.test(dato)) return false; aSala(dato); return true; };
+  const oye = invitado(tele, desvia);
+  const vigila = (): void => { if (decidido) return; hilo = oye.tubo(); hilo.onclose = () => { setTimeout(vigila, 1500); }; };
   vigila();
   const nota = h('p.nota', { role: 'status' });
   pon(app, h('section.centro.larga', {}, h('h1', {}, L.pregunta), h('p', {}, L.preguntaSub), h('p', {}, L.condiciones),
-    boton(L.si, '.principal', () => { decidido = true; arranca(tele); }), h('button.lado.aparte', { type: 'button', click: () => { nota.textContent = L.espera; } }, L.no), nota));
+    boton(L.si, '.principal', () => { decidido = true; hilo?.close(); arranca(tele); }), h('button.lado.aparte', { type: 'button', click: () => { nota.textContent = L.espera; } }, L.no), nota));
 };
 
 const arranca = (tele: string | null): void => { lleva(tele).catch((e: unknown) => { console.error(e); pon(app, h('section.centro', {}, h('h1', {}, T.movil.sinRed), h('p', {}, T.movil.sinRedAyuda), boton('Reintentar', '.principal', () => location.reload()))); }); };
